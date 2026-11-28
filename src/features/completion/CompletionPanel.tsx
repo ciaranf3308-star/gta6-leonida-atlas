@@ -18,7 +18,7 @@
  * - Estimated — derived coverage (cards pinned vs the 480 checklist).
  *   The pinned fraction is NOT a completion fraction and is never
  *   presented as one.
- * The overall % is recorded + reconciled against the 1,325 required
+ * The overall % is recorded + reconciled against the 1,790 required
  * (19 categories), computed exactly as overallCompletion() does —
  * capped per category, so over-finding one category cannot mask
  * another. The §4.3 no-double-counting rule lives in
@@ -44,6 +44,7 @@ import {
 } from '../../data/completion';
 import {
   categoryProgress,
+  completedSetCount,
   overallProgress,
   setFoundLabel,
   setProgress,
@@ -144,15 +145,13 @@ export function CompletionPanel({ db }: { db: GameDatabase | null }) {
         {COMPLETION_REQUIRED_TOTAL.toLocaleString()} required
       </summary>
       <p className="panel-intro">
-        The game&rsquo;s own checklist (Map &gt; Progress &gt; Stats) is the source of truth.
-        Three numbers, never mixed: what you did, what you typed from the in-game counter,
-        and what the map can infer.
+        Three numbers, never mixed — finds, in-game counts, map estimate.
       </p>
       <div className="completion-totals">
         <div className="completion-total-row">
           <span className="completion-total-name">
             Recorded
-            <small>from your finds — CompletionRecords, the only number that can be called “done”</small>
+            <small>from your finds</small>
           </span>
           <span className="completion-total-count">
             {split.recorded.toLocaleString()} of {COMPLETION_REQUIRED_TOTAL.toLocaleString()}
@@ -162,7 +161,7 @@ export function CompletionPanel({ db }: { db: GameDatabase | null }) {
         <div className="completion-total-row">
           <span className="completion-total-name">
             Reconciled
-            <small>from your in-game stats — numbers typed from the in-game Progress screen</small>
+            <small>from your in-game stats</small>
           </span>
           <span className="completion-total-count">
             {split.reconciled.toLocaleString()} of {COMPLETION_REQUIRED_TOTAL.toLocaleString()}
@@ -172,9 +171,7 @@ export function CompletionPanel({ db }: { db: GameDatabase | null }) {
         <div className="completion-total-row">
           <span className="completion-total-name">
             Estimated
-            <small>
-              derived coverage — the pinned fraction is not a completion fraction
-            </small>
+            <small>map estimate — not completion</small>
           </span>
           <span className="completion-total-count">
             {coverage.pinnedItems} of {coverage.totalItems} cards pinned
@@ -233,24 +230,24 @@ export function CompletionPanel({ db }: { db: GameDatabase | null }) {
                 <p className="completion-row-note">
                   {view.basis === 'derived' ? 'from your finds' : 'from your in-game stats'}
                   {view.superseded
-                    ? ` · in-game count ${view.reconciledCount} — superseded by your finds, shown not counted`
+                    ? ` · in-game ${view.reconciledCount} — superseded, not counted`
                     : ''}
                 </p>
                 {threshold.note && <p className="completion-row-note">{threshold.note}</p>}
-                {view.sizeDisputed && (
+                {threshold.id === 'card-sets' && (
                   <p className="completion-row-note">
-                    Total disputed: {view.sizeDisputed.low} vs {view.sizeDisputed.high} —{' '}
-                    {view.sizeDisputed.note}
+                    {completedSetCount(db)} of {db.sets.size} sets complete
                   </p>
+                )}
+                {view.sizeDisputed && (
+                  <p className="completion-row-note">{view.sizeDisputed.note}</p>
                 )}
                 {threshold.id === 'meditation' &&
                   meditationItems < meditationThreshold.total && (
                     <p className="completion-row-note">
-                      Gap, not a guess: our data lists {meditationItems} meditation spots; the
-                      checklist requires {meditationThreshold.total} —{' '}
-                      {meditationThreshold.total - meditationItems} spots unaccounted for, and
-                      the derived count can never pass {meditationItems} until a source names
-                      them.
+                      Gap: our data lists {meditationItems} meditation spots, the checklist
+                      requires {meditationThreshold.total} —{' '}
+                      {meditationThreshold.total - meditationItems} spots unaccounted for.
                     </p>
                   )}
                 {threshold.id === 'stunts' && (
@@ -306,8 +303,8 @@ export function CompletionPanel({ db }: { db: GameDatabase | null }) {
       </div>
       <div className="completion-footer">
         <p className="help-text">
-          Targets from gta6-leonida-map-data (gta6maps.io), CC BY 4.0, updated 2026-11-23.
-          Counts live on this device only — the completion log is in the Atlas backup (v4).
+          Targets: gta6-leonida-map-data (gta6maps.io), CC BY 4.0, updated 2026-11-23 ·
+          counts on this device, in the v4 backup.
         </p>
       </div>
     </details>

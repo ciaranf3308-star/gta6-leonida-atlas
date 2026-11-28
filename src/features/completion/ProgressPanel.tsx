@@ -33,8 +33,7 @@ export function ProgressPanel({
       <RecordList db={db ?? null} />
       <div className="section-label">Progress by layer</div>
       <p className="empty-state">
-        Mark places as found or explored from their details. Turn a layer on, then use
-        “Only places I haven’t found” to chase the last ones.
+        Turn a layer on, then use “Only places I haven’t found” to chase the last ones.
       </p>
       {progress
         .filter((row) => row.total > 0)

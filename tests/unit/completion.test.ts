@@ -120,17 +120,17 @@ describe('completion thresholds', () => {
     }
   });
 
-  it('required sums to 1,325 and totals to 1,962', () => {
-    expect(COMPLETION_REQUIRED_TOTAL).toBe(1325);
-    expect(COMPLETION_THRESHOLDS.reduce((sum, t) => sum + t.required, 0)).toBe(1325);
-    expect(COMPLETION_THRESHOLDS.reduce((sum, t) => sum + t.total, 0)).toBe(1962);
+  it('required sums to 1,790 and totals to 2,424', () => {
+    expect(COMPLETION_REQUIRED_TOTAL).toBe(1790);
+    expect(COMPLETION_THRESHOLDS.reduce((sum, t) => sum + t.required, 0)).toBe(1790);
+    expect(COMPLETION_THRESHOLDS.reduce((sum, t) => sum + t.total, 0)).toBe(2424);
   });
 
   it('carries the headline categories with their source numbers', () => {
     expect(completionThresholdById('missions')).toMatchObject({ required: 91, total: 91 });
     expect(completionThresholdById('card-sets')).toMatchObject({
-      required: 15,
-      total: 18,
+      required: 480,
+      total: 480,
       totalItems: 480,
     });
     expect(completionThresholdById('flamingos')).toMatchObject({ required: 100, total: 125 });
@@ -193,17 +193,17 @@ describe('threshold math', () => {
   });
 
   it('overall completion caps each category at its requirement', () => {
-    expect(overallCompletion({})).toMatchObject({ found: 0, required: 1325, pct: 0 });
+    expect(overallCompletion({})).toMatchObject({ found: 0, required: 1790, pct: 0 });
     const all = Object.fromEntries(
       COMPLETION_THRESHOLDS.map((t) => [t.id, t.total]),
     );
     const done = overallCompletion(all);
-    expect(done).toMatchObject({ found: 1325, pct: 1, doneCategories: 19 });
+    expect(done).toMatchObject({ found: 1790, pct: 1, doneCategories: 19 });
     // Over-finding one category cannot mask another: 125 flamingos
-    // (25 over the 100 required) still only counts 100 toward 1,325.
+    // (25 over the 100 required) still only counts 100 toward 1,790.
     const onlyFlamingos = overallCompletion({ flamingos: 125 });
     expect(onlyFlamingos).toMatchObject({ found: 100, doneCategories: 1 });
-    expect(onlyFlamingos.pct).toBeCloseTo(100 / 1325);
+    expect(onlyFlamingos.pct).toBeCloseTo(100 / 1790);
   });
 });
 

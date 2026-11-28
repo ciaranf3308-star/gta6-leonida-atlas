@@ -39,6 +39,7 @@ import {
 import type {
   CompletionRecord,
   GameDatabase,
+  PinReport,
   ReconciliationEntry,
 } from '../../domain/game-db';
 import type { Place } from '../../domain/types';
@@ -57,6 +58,10 @@ export interface CompletionLogDeps {
 export interface CompletionLogState {
   records: CompletionRecord[];
   reconciliation: ReconciliationEntry[];
+  /** Wrong-pin reports (v0.33 Lane D, step 7) — App's gameDb memo
+   * reads these, so a report rebuilds the db and the pin leaves
+   * the map in the same write. */
+  pinReports: PinReport[];
   loaded: boolean;
   error: string | null;
   /** Startup: migrate (if anything is left to migrate), then read the log. */
@@ -90,6 +95,7 @@ async function resolveDeps(
 export const useCompletionLogStore = create<CompletionLogState>()((set, get) => ({
   records: [],
   reconciliation: [],
+  pinReports: [],
   loaded: false,
   error: null,
 
@@ -100,7 +106,8 @@ export const useCompletionLogStore = create<CompletionLogState>()((set, get) => 
           const { repository, places, storage } = await resolveDeps(deps);
           await ensureCompletionMigration(repository, places, storage);
           const { records, reconciliation } = await repository.loadCompletion();
-          set({ records, reconciliation, loaded: true, error: null });
+          const pinReports = await repository.loadPinReports();
+          set({ records, reconciliation, pinReports, loaded: true, error: null });
         } catch (error) {
           // No rethrow: the failure is stored as `error` state and the
           // banner offers a retry. App calls this as `void load()` —
@@ -124,7 +131,8 @@ export const useCompletionLogStore = create<CompletionLogState>()((set, get) => 
     const repository = deps.repository ?? atlasRepository;
     try {
       const { records, reconciliation } = await repository.loadCompletion();
-      set({ records, reconciliation, loaded: true, error: null });
+      const pinReports = await repository.loadPinReports();
+      set({ records, reconciliation, pinReports, loaded: true, error: null });
     } catch (error) {
       set({
         loaded: true,
@@ -140,6 +148,7 @@ export const useCompletionLogStore = create<CompletionLogState>()((set, get) => 
     set({
       records: [...db.records],
       reconciliation: [...db.reconciliation],
+      pinReports: [...db.pinReports],
       loaded: true,
       error: null,
     });

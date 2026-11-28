@@ -59,34 +59,28 @@ function About() {
       </p>
       <Section title="Why this exists">
         <p>
-          Public trailers, screenshots, official pages and community research
-          reveal fragments of Leonida. The atlas gives those fragments a shared
-          frame so readers can inspect relationships without mistaking an
-          estimate for confirmed geography.
+          Trailers, screenshots and community research reveal fragments of Leonida. The
+          atlas gives them a shared frame — never mistaking an estimate for confirmed
+          geography.
         </p>
         <p>
-          This is a community project, not an official map, a leaked game asset
-          or a promise that every road and landmark will appear in the released
-          game.
+          This is a community project, not an official map, a leaked game asset or a promise
+          that every road and landmark will appear in the released game.
         </p>
       </Section>
       <Section title="What approximate means">
         <p>
-          Community-derived coastlines, routes and positions can change when
-          better evidence arrives. Uncertainty stays visible; unsupported areas
-          remain unknown instead of being completed by guesswork.
+          Community-derived positions can change when better evidence arrives. Uncertainty
+          stays visible; unknown stays unknown, never guessed.
         </p>
       </Section>
       <Section title="Your own atlas">
         <p>
-          Explore the bundled map as a guest, keep favorites and notes, organize
-          collections and add personal markers. Your edits live in this
-          browser’s IndexedDB storage. Export a backup to keep a portable copy
-          or move your work between browsers.
+          Explore as a guest, keep favorites and notes, add markers. Your edits live in
+          this browser — export a backup to keep a portable copy.
         </p>
         <p>
-          Personal annotations are separate from the source catalogue. They
-          never turn a community estimate into a confirmed location.
+          Personal annotations are separate from the source catalogue. They never turn a community estimate into a confirmed location.
         </p>
       </Section>
       <AnalyticsPreferences />
@@ -309,7 +303,7 @@ function Credits() {
       <Section title="gta6-leonida-map-data / gta6maps.io">
         <p>
           County stunt-jump counts (130 across Leonida) and the 100%
-          completion thresholds (19 categories, 1,325 required) come from{" "}
+          completion thresholds (19 categories, 1,790 required) come from{" "}
           <a href={COMPLETION_SOURCE.repo} target="_blank" rel="noreferrer">
             gta6-leonida-map-data
           </a>{" "}

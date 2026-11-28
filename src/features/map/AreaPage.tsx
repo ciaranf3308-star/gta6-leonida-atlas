@@ -9,7 +9,7 @@
  * A member tap opens that place (the existing reveal-one behaviour);
  * a child-area tap isolates that child.
  */
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { X } from 'lucide-react';
 import {
   areaNoExtentMessage,
@@ -20,6 +20,8 @@ import {
 } from '../../domain/geography';
 import type { GameDatabase } from '../../domain/game-db';
 import { AreaBreadcrumb } from './AreaSelector';
+import { grabbableInArea } from './grabbable';
+import { ICON_COMPONENTS } from './place-icons';
 
 export function AreaPage({
   node,
@@ -56,6 +58,15 @@ export function AreaPage({
   }, [node, db]);
   const chain = breadcrumbChain(nodes, node.id);
   const parent = chain.length >= 2 ? chain[chain.length - 2]! : null;
+  // v0.33 Lane D (step 6, fixed step 9) — the grab list: everything
+  // grabbable in this area's subtree. The tap is the ask, so layer
+  // visibility does NOT gate it (step 9 demo: gating listed 0 rows
+  // on a clean map); the "Remaining only" toggle below is the filter.
+  // A county's list is the whole county, not just a boundary.
+  const grabbable = useMemo(() => grabbableInArea(db, node.id), [db, node.id]);
+  const [remainingOnly, setRemainingOnly] = useState(false);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const shown = remainingOnly ? grabbable.filter((row) => !row.found) : grabbable;
   return (
     <section className="area-page" aria-label={`Area: ${node.name}`}>
       <header className="area-page-head">
@@ -135,6 +146,81 @@ export function AreaPage({
           </ul>
         </div>
       )}
+      <div className="area-page-grabbable">
+        <h3>
+          Grabbable in {node.name} ({shown.length.toLocaleString()})
+        </h3>
+        <label className="area-page-remaining-toggle">
+          <input
+            type="checkbox"
+            checked={remainingOnly}
+            onChange={() => setRemainingOnly((current) => !current)}
+          />
+          Remaining only
+        </label>
+        {shown.length === 0 ? (
+          <p className="area-page-empty" role="status">
+            Nothing grabbable here with these filters.
+          </p>
+        ) : (
+          <ul>
+            {shown.map((row) => {
+              const Icon = ICON_COMPONENTS[row.icon];
+              const expanded = expandedId === row.item.id;
+              return (
+                <li
+                  key={row.item.id}
+                  className={`grabbable-row ${row.found ? 'is-found' : ''}`}
+                >
+                  <button
+                    type="button"
+                    className="grabbable-row-button"
+                    onClick={() => {
+                      if (row.placeId) onSelectPlace(row.placeId);
+                      else setExpandedId(expanded ? null : row.item.id);
+                    }}
+                    aria-expanded={row.likelyArea ? expanded : undefined}
+                    aria-label={
+                      row.placeId
+                        ? `Show ${row.item.name} on the map`
+                        : row.likelyArea
+                          ? `${row.item.name} — likely area, tap for where to look`
+                          : row.item.name
+                    }
+                  >
+                    <span
+                      className="grabbable-icon"
+                      style={{ color: row.color }}
+                      aria-hidden="true"
+                    >
+                      <Icon size={16} />
+                    </span>
+                    <span className="grabbable-row-main">
+                      <strong>
+                        {row.found ? '✓ ' : ''}
+                        {row.item.name}
+                      </strong>
+                      <small>
+                        {row.typeLabel}
+                        {row.tier ? ` (${row.tier})` : ''}
+                        {row.likelyArea ? ' · likely area' : ''}
+                      </small>
+                    </span>
+                  </button>
+                  {row.likelyArea && expanded && (
+                    <p className="grabbable-hint">
+                      {row.hint ?? 'No spot published for this card yet.'}
+                      {row.gapReason ? (
+                        <> Unmapped — {row.gapReason.reason}</>
+                      ) : null}
+                    </p>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
       {directMembers.length > 0 && (
         <div className="area-page-members">
           <h3>

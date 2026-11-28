@@ -206,9 +206,9 @@ function landmarkToPlace(landmark: GtadbLandmark): Place {
           : 'Food & Drink';
   const layerNote =
     layerId === 'breakable'
-      ? 'Breakable house — can be broken into for robbery. On the in-game map, dark blue means you can go in.'
+      ? 'Breakable house — dark blue on the in-game map means you can go in.'
       : layerId === 'lootable'
-        ? 'Enterable shop — most small stores can be held up; safes and alarms vary by store.'
+        ? 'Enterable shop — most small stores can be held up.'
         : layerId.startsWith('shops-')
           ? `Shop — filed under the game's Map Index as ${shopGroup}.`
           : layerId === 'interiors'
@@ -232,7 +232,7 @@ function landmarkToPlace(landmark: GtadbLandmark): Place {
       // exactly when the site holds a vehicle or a safe code
       // (gangOpHasVehicleLoot) — L265's code 6769 qualifies it.
       GANG_OP_GTADB_HOSTS.has(landmark.id)
-        ? 'Gang operation — one of the 39 illegal operations (see the gang-op record for its Key Valuables).'
+        ? 'Gang operation — 1 of 39. Key Valuables in the gang-op record.'
         : '',
     ]
       .filter(Boolean)

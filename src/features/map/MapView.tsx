@@ -1022,9 +1022,8 @@ export default function MapView(props: MapViewProps) {
       className={`atlas-map-view ${props.editorMode !== 'none' ? 'is-editing' : ''} ${zoom <= -2.5 ? 'is-hero-zoom' : ''} ${props.promptVisible ? 'has-prompt' : ''} ${props.selectedId !== null ? 'has-details' : ''} ${props.setDriveActive ? 'has-drive' : ''}`}
     >
       <p id={descriptionId} className="map-sr-only">
-        Interactive map using the GTADB in-game map of Leonida, with approximate game
-        coordinates. Use arrow keys to pan and plus or minus to zoom. Select a map marker or use
-        the searchable place list.
+        GTADB in-game map of Leonida. Arrow keys pan, plus/minus zoom, markers are
+        selectable.
       </p>
       <div
         ref={hostRef}

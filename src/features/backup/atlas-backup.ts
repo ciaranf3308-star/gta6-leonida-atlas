@@ -48,6 +48,9 @@ export interface BackupExportResult {
   /** v4 (step 7): confirmed card matches in the file — the shipped
    *  data that rebuilds the pins on a new device. */
   cardMatches: number;
+  /** v4 (v0.33 Lane D, step 7): wrong-pin reports in the file — the
+   *  fix log that keeps a reported pin dropped after a restore. */
+  pinReports: number;
 }
 
 function parseLastBackup(raw: string | null): LastBackup | null {
@@ -167,6 +170,7 @@ export async function downloadAtlasBackup(
     reconciliation: backup.reconciliation.length,
     personalItemState: backup.personalItemState.length,
     cardMatches: backup.cardMatches.length,
+    pinReports: backup.pinReports.length,
   };
   if (typeof document !== "undefined") {
     const blob = new Blob([JSON.stringify(backup)], {

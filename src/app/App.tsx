@@ -84,6 +84,7 @@ export default function App() {
    * exploredPlaceIds) — the old tables are an audit trail only. */
   const completionRecords = useCompletionLogStore((s) => s.records);
   const completionReconciliation = useCompletionLogStore((s) => s.reconciliation);
+  const pinReports = useCompletionLogStore((s) => s.pinReports);
   const completionError = useCompletionLogStore((s) => s.error);
   /** Step 7: confirmed card matches — the GameDatabase below pins
    *  matched slots to their hosts, so a one-tap confirmation in
@@ -164,11 +165,12 @@ export default function App() {
         records: completionRecords,
         reconciliation: completionReconciliation,
         matches: cardMatches,
+        pinReports,
       });
     } catch {
       return null;
     }
-  }, [status, places, markers, completionRecords, completionReconciliation, cardMatches]);
+  }, [status, places, markers, completionRecords, completionReconciliation, cardMatches, pinReports]);
   const areas = gameDb?.areas ?? null;
   const selectedAreaId = useSearchSplitStore((s) => s.selectedAreaId);
   const areaPageOpen = useSearchSplitStore((s) => s.areaPageOpen);
@@ -209,7 +211,7 @@ export default function App() {
           [...atlasRegistry.filters.values()].every((filter) => filter.matches(place)),
         ),
         layers,
-      ),
+      ).filter((place) => !gameDb?.rejectedPinPlaceIds.has(place.id)),
     [allPlaces, deferredQuery, favorites, notes, collections, gameDb, layers, aiCategories, placeTags],
   );
   const filtered = useMemo(
@@ -290,6 +292,23 @@ export default function App() {
     () => allPlaces.find((p) => p.id === selectedId),
     [allPlaces, selectedId],
   );
+  /** v0.33 Lane D (step 7): a reported pin has no map presence — if
+   * its sheet is open when the report lands (or a deep link / Ask
+   * answer opens one), close it. The camera stays where the pin was
+   * (the deselect recenter below reads the layer, not the pin), so
+   * the player sees the pin vanish; the report lives in the
+   * Collections fix log. The pin must ALSO leave highlightIds:
+   * select() put it there (the reveal), and a highlight renders
+   * even with its layer off — without this the reported pin lingers
+   * on the map, ringed, after its sheet closes (caught by the step-9
+   * demo probe). Only this pin is removed; Ask highlights stay. */
+  useEffect(() => {
+    if (selectedId && gameDb?.rejectedPinPlaceIds.has(selectedId)) {
+      const store = useMapStore.getState();
+      store.setHighlights(store.highlightIds.filter((id) => id !== selectedId));
+      store.select(null);
+    }
+  }, [selectedId, gameDb]);
   /** Likely-area regions currently drawn — the gang-op layer's map
    * presence. Regions are not places (no position), so showingCount
    * never sees them; without this the "Nothing showing here" banner
@@ -1020,7 +1039,7 @@ export default function App() {
           <div className="empty-map-prompt" role="status">
             <strong>Nothing showing here</strong>
             <p>
-              Layers are on, but nothing matches in this area with these filters.
+              Nothing matches here with these filters.
             </p>
             <div className="empty-map-buttons">
               <button type="button" onClick={clearFiltersAndIsolation}>

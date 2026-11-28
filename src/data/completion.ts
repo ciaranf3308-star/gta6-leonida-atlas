@@ -84,8 +84,17 @@ export interface CompletionThreshold {
 
 /**
  * The 19 categories of the in-game 100% checklist, in the source
- * file's order. Required totals sum to 1,325; in-game totals sum to
- * 1,962. Every `required` is <= its `total` (verified by unit test).
+ * file's order. Required totals sum to 1,790; in-game totals sum to
+ * 2,424. Every `required` is <= its `total` (verified by unit test).
+ *
+ * v0.33 Lane D — card-sets counts PER CARD (480), not per complete
+ * set (15): the overall % must move on every card collected, never
+ * only when a whole 18–36-card set completes. The in-game 100% still
+ * needs 15 complete sets — that stat is shown on the card-sets row
+ * (completedSetCount) — but the companion's own total counts the
+ * 480 slots, so 1,325 became 1,790. A user comparing the two numbers
+ * is comparing two different rulers: the game's (sets) and this
+ * app's (cards). The row says so.
  */
 export const COMPLETION_THRESHOLDS: readonly CompletionThreshold[] = [
   { id: 'missions', name: 'Main Story Missions', required: 91, total: 91 },
@@ -97,10 +106,10 @@ export const COMPLETION_THRESHOLDS: readonly CompletionThreshold[] = [
   {
     id: 'card-sets',
     name: 'Collectible Card Sets',
-    required: 15,
-    total: 18,
+    required: 480,
+    total: 480,
     totalItems: 480,
-    note: '15 sets of 18 · 480 cards in total',
+    note: '480 cards · 15 of 18 sets needed for 100% in the game',
   },
   {
     id: 'flamingos',
@@ -134,7 +143,7 @@ export const COMPLETION_THRESHOLDS: readonly CompletionThreshold[] = [
   { id: 'range-gold', name: 'Shooting Range Gold Medals', required: 42, total: 42 },
 ];
 
-/** Sum of `required` across all 19 categories (1,325). */
+/** Sum of `required` across all 19 categories (1,790). */
 export const COMPLETION_REQUIRED_TOTAL = COMPLETION_THRESHOLDS.reduce(
   (sum, threshold) => sum + threshold.required,
   0,
@@ -179,7 +188,7 @@ export function thresholdProgress(
 export interface OverallCompletion {
   /** Sum of min(found, required) across categories. */
   found: number;
-  /** Sum of required across categories (1,325). */
+  /** Sum of required across categories (1,790). */
   required: number;
   /** Overall progress toward 100% (0–1). */
   pct: number;

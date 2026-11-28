@@ -271,7 +271,7 @@ describe('real IndexedDB schema upgrade', () => {
     legacy.close();
     await db.open();
     const saved = await db.load();
-    expect(db.verno).toBe(7); // schema v7 (Demo F: screenshotData table)
+    expect(db.verno).toBe(8); // schema v8 (v0.33 Lane D, step 7: pinReports table)
     expect(saved.visited).toEqual([]);
     expect(saved.markers[0]).toMatchObject({
       id: 'custom:old',

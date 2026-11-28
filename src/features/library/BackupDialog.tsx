@@ -104,7 +104,7 @@ export default function BackupDialog({ onClose }: { onClose: () => void }) {
       // under the stores' feet — re-read them now, or the journal,
       // Progress and Ask keep showing the pre-import log until the
       // next reload or write. (v0.32 demos: a restore showed 0/18 and
-      // 0 of 1,325 after merging a file with 12 records.)
+      // 0 of 1,790 after merging a file with 12 records.)
       await useCompletionLogStore.getState().refresh();
       await useMatchStore.getState().refresh();
       setBusy(false);
@@ -141,12 +141,9 @@ export default function BackupDialog({ onClose }: { onClose: () => void }) {
     <Modal title="Your local backup" onClose={onClose}>
       <p className="panel-intro">
         Export everything yours — favorites, collections, notes, markers, the completion log
-        (every place you marked found, looted or explored, with the dates) and the AI index
-        (the sorted &ldquo;?&rdquo; places and how far the job got). No account is needed, and
-        your OpenAI key is never in the file. Screenshot images are not backed up — they stay
-        on this device, so keep them somewhere safe separately. The job saves after every batch
-        on this phone — back up to keep it forever, past a wipe, a browser-data clear, a PWA
-        uninstall or a new phone.
+        and the AI index. No account needed; your OpenAI key is never in the file.
+        Screenshot images are not backed up — they stay on this device, so keep them safe
+        separately. Back up to keep it past a wipe, a clear, an uninstall or a new phone.
       </p>
       <button className="button primary" disabled={!ready} onClick={() => void exportData()}>
         <Download size={18} />
@@ -187,9 +184,8 @@ export default function BackupDialog({ onClose }: { onClose: () => void }) {
             )}
           </p>
           <p className="help-text">
-            Imported display preferences will replace current preferences. Your corrections
-            always win: a place you corrected or confirmed keeps your word, and a &ldquo;not
-            sure&rdquo; in the file never overwrites a type.
+            Imported display preferences replace yours. Your corrections always win: a
+            &ldquo;not sure&rdquo; in the file never overwrites a type.
           </p>
           {previewDrops.length > 0 && (
             <p className="help-text">

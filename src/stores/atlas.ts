@@ -362,6 +362,9 @@ export async function exportWorkspaceBackup(workspaceId: string | null) {
   // Step 7 adds the card matcher sections (cardMatches,
   // matcherAttempts, matcherRejections) for the same reason the
   // completion log rides along: a confirmed match is shipped data.
+  // v0.33 Lane D step 7 adds the wrong-pin reports (pinReports):
+  // the fix log is the player's history, and a restore must not
+  // resurrect a pin the player reported wrong.
   const { records, reconciliation } = await atlasRepository.loadCompletion();
   const personalItemState = await atlasRepository.loadPersonalItemStates();
   const [enrichments, corrections] = await Promise.all([
@@ -373,6 +376,7 @@ export async function exportWorkspaceBackup(workspaceId: string | null) {
     atlasRepository.loadMatcherAttempts(),
     atlasRepository.loadMatcherRejections(),
   ]);
+  const pinReports = await atlasRepository.loadPinReports();
   assertWorkspace(workspaceId, expectedGeneration);
   return parseBackupV4({
     ...backup,
@@ -387,6 +391,7 @@ export async function exportWorkspaceBackup(workspaceId: string | null) {
     cardMatches,
     matcherAttempts,
     matcherRejections,
+    pinReports,
   });
 }
 

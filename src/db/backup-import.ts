@@ -183,6 +183,7 @@ export async function importBackupV4Sections(
       repository.cardMatches,
       repository.matcherAttempts,
       repository.matcherRejections,
+      repository.pinReports,
     ],
     async () => {
       await repository.completionRecords.bulkPut(backup.completionRecords);
@@ -193,6 +194,7 @@ export async function importBackupV4Sections(
       await repository.cardMatches.bulkPut(backup.cardMatches);
       await repository.matcherAttempts.bulkPut(backup.matcherAttempts);
       await repository.matcherRejections.bulkPut(backup.matcherRejections);
+      await repository.pinReports.bulkPut(backup.pinReports);
     },
   );
 }

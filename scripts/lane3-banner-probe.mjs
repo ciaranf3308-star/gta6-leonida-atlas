@@ -32,7 +32,8 @@
 // Shots: l3-* under shots/. Usage: LANE3_PORT=4330 node lane3-banner-probe.mjs
 // UPDATE NOTE (lane 5, 2026-11-26): counts 14 -> 17 (lanes 4/4b);
 // v0.33 ship: counts 17 -> 18 — the fbrito import positioned members in
-// area:vespucci-island, so Vespucci Mansion gained its own extent (R6b).
+// area:vespucci-island, so Vespucci Mansion gained its own extent (R6b);
+// 35 regions: 28 own / 7 county / 2 no-extent.
 // L3-2's route changed (see above) because lane 2's isolation fix
 // removed the old no-regions state; the old wording ("all layers off
 // -> banner present") had it backwards and is NOT asserted anywhere.

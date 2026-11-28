@@ -137,8 +137,11 @@ async function loadDatabase(
 ): Promise<{ db: GameDatabase; userData: UserData }> {
   const userData = user ?? (await repository.load());
   const { records, reconciliation } = await repository.loadCompletion();
+  // v0.33 Lane D (step 7): the pin reports ride along — a
+  // completion write must not resurrect a reported pin.
+  const pinReports = await repository.loadPinReports();
   return {
-    db: buildGameDatabase({ places, user: userData, records, reconciliation }),
+    db: buildGameDatabase({ places, user: userData, records, reconciliation, pinReports }),
     userData,
   };
 }

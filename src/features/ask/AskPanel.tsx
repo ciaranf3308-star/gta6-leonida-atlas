@@ -370,7 +370,7 @@ export default function AskPanel(props: AskPanelProps) {
     if (!db) {
       appendAssistant(
         {
-          text: 'Hints need the map database — it is still loading. Try again in a moment.',
+          text: 'Map still loading — try again in a moment.',
           cards: [],
           totalInScope: 0,
           anchorLabel: null,
@@ -382,7 +382,7 @@ export default function AskPanel(props: AskPanelProps) {
     if (!getAskApiKey()) {
       appendAssistant(
         {
-          text: `A bigger hint for ${hint.itemName} needs your OpenAI key — the hint ladder runs through the tools path, and without a key there is nothing to call. I won't make one up. Add your key in Settings and ask again.`,
+          text: `A bigger hint for ${hint.itemName} needs your OpenAI key — add it in Settings and ask again.`,
           cards: [],
           totalInScope: 0,
           anchorLabel: null,
@@ -614,8 +614,8 @@ export default function AskPanel(props: AskPanelProps) {
           {
             text: houses
               ? houses.kind === 'equipment'
-                ? `No verified workout equipment in ${houses.areaName} — the houses below are worth checking instead.`
-                : `No verified gym in ${houses.areaName} — the houses below are worth checking instead.`
+                ? `No verified workout equipment in ${houses.areaName} — check the houses below.`
+                : `No verified gym in ${houses.areaName} — check the houses below.`
               : // The honest empty answer (v0.32 gang-op follow-up,
                 // lane 2): when retrieval computed emptyAdvice, the
                 // record asked about is area-known, or the kind
@@ -625,8 +625,8 @@ export default function AskPanel(props: AskPanelProps) {
                 // only layers that exist.
                 result.emptyAdvice ??
                 (result.areaMismatch
-                  ? `Nothing${scope} in that area in the map data — the nearest matching places are shown below instead.`
-                  : `Nothing${scope} in the map data for that. I won't guess — try turning a layer on, or drop your own marker when you find one.`),
+                  ? `Nothing${scope} in that area — nearest matches below.`
+                  : `Nothing${scope} in the map data for that — try turning a layer on, or drop your own marker when you find one.`),
             cards: [],
             totalInScope: 0,
             anchorLabel,
@@ -642,7 +642,7 @@ export default function AskPanel(props: AskPanelProps) {
       // places, and the houses section carries the house-gym gap.
       verdict =
         shortVerdict(result.proximitySummary) ??
-        `Here are the matching places from the map (${result.records.length} shown${result.totalInScope > result.records.length ? ` of ${result.totalInScope}` : ''}${result.areaMismatch ? ' — nothing in that exact area, so these are the nearest' : ''}).`;
+        `Matching places (${result.records.length} shown${result.totalInScope > result.records.length ? ` of ${result.totalInScope}` : ''}${result.areaMismatch ? ' — nearest; nothing in that exact area' : ''}).`;
       if (!apiKey) {
         // No key: still a useful finder — the local records, no AI text.
         // The proximity verdict leads: never present far-away places as near.
@@ -798,9 +798,8 @@ export default function AskPanel(props: AskPanelProps) {
       <div className="ask-messages" ref={messagesRef}>
         {messages.length === 0 && (
           <p className="help-text">
-            Roleplay help, grounded in the map. Ask for a gym, a shop, a place to hit — asking
-            for it shows that kind of place, even if its layer is off. It will never volunteer
-            other things you did not ask for.
+            Ask for a gym, a shop, a place to hit — asking shows it, even with its layer
+            off.
           </p>
         )}
         {messages.map((message, index) => (
@@ -973,14 +972,12 @@ export default function AskPanel(props: AskPanelProps) {
                 {message.houses.kind === 'equipment' ? (
                   <p>
                     No verified workout equipment here — check these houses
-                    instead. Not verified equipment: if you find gear in
-                    one, mark it and Ask will use it next time.
+                    instead. Find gear in one? Mark it and Ask will use it.
                   </p>
                 ) : (
                   <p>
-                    No verified gym here — check these houses instead. Not
-                    verified gyms: if you find equipment in one, mark it
-                    and Ask will use it next time.
+                    No verified gym here — check these houses instead. Find
+                    equipment in one? Mark it and Ask will use it.
                   </p>
                 )}
                 <ul className="ask-cards">
@@ -1101,9 +1098,8 @@ export default function AskPanel(props: AskPanelProps) {
       {!hasKey && messages.length === 0 && (
         <div className="ask-key-onboarding">
           <p>
-            For written answers, Ask needs your OpenAI key. Paste it here — it stays only on
-            this phone, and is sent nowhere except OpenAI when you ask. Without a key, matching
-            places still show on the map.
+            Written answers need your OpenAI key — paste it here. It stays on this phone,
+            sent to OpenAI only when you ask.
           </p>
           <div className="ask-key-row">
             <label className="map-sr-only" htmlFor="ask-api-key-inline">

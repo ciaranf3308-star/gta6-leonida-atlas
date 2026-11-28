@@ -4,7 +4,7 @@
 // Served from `vite preview` on $PORT (default 4330; final build, ATLAS_BASE_PATH set).
 //   - Gang operations row exists in the Layers sheet; turning it on draws
 //     the regions (dashed rects + permanent labels, 18 grouped rects for
-//     34 regions: split 28 own / 7 county / 2 no-extent, lanes 4/4b).
+//     35 regions: split 28 own / 7 county / 2 no-extent, lanes 4/4b + v0.33 import).
 //   - Kelly rect carries Walker Farm ALONE (county-estimate label);
 //     Port Gellhorn town rect carries the 6 Port Gellhorn ops;
 //     Vice City rect (4 names), Ambrosia rect (2 names): label text +
@@ -23,10 +23,12 @@
 //     expected 13 rects / Kelly 8 ops and P1-as-defect — all stale
 //     after lanes 1/2/4/4b. This version expects 17 rects / 17 labels,
 //     Kelly = Walker Farm alone, Port Gellhorn town rect = 6 ops.
-//   - UPDATE NOTE (v0.33, 2026-11-28): the fbrito card import
-//     positioned members in area:vespucci-island, so Vespucci Mansion
-//     draws its own extent now — 18 rects / 18 labels, 28 own / 7
-//     county / 2 no-extent, Vespucci present (R6b).
+//   - UPDATE NOTE (v0.33 import, 2026-11-28): 17 -> 18 grouped rects
+//     (35 regions: 28 own / 7 county / 2 no-extent) — the fbrito
+//     import positioned members in area:vespucci-island, so the
+//     Vespucci Mansion gang-op group gets its own rect; it leaves the
+//     no-extent set (Fishing Shacks / Chatfield only). App behaviour
+//     unchanged, only the probe's stale counts move.
 // Shots: g01* under shots/. Usage: PORT=4330 node demo-gangop-regions.mjs
 import { createRequire } from 'node:module';
 import { rmSync, mkdirSync } from 'node:fs';

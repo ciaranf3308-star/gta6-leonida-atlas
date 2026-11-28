@@ -237,7 +237,7 @@ describe('v3 → v4 completion migration (DESIGN §5, headline)', () => {
     const fixture = v3Fixture();
     const storage = talliesStorage();
     await seedLegacyV4(fixture);
-    expect(db.verno).toBe(7); // schema v7 (Demo F: screenshotData table)
+    expect(db.verno).toBe(8); // schema v8 (v0.33 Lane D, step 7: pinReports table)
     // The upgrade only adds empty tables — nothing is migrated yet.
     expect(await db.completionRecords.count()).toBe(0);
     expect(await db.reconciliation.count()).toBe(0);

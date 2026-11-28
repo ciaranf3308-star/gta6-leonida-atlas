@@ -17,6 +17,7 @@ import {
   buildGameDatabase,
   type CompletionRecord,
   type GameDatabase,
+  type PinReport,
   type ReconciliationEntry,
 } from '../domain/game-db';
 import type { Correction, Enrichment } from '../domain/enrichment';
@@ -147,6 +148,16 @@ const schemaV7 = {
   screenshotData: 'id',
 };
 
+/** v8 (v0.33 Lane D, step 7) adds the wrong-pin reports — one row
+ * per "Not here" tap. New table only; existing data is untouched.
+ * Reports ARE in the backup (unlike research requests): the fix log
+ * is the player's history of what was reported and what happened,
+ * and a restore must not resurrect a pin the player reported wrong. */
+const schemaV8 = {
+  ...schemaV7,
+  pinReports: 'id, itemId, pinId, reportedAt',
+};
+
 /** One uploaded screenshot's image bytes, keyed by the
  * `UserScreenshot` id. Downscaled JPEG data URL, same 1.5 MB cap as
  * place photos. */
@@ -239,6 +250,9 @@ export class AtlasDatabase extends Dexie {
   declare matcherAttempts: Table<MatcherAttempt, string>;
   /** Rejected (slot, host) pairs (M4) — never re-proposed. */
   declare matcherRejections: Table<MatcherRejection, string>;
+  /** Wrong-pin reports (v0.33 Lane D, step 7) — one row per
+   * "Not here" tap; withdrawn reports stay as history. */
+  declare pinReports: Table<PinReport, string>;
 
   constructor(name = 'leonida-atlas') {
     super(name);
@@ -259,6 +273,8 @@ export class AtlasDatabase extends Dexie {
     // v7 adds the screenshot image-bytes table only (Demo F); the
     // metadata table already exists. Existing data is untouched.
     this.version(7).stores(schemaV7);
+    // v8 adds the wrong-pin reports table only (Lane D, step 7).
+    this.version(8).stores(schemaV8);
   }
 
   private async snapshot(): Promise<UserData> {
@@ -406,6 +422,21 @@ export class AtlasDatabase extends Dexie {
 
   async saveMatcherRejection(rejection: MatcherRejection): Promise<void> {
     await this.matcherRejections.put(rejection);
+  }
+
+  /** Wrong-pin reports (v0.33 Lane D, step 7) — all statuses, the
+   * fix log's history. Withdrawn reports stay: only 'open' ones
+   * reject a pin. */
+  async loadPinReports(): Promise<PinReport[]> {
+    return this.pinReports.toArray();
+  }
+
+  async savePinReport(report: PinReport): Promise<void> {
+    await this.pinReports.put(report);
+  }
+
+  async deletePinReport(id: string): Promise<void> {
+    await this.pinReports.delete(id);
   }
 
   private async requirePlace(id: string): Promise<void> {

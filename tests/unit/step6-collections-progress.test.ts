@@ -232,7 +232,7 @@ describe('Progress dashboard (DESIGN §4)', () => {
     expect(html).toContain('Reconciled');
     expect(html).toContain('from your in-game stats');
     expect(html).toContain('Estimated');
-    expect(html).toContain('not a completion fraction');
+    expect(html).toContain('map estimate — not completion');
     // One card moves the set row, not the overall total (card sets
     // count complete sets toward the 15-set requirement).
     expect(html).toContain('Delights Dancers');
