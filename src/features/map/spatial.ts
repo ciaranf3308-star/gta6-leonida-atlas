@@ -17,7 +17,23 @@ export interface ClusterOptions {
   enabled: boolean;
   selectedId?: string | null;
   maxMarkers?: number;
+  /** v0.33.1: places that never merge into a cluster — kinded
+   * gameplay pins (cards, loot, hoops...) and plain-residential
+   * dots. Each renders as its own singleton group, on its own
+   * spot, even when coincident with other places. The selected
+   * place and the regional labels were already protected; this
+   * extends the same mechanism to the two classes the user's
+   * 2026-11-28 verdict was about. */
+  protectedIds?: ReadonlySet<string>;
 }
+
+/** v0.33.1: at this zoom and closer every place pin is individual —
+ * clusters shrink to island zoom only (zoom < -1.5). The user's
+ * island view sits at ≈ -0.5, so his whole frame is cluster-free.
+ * MapView enforces this by bypassing clusterPlaces entirely at
+ * this zoom and above; clusterPlaces itself keeps its old contract
+ * (it is the over-budget fallback in the island band). */
+export const NO_CLUSTER_MIN_ZOOM = -1.5;
 
 /**
  * Hero pins (v0.16.0): at full-map zoom the reference shows about a
@@ -179,18 +195,20 @@ export function clusterPlaces(places: readonly Place[], options: ClusterOptions)
   );
   // The selected place and the regional labels are never absorbed into
   // a cluster — they stay independently focusable. Everything else
-  // may merge (see mergeCloseClusters).
+  // may merge (see mergeCloseClusters). v0.33.1 adds the caller's
+  // protectedIds (kinded pins + plain-residential dots) to the same
+  // set, so the bucket key below keeps them singleton too.
   const protectedMemberIds = new Set<string>(referenceIds);
   if (options.selectedId) protectedMemberIds.add(options.selectedId);
+  for (const id of options.protectedIds ?? []) protectedMemberIds.add(id);
   let groups: PlaceCluster[] = [];
   // Doubling cell size converges to at most four spatial quadrants plus the selected place.
   for (let pass = 0; pass < 32; pass++) {
     const buckets = new Map<string, PositionedPlace[]>();
     for (const place of positioned) {
-      const key =
-        place.id === options.selectedId || referenceIds.has(place.id)
-          ? `reference:${place.id}`
-          : `grid:${cellSize}:${Math.floor(place.position.x / cellSize)}:${Math.floor(place.position.y / cellSize)}`;
+      const key = protectedMemberIds.has(place.id)
+        ? `reference:${place.id}`
+        : `grid:${cellSize}:${Math.floor(place.position.x / cellSize)}:${Math.floor(place.position.y / cellSize)}`;
       const bucket = buckets.get(key) ?? [];
       bucket.push(place);
       buckets.set(key, bucket);

@@ -325,10 +325,10 @@ export const COLLECTIBLE_KIND_IDS: ReadonlySet<CollectibleKindId> = new Set([
  * already uses: hero mode (island) is zoom <= -2.5 (MapView), and
  * street zoom — where every place gets its label back — is zoom >= 0.5
  * (MapView label rule). Collectible kinds are dots at/below -2.5 and
- * full pins above it; plain residential is a dot below 0.5.
+ * full pins above it; plain residential is a dot at every zoom
+ * (v0.33.1: the house glyph belongs to breakable houses only).
  */
 export const ISLAND_DOT_ZOOM_MAX = -2.5;
-export const STREET_PIN_ZOOM_MIN = 0.5;
 
 /**
  * The kind of one place, or null when no D-2 kind claims it (shops,
@@ -382,12 +382,17 @@ export function isPlainResidential(
 }
 
 /**
- * Dot or full pin for one place at one zoom (D-2 + D-6). A pin's glyph
- * must say what it IS, so a plain residential place gets NO full pin
- * below street zoom — a dot only — and collectible kinds shrink to
- * coloured dots at island zoom, full pins by district zoom. Everything
- * else is always a full pin (breakable houses keep the `home` glyph:
- * a breakable house IS a house).
+ * Dot or full pin for one place at one zoom (D-2 + D-6 + v0.33.1).
+ * A pin's glyph must say what it IS. v0.33.1 (user verdict 2026-11-28
+ * 22:42 — "our icons are still super ambiguous"): plain residential
+ * gets NO full pin at any zoom — a quiet dot only. The house glyph
+ * belongs to breakable houses only; promoting plain houses to full
+ * pins at street zoom is what let house-glyph clusters + count
+ * badges made of nothing but houses dominate his island view.
+ * Collectible kinds shrink to coloured dots at island zoom, full
+ * pins by district zoom. Everything else is always a full pin
+ * (breakable houses keep the `home` glyph: a breakable house IS a
+ * house).
  */
 export function pinFormForPlace(
   place: Pick<Place, 'tags' | 'layerId'>,
@@ -395,7 +400,7 @@ export function pinFormForPlace(
   aiRecord?: AiCategoryRecord | null,
 ): 'dot' | 'pin' {
   if (isPlainResidential(place, aiRecord)) {
-    return zoom >= STREET_PIN_ZOOM_MIN ? 'pin' : 'dot';
+    return 'dot';
   }
   const kind = kindForPlace(place);
   if (kind && COLLECTIBLE_KIND_IDS.has(kind as CollectibleKindId)) {

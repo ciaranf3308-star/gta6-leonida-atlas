@@ -185,16 +185,18 @@ describe('v0.33 Lane B — D-2 icon taxonomy', () => {
 });
 
 describe('v0.33 Lane B — D-2 residential dot rule + D-6 dot-shrinkage', () => {
-  it('plain residential is a dot below street zoom, a full pin at street zoom', () => {
+  it('plain residential is a dot at every zoom (v0.33.1: the house glyph belongs to breakable houses only)', () => {
     const house = fakePlace(['residential']);
     expect(isPlainResidential(house)).toBe(true);
-    for (const zoom of [-5, -2.5, -1, 0, 0.25]) {
+    // v0.33.1 (user verdict 2026-11-28 22:42): a plain house never
+    // becomes a full pin — at street zoom it was promoted to a house
+    // pin, and house pins + count badges made of nothing but houses
+    // dominated his island view. The dot is background texture.
+    for (const zoom of [-5, -2.5, -1, 0, 0.25, 0.5, 1]) {
       expect(pinFormForPlace(house, zoom), `zoom ${zoom}`).toBe('dot');
     }
-    for (const zoom of [0.5, 1]) {
-      expect(pinFormForPlace(house, zoom), `zoom ${zoom}`).toBe('pin');
-    }
-    // At street zoom the pin says what it is: a house.
+    // The home glyph still maps to 'home' in the icon table — it is
+    // the breakable-house pin that wears it.
     expect(iconKeyForPlace(house)).toBe('home');
   });
 
@@ -211,7 +213,10 @@ describe('v0.33 Lane B — D-2 residential dot rule + D-6 dot-shrinkage', () => 
     const tagless = fakePlace([], 'uncertain');
     expect(isPlainResidential(tagless, record)).toBe(true);
     expect(pinFormForPlace(tagless, -1, record)).toBe('dot');
-    expect(pinFormForPlace(tagless, 1, record)).toBe('pin');
+    // v0.33.1: a typed house stays a dot at street zoom too — the
+    // old 'pin' here is what let his indexed houses become house
+    // pins on his phone.
+    expect(pinFormForPlace(tagless, 1, record)).toBe('dot');
   });
 
   it('breakable / enterable houses are never dots — a breakable house IS a house', () => {
