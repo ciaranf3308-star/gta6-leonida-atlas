@@ -942,13 +942,72 @@ h3 {
   color: #ffb56b;
 }
 .area-page-children h3,
-.area-page-members h3 {
+.area-page-members h3,
+.area-page-grabbable h3 {
   margin: 14px 0 0;
   font-family: var(--condensed);
   font-size: 13px;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: #9aa7b8;
+}
+/* v0.33 Lane D (step 6) — the area grab list. Rows are icon +
+ * name + type (+ tier); a found row carries its tick and dims. */
+.area-page-grabbable ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.area-page-remaining-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #e8e2d4;
+  cursor: pointer;
+}
+.grabbable-row-button {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 10px 8px;
+  border: 0;
+  border-bottom: 1px solid #f6f0e51a;
+  background: none;
+  color: #f6f0e5;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.grabbable-row-button:hover,
+.grabbable-row-button:focus-visible {
+  background: #19232f;
+  outline: 2px solid #e8823a;
+}
+.grabbable-icon {
+  flex: none;
+  padding-top: 2px;
+}
+.grabbable-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.grabbable-row-main small {
+  font-size: 12px;
+  color: #9aa7b8;
+}
+.grabbable-row.is-found .grabbable-row-main strong {
+  opacity: 0.6;
+}
+.grabbable-hint {
+  margin: 4px 0 8px 32px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #e8e2d4;
 }
 .area-page-all {
   margin-top: 14px;
