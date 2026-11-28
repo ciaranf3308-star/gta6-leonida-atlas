@@ -146,6 +146,22 @@ describe('fitPaddingFor (v0.30.0 measured chrome)', () => {
     expect(fitPaddingFor(DESKTOP, false)).toEqual({ top: 156, bottom: 84 });
   });
 
+  it('pinBounds: the top padding clears a pin box, not just the land margin', () => {
+    // Drive chrome collapsed: hero 48px, drive bar bottom 174.
+    // A land fit puts the island edge 6px below the chrome; a pin
+    // fit puts the extreme pin's box top 18px below the band
+    // (174 + 42 − 24 = 192 vs topBand 174 + 12 = 186).
+    const drive: ChromeGeometry = {
+      ...PHONE,
+      heroBottom: 48,
+      topChromeBottom: 174,
+      topBand: 186,
+      driveBar: { left: 12, top: 64, right: 318, bottom: 174 },
+    };
+    expect(fitPaddingFor(drive, false)).toEqual({ top: 180, bottom: 84 });
+    expect(fitPaddingFor(drive, false, true)).toEqual({ top: 216, bottom: 84 });
+  });
+
   it('falls back to the nav height when the nav is absent', () => {
     const noNav = { ...PHONE, navHeight: 0 };
     expect(fitPaddingFor(noNav, false)).toEqual({ top: 204, bottom: 84 });

@@ -75,6 +75,17 @@ export const EDGE_CLEARANCE = 24;
 export const BOTTOM_STRIP = 40;
 /** Fit framing: the island sits this far below the hero. */
 export const FIT_TOP_MARGIN = 6;
+/** Pin-bounds fit (v0.33 drive fix): when the fitted bounds ARE
+ * pins — a set drive fits the set's pin bounds — the northernmost
+ * pin's 48px box must clear the top band. The fit places the
+ * bounds' north edge at the top padding, and the extreme pin sits
+ * ON that edge, so the land margin (+6) leaves its box 18px under
+ * the band. The pin-fit top padding is the chrome bottom + this:
+ * 24px pin half + 12px top clearance + 6px slack. Measured, not
+ * guessed: with the drive chrome collapsed the Delights fit needs
+ * exactly this for Nevaeh (the northmost pin) to clear by ~14px
+ * while Thelma (southmost) keeps ~19px off the bottom strip. */
+export const PIN_FIT_TOP_CLEARANCE = 42;
 /** Fit framing: this far above the bottom nav / prompt. */
 export const FIT_BOTTOM_MARGIN = 11;
 /** Fit framing above the empty-map prompt (taller chrome). */
@@ -324,16 +335,24 @@ export function decideLabelSide(
  * bottom nav (or the taller empty-map prompt while it is up).
  * Returns the top/bottom padding in canvas px; the caller turns
  * them into Leaflet points (12px on the sides, as before).
+ *
+ * `pinBounds` — the fitted bounds are pins (a set drive): the top
+ * padding clears the northernmost pin's whole 48px box
+ * (PIN_FIT_TOP_CLEARANCE), not just the land margin. A land fit
+ * (INITIAL_BOUNDS) keeps the +6 margin — its pins sit inset from
+ * the land edge, so the box clearance is already there.
  */
 export function fitPaddingFor(
   geometry: ChromeGeometry,
   promptVisible: boolean,
+  pinBounds = false,
 ): { top: number; bottom: number } {
   // The drive bar sits below the hero when a set is being driven —
   // the island fits below whichever of hero / drive bar reaches
   // lowest, never under the bar.
   const top =
-    Math.max(geometry.heroBottom, geometry.driveBar?.bottom ?? 0) + FIT_TOP_MARGIN;
+    Math.max(geometry.heroBottom, geometry.driveBar?.bottom ?? 0) +
+    (pinBounds ? PIN_FIT_TOP_CLEARANCE : FIT_TOP_MARGIN);
   const bottom =
     promptVisible && geometry.promptHeight !== null
       ? geometry.promptHeight + FIT_BOTTOM_MARGIN_PROMPT

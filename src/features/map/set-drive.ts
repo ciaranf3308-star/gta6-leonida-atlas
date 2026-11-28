@@ -25,6 +25,7 @@
  *   the county of their host place.
  */
 import { COUNTIES, countyForPlace, countyIdForPosition } from '../../data/counties';
+import type { MapBounds } from './coordinates';
 import {
   setProgress,
   type CollectibleItem,
@@ -100,6 +101,55 @@ export function setDriveMembers(
     if (pinId) placeIds.push(pinId);
   }
   return { placeIds, pinnedItems };
+}
+
+/**
+ * The bounds of the set's pins — the min/max of its member pin
+ * positions, measured from the data at call time. A drive fits
+ * THIS, not INITIAL_BOUNDS: the set is smaller than the island,
+ * so its fit zoom clears MIN_ZOOM instead of clamping at it (the
+ * v0.33 ship gate: the INITIAL_BOUNDS fit needs zoom ≈ −5.7 and
+ * Leaflet clamps at −5, which shoves the island north ~4,700u and
+ * parks the extreme pins under the chrome).
+ *
+ * Null when the set has no positioned pin (caller falls back to
+ * INITIAL_BOUNDS). A degenerate bounds — every pin on one spot —
+ * is widened to a 2,000u box so fitBounds does not zoom to max.
+ * No game-unit padding is added on purpose: at the snapped fit
+ * zoom a symmetric pad cannot move a pin relative to the chrome
+ * band (the centre is unchanged and the zoom is floored to the
+ * same −5) — the pin-box clearance lives in the fit padding
+ * (chrome-geometry PIN_FIT_TOP_CLEARANCE), not here.
+ */
+export function setDriveBounds(
+  db: GameDatabase,
+  places: readonly Place[],
+  setId: string,
+): MapBounds | null {
+  const { placeIds } = setDriveMembers(db, places, setId);
+  const placeById = new Map(places.map((place) => [place.id, place]));
+  let west = Number.POSITIVE_INFINITY;
+  let east = Number.NEGATIVE_INFINITY;
+  let south = Number.POSITIVE_INFINITY;
+  let north = Number.NEGATIVE_INFINITY;
+  for (const placeId of placeIds) {
+    const position = placeById.get(placeId)?.position;
+    if (!position) continue;
+    west = Math.min(west, position.x);
+    east = Math.max(east, position.x);
+    south = Math.min(south, position.y);
+    north = Math.max(north, position.y);
+  }
+  if (!Number.isFinite(west)) return null;
+  if (west === east && south === north) {
+    return {
+      west: west - 1000,
+      east: east + 1000,
+      south: south - 1000,
+      north: north + 1000,
+    };
+  }
+  return { west, east, south, north };
 }
 
 /** Pinned vs set size — the "N pinned of M" number, labelled

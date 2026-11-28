@@ -18,6 +18,7 @@ import {
   nextInSet,
   noNextInSetLabel,
   pinPlaceIdForItem,
+  setDriveBounds,
   setDriveLayerIds,
   setDriveMembers,
   setPinnedByCounty,
@@ -391,3 +392,104 @@ describe('v0.33 Lane C — Hide found drops found set pins (never the count)', (
     expect(setFoundLabel(db, 'delights-dancers')).toBe('2 / 18 found');
   });
 });
+
+describe('v0.33 drive fix — setDriveBounds (the drive fits the set, not the island)', () => {
+  it('Delights pin bounds are the min/max of its 18 member pins', () => {
+    const db = buildGameDatabase({ places });
+    const bounds = setDriveBounds(db, places, 'delights-dancers');
+    expect(bounds).not.toBeNull();
+    // Jason (west), Lance (east), Thelma (south), Nevaeh (north).
+    expect(bounds!.west).toBeCloseTo(-6373.04, 1);
+    expect(bounds!.east).toBeCloseTo(2188.8, 1);
+    expect(bounds!.south).toBeCloseTo(-6032, 1);
+    expect(bounds!.north).toBeCloseTo(8339.2, 1);
+  });
+
+  it('an unknown set throws, like the other set-drive selectors', () => {
+    const db = buildGameDatabase({ places });
+    expect(() => setDriveBounds(db, places, 'no-such-set')).toThrow(
+      'Unknown collectible set: no-such-set.',
+    );
+  });
+
+  it('a set with no positioned pin returns null (caller falls back to INITIAL_BOUNDS)', () => {
+    const db = syntheticDb(
+      [
+        {
+          id: 'card-checklist:synthetic:ghost:standard',
+          placement: 'pinned',
+          locationId: null,
+        },
+      ],
+      'synthetic',
+    );
+    expect(setDriveBounds(db, places, 'synthetic')).toBeNull();
+  });
+
+  it('a degenerate bounds (every pin on one spot) widens to a 2,000u box', () => {
+    const db = syntheticDb(
+      [
+        {
+          id: 'card-checklist:synthetic:solo:standard',
+          placement: 'pinned',
+          locationId: 'L629',
+        },
+      ],
+      'synthetic',
+    );
+    const host = places.find((place) => place.id === 'L629')!;
+    const bounds = setDriveBounds(db, places, 'synthetic');
+    expect(bounds).not.toBeNull();
+    expect(bounds!.west).toBeCloseTo(host.position!.x - 1000, 1);
+    expect(bounds!.east).toBeCloseTo(host.position!.x + 1000, 1);
+    expect(bounds!.south).toBeCloseTo(host.position!.y - 1000, 1);
+    expect(bounds!.north).toBeCloseTo(host.position!.y + 1000, 1);
+  });
+});
+
+/** A minimal GameDatabase for bounds edge cases — the real sets all
+ * have many positioned pins, so the null/degenerate paths can only
+ * be reached synthetically. */
+function syntheticDb(
+  items: { id: string; placement: 'pinned'; locationId: string | null }[],
+  setId: string,
+): GameDatabase {
+  const set = {
+    id: setId,
+    name: 'Synthetic',
+    kind: 'card',
+    size: items.length,
+    itemIds: items.map((item) => item.id),
+  };
+  const itemMap = new Map(
+    items.map((item) => [
+      item.id,
+      {
+        ...item,
+        name: item.id,
+        kind: 'card',
+        setId,
+        spotDescription: null,
+        areaLead: null,
+      },
+    ]),
+  );
+  return {
+    locations: new Map(),
+    opportunities: new Map(),
+    opportunitiesByLocation: new Map(),
+    items: itemMap,
+    itemsByLocation: new Map(),
+    sets: new Map([[setId, set]]),
+    areas: new Map(),
+    records: [],
+    reconciliation: [],
+    matches: [],
+    staleMatches: [],
+    completedItemIds: new Set(),
+    completedOpportunityIds: new Map(),
+    discoveredLocationIds: new Set(),
+    exploredLocationIds: new Set(),
+    legacyItemIds: new Map(),
+  } as unknown as GameDatabase;
+}
