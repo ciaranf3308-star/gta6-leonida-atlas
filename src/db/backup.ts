@@ -20,7 +20,7 @@ import {
   type AiCategoryStatus,
   type ResolutionSource,
 } from '../features/categorise/categories';
-import type { CompletionRecord, ReconciliationEntry } from '../domain/game-db';
+import type { CompletionRecord, PinReport, ReconciliationEntry } from '../domain/game-db';
 import type { Correction, Enrichment, EnrichmentFieldKind } from '../domain/enrichment';
 import type { PersonalItemState, PersonalMatch } from '../domain/album';
 import type {
@@ -589,6 +589,13 @@ function parseBackupData(
     (item) => item.id,
     'matcherRejections',
   );
+  const pinReports = unique(
+    list(data.pinReports === undefined ? [] : data.pinReports, 'pinReports').map((item, index) =>
+      parsePinReport(item, `pinReports[${index}]`),
+    ),
+    (item) => item.id,
+    'pinReports',
+  );
   // No userScreenshots / researchRequests sections: they are not in
   // v4 (see the note at the top of the v4 section). A file carrying
   // them is ignored here — unknown keys, never read.
@@ -605,6 +612,7 @@ function parseBackupData(
     cardMatches,
     matcherAttempts,
     matcherRejections,
+    pinReports,
   };
   // Count only whitelisted data: the 10 MiB cap applies to the whole
   // v4 file, new sections included.
@@ -657,7 +665,10 @@ export function parseBackup(input: unknown): Backup {
  * `cardMatches`, `matcherAttempts`, `matcherRejections`
  * (CARD-MATCHER-DESIGN §2.3 + M4: a confirmed match is shipped data,
  * so it must survive a backup/restore; the attempt fingerprints must
- * too, or a restored device re-pays for every slot). Screenshots and research requests are NOT in the backup:
+ * too, or a restored device re-pays for every slot) — plus, since
+ * v0.33 Lane D step 7, the wrong-pin reports `pinReports` (the fix
+ * log is the player's history; a restore must not resurrect a pin
+ * the player reported wrong). Screenshots and research requests are NOT in the backup:
  * screenshots are device-local blobs (addendum line 518: "device-local
  * only, never in a backup"; the JSON is capped at 10 MiB — stated
  * plainly in Settings and in the export dialog, not hidden), and
@@ -687,6 +698,10 @@ export type BackupV4 = Omit<Backup, 'version'> & {
   matcherAttempts: MatcherAttempt[];
   /** Rejected (slot, host) pairs (step 7, M4) — never re-proposed. */
   matcherRejections: MatcherRejection[];
+  /** Wrong-pin reports (v0.33 Lane D, step 7) — the fix log is the
+   * player's history, so it must survive a backup/restore, or a
+   * restore resurrects a pin the player reported wrong. */
+  pinReports: PinReport[];
 };
 
 /** The completion sources a v4 file may carry (DESIGN §11 says only
@@ -1081,6 +1096,31 @@ export function parseMatcherRejection(
     slotId: parseId(item.slotId, `${path}.slotId`),
     hostId: parseId(item.hostId, `${path}.hostId`),
     rejectedAt: timestamp(item.rejectedAt, `${path}.rejectedAt`),
+  };
+}
+
+/** A wrong-pin report (v0.33 Lane D, step 7). Whitelisted like every
+ * other backup entry. `fbritoId` and `researchRequestId` are
+ * nullable — a null reads back as null, never as a missing key. */
+export function parsePinReport(input: unknown, path = 'pinReports'): PinReport {
+  const item = record(input, path);
+  const status = item.status;
+  if (status !== 'open' && status !== 'withdrawn')
+    invalid(`${path}.status`, 'must be open or withdrawn');
+  return {
+    id: parseId(item.id, `${path}.id`),
+    itemId: parseId(item.itemId, `${path}.itemId`),
+    pinId: parseId(item.pinId, `${path}.pinId`),
+    fbritoId:
+      item.fbritoId === null || item.fbritoId === undefined
+        ? null
+        : parseId(item.fbritoId, `${path}.fbritoId`),
+    reportedAt: timestamp(item.reportedAt, `${path}.reportedAt`),
+    status,
+    researchRequestId:
+      item.researchRequestId === null || item.researchRequestId === undefined
+        ? null
+        : parseId(item.researchRequestId, `${path}.researchRequestId`),
   };
 }
 

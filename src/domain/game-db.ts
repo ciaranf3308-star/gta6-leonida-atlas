@@ -362,6 +362,13 @@ export interface GameDatabase {
    *  history, the slot drops to area-known and re-enters the matcher
    *  queue — a stale coordinate is never silently kept. */
   staleMatches: readonly StaleMatch[];
+  /** Wrong-pin reports, all statuses (v0.33 Lane D, step 7) — the
+   *  fix log reads this; only 'open' reports drop a pin. */
+  pinReports: readonly PinReport[];
+  /** Pin places dropped by an OPEN report — App filters these from
+   *  the map feed (the catalogue still carries them, so a withdrawn
+   *  report restores the pin by rebuilding without the rejection). */
+  rejectedPinPlaceIds: ReadonlySet<string>;
   /** Derived indexes, rebuilt on every write (cheap: ≤ ~5,000 rows). */
   completedItemIds: ReadonlySet<string>;
   completedOpportunityIds: ReadonlyMap<string, number>; // id → looted count
@@ -385,6 +392,42 @@ export interface StaleMatch {
   detail: string;
 }
 
+/**
+ * A wrong-pin report (v0.33 Lane D, step 7 — the adjudicator for the
+ * 346 approximate candidate pins). One tap on the pin ("Not here")
+ * files one: the slot drops back to area-known, the report is kept
+ * as history, and a ResearchRequest is queued for the slot.
+ *
+ * - `status: 'open'` — the rejection applies: the slot stays
+ *   area-known and the pin place leaves the map. A later confirmed
+ *   match (or re-import) re-pins the slot and the report reads
+ *   Resolved in the fix log (computed, never stored).
+ * - `status: 'withdrawn'` — the player undid the report: the pin is
+ *   restored and the rejection no longer applies, but the report
+ *   stays as history (the fix log shows the withdrawal).
+ * The queued research request is NOT deleted on withdrawal — it is
+ * history of a question asked, and a re-report reuses it instead of
+ * queueing a duplicate.
+ */
+export interface PinReport {
+  /** `pinrep:<uuid>` */
+  id: string;
+  /** The checklist slot the pin claimed. */
+  itemId: string;
+  /** The reported pin place id. */
+  pinId: string;
+  /** The fbrito record id, when the pin is a candidate pin
+   * (`card:fbrito-<fbritoId>`); null for a host pin (not reportable
+   * through the UI — validation rejects it). */
+  fbritoId: string | null;
+  /** ISO UTC. */
+  reportedAt: string;
+  status: 'open' | 'withdrawn';
+  /** The research request queued for this report (null when the queue
+   * write failed — the report still stands). */
+  researchRequestId: string | null;
+}
+
 export interface BuildGameDatabaseInput {
   places: readonly Place[];
   /** Defaults to the generated 480-slot checklist (597 items). Pass a
@@ -402,6 +445,12 @@ export interface BuildGameDatabaseInput {
    *  the match lands in `staleMatches` and the slot stays
    *  area-known. Defaults to []. */
   matches?: readonly PersonalMatch[];
+  /** Wrong-pin reports (v0.33 Lane D, step 7). An OPEN report drops
+   *  its slot back to area-known (the pin place leaves the map);
+   *  withdrawn reports are history only. A slot with an open report
+   *  that later gains a confirmed match re-pins to its host.
+   *  Defaults to []. */
+  pinReports?: readonly PinReport[];
 }
 
 /** The six.mics.dev identity citation, carried as evidence on every
@@ -696,6 +745,22 @@ export function buildGameDatabase(input: BuildGameDatabaseInput): GameDatabase {
   const records = input.records ?? [];
   const reconciliation = input.reconciliation ?? [];
   const matches = input.matches ?? [];
+  // v0.33 Lane D (step 7) — wrong-pin reports. Only OPEN reports
+  // reject: a withdrawn report is history, its pin restored. The
+  // rejection is keyed per (slotId, pinId), so a slot re-pinned to a
+  // different pin (a later match) still applies.
+  const pinReports = input.pinReports ?? [];
+  const rejectedBySlot = new Map<string, string>();
+  const rejectedPinPlaceIds = new Set<string>();
+  for (const report of pinReports) {
+    if (report.status !== 'open') continue;
+    rejectedBySlot.set(report.itemId, report.pinId);
+    rejectedPinPlaceIds.add(report.pinId);
+  }
+  const slotIdByCatalogueId = new Map<string, string>();
+  for (const item of checklistItems) {
+    if (item.catalogueId) slotIdByCatalogueId.set(item.catalogueId, item.id);
+  }
 
   const placesById = new Map<string, Place>();
   for (const place of places) {
@@ -778,6 +843,14 @@ export function buildGameDatabase(input: BuildGameDatabaseInput): GameDatabase {
     // loot-collectibles card with no host). Their slot resolves to the
     // pin's own id in resolvePinnedSlotLocationId (rule 5).
     if (place.layerId.startsWith('cards:') && !place.tags.includes('fbrito-import')) continue; // → CollectibleItem
+    // v0.33 Lane D (step 7): a pin dropped by an OPEN report leaves
+    // the map — but only when no other slot uses it. (fbrito pins
+    // are 1:1 with slots, so this is the reported slot; the guard
+    // exists so a shared pin can never vanish under a live slot.)
+    if (place.tags.includes('fbrito-import')) {
+      const slotId = slotIdByCatalogueId.get(place.id);
+      if (slotId !== undefined && rejectedBySlot.get(slotId) === place.id) continue;
+    }
     const lootCardHost = lootCardHostIds.get(place.id);
     if (
       place.layerId === 'loot-collectibles' &&
@@ -807,7 +880,14 @@ export function buildGameDatabase(input: BuildGameDatabaseInput): GameDatabase {
   const legacyItemIds = new Map<string, string>();
   for (const slot of checklistItems) {
     let locationId: string | null = null;
-    if (slot.placement === 'pinned') {
+    // v0.33 Lane D (step 7): an OPEN report drops the slot back to
+    // area-known — the pin is skipped, never resolved. The area then
+    // falls back to the areaLead resolution inside
+    // checklistSlotToItem, and placement reads 'area-known'.
+    const rejected =
+      slot.catalogueId !== undefined &&
+      rejectedBySlot.get(slot.id) === slot.catalogueId;
+    if (slot.placement === 'pinned' && !rejected) {
       locationId = resolvePinnedSlotLocationId(slot, placesById);
       if (!locations.has(locationId)) {
         throw new Error(
@@ -816,7 +896,12 @@ export function buildGameDatabase(input: BuildGameDatabaseInput): GameDatabase {
       }
     }
     const hostAreaId = locationId ? (locations.get(locationId)?.areaId ?? null) : null;
-    const item = checklistSlotToItem(slot, locationId, hostAreaId, regionNameIndex);
+    const item = checklistSlotToItem(
+      rejected ? { ...slot, placement: 'area-known' } : slot,
+      locationId,
+      hostAreaId,
+      regionNameIndex,
+    );
     items.set(item.id, item);
     if (slot.catalogueId) legacyItemIds.set(slot.catalogueId, item.id);
   }
@@ -964,6 +1049,8 @@ export function buildGameDatabase(input: BuildGameDatabaseInput): GameDatabase {
     reconciliation,
     matches: appliedMatches,
     staleMatches,
+    pinReports,
+    rejectedPinPlaceIds,
     completedItemIds,
     completedOpportunityIds,
     discoveredLocationIds,
