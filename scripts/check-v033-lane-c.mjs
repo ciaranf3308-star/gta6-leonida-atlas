@@ -194,15 +194,18 @@ const bannerText = () =>
 async function clickMapPin(prefix) {
   // The acceptance flow taps the pin itself. A covering pin (the
   // v0.33-import density: at island zoom two 48px hit areas can
-  // overlap, e.g. Cyrus over Kandi) makes Playwright's click time
-  // out — that must be a recorded FAIL, never an uncaught crash
-  // that kills the rest of the probe. Name the interceptor from the
-  // point the tap would have landed on, then fall back to Find —
-  // which selects the same place without a reload, so the drive
-  // survives — and say so in the evidence.
+  // overlap, e.g. Cyrus over Kandi) makes Playwright's hit-target
+  // check time out — so the click is forced: it dispatches at the
+  // pin's centre exactly like a thumb, the browser hands it to the
+  // topmost marker, and the app's tap disambiguation opens a
+  // chooser listing every pin whose box the tap caught. A pin
+  // absent from the DOM (clamped, not rendered) still times out —
+  // that must be a recorded FAIL, never an uncaught crash that
+  // kills the rest of the probe.
+  const escaped = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   let blockedBy = null;
   try {
-    await page.locator(`.atlas-map-marker[aria-label^="${prefix}"]`).first().click({ timeout: 5000 });
+    await page.locator(`.atlas-map-marker[aria-label^="${prefix}"]`).first().click({ timeout: 5000, force: true });
   } catch {
     blockedBy = await page.evaluate((prefix) => {
       const pin = document.querySelector(`.atlas-map-marker[aria-label^="${prefix}"]`);
@@ -215,10 +218,35 @@ async function clickMapPin(prefix) {
       );
     }, prefix);
   }
+  // Tap disambiguation (v0.33 drive fix): the tap may have opened
+  // the chooser instead of a sheet — one tap on the matching
+  // candidate, then the sheet.
+  const chooser = page.locator('.atlas-cluster-list');
+  const chooserOpened = await chooser
+    .waitFor({ timeout: 1500 })
+    .then(() => true)
+    .catch(() => false);
+  if (chooserOpened) {
+    await chooser
+      .locator('button', { hasText: new RegExp(`^${escaped}`) })
+      .first()
+      .click({ timeout: 5000 });
+    await page.waitForSelector('.place-sheet', { timeout: 10000 });
+    return 'pin click + chooser';
+  }
   try {
     await page.waitForSelector('.place-sheet', { timeout: 5000 });
     return blockedBy ? `pin click BLOCKED by ${blockedBy} (sheet opened anyway)` : 'pin click';
   } catch {
+    // Find fallback — only when the search pill is visible. During
+    // a drive it is collapsed (v0.33 drive fix), so a failed pin
+    // tap there has no fallback: return the blocked evidence and
+    // let the check FAIL honestly instead of crashing the probe.
+    if (!(await page.locator('.map-search-pill').isVisible().catch(() => false))) {
+      return blockedBy
+        ? `pin click BLOCKED by ${blockedBy} (no sheet; Find hidden during drive)`
+        : 'pin click did not open the sheet (Find hidden during drive)';
+    }
     // Find's POI search routes card hits to their HOST (by design),
     // so the fallback uses the plain nearest-first list with NO
     // query: the card is the nearest match to the pin just tapped.
@@ -228,7 +256,6 @@ async function clickMapPin(prefix) {
     // start, not text-is.
     await page.locator('.map-search-pill').click();
     await page.waitForTimeout(1200);
-    const escaped = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     await page
       .locator('.place-result', {
         has: page.locator('strong', { hasText: new RegExp(`^${escaped}\\b`) }),
@@ -276,6 +303,15 @@ try {
   await turnAllOn();
   const islandAllOn = await markerCounts();
   const islandZoom = await savedZoom();
+  // The camera the drive must restore on exit (v0.33 drive fix):
+  // the island-fit camera from the last viewport report.
+  const preDriveCamera = await page.evaluate(() => {
+    try {
+      return JSON.parse(localStorage.getItem('leonida-map-camera-v1') ?? 'null');
+    } catch {
+      return null;
+    }
+  });
   check(
     'island All on: baseline for the exit check',
     islandAllOn.total > 0 && islandAllOn.clusters === 0,
@@ -319,12 +355,14 @@ try {
   console.log(`  drive zoom=${driveZoom} (hero mode, island-wide)`);
 
   // ---- (b1) Mark found from the CARD's own dialog (Kandi) -------------
-  // Kandi is a clean single at every zoom in the drive (her host
-  // Farmacia's layer is off, so no cluster can form) — the
-  // straightforward Mark-found path.
+  // Kandi's pin is covered at island zoom in the drive: Cyrus's 48px
+  // hit area sits over hers (692u apart, ~22px), so the tap opens the
+  // disambiguation chooser and the probe picks Kandi from it — that
+  // IS the tappable path (v0.33 drive fix). Her host Farmacia's layer
+  // is off, so no cluster can form.
   const viaKandi = await clickMapPin('Kandi');
   await page.waitForTimeout(1200);
-  check('Kandi pin itself is tappable at island zoom (no covering pin)', viaKandi === 'pin click', viaKandi);
+  check('Kandi pin is tappable at island zoom (tap chooser picks her)', viaKandi === 'pin click + chooser', viaKandi);
   check('Kandi dialog opens from the pin', (await sheetTitle()).startsWith('Kandi'), `${viaKandi}; title=${await sheetTitle()}`);
   const markBtn = page.getByRole('button', { name: 'Mark Kandi as found' });
   await markBtn.waitFor({ timeout: 10000 });
@@ -486,15 +524,30 @@ try {
   await page.getByRole('button', { name: 'Map', exact: true }).click();
   await page.waitForTimeout(1200);
   await page.locator('.set-drive-exit').click();
+  // The exit restores the pre-drive camera (v0.33 drive fix) — no
+  // setZoom(-5) masking: the camera must come back on its own. The
+  // restore is a setView to the exact saved centre/zoom; the 50u /
+  // 0.05 tolerances cover float round-trip only.
   await page.waitForTimeout(2500);
   const bannerGone = await page.locator('.set-drive-bar').count();
-  await setZoom(-5);
-  await page.waitForTimeout(2000);
   const afterExit = await markerCounts();
+  const exitCamera = await page.evaluate(() => {
+    try {
+      return JSON.parse(localStorage.getItem('leonida-map-camera-v1') ?? 'null');
+    } catch {
+      return null;
+    }
+  });
+  const cameraRestored =
+    preDriveCamera !== null &&
+    exitCamera !== null &&
+    Math.abs(exitCamera.center.x - preDriveCamera.center.x) < 50 &&
+    Math.abs(exitCamera.center.y - preDriveCamera.center.y) < 50 &&
+    Math.abs(exitCamera.zoom - preDriveCamera.zoom) < 0.05;
   check(
-    'exit drive: banner gone, All-on layer state restored',
-    bannerGone === 0 && afterExit.total === islandAllOn.total,
-    `banner=${bannerGone} total=${afterExit.total} (was ${islandAllOn.total})`,
+    'exit drive: banner gone, All-on layer state restored, camera restored to pre-drive',
+    bannerGone === 0 && afterExit.total === islandAllOn.total && cameraRestored,
+    `banner=${bannerGone} total=${afterExit.total} (was ${islandAllOn.total}) camera=${JSON.stringify(exitCamera)} (was ${JSON.stringify(preDriveCamera)})`,
   );
   await shot('07-exit-drive');
 

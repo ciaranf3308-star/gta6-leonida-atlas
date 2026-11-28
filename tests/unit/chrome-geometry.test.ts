@@ -146,6 +146,40 @@ describe('fitPaddingFor (v0.30.0 measured chrome)', () => {
     expect(fitPaddingFor(DESKTOP, false)).toEqual({ top: 156, bottom: 84 });
   });
 
+  it('pinBounds: the pin CENTRES fit the clear band inset by the pin half', () => {
+    // Drive chrome collapsed: hero 48px, drive bar bottom 174,
+    // topBand 186, attribution 740 (bottomLimit 731). The padded
+    // area is the clear band inset by the 24px pin half on each
+    // end: top 186 + 24, bottom (771 − 731) + 24. The extreme pins
+    // sit ON the padded edges, so their boxes clear the band and
+    // the bottom strip by the same margin.
+    const drive: ChromeGeometry = {
+      ...PHONE,
+      heroBottom: 48,
+      topChromeBottom: 174,
+      topBand: 186,
+      driveBar: { left: 12, top: 64, right: 318, bottom: 174 },
+    };
+    expect(fitPaddingFor(drive, false)).toEqual({ top: 180, bottom: 84 });
+    expect(fitPaddingFor(drive, false, true)).toEqual({ top: 210, bottom: 64 });
+  });
+
+  it('pinBounds: follows the LIVE bar height (counties wrap, bottom 213)', () => {
+    // The 27/31 gate: the counties wrap grew the bar to 149px
+    // (bottom 213, topBand 225). A top-only clearance was eaten
+    // at 2:1 and left Nevaeh 3px under the band; centring in the
+    // clear band moves with the bar instead.
+    const live: ChromeGeometry = {
+      ...PHONE,
+      heroBottom: 48,
+      topChromeBottom: 213,
+      topBand: 225,
+      attributionTop: null,
+      driveBar: { left: 12, top: 64, right: 318, bottom: 213 },
+    };
+    expect(fitPaddingFor(live, false, true)).toEqual({ top: 249, bottom: 64 });
+  });
+
   it('falls back to the nav height when the nav is absent', () => {
     const noNav = { ...PHONE, navHeight: 0 };
     expect(fitPaddingFor(noNav, false)).toEqual({ top: 204, bottom: 84 });

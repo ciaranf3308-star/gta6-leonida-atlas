@@ -57,6 +57,7 @@ import type { AiCategoryRecord } from '../categorise/categories';
 import type { Isolation } from './isolation';
 import { isPlaceVisible } from '../spoiler/visibility';
 import { loadSavedCamera, shouldResumeCamera } from './camera-persistence';
+import { tapOverlapCandidates } from './tap-overlap';
 import { useAfterHoursGeo } from './after-hours-geo';
 import 'leaflet/dist/leaflet.css';
 import './map.css';
@@ -76,8 +77,13 @@ export interface MapViewProps {
   layers: LayerDefinition[];
   selectedId: string | null;
   focus: { position: Position; requestId: number } | null;
-  /** Fit the map to these bounds (county picker). */
-  boundsFocus: { bounds: MapBounds; requestId: number } | null;
+  /** Fit the map to these bounds (county picker). `pinBounds` — the
+   * bounds ARE pins (a set drive): the fit's top padding clears the
+   * northernmost pin's whole 48px box, not the +6 land margin. */
+  boundsFocus: { bounds: MapBounds; requestId: number; pinBounds?: boolean } | null;
+  /** Restore an exact camera (centre + zoom) — drive exit returns
+   * to the camera the drive replaced. */
+  cameraFocus: { center: Position; zoom: number; requestId: number } | null;
   /** Area isolation (v0.14.0): the named area stays lit, everything
    * outside its bounds is dimmed, and only its places show. */
   isolation?: Isolation | null;
@@ -157,8 +163,12 @@ export default function MapView(props: MapViewProps) {
     geometryRef.current = measureChromeGeometry(host);
     return geometryRef.current;
   };
-  const fitAllOptions = (animate: boolean): L.FitBoundsOptions => {
-    const padding = fitPaddingFor(getGeometry(), props.promptVisible === true);
+  const fitAllOptions = (animate: boolean, pinBounds = false): L.FitBoundsOptions => {
+    const padding = fitPaddingFor(
+      getGeometry(),
+      props.promptVisible === true,
+      pinBounds,
+    );
     return {
       paddingTopLeft: L.point(12, padding.top),
       paddingBottomRight: L.point(12, padding.bottom),
@@ -610,7 +620,7 @@ export default function MapView(props: MapViewProps) {
             }
           });
         if (interactive) {
-          marker.on('click', () => {
+          marker.on('click', (event) => {
             if (callbacks.current.editorMode !== 'none') {
               setPreviewPosition(group.position);
               setPlacementMessage('Position chosen. Complete the marker details to save.');
@@ -618,6 +628,49 @@ export default function MapView(props: MapViewProps) {
               return;
             }
             if (!isCluster) {
+              // Tap disambiguation (v0.33 drive fix): two pins' 48px
+              // hit areas can overlap at island zoom (Kandi/Cyrus:
+              // 692u apart, ~22px, ~1,085px² overlap) and no zoom
+              // separates them, so the covered pin is untappable.
+              // Spreading would move a pin — positions are data —
+              // so a tap whose box catches more than one rendered
+              // singleton opens a chooser: one tap to open, one
+              // tap to pick. The tap point is the event's
+              // containerPoint; a keyboard-fired click has none and
+              // falls back to the focused marker's own point.
+              const tap = event?.containerPoint ?? pinPoint;
+              const candidates = tapOverlapCandidates(
+                shown
+                  .filter(({ group: other }) => other.places.length === 1)
+                  .map(({ group: other, point }) => ({
+                    id: other.places[0]!.id,
+                    title: displayTitleFor(other.places[0]!),
+                    point,
+                  })),
+                tap,
+              );
+              if (candidates.length > 1) {
+                const content = document.createElement('div');
+                content.className = 'atlas-cluster-list';
+                const heading = document.createElement('strong');
+                heading.textContent = `${candidates.length} places here`;
+                content.append(heading);
+                for (const candidate of candidates) {
+                  const button = document.createElement('button');
+                  button.type = 'button';
+                  button.textContent = candidate.title;
+                  button.addEventListener('click', () => {
+                    callbacks.current.onSelect(candidate.id);
+                    map.closePopup();
+                  });
+                  content.append(button);
+                }
+                L.popup({ maxWidth: 310, maxHeight: 280 })
+                  .setLatLng(toMapCoordinate(group.position))
+                  .setContent(content)
+                  .openOn(map);
+                return;
+              }
               callbacks.current.onSelect(place.id);
               return;
             }
@@ -805,12 +858,28 @@ export default function MapView(props: MapViewProps) {
   // estimated bounds — travelling into a region, not jumping to it.
   useEffect(() => {
     if (!map || !props.boundsFocus) return;
+    const options = fitAllOptions(true, props.boundsFocus.pinBounds === true);
     if (callbacks.current.preferences.reducedMotion) {
-      map.fitBounds(leafletBounds(props.boundsFocus.bounds), fitAllOptions(false));
+      map.fitBounds(leafletBounds(props.boundsFocus.bounds), fitAllOptions(false, props.boundsFocus.pinBounds === true));
       return;
     }
-    map.flyToBounds(leafletBounds(props.boundsFocus.bounds), fitAllOptions(true));
+    map.flyToBounds(leafletBounds(props.boundsFocus.bounds), options);
   }, [map, props.boundsFocus]);
+
+  // Camera restore (v0.33 drive fix): the drive exit returns to the
+  // exact camera the drive replaced (centre + zoom from the last
+  // viewport report), so the player lands back where they were.
+  // No resume gate — it is the user's own camera from seconds ago,
+  // not a stale session. Reduced motion takes the same jump the
+  // focus effect takes (no animation).
+  useEffect(() => {
+    if (!map || !props.cameraFocus) return;
+    map.setView(
+      L.latLng(props.cameraFocus.center.y, props.cameraFocus.center.x),
+      props.cameraFocus.zoom,
+      { animate: !callbacks.current.preferences.reducedMotion },
+    );
+  }, [map, props.cameraFocus]);
 
   // Area isolation: the surrounding counties desaturate — a dim
   // mask over everything outside the isolated area, plus a delicate

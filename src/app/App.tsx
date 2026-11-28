@@ -10,7 +10,7 @@ import MapView from '../features/map/MapView';
 import BottomNav from './BottomNav';
 import MapFilterSheet from '../features/map/MapFilterSheet';
 import { SetDriveBanner } from '../features/map/SetDriveBanner';
-import { setDriveLayerIds, setDriveMembers } from '../features/map/set-drive';
+import { setDriveBounds, setDriveLayerIds, setDriveMembers } from '../features/map/set-drive';
 import {
   layersForLaunch,
   loadSavedMapView,
@@ -25,7 +25,7 @@ import { AreaSelector } from '../features/map/AreaSelector';
 import { AreaSearch } from '../features/map/AreaSearch';
 import { AreaPage } from '../features/map/AreaPage';
 import { useSearchSplitStore } from '../stores/search-split';
-import { saveCamera } from '../features/map/camera-persistence';
+import { loadSavedCamera, saveCamera } from '../features/map/camera-persistence';
 import AskPanel from '../features/ask/AskPanel';
 import { useAiIndexStore } from '../features/categorise/store';
 import {
@@ -112,6 +112,7 @@ export default function App() {
   const aiCategories = useAiIndexStore((s) => s.categories);
   const focus = useMapStore((s) => s.focus);
   const boundsFocus = useMapStore((s) => s.boundsFocus);
+  const cameraFocus = useMapStore((s) => s.cameraFocus);
   const isolation = useMapStore((s) => s.isolation);
   const editorMode = useMapStore((s) => s.editorMode);
   const draftPosition = useMapStore((s) => s.draftPosition);
@@ -502,6 +503,24 @@ export default function App() {
     }
     return null;
   }, [layers]);
+  /** Fit the drive's set bounds (v0.33 drive fix): the SET's pin
+   * bounds, not INITIAL_BOUNDS — the island fit needs zoom ≈ −5.7
+   * and Leaflet clamps at −5, which shoves the island north
+   * ~4,700u and parks the extreme pins under the chrome (the ship
+   * gate: 14/18). Falls back to the island when the set has no
+   * positioned pin. */
+  const fitSetDriveBounds = useCallback(
+    (setId: string) => {
+      if (!gameDb) return;
+      const bounds = setDriveBounds(gameDb, allPlaces, setId);
+      if (bounds) {
+        useMapStore.getState().setBoundsFocus(bounds, { pinBounds: true });
+      } else {
+        useMapStore.getState().setBoundsFocus(INITIAL_BOUNDS);
+      }
+    },
+    [gameDb, allPlaces],
+  );
   /** Set drive (v0.33 Lane C, D-3): Collections → a set → "Show on
    * map" solos that set's pins island-wide. The set picker IS the
    * scope — "Only this layer" is not a separate gesture. The drive
@@ -509,10 +528,12 @@ export default function App() {
    * loot-collectibles for its loot-joined members) and every other
    * public layer off; my-markers is untouched. The replaced layer
    * state and Hide found are remembered on the drive, so exiting
-   * returns to exactly what was showing before. Hide found starts
-   * OFF — the drive shows the set whole, found pins included, so
-   * the player sees the ticks. The camera fits all of Leonida: the
-   * drive is island-wide. */
+   * returns to exactly what was showing before — and the camera
+   * the drive replaces is remembered too (drive exit restores it).
+   * Hide found starts OFF — the drive shows the set whole, found
+   * pins included, so the player sees the ticks. The camera fits
+   * the set's pin bounds: the drive is island-wide, and the set
+   * fits the clear band at zoom −5. */
   const startSetDrive = useCallback(
     (setId: string) => {
       if (!gameDb) return;
@@ -524,6 +545,7 @@ export default function App() {
           .filter((layer) => layer.visible)
           .map((layer) => layer.id),
         previousHideFound: useUiStore.getState().filters.hideFound,
+        previousCamera: loadSavedCamera(),
       });
       dismissFirstOpen();
       mapStore.setLayers(
@@ -541,12 +563,16 @@ export default function App() {
       useUiStore.getState().setFindOpen(false);
       useUiStore.getState().setFilterSheetOpen(false);
       useUiStore.getState().setNavTab('map');
-      mapStore.setBoundsFocus(INITIAL_BOUNDS);
+      fitSetDriveBounds(setId);
     },
-    [gameDb, allPlaces, dismissFirstOpen],
+    [gameDb, allPlaces, dismissFirstOpen, fitSetDriveBounds],
   );
   /** Exit the drive ("Show all" on the banner): the remembered layer
-   * state and Hide found come back exactly as they were. */
+   * state and Hide found come back exactly as they were, and the
+   * camera returns to the one the drive replaced — the drive's
+   * north-shifted fit camera does not persist (the ship gate: exit
+   * showed 19 heroes vs the 20 baseline). No saved camera (first
+   * load): re-fit the island instead. */
   const exitSetDrive = useCallback(() => {
     const drive = useMapStore.getState().setDrive;
     if (!drive) return;
@@ -562,22 +588,27 @@ export default function App() {
     );
     useUiStore.getState().setFilters({ hideFound: drive.previousHideFound });
     useMapStore.getState().setSetDrive(null);
+    if (drive.previousCamera) {
+      useMapStore.getState().setCameraFocus(drive.previousCamera);
+    } else {
+      useMapStore.getState().setBoundsFocus(INITIAL_BOUNDS);
+    }
   }, []);
   /** Set drive (v0.33 Lane C): closing a place sheet returns to the
-   * island view. Tapping a pin zooms the camera to it (the focus
+   * set's pin bounds. Tapping a pin zooms the camera to it (the focus
    * effect, −1.5 floor) and parks it ~70px above centre — under the
    * drive bar's band — so after "Mark found" the tick would sit
    * behind the bar, invisible, until the player panned. Re-fitting
-   * the island on sheet-close puts the pin back in the clear band
+   * the set bounds on sheet-close puts the pin back in the clear band
    * with its tick visible immediately, which is what the acceptance
    * demo asserts. Next-in-set changes the selection without
    * closing, so it never triggers this; the drive's own entry
-   * already fits the same bounds (same constant, no double fly). */
+   * already fits the same bounds (same helper, no double fly). */
   useEffect(() => {
     if (selectedId === null && setDrive !== null) {
-      useMapStore.getState().setBoundsFocus(INITIAL_BOUNDS);
+      fitSetDriveBounds(setDrive.setId);
     }
-  }, [selectedId, setDrive]);
+  }, [selectedId, setDrive, fitSetDriveBounds]);
   const goToTab = useCallback((tab: 'map' | 'collections' | 'progress' | 'ask') => {
     if (tab === 'ask') {
       useMapStore.getState().select(null);
@@ -876,7 +907,11 @@ export default function App() {
         onSelect={select}
         onShowSetOnMap={startSetDrive}
       />
-      <section className="map-workspace" id="atlas-map-region" aria-label="Interactive Leonida map">
+      <section
+        className={`map-workspace${setDrive ? ' has-drive' : ''}`}
+        id="atlas-map-region"
+        aria-label="Interactive Leonida map"
+      >
         <MapView
           places={mapPlaces}
           likelyAreaPlaces={likelyAreaPlaces}
@@ -884,6 +919,7 @@ export default function App() {
           selectedId={selectedId}
           focus={focus}
           boundsFocus={boundsFocus}
+          cameraFocus={cameraFocus}
           isolation={isolation}
           onExitIsolation={exitIsolation}
           areas={areas ?? undefined}
