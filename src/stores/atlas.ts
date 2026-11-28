@@ -52,9 +52,10 @@ export const useMapStore = create<{
   selectedId: string | null;
   focus: { position: Position; requestId: number } | null;
   /** Fit the map to these bounds (county picker, "show all").
-   * `pinBounds` — the bounds ARE pins (a set drive): the fit's top
-   * padding clears the northernmost pin's whole 48px box
-   * (PIN_FIT_TOP_CLEARANCE), not the +6 land margin. */
+   * `pinBounds` — the bounds ARE pins (a set drive): the fit
+   * centres the pin span in the clear band inset by the pin half
+   * (chrome-geometry fitPaddingFor, pinBounds), not the +6 land
+   * margin. */
   boundsFocus: { bounds: MapBounds; requestId: number; pinBounds?: boolean } | null;
   /** Restore an exact camera (centre + zoom) — the drive exit
    * returns to the camera the drive replaced. Null until set. */

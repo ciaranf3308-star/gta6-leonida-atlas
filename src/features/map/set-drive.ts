@@ -119,7 +119,7 @@ export function setDriveMembers(
  * zoom a symmetric pad cannot move a pin relative to the chrome
  * band (the centre is unchanged and the zoom is floored to the
  * same −5) — the pin-box clearance lives in the fit padding
- * (chrome-geometry PIN_FIT_TOP_CLEARANCE), not here.
+ * (chrome-geometry fitPaddingFor, pinBounds), not here.
  */
 export function setDriveBounds(
   db: GameDatabase,

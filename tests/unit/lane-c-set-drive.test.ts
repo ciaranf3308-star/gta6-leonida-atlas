@@ -14,6 +14,11 @@ import { filterPlaces } from '../../src/domain/filter';
 import { completedPlaceIds } from '../../src/features/completion/place-ids';
 import { selectHeroPlaces } from '../../src/features/map/spatial';
 import {
+  fitPaddingFor,
+  markerBoxHidden,
+  type ChromeGeometry,
+} from '../../src/features/map/chrome-geometry';
+import {
   itemForPlace,
   nextInSet,
   noNextInSetLabel,
@@ -493,3 +498,71 @@ function syntheticDb(
     legacyItemIds: new Map(),
   } as unknown as GameDatabase;
 }
+
+describe('v0.33 drive fix — the pin-fit padding clears all four extreme Delights pins', () => {
+  it('Nevaeh (north), Thelma (south), Jason (west), Lance (east) all render at the live drive geometry', () => {
+    const db = buildGameDatabase({ places });
+    const bounds = setDriveBounds(db, places, 'delights-dancers');
+    expect(bounds).not.toBeNull();
+    // Live drive geometry from the 27/31 gate diagnostic (390x771
+    // canvas, hero collapsed to 48, bar bottom 213 after the
+    // counties wrap, attribution hidden): the bar the old top-only
+    // clearance was sized for (bottom 174) is gone, and the fit
+    // must follow the bar as measured, not as assumed.
+    const live: ChromeGeometry = {
+      width: 390,
+      height: 771,
+      heroBottom: 48,
+      topChromeBottom: 213,
+      topBand: 225,
+      edgeStack: { left: 330, top: 240, right: 378, bottom: 346 },
+      zoomControls: { left: 328, top: 596, right: 378, bottom: 695 },
+      attributionTop: null,
+      promptHeight: null,
+      navHeight: 73,
+      driveBar: { left: 12, top: 64, right: 318, bottom: 213 },
+    };
+    const padding = fitPaddingFor(live, false, true);
+    expect(padding).toEqual({ top: 249, bottom: 64 });
+    // The Leaflet fit at the MIN_ZOOM-clamped zoom −5: scale 2^-5
+    // px per game unit; the bounds centre lands on the padded
+    // area's centre (horizontal padding 12px each side, as
+    // fitAllOptions passes). Game north is up: screen y falls as
+    // game y rises.
+    const scale = 2 ** -5;
+    const bcx = (bounds!.west + bounds!.east) / 2;
+    const bcy = (bounds!.south + bounds!.north) / 2;
+    const scx = (12 + (live.width - 12)) / 2;
+    const scy = (padding.top + (live.height - padding.bottom)) / 2;
+    const screenPoint = (position: { x: number; y: number }) => ({
+      x: scx + (position.x - bcx) * scale,
+      y: scy - (position.y - bcy) * scale,
+    });
+    const { placeIds, pinnedItems } = setDriveMembers(db, places, 'delights-dancers');
+    const placeById = new Map(places.map((place) => [place.id, place]));
+    for (const name of ['Nevaeh', 'Thelma', 'Jason', 'Lance']) {
+      const index = pinnedItems.findIndex((item) => item.name === name);
+      expect(index, `${name} is a Delights member`).toBeGreaterThanOrEqual(0);
+      const place = placeById.get(placeIds[index]!);
+      expect(place?.position, `${name} has a position`).toBeDefined();
+      const point = screenPoint(place!.position!);
+      expect(
+        markerBoxHidden(point, 24, live),
+        `${name} box at ${JSON.stringify(point)} clears the clamp`,
+      ).toBe(false);
+    }
+    // The gate regression: the top-only clearance (bar bottom +
+    // 42 = 255 top, 84 bottom) hid Nevaeh at this same geometry —
+    // her box top landed 222.5 against the 225 band. This test
+    // must fail if the padding ever goes back to a top-only rule.
+    const oldScy = (255 + (live.height - 84)) / 2;
+    const oldNevaeh = {
+      x: scx + (-3894.4 - bcx) * scale,
+      y: oldScy - (8339.2 - bcy) * scale,
+    };
+    expect(
+      markerBoxHidden(oldNevaeh, 24, live),
+      'Nevaeh was hidden by the top-only clearance',
+    ).toBe(true);
+  });
+});
