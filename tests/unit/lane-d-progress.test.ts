@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { catalogueFromSnapshot } from '../../src/data/catalogue';
 import { COMPLETION_THRESHOLDS } from '../../src/data/completion';
 import {
@@ -8,7 +10,8 @@ import {
   isSetComplete,
   slotMatchesFilter,
 } from '../../src/features/album/album';
-import { journalCounts } from '../../src/features/completion/Journal';
+import { Album } from '../../src/features/album/Album';
+import { Journal, journalCounts } from '../../src/features/completion/Journal';
 import {
   buildGameDatabase,
   categoryProgress,
@@ -198,5 +201,28 @@ describe('Lane D — collections + progress logic (v0.33)', () => {
     expect(slotMatchesFilter(leftSlot, false, false, 'found')).toBe(false);
     // The journal's remaining filter is the same idea at journal level.
     expect(journalCounts(db).remaining).toBe(614 - 5);
+  });
+
+  it('the "not yet done" filter is exposed in the UI with counts, per set', () => {
+    const base = buildFullDb();
+    const slots = albumSlots(base, delightsId(base));
+    const db = buildFullDb({
+      records: slots.slice(0, 5).map((slot, i) => collectedRecord(slot.id, i + 1)),
+    });
+    // Album: Remaining shows the count and hides the 5 found Delights
+    // (Amber, Chip, Cleo, Crystal, Cyrus — the first five in set order).
+    const album = renderToStaticMarkup(
+      createElement(Album, { db, initialFilter: 'remaining' }),
+    );
+    expect(album).toContain('Remaining · 475');
+    expect(album).not.toContain('Amber');
+    expect(album).toContain('Harley');
+    // Journal: same filter, same 5 hidden, count over all 614 rows.
+    const journal = renderToStaticMarkup(
+      createElement(Journal, { db, initialFilter: 'remaining' }),
+    );
+    expect(journal).toContain('Remaining · 609');
+    expect(journal).not.toContain('Amber');
+    expect(journal).toContain('Harley');
   });
 });
