@@ -601,7 +601,7 @@ export function deriveAreaNodes(
       const county = COUNTIES.find((entry) => `county:${entry.id}` === id)!;
       node.bounds = { ...county.bounds };
       node.extentNote =
-        'County extent estimated from GTADB records naming the county (src/data/counties.ts) — labelled estimate.';
+        'County extent estimated from GTADB records naming the county — labelled estimate.';
     } else {
       node.bounds = boundsForLocations(members);
       node.extentNote = node.bounds

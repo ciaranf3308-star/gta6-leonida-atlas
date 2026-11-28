@@ -127,7 +127,7 @@ export function CompletionPanel({ db }: { db: GameDatabase | null }) {
   if (!db || !overall) {
     return (
       <details className="layer-group completion-panel" open>
-        <summary>100% completion · {pct}%</summary>
+        <summary>100% completion</summary>
         <p className="panel-intro">Your progress loads with the map…</p>
       </details>
     );
@@ -141,8 +141,8 @@ export function CompletionPanel({ db }: { db: GameDatabase | null }) {
   return (
     <details className="layer-group completion-panel" open>
       <summary>
-        100% completion · {pct}% — {overall.found.toLocaleString()} of{' '}
-        {COMPLETION_REQUIRED_TOTAL.toLocaleString()} required
+        100% completion — {overall.found.toLocaleString()} of{' '}
+        {COMPLETION_REQUIRED_TOTAL.toLocaleString()} required · {pct}%
       </summary>
       <p className="panel-intro">
         Three numbers, never mixed — finds, in-game counts, map estimate.

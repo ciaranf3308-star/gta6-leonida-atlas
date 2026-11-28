@@ -222,7 +222,14 @@ try {
   }
 
   check('no page errors', consoleErrors.length === 0, consoleErrors.slice(0, 3).join(' | ') || 'none');
-  check('no failed requests', failedRequests.length === 0, failedRequests.slice(0, 3).join(' | ') || 'none');
+  // Fly-cancelled graded-tile loads (net::ERR_ABORTED on /tiles/) are
+  // Leaflet aborting superseded tile requests on navigation/zoom —
+  // the same tolerance Lane C applies (v0.33 drive fix). Anything
+  // else failing (a 404, a non-tile request) still fails.
+  const realFailures = failedRequests.filter(
+    (f) => !(f.includes('/tiles/graded/') && f.includes('ERR_ABORTED')),
+  );
+  check('no failed requests', realFailures.length === 0, realFailures.slice(0, 3).join(' | ') || 'none (only fly-cancelled tile loads)');
 } finally {
   writeFileSync(`${OUT}lane-a-checks-${PREFIX}.json`, JSON.stringify({ after: AFTER, results, consoleErrors, failedRequests }, null, 2));
   await context.close().catch(() => {});
