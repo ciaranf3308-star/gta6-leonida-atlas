@@ -109,6 +109,18 @@ export interface AskRetrievalResult {
   proximitySummary: string | null;
   /** County / area / direction the question scoped to, if any. */
   areaLabel: string | null;
+  /**
+   * The card set the question is scoped to, when it names one and asks
+   * for no other kind (the setNarrows condition in retrieveForAsk) —
+   * e.g. "delights-dancers" for "help me find the Delights Dancers
+   * card set". Null for every other question. buildAskCards waives the
+   * 10-card cap for a set-scoped answer (v0.33 lead ruling, 2026-11-28):
+   * a set ask returns the whole set, up to 36 — with 18–36 pinned
+   * cards per set the 10-card window was cutting members out of their
+   * own set's answer (Kandi missing from the Delights ask, Lexi
+   * Campbell missing from the bare "Jack of Hearts" ask).
+   */
+  setScopeId: string | null;
   /** True when the scoped area had nothing and we fell back to nearest. */
   areaMismatch: boolean;
   /** Eligible records before the area scope and the 30 cap. */
@@ -1370,6 +1382,7 @@ export function retrieveForAsk(input: AskRetrievalInput): AskRetrievalResult {
     proximitySummary,
     areaLabel,
     areaMismatch,
+    setScopeId: setNarrows ? askedSet!.id : null,
     totalInScope,
     housesToCheck: houses,
     housesToCheckTotal: housesTotal,

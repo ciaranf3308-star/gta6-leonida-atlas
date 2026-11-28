@@ -298,6 +298,7 @@ describe("Ask cards — badges and '?' titles", () => {
         proximitySummary: null,
         areaLabel: null,
         areaMismatch: false,
+        setScopeId: null,
         totalInScope: 1,
         housesToCheck: [],
         housesToCheckTotal: 0,
@@ -338,6 +339,7 @@ describe("Ask cards — badges and '?' titles", () => {
         proximitySummary: null,
         areaLabel: null,
         areaMismatch: false,
+        setScopeId: null,
         totalInScope: 15,
         housesToCheck: [],
         housesToCheckTotal: 0,
@@ -351,5 +353,68 @@ describe("Ask cards — badges and '?' titles", () => {
     );
     expect(cards).toHaveLength(10);
     expect(total).toBe(15);
+  });
+
+  it("a set-scoped answer returns the whole set — the 10-card cap is waived (v0.33)", () => {
+    // 18 Delights cards, nearest-first: the Delights set ask showed
+    // only 10 before the waiver and cut Kandi out of her own set's
+    // answer. A set ask returns the whole set (up to 36).
+    const delights = Array.from({ length: 18 }, (_, i) =>
+      place({
+        id: `cards:delights-dancers:card-${i}`,
+        title: `Delights card ${i}`,
+        layerId: "cards:delights-dancers",
+        position: { x: i * 100, y: 0 },
+        tags: ["delights-dancers"],
+      }),
+    );
+    const result = {
+      records: delights,
+      requestedLayerIds: ["cards:delights-dancers"],
+      requestedLayerNames: ["Delights Dancers"],
+      anchorPlace: null,
+      anchorPosition: { x: 0, y: 0 },
+      anchorDistances: new Map(delights.map((p, i) => [p.id, i * 100])),
+      nearestDistance: 0,
+      nearCount: 1,
+      proximitySummary: null,
+      areaLabel: null,
+      areaMismatch: false,
+      setScopeId: "delights-dancers",
+      totalInScope: 18,
+      housesToCheck: [],
+      housesToCheckTotal: 0,
+      housesAreaName: null,
+      housesKind: null,
+      ruleNote: null,
+      emptyAdvice: null,
+    };
+    const { cards, total } = buildAskCards(result, delights, noAi);
+    expect(cards).toHaveLength(18);
+    expect(total).toBe(18);
+    // The same 18 records without a set scope still cap at 10.
+    const { cards: capped } = buildAskCards({ ...result, setScopeId: null }, delights, noAi);
+    expect(capped).toHaveLength(10);
+  });
+
+  it("retrieveForAsk marks a named set as the set scope", () => {
+    const result = retrieveForAsk({
+      question: "help me find the Delights Dancers card set",
+      places: CAPRI_PLACES,
+      layers: layers(),
+      filters: { hideFound: false, remainingOnly: false, countyId: null },
+      aiCategories: {},
+      userTags: new Map(),
+    });
+    expect(result.setScopeId).toBe("delights-dancers");
+    const generic = retrieveForAsk({
+      question: "where are the collectibles?",
+      places: CAPRI_PLACES,
+      layers: layers(),
+      filters: { hideFound: false, remainingOnly: false, countyId: null },
+      aiCategories: {},
+      userTags: new Map(),
+    });
+    expect(generic.setScopeId).toBeNull();
   });
 });

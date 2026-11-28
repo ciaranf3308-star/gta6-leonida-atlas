@@ -38,6 +38,16 @@ import {
 /** Big cards shown per answer — the rest are on the map as highlights. */
 export const ASK_MAX_CARDS = 10;
 
+/**
+ * Big cards shown for a SET-scoped answer (v0.33 lead ruling,
+ * 2026-11-28): a question naming one card set returns the whole set.
+ * 36 is the largest set size (Jack of Hearts / Nine1Nine), so the
+ * whole set always fits. The 10-card cap stays for every other
+ * answer — a generic collectibles question still shows 10 cards with
+ * the rest highlighted on the map.
+ */
+export const ASK_MAX_SET_CARDS = 36;
+
 export type AskBadge = 'Enterable' | 'Lootable' | 'Breakable' | 'Gym' | 'Equipment';
 
 export interface AskCard {
@@ -203,7 +213,7 @@ export function buildAskCards(
     return da - db;
   });
   const cards = ordered
-    .slice(0, ASK_MAX_CARDS)
+    .slice(0, result.setScopeId ? ASK_MAX_SET_CARDS : ASK_MAX_CARDS)
     .map((place) => {
       const full = placeById.get(place.id) ?? place;
       return cardFor(
