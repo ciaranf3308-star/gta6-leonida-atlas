@@ -19,7 +19,7 @@ import {
   GTADB_TILE_BOUNDS,
   gtadbTileUrl,
 } from './gtadb-tiles';
-import { buildSpatialIndex, clusterPlaces, querySpatialIndex, selectHeroPlaces, type PlaceCluster, type SpatialIndex } from './spatial';
+import { buildSpatialIndex, clusterPlaces, NO_CLUSTER_MIN_ZOOM, querySpatialIndex, selectHeroPlaces, type PlaceCluster, type SpatialIndex } from './spatial';
 import { startTilePrefetch } from './tile-prefetch';
 import { TILE_ERROR_DATA_URI } from './tile-error';
 import {
@@ -48,10 +48,10 @@ import {
   iconKeyForAiRecord,
   iconKeyForPlace,
   isPlainResidential,
+  kindForPlace,
   pinFormForPlace,
   pinStyleForPlace,
   placeIconSvg,
-  STREET_PIN_ZOOM_MIN,
 } from './place-icons';
 import type { AiCategoryRecord } from '../categorise/categories';
 import type { Isolation } from './isolation';
@@ -484,6 +484,13 @@ export default function MapView(props: MapViewProps) {
         [...(props.setDriveMemberIds ?? [])].sort().join(','),
         props.selectedId ?? '',
         props.preferences.clusterMarkers ? '1' : '0',
+        // v0.33.1: grouping now depends on which visible places are
+        // protected (kinded / plain residential), which depends on
+        // the AI index — a newly typed house must not stay cached
+        // inside a cluster. The count catches index-job additions
+        // (the common case); a same-count correction heals on the
+        // next pan/zoom.
+        Object.keys(props.aiCategories ?? {}).length,
       ].join('|');
       const cachedGroups = groupCache.current.get(groupKey);
       let groups: PlaceCluster[];
@@ -492,6 +499,36 @@ export default function MapView(props: MapViewProps) {
         groupCache.current.delete(groupKey);
         groupCache.current.set(groupKey, cachedGroups);
       } else {
+        // v0.33.1 (user verdict 2026-11-28 22:42 — "our icons are
+        // still super ambiguous and not placed like his"): gameplay
+        // pins never cluster with noise, plain residential never
+        // clusters at all, and clusters shrink to island zoom only.
+        // - PROTECTED: kinded pins (cards, loot, hoops...) and
+        //   plain-residential dots render as their own singleton at
+        //   every zoom, on their spot, never inside a count badge.
+        //   They ride clusterPlaces' protectedIds, so even the
+        //   over-budget fallback cannot absorb them.
+        // - DISTRICT ZOOM AND CLOSER (zoom >= -1.5 — the user's
+        //   island view is ≈ -0.5): no clustering at all. Every pin
+        //   is individual; over the 120-DOM cap the list truncates
+        //   kinded-first instead of grouping, so a gameplay pin is
+        //   never the one dropped.
+        // - ISLAND ZOOM (zoom < -1.5): grouping is the over-budget
+        //   fallback only — clusterPlaces with enabled: false
+        //   returns singletons under the cap and clusters only
+        //   above it, among unkinded non-residential places, and
+        //   only while the clusterMarkers preference is on. A
+        //   cluster that still forms wears its representative's
+        //   kind glyph + colour (see the pinStyle below), never a
+        //   bare number and never a house glyph.
+        const protectedIds = new Set<string>();
+        for (const p of visible) {
+          if (kindForPlace(p) !== null || isPlainResidential(p, props.aiCategories?.[p.id])) {
+            protectedIds.add(p.id);
+          }
+        }
+        const clusteringAllowed =
+          props.preferences.clusterMarkers && currentZoom < NO_CLUSTER_MIN_ZOOM;
         groups = heroMode
           ? selectHeroPlaces(
               visible,
@@ -508,12 +545,45 @@ export default function MapView(props: MapViewProps) {
               position: place.position,
               places: [place],
             }))
-          : clusterPlaces(visible, {
-              zoom: currentZoom,
-              enabled: props.preferences.clusterMarkers,
-              selectedId: props.selectedId,
-              maxMarkers: 120,
-            }).slice(0, 120);
+          : clusteringAllowed
+            ? clusterPlaces(visible, {
+                zoom: currentZoom,
+                enabled: false,
+                selectedId: props.selectedId,
+                maxMarkers: 120,
+                protectedIds,
+              })
+                // Protected singletons survive the DOM cap first —
+                // the cap must never eat a gameplay pin.
+                .sort((a, b) => {
+                  const aProtected =
+                    a.places.length === 1 && protectedIds.has(a.places[0]!.id) ? 0 : 1;
+                  const bProtected =
+                    b.places.length === 1 && protectedIds.has(b.places[0]!.id) ? 0 : 1;
+                  return aProtected - bProtected;
+                })
+                .slice(0, 120)
+            : visible
+                .map((place, order) => ({
+                  group: {
+                    id: place.id,
+                    position: place.position,
+                    places: [place],
+                  },
+                  // Kinded-first cap order: a gameplay pin survives
+                  // a truncation, then named places, then the quiet
+                  // residential dots.
+                  rank:
+                    kindForPlace(place) !== null
+                      ? 0
+                      : isPlainResidential(place, props.aiCategories?.[place.id])
+                        ? 2
+                        : 1,
+                  order,
+                }))
+                .sort((a, b) => a.rank - b.rank || a.order - b.order)
+                .slice(0, 120)
+                .map(({ group }) => group);
         groupCache.current.set(groupKey, { index, groups });
         while (groupCache.current.size > 4) {
           const oldest = groupCache.current.keys().next().value;
@@ -538,9 +608,24 @@ export default function MapView(props: MapViewProps) {
       (window as unknown as { __vicewireChromeGeometry?: ChromeGeometry }).__vicewireChromeGeometry =
         geometry;
       const PIN_HALF = 24;
-      const shown = groups
+      const clamped = groups
         .map((group, gi) => ({ group, point: groupPoints[gi]! }))
         .filter(({ point }) => !markerBoxHidden(point, PIN_HALF, geometry));
+      // v0.33.1: a plain-residential dot never covers a gameplay
+      // pin — if a dot's centre lands within a pin face (24px) of a
+      // kinded singleton, the dot yields. Render-only: the place
+      // still counts in the grab list, the journal and every count;
+      // it is simply not drawn on top of a pin the player needs.
+      const kindedPoints = clamped
+        .filter(({ group }) => group.places.length === 1 && kindForPlace(group.places[0]!) !== null)
+        .map(({ point }) => point);
+      const DOT_YIELD_PX = 24;
+      const shown = clamped.filter(({ group, point }) => {
+        if (group.places.length !== 1) return true;
+        const p = group.places[0]!;
+        if (!isPlainResidential(p, props.aiCategories?.[p.id])) return true;
+        return !kindedPoints.some((kp) => Math.hypot(kp.x - point.x, kp.y - point.y) < DOT_YIELD_PX);
+      });
       const markers: L.Marker[] = [];
       const labelCandidates: LabelCandidate[] = [];
       for (let si = 0; si < shown.length; si++) {
@@ -556,26 +641,33 @@ export default function MapView(props: MapViewProps) {
         const title = isCluster
           ? `Explore ${group.places.length.toLocaleString()} places`
           : `${displayTitleFor(place)}${selected ? ', selected' : ''}`;
-        // A cluster wears its best member's glyph: a named place first,
-        // then an enterable one, so the pin still says what it is.
+        // A cluster wears its representative's glyph — the best
+        // member's kind colour + glyph, never a bare number and
+        // never the first member's: places[0] can be a different
+        // kind than the representative (v0.33.1: the old code took
+        // the colour from places[0] and the glyph from the
+        // representative, so a cluster could wear a mismatched
+        // colour+glyph pair).
         const representative =
           group.places.find((member) => member.title !== '?') ?? group.places[0]!;
         // v0.33 D-2/D-6: the pin's colour + glyph come from its KIND
         // (pinStyleForPlace) — the kind colour wins over the layer
         // colour — and its form (full pin vs dot) from the zoom. A
-        // cluster of only plain-residential places, below street zoom,
-        // is a dot with its count.
-        const aiRecord = props.aiCategories?.[place.id];
+        // cluster's style comes from its representative, so the pin
+        // says what is in it.
+        const stylePlace = isCluster ? representative : place;
+        const aiRecord = props.aiCategories?.[stylePlace.id];
         const pinStyle = pinStyleForPlace(
-          place,
-          layer,
+          stylePlace,
+          layersById.get(stylePlace.layerId),
           iconKeyForAiRecord(aiRecord),
         );
+        // v0.33.1: a cluster never contains plain residential
+        // (protected — never merged), so a cluster always wears its
+        // representative's glyph and is never a dot. Plain
+        // residential is a quiet dot at every zoom (pinFormForPlace).
         const dot = isCluster
-          ? currentZoom < STREET_PIN_ZOOM_MIN &&
-            group.places.every((member) =>
-              isPlainResidential(member, props.aiCategories?.[member.id]),
-            )
+          ? false
           : pinFormForPlace(place, currentZoom, aiRecord) === 'dot';
         const marker = L.marker(toMapCoordinate(group.position), {
           icon: markerIcon(
@@ -923,10 +1015,16 @@ export default function MapView(props: MapViewProps) {
   // (gangOpLikelyAreas gates on it — a revealed op with the layer
   // off draws nothing), and the effect has no zoom dependency, so
   // zooming in can never turn a region into a pin. Ops with no
-  // extent to draw (Fishing Shacks, Chatfield, Vespucci Mansion)
-  // get no region; the layer description says so. The two hosted
-  // ops (Sunrise RV Park, Parlor Apartments) draw no region either
-  // — their host building is their map presence.
+  // extent to draw (Fishing Shacks, Chatfield) get no region; the
+  // layer description says so. The two hosted ops (Sunrise RV Park,
+  // Parlor Apartments) draw no region either — their host building
+  // is their map presence. Vespucci Mansion DOES draw a region since
+  // v0.33.0: its region string "Vespucci Island" resolves to the
+  // area:vespucci-island node, which gained an extent from three
+  // positioned card pins on the island (Anthony Ross + Noah Marcus,
+  // fbrito-import; Jesenia, host-pinned) — 18 groups, not 17
+  // (v0.33.1 probe update; pure-verified 37 ops / 35 regions /
+  // 18 groups, identical on v0.33.0 and v0.33.1).
   //
   // v0.32 regions fix (lane 2, Finding 2): the regions read
   // `likelyAreaPlaces`, NOT `places` — `places` is the

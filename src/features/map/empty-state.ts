@@ -28,8 +28,10 @@ import { gangOpLikelyAreas } from './likely-area';
  *
  * - the layer off → 0 (a revealed op with the layer off draws
  *   nothing, and counts nothing);
- * - the 3 no-extent ops (Fishing Shacks, Chatfield Storage,
- *   Vespucci Mansion) resolve to null and never count;
+ * - the 2 no-extent ops (Fishing Shacks, Chatfield Storage) resolve
+ *   to null and never count — Vespucci Mansion left that list in
+ *   v0.33.0, when the area:vespucci-island node gained an extent from
+ *   three positioned card pins (18 groups, 35 regions);
  * - under area isolation the area filter drops the op places, so
  *   the regions genuinely vanish and the count is 0 — the banner
  *   then fires, honestly, until lane 2's input plumbing keeps the

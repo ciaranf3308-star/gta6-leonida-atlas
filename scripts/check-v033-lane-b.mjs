@@ -109,6 +109,16 @@ const markerCounts = () =>
     let found = 0;
     let minSep = Infinity;
     let minPair = null;
+    // v0.33.1: a kinded pin is never absorbed into a cluster, so a
+    // host-pinned card and its host (identical game coordinates)
+    // render as two singleton pins on the same pixel — minSep 0.
+    // That pair is the tap-chooser case (tap-overlap.ts), not a
+    // readability failure, so the separation below is measured over
+    // NON-coincident pairs only; coincident pairs are listed
+    // separately and the chooser is asserted for them in (c).
+    let minSepNonCoincident = Infinity;
+    let minPairNonCoincident = null;
+    const coincidentPairs = [];
     const rects = markers.map((m) => {
       const r = m.getBoundingClientRect();
       return { x: r.x + r.width / 2, y: r.y + r.height / 2, title: m.getAttribute('aria-label') ?? '' };
@@ -119,6 +129,12 @@ const markerCounts = () =>
         if (d < minSep) {
           minSep = d;
           minPair = `${rects[i].title.slice(0, 30)} / ${rects[j].title.slice(0, 30)}`;
+        }
+        if (d < 1) {
+          coincidentPairs.push(`${rects[i].title.slice(0, 30)} / ${rects[j].title.slice(0, 30)}`);
+        } else if (d < minSepNonCoincident) {
+          minSepNonCoincident = d;
+          minPairNonCoincident = `${rects[i].title.slice(0, 30)} / ${rects[j].title.slice(0, 30)}`;
         }
       }
     }
@@ -145,6 +161,10 @@ const markerCounts = () =>
       glyphs,
       minSepPx: minSep === Infinity ? null : Math.round(minSep * 10) / 10,
       minPair,
+      minSepNonCoincidentPx:
+        minSepNonCoincident === Infinity ? null : Math.round(minSepNonCoincident * 10) / 10,
+      minPairNonCoincident,
+      coincidentPairs,
     };
   });
 
@@ -261,7 +281,43 @@ try {
     new Set(combos).size === combos.length,
     `${combos.length} combos`,
   );
-  check('street Hamlet: markers readable (min separation >= 20px)', (street.minSepPx ?? 0) >= 20, `minSep=${street.minSepPx}px ${street.minPair ?? ''}`);
+  // v0.33.1: the separation is measured over NON-coincident pairs —
+  // a host-pinned card shares its host's exact coordinates, so the
+  // two singletons sit on the same pixel (minSep 0) and the tap
+  // chooser is the interaction that reaches the lower pin. The
+  // chooser is asserted for that pair immediately below.
+  check(
+    'street Hamlet: markers readable (min separation >= 20px, coincident pairs excepted)',
+    (street.minSepNonCoincidentPx ?? 0) >= 20,
+    `minSep=${street.minSepNonCoincidentPx}px ${street.minPairNonCoincident ?? ''} coincident=[${(street.coincidentPairs ?? []).join(' | ')}]`,
+  );
+  // The coincident pair is the host-pinned Alexander Avain card on
+  // LTD Gas Station, Hamlet — identical coordinates, so the card
+  // gem sits exactly on top of the gas-station pin. Tapping the
+  // stack must open the chooser with BOTH records (the lower pin is
+  // otherwise unreachable), and picking the card must open its sheet.
+  const avainCentre = await page.evaluate(() => {
+    const marker = [...document.querySelectorAll('.atlas-map-marker')].find((m) =>
+      (m.getAttribute('aria-label') ?? '').startsWith('Alexander Avain (navy blue)'),
+    );
+    if (!marker) return null;
+    const r = marker.getBoundingClientRect();
+    return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+  });
+  check('street Hamlet: the coincident Alexander Avain card pin is rendered', avainCentre !== null, JSON.stringify(avainCentre));
+  if (avainCentre) {
+    await page.mouse.click(avainCentre.x, avainCentre.y);
+    await page.waitForTimeout(1200);
+    const chooserText = await page.locator('.atlas-cluster-list').innerText().catch(() => '');
+    check(
+      'street Hamlet: tapping the coincident stack opens the chooser with both records',
+      chooserText.includes('Alexander Avain') && chooserText.includes('LTD Gas Station'),
+      chooserText.slice(0, 300),
+    );
+    await shot('03c-street-hamlet-chooser');
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(800);
+  }
   console.log(`  street counts: ${JSON.stringify(street)} zoom=${streetZoom}`);
 
   // ---- (c2) Gellhorn at zoom 0 — the new watch kind, single, in the wild
@@ -338,9 +394,11 @@ try {
 
   // ---- (e) found Delights cards keep their colour + tick badge -----------
   // Cards share coordinates with their hosts, so Vicki/Victor/Bryson/
-  // book are one coincident cluster at every zoom with All on — a card
-  // pin is only ever single in a collectibles view. And no one Delights
-  // card is both a hero pin (island) and a street single: Jason is a
+  // book are one coincident STACK at every zoom with All on — v0.33.1
+  // the card is a singleton on top of its host (never clustered), and
+  // the tap chooser reaches the host below. A card pin is only ever
+  // single in a collectibles view. And no one Delights card is both a
+  // hero pin (island) and a street single: Jason is a
   // hero pin but clusters with Harley at street zoom; Kandi is a
   // street single but loses its hero cell to Tusi Taufua. So the demo
   // marks two Delights cards in the disposable profile: Jason for the
@@ -354,14 +412,11 @@ try {
   // checkbox. The control is a checkbox, not a button.
   // Opening the host sheet REVEALS it (select sets highlightIds to
   // [host], v0.30): the reveal survives the sheet closing, so the
-  // host keeps rendering even with its layer off — and a card at the
-  // host's exact coordinates stays trapped in a ×2 cluster with it
-  // at EVERY zoom (verified: the cluster never splits to zoom 1,
-  // members 0 units apart). The found card's tick is only ever
-  // visible on a single pin once the reveal is cleared, via Ask →
-  // "Clear highlights". That is pre-existing v0.30 behaviour, not
-  // Lane B's — flagged for the coordinator in the demo report — but
-  // the (e) check must clear it first or the single pin never exists.
+  // host keeps rendering even with its layer off. v0.33.1: a card at
+  // the host's exact coordinates is a singleton on top of it (never
+  // a ×2 cluster — that was the pre-fix trap), so the found card's
+  // tick is visible on the single pin directly; the (e) check still
+  // clears the reveal first so the pin it reads is the plain one.
   const clearHighlights = async () => {
     await page.getByRole('button', { name: 'Ask', exact: true }).click();
     await page.waitForTimeout(1200);
