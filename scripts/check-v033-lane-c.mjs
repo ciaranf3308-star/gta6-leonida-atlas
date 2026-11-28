@@ -192,27 +192,53 @@ const bannerText = () =>
   });
 
 async function clickMapPin(prefix) {
-  // The acceptance flow taps the pin itself. If the pin click does
-  // not open the sheet (marker hit area / overlay), fall back to
-  // Find — which selects the same place without a reload, so the
-  // drive survives — and say so in the evidence.
-  await page.locator(`.atlas-map-marker[aria-label^="${prefix}"]`).first().click();
+  // The acceptance flow taps the pin itself. A covering pin (the
+  // v0.33-import density: at island zoom two 48px hit areas can
+  // overlap, e.g. Cyrus over Kandi) makes Playwright's click time
+  // out — that must be a recorded FAIL, never an uncaught crash
+  // that kills the rest of the probe. Name the interceptor from the
+  // point the tap would have landed on, then fall back to Find —
+  // which selects the same place without a reload, so the drive
+  // survives — and say so in the evidence.
+  let blockedBy = null;
+  try {
+    await page.locator(`.atlas-map-marker[aria-label^="${prefix}"]`).first().click({ timeout: 5000 });
+  } catch {
+    blockedBy = await page.evaluate((prefix) => {
+      const pin = document.querySelector(`.atlas-map-marker[aria-label^="${prefix}"]`);
+      if (!pin) return 'pin absent';
+      const r = pin.getBoundingClientRect();
+      const el = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+      return (
+        el?.closest('.atlas-map-marker')?.getAttribute('aria-label') ??
+        (typeof el?.className === 'string' ? el.className : 'unknown')
+      );
+    }, prefix);
+  }
   try {
     await page.waitForSelector('.place-sheet', { timeout: 5000 });
-    return 'pin click';
+    return blockedBy ? `pin click BLOCKED by ${blockedBy} (sheet opened anyway)` : 'pin click';
   } catch {
     // Find's POI search routes card hits to their HOST (by design),
     // so the fallback uses the plain nearest-first list with NO
-    // query: the card is the nearest exact-title match to the pin
-    // just tapped.
+    // query: the card is the nearest match to the pin just tapped.
+    // The row's strong is the full place title ("Kandi — Delights
+    // Dancers" / "Lance (standard) — Delights Dancers"), never the
+    // bare person name — so match on the name as a word at the
+    // start, not text-is.
     await page.locator('.map-search-pill').click();
     await page.waitForTimeout(1200);
+    const escaped = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     await page
-      .locator('.place-result', { has: page.locator(`strong:text-is("${prefix}")`) })
+      .locator('.place-result', {
+        has: page.locator('strong', { hasText: new RegExp(`^${escaped}\\b`) }),
+      })
       .first()
-      .click();
+      .click({ timeout: 10000 });
     await page.waitForSelector('.place-sheet', { timeout: 10000 });
-    return 'Find fallback (pin click did not open the sheet)';
+    return blockedBy
+      ? `pin click BLOCKED by ${blockedBy} — Find fallback`
+      : 'Find fallback (pin click did not open the sheet)';
   }
 }
 
@@ -298,6 +324,7 @@ try {
   // straightforward Mark-found path.
   const viaKandi = await clickMapPin('Kandi');
   await page.waitForTimeout(1200);
+  check('Kandi pin itself is tappable at island zoom (no covering pin)', viaKandi === 'pin click', viaKandi);
   check('Kandi dialog opens from the pin', (await sheetTitle()).startsWith('Kandi'), `${viaKandi}; title=${await sheetTitle()}`);
   const markBtn = page.getByRole('button', { name: 'Mark Kandi as found' });
   await markBtn.waitFor({ timeout: 10000 });

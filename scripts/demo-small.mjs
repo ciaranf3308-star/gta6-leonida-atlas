@@ -124,13 +124,22 @@ const recUndo = page.locator('.record-list button', { hasText: /^Undo$/ }).first
 console.log('Undo buttons in Recent activity:', await page.locator('.record-list button', { hasText: /^Undo$/ }).count());
 check('S2 Recent activity row carries an Undo button', (await recUndo.count()) > 0, 'Undo present on the newest row');
 if ((await recUndo.count()) > 0) {
+  // v0.33 ship: the old check asserted the ABSOLUTE log count
+  // ("14 records") — that number encodes one particular prior
+  // history of the persistent demo-small profile (the seed carries
+  // no completion log, so a restore never resets it; earlier runs
+  // drift the count). What the Undo must do is append exactly one
+  // compensating record, so assert the DELTA, not the absolute.
+  const beforeLine = progText.split('\n').find((l) => /records in the log/.test(l));
+  const beforeCount = Number((beforeLine ?? '').match(/(\d+) records in the log/)?.[1] ?? NaN);
   await recUndo.click();
   await page.waitForTimeout(1500);
   await shot(page, 's03-recent-after-undo');
   const afterUndo = await bodyText(page);
   const logLine = afterUndo.split('\n').find((l) => /records in the log/.test(l));
-  console.log('log after list-undo:', logLine);
-  check('S2 Undo from Recent activity appends the compensating record', /14 records in the log/.test(logLine ?? ''), `log: ${logLine ?? '?'}`);
+  const afterCount = Number((logLine ?? '').match(/(\d+) records in the log/)?.[1] ?? NaN);
+  console.log('log after list-undo:', logLine, `(was ${beforeCount})`);
+  check('S2 Undo from Recent activity appends the compensating record', afterCount === beforeCount + 1, `log: ${beforeCount} -> ${afterCount} records`);
   await openPlace(page, 'L1614', 's04-card-after-list-undo');
   const cardAfterUndo = await bodyText(page);
   check('S2 card back to 0 loots after list Undo', !/Looted ×/.test(cardAfterUndo), 'card no longer shows Looted ×N');

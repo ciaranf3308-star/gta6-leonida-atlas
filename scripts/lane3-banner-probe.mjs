@@ -6,8 +6,8 @@
 // (measure/ensureGangOpOn) + scripts/probe-gangop-pillstate.mjs (P2 path).
 //   - L3-0 all layers off: banner absent, first-open hint present (designed
 //     all-off state — the banner is the layers-on-but-nothing-matches case).
-//   - L3-1 R2e: only the gang-op layer on, 17 grouped rects drawn -> banner ABSENT.
-//   - L3-2b pill state (Ambrosia isolation, lane 2): regions KEPT (17/17),
+//   - L3-1 R2e: only the gang-op layer on, 18 grouped rects drawn -> banner ABSENT.
+//   - L3-2b pill state (Ambrosia isolation, lane 2): regions KEPT (18/18),
 //     banner ABSENT — the old L3-2 premise (regions gone under isolation)
 //     is dead since lane 2; this check proves it.
 //   - L3-2 no regions drawn (gang-op on + "Saved only", zero saved places
@@ -19,7 +19,7 @@
 //     writer — "Saved only" is the live UI route that drops every
 //     gang-op place from the region feed (filterPlaces favoritesOnly)
 //     while a public layer stays visible.
-//   - L3-3 banner "Clear filters" -> narrow filter cleared, 17 grouped
+//   - L3-3 banner "Clear filters" -> narrow filter cleared, 18 grouped
 //     rects back, banner gone (action preserved).
 //   - L3-4 banner "Show everything" from the same no-regions state ->
 //     layers on AND the narrow filter cleared (v0.32.1 Finding 4 fix:
@@ -31,6 +31,8 @@
 //     turned on, by design; L3-0 proves it on a fresh profile).
 // Shots: l3-* under shots/. Usage: LANE3_PORT=4330 node lane3-banner-probe.mjs
 // UPDATE NOTE (lane 5, 2026-11-26): counts 14 -> 17 (lanes 4/4b);
+// v0.33 ship: counts 17 -> 18 — the fbrito import positioned members in
+// area:vespucci-island, so Vespucci Mansion gained its own extent (R6b).
 // L3-2's route changed (see above) because lane 2's isolation fix
 // removed the old no-regions state; the old wording ("all layers off
 // -> banner present") had it backwards and is NOT asserted anywhere.
@@ -169,30 +171,31 @@ check(
   `banner=${m.nothingBanner} hint=${m.firstOpenHint}`,
 );
 
-// ---------- L3-1 (R2e). Only the gang-op layer on: 17 grouped rects (34 regions), banner ABSENT ----------
-// (17, not the demo lane's 13 or lane 3's 14: lanes 4/4b split the Kelly
-// and Mariana county rects into town rects — same 34 regions, 17 grouped rects.)
+// ---------- L3-1 (R2e). Only the gang-op layer on: 18 grouped rects, banner ABSENT ----------
+// (18, not the demo lane's 13 or lane 3's 14: lanes 4/4b split the Kelly
+// and Mariana county rects into town rects, and the v0.33 fbrito import
+// gave Vespucci Mansion its own extent — 18 grouped rects.)
 await ensureGangOpOn(page);
 await shot(page, 'l3-01-gangop-only');
 m = await measure(page);
 console.log('gang-op only:', JSON.stringify({ labels: m.labelCount, rects: m.regionRectCount, banner: m.nothingBanner, bannerVisible: m.bannerVisible }));
 check(
-  'L3-1 R2e: only gang-op on, 17 grouped rects drawn -> banner absent',
-  m.labelCount === 17 && m.regionRectCount === 17 && m.nothingBanner === false,
+  'L3-1 R2e: only gang-op on, 18 grouped rects drawn -> banner absent',
+  m.labelCount === 18 && m.regionRectCount === 18 && m.nothingBanner === false,
   `labels=${m.labelCount} rects=${m.regionRectCount} banner=${m.nothingBanner}`,
 );
 
 // ---------- L3-2b. Pill state (Ambrosia isolation): regions KEPT, banner ABSENT ----------
 // The old L3-2 premise (regions gone under isolation) died with lane 2.
-// This check proves the new behaviour: isolation keeps all 17 regions
+// This check proves the new behaviour: isolation keeps all 18 regions
 // and the banner stays away.
 await reachAmbrosiaPillState(page);
 await shot(page, 'l3-02b-pill-regions-kept');
 m = await measure(page);
 console.log('Ambrosia pill state:', JSON.stringify(m));
 check(
-  'L3-2b pill-state isolation: all 17 regions kept, banner absent (lane 2 consequence)',
-  m.labelCount === 17 && m.regionRectCount === 17 && m.nothingBanner === false,
+  'L3-2b pill-state isolation: all 18 regions kept, banner absent (lane 2 consequence)',
+  m.labelCount === 18 && m.regionRectCount === 18 && m.nothingBanner === false,
   `labels=${m.labelCount} rects=${m.regionRectCount} banner=${m.nothingBanner} pill=${JSON.stringify(m.isolationPill)} masks=${m.maskCount}`,
 );
 await exitIsolation(page);
@@ -219,8 +222,8 @@ await shot(page, 'l3-03-after-clear-filters');
 m = await measure(page);
 console.log('after Clear filters:', JSON.stringify({ labels: m.labelCount, rects: m.regionRectCount, banner: m.nothingBanner, masks: m.maskCount, pill: m.isolationPill }));
 check(
-  'L3-3 "Clear filters": Saved-only cleared, 17 grouped rects back, banner gone',
-  m.labelCount === 17 && m.regionRectCount === 17 && m.nothingBanner === false && m.maskCount === 0,
+  'L3-3 "Clear filters": Saved-only cleared, 18 grouped rects back, banner gone',
+  m.labelCount === 18 && m.regionRectCount === 18 && m.nothingBanner === false && m.maskCount === 0,
   `labels=${m.labelCount} rects=${m.regionRectCount} banner=${m.nothingBanner} masks=${m.maskCount}`,
 );
 
