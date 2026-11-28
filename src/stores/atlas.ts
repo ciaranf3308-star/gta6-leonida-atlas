@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import type { Filters, LayerDefinition, Place, Position, UserData } from '../domain/types';
 import type { MapBounds } from '../features/map/coordinates';
+import type { SavedCamera } from '../features/map/camera-persistence';
 import type { Isolation } from '../features/map/isolation';
 import { EMPTY_USER_DATA } from '../domain/types';
 import {
@@ -50,8 +51,14 @@ export const useDomainStore = create<{
 export const useMapStore = create<{
   selectedId: string | null;
   focus: { position: Position; requestId: number } | null;
-  /** Fit the map to these bounds (county picker, "show all"). */
-  boundsFocus: { bounds: MapBounds; requestId: number } | null;
+  /** Fit the map to these bounds (county picker, "show all").
+   * `pinBounds` — the bounds ARE pins (a set drive): the fit's top
+   * padding clears the northernmost pin's whole 48px box
+   * (PIN_FIT_TOP_CLEARANCE), not the +6 land margin. */
+  boundsFocus: { bounds: MapBounds; requestId: number; pinBounds?: boolean } | null;
+  /** Restore an exact camera (centre + zoom) — the drive exit
+   * returns to the camera the drive replaced. Null until set. */
+  cameraFocus: { center: Position; zoom: number; requestId: number } | null;
   /** Area isolation (v0.14.0): the county/area on the map is lit and
    * named, everything outside it is dimmed. Null = all of Leonida. */
   isolation: Isolation | null;
@@ -73,12 +80,19 @@ export const useMapStore = create<{
     setId: string;
     previousVisibleLayerIds: string[];
     previousHideFound: boolean;
+    /** The camera the drive replaced (centre + zoom, from the last
+     * viewport report) — exit restores it exactly, so the player
+     * lands back where they were, not on a re-fit island. Null
+     * when no camera was saved (first load): exit re-fits the
+     * island instead. */
+    previousCamera: SavedCamera | null;
   } | null;
   setSetDrive: (
     drive: {
       setId: string;
       previousVisibleLayerIds: string[];
       previousHideFound: boolean;
+      previousCamera: SavedCamera | null;
     } | null,
   ) => void;
   /** The map centre, from the map's own viewport reports — the Find list
@@ -97,7 +111,9 @@ export const useMapStore = create<{
   setEditor: (mode: 'none' | 'create' | 'move') => void;
   setPosition: (position: Position) => void;
   setMarkerKindPreset: (kind: 'workout' | 'breakable' | 'vehicle-loot' | null) => void;
-  setBoundsFocus: (bounds: MapBounds) => void;
+  setBoundsFocus: (bounds: MapBounds, options?: { pinBounds?: boolean }) => void;
+  /** Restore an exact camera (centre + zoom) — drive exit. */
+  setCameraFocus: (camera: SavedCamera) => void;
   setIsolation: (isolation: Isolation | null) => void;
   setHighlights: (ids: string[]) => void;
   clearHighlights: () => void;
@@ -118,6 +134,7 @@ export const useMapStore = create<{
   selectedId: null,
   focus: null,
   boundsFocus: null,
+  cameraFocus: null,
   isolation: null,
   layers: [],
   editorMode: 'none',
@@ -150,9 +167,21 @@ export const useMapStore = create<{
   setEditor: (editorMode) => set({ editorMode, draftPosition: null }),
   setPosition: (draftPosition) => set({ draftPosition }),
   setMarkerKindPreset: (markerKindPreset) => set({ markerKindPreset }),
-  setBoundsFocus: (bounds) =>
+  setBoundsFocus: (bounds, options?: { pinBounds?: boolean }) =>
     set((state) => ({
-      boundsFocus: { bounds, requestId: (state.boundsFocus?.requestId ?? 0) + 1 },
+      boundsFocus: {
+        bounds,
+        requestId: (state.boundsFocus?.requestId ?? 0) + 1,
+        pinBounds: options?.pinBounds,
+      },
+    })),
+  setCameraFocus: (camera) =>
+    set((state) => ({
+      cameraFocus: {
+        center: camera.center,
+        zoom: camera.zoom,
+        requestId: (state.cameraFocus?.requestId ?? 0) + 1,
+      },
     })),
   setIsolation: (isolation) => set({ isolation }),
   setHighlights: (highlightIds) => set({ highlightIds }),
