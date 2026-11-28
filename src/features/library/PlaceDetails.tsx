@@ -19,6 +19,7 @@ import {
   recordCompletion,
   undoCompletion,
 } from '../completion/record';
+import { reportPinWrong } from '../completion/pin-report';
 import { collectedRecordFor, latestLootedRecordFor } from '../completion/place-ids';
 import { useCompletionLogStore } from '../completion/log-store';
 import { topCategoriesNear } from '../../domain/nearby-categories';
@@ -520,6 +521,24 @@ export default function PlaceDetails({
       setCompletionError(result.error ?? 'Could not save that — try again.');
     }
   }
+  /** v0.33 Lane D (step 7) — "Not here": the pin is wrong. One tap
+   * files the report, drops the slot back to area-known and queues
+   * research. The sheet closes itself: App's deselect effect sees
+   * the selected id in rejectedPinPlaceIds and deselects. The report
+   * lives in the Collections fix log (undo there restores the pin). */
+  async function reportPin() {
+    if (!activeDb || !isSetCard || !cardItem || completionBusy) return;
+    setCompletionBusy('report-pin');
+    setCompletionError('');
+    const result = await reportPinWrong({ itemId: cardItem.id, pinId: place.id });
+    setCompletionBusy(null);
+    if (result.ok && result.db) {
+      setCompletionDb(result.db);
+      useCompletionLogStore.getState().applyDb(result.db);
+    } else {
+      setCompletionError(result.error ?? 'Could not save that — try again.');
+    }
+  }
   /** The one write path (step 2's recordCompletion — called, never
    * changed). On success the returned db becomes the card's db, so
    * the struck-through state and the counts update immediately — and
@@ -875,6 +894,29 @@ export default function PlaceDetails({
                 Collected — every counter in the app moves with this one
                 write.
               </p>
+            )}
+            {/* v0.33 Lane D (step 7) — "Not here", candidate pins
+              * only (tag fbrito-import). Host pins are GTADB-verified
+              * and not reportable. The pin drops to the area; the
+              * report is in Collections → Reported pins. */}
+            {!cardFound && place.tags.includes('fbrito-import') && (
+              <>
+                <button
+                  type="button"
+                  className="button report-pin-button"
+                  disabled={completionBusy !== null || !ready}
+                  onClick={() => void reportPin()}
+                  aria-label={`Report the pin for ${cardItem.name} as wrong`}
+                >
+                  {completionBusy === 'report-pin'
+                    ? 'Reporting…'
+                    : 'Not here — pin is wrong'}
+                </button>
+                <p className="mark-found-note">
+                  Drops the pin to the area — see Collections · Reported
+                  pins.
+                </p>
+              </>
             )}
             {completionError && (
               <p className="inline-error" role="alert">

@@ -1959,6 +1959,22 @@ h3 {
   color: var(--text);
   line-height: 1.5;
 }
+/* v0.33 Lane D (step 7) — the fix log rows. The source link is the
+ * fbrito record that was reported; the action sits at the row's
+ * right, like the journal's other row controls. */
+.fix-log-row {
+  align-items: center;
+}
+.fix-log-source {
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.fix-log-action {
+  flex-shrink: 0;
+  min-height: 40px;
+  font-size: 13px;
+}
 .journal-hint .text-button {
   align-self: flex-start;
   padding: 0;
@@ -2658,6 +2674,19 @@ h3 {
   border-color: #6fb7e8;
 }
 .mark-found-button:disabled {
+  opacity: 0.55;
+}
+/* v0.33 Lane D (step 7) — "Not here": the secondary action under
+ * Mark found, same full-width shape, neutral (not danger — the
+ * report is undoable from the fix log). */
+.report-pin-button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  font-size: 15px;
+  justify-content: center;
+}
+.report-pin-button:disabled {
   opacity: 0.55;
 }
 .mark-found-stamp {

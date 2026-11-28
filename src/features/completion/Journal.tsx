@@ -40,10 +40,21 @@
  * its cover with 0 found.
  */
 import { useMemo, useState } from 'react';
-import { setFoundLabel, type CollectibleItem, type GameDatabase } from '../../domain/game-db';
+import {
+  setFoundLabel,
+  type CollectibleItem,
+  type GameDatabase,
+  type PinReport,
+} from '../../domain/game-db';
 import { CARD_GAP_REASONS } from '../../data/card-gap-reasons.generated';
 import { collectedRecordFor } from './place-ids';
 import { recordCompletion, undoCompletion } from './record';
+import {
+  fbritoLinkForPin,
+  pinReportStatus,
+  reportPinWrong,
+  undoPinReport,
+} from './pin-report';
 import { useCompletionLogStore } from './log-store';
 import { setPinnedCount } from '../map/set-drive';
 import { FindCardButton } from '../ask/FindCardButton';
@@ -278,6 +289,11 @@ export function Journal({
   );
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState('');
+  /** v0.33 Lane D (step 7) — the fix log's own busy/error state,
+   * kept apart from the checkbox toggle above: a failed Undo must
+   * not clobber a toggle error, or vice versa. */
+  const [reportBusyId, setReportBusyId] = useState<string | null>(null);
+  const [reportError, setReportError] = useState('');
 
   const counts = useMemo(() => journalCounts(db), [db]);
 
@@ -311,6 +327,36 @@ export function Journal({
       useCompletionLogStore.getState().applyDb(result.db);
     } else {
       setError(result.error ?? 'Could not save that — try again.');
+    }
+  }
+
+  /** v0.33 Lane D (step 7) — the fix log's actions. Undo withdraws
+   * an open report (the pin comes back); Report again re-files a
+   * withdrawn report (it reuses the queued research request). Both
+   * adopt the rebuilt db, so the map moves in the same write. */
+  async function undoReport(report: PinReport) {
+    if (!db || reportBusyId) return;
+    setReportBusyId(report.id);
+    setReportError('');
+    const result = await undoPinReport(report.id);
+    setReportBusyId(null);
+    if (result.ok && result.db) {
+      useCompletionLogStore.getState().applyDb(result.db);
+    } else {
+      setReportError(result.error ?? 'Could not save that — try again.');
+    }
+  }
+
+  async function reportAgain(report: PinReport) {
+    if (!db || reportBusyId) return;
+    setReportBusyId(report.id);
+    setReportError('');
+    const result = await reportPinWrong({ itemId: report.itemId, pinId: report.pinId });
+    setReportBusyId(null);
+    if (result.ok && result.db) {
+      useCompletionLogStore.getState().applyDb(result.db);
+    } else {
+      setReportError(result.error ?? 'Could not save that — try again.');
     }
   }
 
@@ -489,6 +535,80 @@ export function Journal({
             );
           })}
         </>
+      )}
+      {/* v0.33 Lane D (step 7) — the fix log: every "Not here"
+        * report, newest first, with what happened to it. Open = the
+        * pin is dropped and research is queued; Resolved = a later
+        * confirmed match re-pinned the card; Withdrawn = the player
+        * undid the report and the pin is back. Only rendered when
+        * there is something to show — no empty lecture. */}
+      {db.pinReports.length > 0 && (
+        <details className="layer-group journal-set">
+          <summary>Reported pins · {db.pinReports.length}</summary>
+          <ul className="journal-items">
+            {[...db.pinReports]
+              .sort((a, b) => b.reportedAt.localeCompare(a.reportedAt))
+              .map((report) => {
+                const item = db.items.get(report.itemId);
+                const status = pinReportStatus(db, report);
+                const link = fbritoLinkForPin(report.pinId);
+                return (
+                  <li className="journal-row fix-log-row" key={report.id}>
+                    <div className="journal-row-main">
+                      <span className="journal-row-name">
+                        {item?.name ?? report.itemId}
+                        {item?.variant ? ` (${item.variant})` : ''}
+                      </span>
+                      <span className="journal-row-found">
+                        {status === 'open'
+                          ? 'Open — pin dropped, research queued'
+                          : status === 'resolved'
+                            ? 'Resolved — re-pinned'
+                            : 'Withdrawn — pin restored'}
+                        {' · '}
+                        {formatFoundDate(report.reportedAt)}
+                      </span>
+                      {link && (
+                        <a
+                          className="fix-log-source"
+                          href={link}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {report.fbritoId ?? report.pinId}
+                        </a>
+                      )}
+                    </div>
+                    {status === 'open' && (
+                      <button
+                        type="button"
+                        className="button fix-log-action"
+                        disabled={reportBusyId !== null}
+                        onClick={() => void undoReport(report)}
+                      >
+                        {reportBusyId === report.id ? 'Undoing…' : 'Undo — pin was right'}
+                      </button>
+                    )}
+                    {status === 'withdrawn' && (
+                      <button
+                        type="button"
+                        className="button fix-log-action"
+                        disabled={reportBusyId !== null}
+                        onClick={() => void reportAgain(report)}
+                      >
+                        {reportBusyId === report.id ? 'Reporting…' : 'Report again'}
+                      </button>
+                    )}
+                  </li>
+                );
+              })}
+          </ul>
+          {reportError && (
+            <p className="inline-error" role="alert">
+              {reportError}
+            </p>
+          )}
+        </details>
       )}
       {error && (
         <p className="completion-error" role="alert">
