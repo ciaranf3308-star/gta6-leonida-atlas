@@ -636,6 +636,33 @@ h3 {
     top: 240px;
     right: 72px;
   }
+  /* Drive banner clip (v0.33 drive fix): the county list wraps to
+   * its own line instead of overflowing nowrap past the bar's right
+   * edge ("…Lummo…" cut behind the layers button at 390px). Copy
+   * untouched — Lane D owns text cuts. */
+  .set-drive-counties {
+    flex-basis: 100%;
+    white-space: normal;
+  }
+}
+/* v0.33 drive fix: while a drive is active the search pill, the
+ * chips and the region row collapse — the drive banner carries the
+ * context — and the bar moves to 64px, just under the 48px hero.
+ * That frees ~240px of top chrome: the set's pin bounds then fit
+ * the clear band at zoom −5 instead of the island fit clamping at
+ * MIN_ZOOM and shoving the extreme pins under the banner (the ship
+ * gate: 14/18). The 48px hero stays — it holds the title and the
+ * layers button — and the collapse is drive-only: the clamp still
+ * governs non-drive rendering (the v0.30.0 rule). Find (the search
+ * pill) is hidden during a drive — accepted per the lead's ruling;
+ * the drive banner is the way out ("Show all" exits). */
+.map-workspace.has-drive .map-search-pill,
+.map-workspace.has-drive .map-chips,
+.map-workspace.has-drive .area-selector {
+  display: none;
+}
+.map-workspace.has-drive .set-drive-bar {
+  top: 64px;
 }
 /* v0.33 Lane C: the set-drive entry inside a journal set — the
  * pinned count (labelled "pinned") beside the Show on map button. */
