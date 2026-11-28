@@ -1015,10 +1015,16 @@ export default function MapView(props: MapViewProps) {
   // (gangOpLikelyAreas gates on it — a revealed op with the layer
   // off draws nothing), and the effect has no zoom dependency, so
   // zooming in can never turn a region into a pin. Ops with no
-  // extent to draw (Fishing Shacks, Chatfield, Vespucci Mansion)
-  // get no region; the layer description says so. The two hosted
-  // ops (Sunrise RV Park, Parlor Apartments) draw no region either
-  // — their host building is their map presence.
+  // extent to draw (Fishing Shacks, Chatfield) get no region; the
+  // layer description says so. The two hosted ops (Sunrise RV Park,
+  // Parlor Apartments) draw no region either — their host building
+  // is their map presence. Vespucci Mansion DOES draw a region since
+  // v0.33.0: its region string "Vespucci Island" resolves to the
+  // area:vespucci-island node, which gained an extent from three
+  // positioned card pins on the island (Anthony Ross + Noah Marcus,
+  // fbrito-import; Jesenia, host-pinned) — 18 groups, not 17
+  // (v0.33.1 probe update; pure-verified 37 ops / 35 regions /
+  // 18 groups, identical on v0.33.0 and v0.33.1).
   //
   // v0.32 regions fix (lane 2, Finding 2): the regions read
   // `likelyAreaPlaces`, NOT `places` — `places` is the
