@@ -92,10 +92,8 @@ describe('Journal header vs filter row — the row accounting (v0.32 gang-op fol
   it('renders the header and the filter row from the same counts', () => {
     const db = buildGameDatabase({ places });
     const html = renderToStaticMarkup(createElement(Journal, { db }));
-    expect(html).toContain('18 sets, 480 card slots in total');
-    expect(html).toContain(
-      'All lists 614 rows: the 480 slots, 117 extra game-text tiers, and 17 other collectibles.',
-    );
+    expect(html).toContain('18 sets · 480 slots');
+    expect(html).toContain('614 rows: 480 slots + 117 extra tiers + 17 other.');
     expect(html).toContain('All · 614');
     expect(html).toContain('Found · 0');
     expect(html).toContain('Remaining · 614');

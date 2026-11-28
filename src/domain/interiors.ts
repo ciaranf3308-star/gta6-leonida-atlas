@@ -26,7 +26,7 @@ import { isEnterablePlace } from './tags';
  */
 
 export const DARK_BLUE_RULE =
-  'Dark blue on the in-game map means you can go in; light blue means closed. ' +
+  'A building drawn dark blue has an interior you can go in; light blue means it is closed. ' +
   'Focus (L3+R3) highlights the doors — white is smashable, red is alarmed. ' +
   'Try a side or back door if the front won’t open.';
 

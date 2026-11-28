@@ -22,7 +22,7 @@ import {
   type CompletionRecord,
   type GameDatabase,
 } from '../../src/domain/game-db';
-import { EMPTY_USER_DATA, type UserData } from '../../src/domain/types';
+import type { UserData } from '../../src/domain/types';
 
 const snapshot = JSON.parse(
   readFileSync(

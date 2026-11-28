@@ -86,9 +86,9 @@ describe('v0.33 Lane C — D-5 count hygiene (one shared selector)', () => {
       expect(html, `${name} shows the shared label`).toContain('1 / 18 found');
       expect(html, `${name} never shows the old wording`).not.toContain('1 / 18 cards');
     }
-    // The journal header is slots, not found — "18 sets, 480 card
-    // slots in total" is a different number and stays as it is.
-    expect(journal).toContain('18 sets, 480 card slots in total');
+    // The journal header is slots, not found — "18 sets · 480 slots"
+    // is a different number and stays as it is.
+    expect(journal).toContain('18 sets · 480 slots');
   });
 
   it('unknown sets throw instead of inventing a count', () => {

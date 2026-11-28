@@ -605,7 +605,7 @@ export function deriveAreaNodes(
     } else {
       node.bounds = boundsForLocations(members);
       node.extentNote = node.bounds
-        ? 'Extent estimated from member locations — no official boundary published.'
+        ? 'The estimated extent comes from member locations — no official boundary published.'
         : 'No positioned member locations yet — no extent. The area is still selectable and searchable; selecting it shows its member list, not a camera move.';
     }
   }

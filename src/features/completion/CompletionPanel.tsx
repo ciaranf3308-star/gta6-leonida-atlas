@@ -240,16 +240,14 @@ export function CompletionPanel({ db }: { db: GameDatabase | null }) {
                   </p>
                 )}
                 {view.sizeDisputed && (
-                  <p className="completion-row-note">
-                    Total disputed: {view.sizeDisputed.low} vs {view.sizeDisputed.high} —{' '}
-                    {view.sizeDisputed.note}
-                  </p>
+                  <p className="completion-row-note">{view.sizeDisputed.note}</p>
                 )}
                 {threshold.id === 'meditation' &&
                   meditationItems < meditationThreshold.total && (
                     <p className="completion-row-note">
-                      Gap: {meditationItems} spots listed, {meditationThreshold.total} required
-                      — {meditationThreshold.total - meditationItems} unaccounted for.
+                      Gap: our data lists {meditationItems} meditation spots, the checklist
+                      requires {meditationThreshold.total} —{' '}
+                      {meditationThreshold.total - meditationItems} spots unaccounted for.
                     </p>
                   )}
                 {threshold.id === 'stunts' && (
