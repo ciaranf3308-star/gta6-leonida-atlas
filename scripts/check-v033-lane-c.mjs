@@ -8,8 +8,8 @@
 // What it proves, in the real browser:
 //  (a) set drive end to end on Delights Dancers — Collections → the
 //      set → "Show on map", ONLY its pins show island-wide (the
-//      pinned count is measured from the data at run time: 5 of 18
-//      at build time, import not landed), header x/y + per-county
+//      pinned count is measured from the data at run time: 18 of 18
+//      at build time, fbrito import landed), header x/y + per-county
 //      breakdown correct, Hide found removes found pins, exit
 //      returns to the previous layer state.
 //  (b) Mark found from the pin — FOUND stamp, tick badge on the
@@ -20,7 +20,7 @@
 //      the host sheet (Jason via L629 Delights, the trap path — the
 //      card sits at the host's exact coordinates).
 //  (c) Next-in-set jumps to the next uncollected card (Kandi →
-//      Perla), skipping collected cards.
+//      Lance, set order is alphabetical), skipping collected cards.
 //  (d) counts — the identical "x / y found" string in panel header
 //      (banner), pill, dialog footer, journal row and album cover.
 //  (e) Lane A + Lane B regression: run scripts/check-v033-lane-a.mjs
@@ -260,13 +260,16 @@ try {
   await enterDrive();
   const drive = await bannerText();
   check(
-    'drive banner: set name (whole, untruncated) + 0 / 18 found + 5 pinned of 18 + counties',
+    'drive banner: set name (whole, untruncated) + 0 / 18 found + 18 pinned of 18 + counties',
     drive !== null &&
       drive.title === 'Delights Dancers' &&
       drive.count === '0 / 18 found' &&
-      drive.pinned.includes('5 pinned of 18') &&
+      drive.pinned.includes('18 pinned of 18') &&
+      drive.counties.includes('Vice-Dale County 9') &&
       drive.counties.includes('Kelly County 3') &&
-      drive.counties.includes('Vice-Dale County 2'),
+      drive.counties.includes('Mariana County 3') &&
+      drive.counties.includes('Lummox County 2') &&
+      drive.counties.includes('Leonard County 1'),
     JSON.stringify(drive),
   );
   check(
@@ -277,13 +280,13 @@ try {
   const driveMarkers = await markerCounts();
   await shot('01-drive-island');
   check(
-    'drive island-wide: ONLY the 5 Delights pins show (Harley incl.)',
-    driveMarkers.total === 5 && driveMarkers.clusters === 0,
+    'drive island-wide: ONLY the 18 Delights pins show (Harley incl.)',
+    driveMarkers.total === 18 && driveMarkers.clusters === 0,
     JSON.stringify(driveMarkers),
   );
   check(
-    'drive pins: all five light-blue card dots (island zoom renders dots, not full pins)',
-    (driveMarkers.colours['#6fb7e8'] ?? 0) === 5 && driveMarkers.dots === 5,
+    'drive pins: all eighteen light-blue card dots (island zoom renders dots, not full pins)',
+    (driveMarkers.colours['#6fb7e8'] ?? 0) === 18 && driveMarkers.dots === 18,
     JSON.stringify({ colours: driveMarkers.colours, glyphs: driveMarkers.glyphs, dots: driveMarkers.dots }),
   );
   const driveZoom = await savedZoom();
@@ -345,34 +348,34 @@ try {
   const driveHidden = await bannerText();
   check(
     'Hide found: the found pin vanishes, the header count stands at 1 / 18 found',
-    hidden.total === 4 && driveHidden?.count === '1 / 18 found',
+    hidden.total === 17 && driveHidden?.count === '1 / 18 found',
     `total=${hidden.total} banner=${driveHidden?.count}`,
   );
   await shot('04-hide-found');
   await page.getByLabel('Hide found').click();
   await page.waitForTimeout(2000);
   const shown = await markerCounts();
-  check('Hide found off: all 5 pins back', shown.total === 5, `total=${shown.total}`);
+  check('Hide found off: all 18 pins back', shown.total === 18, `total=${shown.total}`);
 
   // ---- (c) Next-in-set jumps to the next uncollected card --------------
   await clickMapPin('Kandi');
   await page.waitForTimeout(1200);
   const footer = await page.locator('.set-next-button').innerText().catch(() => '');
   check(
-    'Next-in-set footer: "Next in Delights Dancers · 1 / 18 found — Perla >"',
+    'Next-in-set footer: "Next in Delights Dancers · 1 / 18 found — Lance >"',
     footer.includes('Next in Delights Dancers') &&
       footer.includes('1 / 18 found') &&
-      footer.includes('Perla'),
+      footer.includes('Lance'),
     footer,
   );
   await page.locator('.set-next-button').click();
   await page.waitForTimeout(2500);
   check(
-    'Next-in-set: tapping it opens Perla’s dialog',
-    (await sheetTitle()).startsWith('Perla'),
+    'Next-in-set: tapping it opens Lance’s dialog',
+    (await sheetTitle()).startsWith('Lance'),
     `title=${await sheetTitle()}`,
   );
-  await shot('05-next-in-set-perla');
+  await shot('05-next-in-set-lance');
   await page.keyboard.press('Escape');
   await page.waitForTimeout(1200);
 
