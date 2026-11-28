@@ -31,6 +31,7 @@ import {
   type GameDatabase,
 } from '../../domain/game-db';
 import { collectedRecordFor } from '../completion/place-ids';
+import { CARD_GAP_REASONS } from '../../data/card-gap-reasons.generated';
 import { recordCompletion, recordSale, undoCompletion, undoSale } from '../completion/record';
 import { useCompletionLogStore } from '../completion/log-store';
 import { atlasRepository } from '../../db/repository';
@@ -152,6 +153,11 @@ function AlbumCard({
           </div>
         )}
       </div>
+      {!found && item.placement !== 'pinned' && CARD_GAP_REASONS[item.id] && (
+        <p className="album-card-unmapped">
+          Unmapped — {CARD_GAP_REASONS[item.id]!.reason}
+        </p>
+      )}
       {found && (
         <div className="album-card-found">
           <span>

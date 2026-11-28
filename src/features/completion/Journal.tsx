@@ -40,11 +40,8 @@
  * its cover with 0 found.
  */
 import { useMemo, useState } from 'react';
-import {
-  setFoundLabel,
-  type CollectibleItem,
-  type GameDatabase,
-} from '../../domain/game-db';
+import { setFoundLabel, type CollectibleItem, type GameDatabase } from '../../domain/game-db';
+import { CARD_GAP_REASONS } from '../../data/card-gap-reasons.generated';
 import { collectedRecordFor } from './place-ids';
 import { recordCompletion, undoCompletion } from './record';
 import { useCompletionLogStore } from './log-store';
@@ -176,6 +173,10 @@ function JournalRow({
   // Step 7: the community lead for this slot, if the Vice City
   // Hispano review covered it. Link-only, never a pin.
   const vchLead = !found && item.checklistSlot ? vchLeadForSlot(item.id) : null;
+  // v0.33 Lane D (step 4): why this slot has no pin. Shown on the
+  // row itself (not behind the tap) so an unmapped slot reads as
+  // unmapped-with-a-reason, never as missing.
+  const gapReason = !found ? (CARD_GAP_REASONS[item.id] ?? null) : null;
   return (
     <li className={`journal-row ${found ? 'is-found' : ''}`}>
       <span className="journal-silhouette" aria-hidden="true">
@@ -200,6 +201,11 @@ function JournalRow({
             Collected ✓
             {record ? ` · ${formatFoundDate(record.at)}` : ''}
             {hostName ? ` · ${hostName}` : ''}
+          </small>
+        )}
+        {!found && gapReason && (
+          <small className="journal-row-unmapped">
+            Unmapped — {gapReason.reason}
           </small>
         )}
         {!found && hint === null && (
