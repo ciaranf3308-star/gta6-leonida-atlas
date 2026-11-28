@@ -259,14 +259,19 @@ try {
   // ---- (a) set drive: Collections → Delights → "Show on map" ----------
   await enterDrive();
   const drive = await bannerText();
+  // UPDATE NOTE (v0.33 import, 2026-11-28): 5 -> 18 pinned, Vice-Dale
+  // 2 -> 9 — the fbrito import pinned all 18 Delights slots (was 5
+  // host-pinned); the banner now reads "18 pinned of 18" and the
+  // county breakdown sums to 18. App behaviour correct; only the
+  // probe's pre-import expectation moves.
   check(
-    'drive banner: set name (whole, untruncated) + 0 / 18 found + 5 pinned of 18 + counties',
+    'drive banner: set name (whole, untruncated) + 0 / 18 found + 18 pinned of 18 + counties',
     drive !== null &&
       drive.title === 'Delights Dancers' &&
       drive.count === '0 / 18 found' &&
-      drive.pinned.includes('5 pinned of 18') &&
+      drive.pinned.includes('18 pinned of 18') &&
       drive.counties.includes('Kelly County 3') &&
-      drive.counties.includes('Vice-Dale County 2'),
+      drive.counties.includes('Vice-Dale County 9'),
     JSON.stringify(drive),
   );
   check(

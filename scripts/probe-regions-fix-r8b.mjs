@@ -17,6 +17,10 @@
 // regrouped the 34 regions into 17 rects (was 13 at the v0.32 base),
 // and the Kelly County rect now carries Walker Farm alone — Brooks
 // Boatworks and the other Port Gellhorn ops draw the town extent.
+// UPDATE NOTE (v0.33 import, 2026-11-28): 17 -> 18 grouped rects —
+// the fbrito import positioned members in area:vespucci-island, so
+// the Vespucci Mansion gang-op group gets its own rect; app
+// behaviour unchanged, only the probe's stale count moves.
 // Served from `vite preview` (final build, ATLAS_BASE_PATH set) on
 // $PORT (default 4330). Fresh profile `demo-gangop-r8b` (wiped).
 // Shots: r8b* under shots/. Usage: PORT=4335 node probe-regions-fix-r8b.mjs
@@ -111,7 +115,7 @@ await page.getByRole('button', { name: 'Close map filters' }).first().click();
 await page.waitForTimeout(1500);
 const m1 = await measure(page);
 console.log(`--- island, layer on --- labels=${m1.labelCount} (visible ${m1.visibleLabels}) rects=${m1.dashedRectCount}`);
-check('R2 layer on draws 17 grouped region rects + 17 labels', m1.dashedRectCount === 17 && m1.labelCount === 17, `labels=${m1.labelCount} rects=${m1.dashedRectCount}`);
+check('R2 layer on draws 18 grouped region rects + 18 labels', m1.dashedRectCount === 18 && m1.labelCount === 18, `labels=${m1.labelCount} rects=${m1.dashedRectCount}`);
 
 // ---------- Open the Kelly County area page (sheet open) ----------
 await openAreaPage(page, 'Kelly County');
@@ -134,7 +138,7 @@ await page.waitForTimeout(900);
 console.log('gang-op checkbox with Kelly sheet open:', gangStillOn);
 check(
   'R8b regions survive opening the Kelly area page (layer on, sheet open)',
-  m2.labelCount === 17 && m2.dashedRectCount === 17,
+  m2.labelCount === 18 && m2.dashedRectCount === 18,
   `labels=${m2.labelCount} rects=${m2.dashedRectCount} (layer still on: ${gangStillOn})`,
 );
 // Post-lane-4b geography: the Kelly County rect carries Walker Farm
@@ -160,7 +164,7 @@ const m2b = await measure(page);
 console.log('--- Kelly sheet CLOSED via X (isolation exited) ---');
 console.log(`labels=${m2b.labelCount} (visible ${m2b.visibleLabels}) rects=${m2b.dashedRectCount} masks=${m2b.maskCount} sheet=${m2b.areaSheetOpen} pill=${JSON.stringify(m2b.isolationPill)}`);
 check('R8c closing the sheet via X exits isolation (mask gone)', closed && m2b.maskCount === 0 && m2b.areaSheetOpen === false, `closed=${closed} masks=${m2b.maskCount} sheet=${m2b.areaSheetOpen}`);
-check('R8d regions return once isolation exits', m2b.labelCount === 17 && m2b.dashedRectCount === 17, `labels=${m2b.labelCount} rects=${m2b.dashedRectCount}`);
+check('R8d regions return once isolation exits', m2b.labelCount === 18 && m2b.dashedRectCount === 18, `labels=${m2b.labelCount} rects=${m2b.dashedRectCount}`);
 
 await ctx.close();
 console.log('\n=== REGIONS-FIX R8b SUMMARY ===');

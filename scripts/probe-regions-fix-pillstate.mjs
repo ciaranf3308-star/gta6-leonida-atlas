@@ -19,6 +19,10 @@
 // feed the computation, not paint order.
 // Counts are the CURRENT geography: lanes 4/4b's town-extent merges
 // regrouped the 34 regions into 17 rects (was 13 at the v0.32 base).
+// UPDATE NOTE (v0.33 import, 2026-11-28): 17 -> 18 grouped rects —
+// the fbrito import positioned members in area:vespucci-island, so
+// the Vespucci Mansion gang-op group gets its own rect; app
+// behaviour unchanged, only the probe's stale count moves.
 // Served from `vite preview` (final build, ATLAS_BASE_PATH set) on
 // $PORT (default 4330). Fresh profile `demo-gangop-r8b-pill` (wiped).
 // Shots: r8b-pill* under shots/. Usage: PORT=4335 node probe-regions-fix-pillstate.mjs
@@ -86,7 +90,7 @@ if (!(await box.isChecked())) { await box.click(); await page.waitForTimeout(120
 await page.getByRole('button', { name: 'Close map filters' }).first().click();
 await page.waitForTimeout(1200);
 let m = await measure(page);
-check('P0 island baseline: 17 labels + 17 rects', m.labelCount === 17 && m.regionRectCount === 17, `labels=${m.labelCount} rects=${m.regionRectCount}`);
+check('P0 island baseline: 18 labels + 18 rects', m.labelCount === 18 && m.regionRectCount === 18, `labels=${m.labelCount} rects=${m.regionRectCount}`);
 
 // Open Kelly County, then Ambrosia from its area list.
 await page.getByRole('button', { name: 'Area', exact: false }).first().click();
@@ -103,7 +107,7 @@ console.log('Ambrosia sheet OPEN:', JSON.stringify({ labels: m.labelCount, rects
 console.log('sheet-open labels:', JSON.stringify(m.labels.slice(0, 4)));
 // P1 FLIPPED (was: regions gone, PASS-as-defect): after the fix the
 // sheet-open state keeps every region, Ambrosia included.
-check('P1 Ambrosia sheet open: regions KEPT (fix — was 0/0 as the defect)', m.labelCount === 17 && m.regionRectCount === 17 && m.labels.some((t) => t.includes('Hog Stars Garage')), `labels=${m.labelCount} rects=${m.regionRectCount}`);
+check('P1 Ambrosia sheet open: regions KEPT (fix — was 0/0 as the defect)', m.labelCount === 18 && m.regionRectCount === 18 && m.labels.some((t) => t.includes('Hog Stars Garage')), `labels=${m.labelCount} rects=${m.regionRectCount}`);
 
 // Picking a PLACE closes the area page but KEEPS the isolation (App.tsx
 // select(): "The area itself (and its isolation) stay put; only the page
@@ -119,7 +123,7 @@ console.log('Ambrosia PILL state:', JSON.stringify({ labels: m.labelCount, rects
 console.log('pill-state labels:', JSON.stringify(m.labels));
 check('P2 pill state keeps Ambrosia isolation (pill visible, mask live)', m.areaSheetOpen === false && /Ambrosia/.test(m.isolationPill) && m.maskCount >= 1, `sheet=${m.areaSheetOpen} pill=${JSON.stringify(m.isolationPill)} masks=${m.maskCount}`);
 check('P3 pill-state isolation: the Ambrosia region still renders', m.labels.some((t) => t.includes('Hog Stars Garage')) && m.regionRectCount >= 1, `labels=${m.labelCount} rects=${m.regionRectCount}`);
-check('P3b pill-state isolation: ALL 17 regions still render', m.labelCount === 17 && m.regionRectCount === 17, `labels=${m.labelCount} rects=${m.regionRectCount}`);
+check('P3b pill-state isolation: ALL 18 regions still render', m.labelCount === 18 && m.regionRectCount === 18, `labels=${m.labelCount} rects=${m.regionRectCount}`);
 
 // Exit isolation via the pill's X, then confirm the regions come back.
 // The place pick opened its sheet, which covers the pill's X — close
@@ -131,7 +135,7 @@ if (await pillX.count()) { await pillX.click(); await page.waitForTimeout(1800);
 await shot(page, 'r8b-pill-isolation-exited');
 m = await measure(page);
 console.log('Isolation exited:', JSON.stringify({ labels: m.labelCount, rects: m.regionRectCount, masks: m.maskCount, pill: m.isolationPill }));
-check('P6 exiting isolation restores all 17 regions', m.labelCount === 17 && m.regionRectCount === 17 && m.maskCount === 0, `labels=${m.labelCount} rects=${m.regionRectCount} masks=${m.maskCount}`);
+check('P6 exiting isolation restores all 18 regions', m.labelCount === 18 && m.regionRectCount === 18 && m.maskCount === 0, `labels=${m.labelCount} rects=${m.regionRectCount} masks=${m.maskCount}`);
 
 await ctx.close();
 console.log('\n=== REGIONS-FIX PILL-STATE SUMMARY ===');

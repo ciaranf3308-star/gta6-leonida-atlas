@@ -16,7 +16,7 @@
 //     restart sticks, Remaining filter shows only what's left.
 // Output: hidden_files/v033-lane-d-demo/ (lane-d-*.png +
 // lane-d-checks.json). Screenshots must be LOOKED AT.
-/* global document, localStorage */
+/* global document, localStorage, MouseEvent */
 import { chromium } from 'playwright';
 import http from 'node:http';
 import { createReadStream, existsSync, mkdirSync, writeFileSync } from 'node:fs';

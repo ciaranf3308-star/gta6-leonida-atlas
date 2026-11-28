@@ -31,6 +31,11 @@
 //     turned on, by design; L3-0 proves it on a fresh profile).
 // Shots: l3-* under shots/. Usage: LANE3_PORT=4330 node lane3-banner-probe.mjs
 // UPDATE NOTE (lane 5, 2026-11-26): counts 14 -> 17 (lanes 4/4b);
+// UPDATE NOTE (v0.33 import, 2026-11-28): counts 17 -> 18 — the
+// fbrito import positioned members in area:vespucci-island, so the
+// Vespucci Mansion gang-op group gets its own rect (18 grouped
+// rects, same 34 regions); the app behaviour is unchanged, only the
+// probe's stale count moves.
 // L3-2's route changed (see above) because lane 2's isolation fix
 // removed the old no-regions state; the old wording ("all layers off
 // -> banner present") had it backwards and is NOT asserted anywhere.
@@ -177,8 +182,8 @@ await shot(page, 'l3-01-gangop-only');
 m = await measure(page);
 console.log('gang-op only:', JSON.stringify({ labels: m.labelCount, rects: m.regionRectCount, banner: m.nothingBanner, bannerVisible: m.bannerVisible }));
 check(
-  'L3-1 R2e: only gang-op on, 17 grouped rects drawn -> banner absent',
-  m.labelCount === 17 && m.regionRectCount === 17 && m.nothingBanner === false,
+  'L3-1 R2e: only gang-op on, 18 grouped rects drawn -> banner absent',
+  m.labelCount === 18 && m.regionRectCount === 18 && m.nothingBanner === false,
   `labels=${m.labelCount} rects=${m.regionRectCount} banner=${m.nothingBanner}`,
 );
 
@@ -191,8 +196,8 @@ await shot(page, 'l3-02b-pill-regions-kept');
 m = await measure(page);
 console.log('Ambrosia pill state:', JSON.stringify(m));
 check(
-  'L3-2b pill-state isolation: all 17 regions kept, banner absent (lane 2 consequence)',
-  m.labelCount === 17 && m.regionRectCount === 17 && m.nothingBanner === false,
+  'L3-2b pill-state isolation: all 18 regions kept, banner absent (lane 2 consequence)',
+  m.labelCount === 18 && m.regionRectCount === 18 && m.nothingBanner === false,
   `labels=${m.labelCount} rects=${m.regionRectCount} banner=${m.nothingBanner} pill=${JSON.stringify(m.isolationPill)} masks=${m.maskCount}`,
 );
 await exitIsolation(page);
@@ -219,8 +224,8 @@ await shot(page, 'l3-03-after-clear-filters');
 m = await measure(page);
 console.log('after Clear filters:', JSON.stringify({ labels: m.labelCount, rects: m.regionRectCount, banner: m.nothingBanner, masks: m.maskCount, pill: m.isolationPill }));
 check(
-  'L3-3 "Clear filters": Saved-only cleared, 17 grouped rects back, banner gone',
-  m.labelCount === 17 && m.regionRectCount === 17 && m.nothingBanner === false && m.maskCount === 0,
+  'L3-3 "Clear filters": Saved-only cleared, 18 grouped rects back, banner gone',
+  m.labelCount === 18 && m.regionRectCount === 18 && m.nothingBanner === false && m.maskCount === 0,
   `labels=${m.labelCount} rects=${m.regionRectCount} banner=${m.nothingBanner} masks=${m.maskCount}`,
 );
 
