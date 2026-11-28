@@ -1,19 +1,28 @@
 /**
- * The area grab list (v0.33 Lane D, step 6 — dream flow #2): every
- * grabbable thing in one area, as rows.
+ * The area grab list (v0.33 Lane D, step 6 — dream flow #2, fixed in
+ * step 9): every grabbable thing in one area, as rows.
  *
  * A row is one collectible ITEM (a card slot, an extra game-text
  * tier, or a loot-joined item) — opportunities (gang-ops, bank jobs)
  * are actions at a place, not things to grab, so they are not here.
- * Rows follow the active filter: a pinned item shows only when its
- * place passes the current non-area filters (the likelyAreaPlaces
- * feed); a likely-area LOOT item shows only when its (unpositioned)
- * place is in that same feed; a likely-area CARD has no place at
- * all, so its layer decides (cards:<set> for a set card, any
- * cards:* for a set-less extra).
+ *
+ * THE LIST IS NOT GATED BY LAYER VISIBILITY. The district tap IS the
+ * ask — the same standing rule as Ask ("if I have gyms off and ask
+ * for a gym I'll take a gym"): tapping the district name asks for
+ * that district, so the list shows EVERYTHING grabbable there, even
+ * with every layer off. The step-6 build gated rows on the visible
+ * feed, and the step-9 demo proved that dead on a clean map: Port
+ * Gellhorn listed 0 rows with everything off, which contradicts the
+ * flow's own words ("everything grabbable there"). The map still
+ * follows layers — pins only draw when their layer is on — but the
+ * list is the discovery surface and the map is the filtered surface.
+ * What DOES filter the list: the "Remaining only" toggle on the
+ * page itself (found rows ticked, hidden by the toggle). Collecting
+ * an item updates its row in place (found tick) with no reload.
  *
  * - Pinned row: tap opens the pin dialog and centres the map
- *   (App's select does both — the place has a position).
+ *   (App's select does both — the place has a position). The tap is
+ *   the consent to show that pin even when its layer is off.
  * - Likely-area row: no pin exists, so the row expands inline with
  *   the area lead / spot text and, when the slot is unmapped, its
  *   gap reason. Never a pin, never a centre.
@@ -75,35 +84,13 @@ const KIND_ICONS: Record<ItemKind, KindId> = {
   earbuds: 'treasure',
   other: 'loot-box',
 };
-export function grabbableInArea(
-  db: GameDatabase,
-  areaId: string,
-  visiblePlaceIds: ReadonlySet<string>,
-  visibleLayerIds: ReadonlySet<string>,
-): GrabbableRow[] {
+export function grabbableInArea(db: GameDatabase, areaId: string): GrabbableRow[] {
   const subtree = subtreeAreaIds(db.areas, areaId);
-  const anyCardsLayerVisible = [...visibleLayerIds].some((id) => id.startsWith('cards:'));
   const rows: GrabbableRow[] = [];
   for (const item of db.items.values()) {
     if (!item.areaId || !subtree.has(item.areaId)) continue;
     const place = item.locationId ? db.locations.get(item.locationId) : undefined;
     const positioned = place?.position != null;
-    if (positioned) {
-      if (!visiblePlaceIds.has(item.locationId!)) continue;
-    } else if (item.locationId) {
-      // Likely-area LOOT row: its place has no position, but the
-      // place is still in the filtered feed exactly when its layer
-      // is on — so the feed gates it, like a pinned row.
-      if (!visiblePlaceIds.has(item.locationId)) continue;
-    } else {
-      // Likely-area CARD row: no place at all, so the layer gate
-      // decides — the same layers the map would show here.
-      if (item.setId) {
-        if (!visibleLayerIds.has(`cards:${item.setId}`)) continue;
-      } else if (!anyCardsLayerVisible) {
-        continue;
-      }
-    }
     const isCard = item.kind === 'trading-card';
     const setName = item.setId ? (db.sets.get(item.setId)?.name ?? null) : null;
     const style = KIND_STYLES[KIND_ICONS[item.kind]];

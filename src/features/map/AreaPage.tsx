@@ -27,8 +27,6 @@ export function AreaPage({
   node,
   nodes,
   db,
-  visiblePlaceIds,
-  visibleLayerIds,
   onSelectArea,
   onSelectPlace,
   onClose,
@@ -36,12 +34,6 @@ export function AreaPage({
   node: AreaNode;
   nodes: ReadonlyMap<string, AreaNode>;
   db: GameDatabase;
-  /** Places passing the current non-area filters (the
-   * likelyAreaPlaces feed) — a pinned row shows only for these. */
-  visiblePlaceIds: ReadonlySet<string>;
-  /** Layer ids currently on — a likely-area row shows only when
-   * its layer is on. */
-  visibleLayerIds: ReadonlySet<string>;
   onSelectArea: (areaId: string | null) => void;
   onSelectPlace: (placeId: string) => void;
   onClose: () => void;
@@ -66,13 +58,12 @@ export function AreaPage({
   }, [node, db]);
   const chain = breadcrumbChain(nodes, node.id);
   const parent = chain.length >= 2 ? chain[chain.length - 2]! : null;
-  // v0.33 Lane D (step 6) — the grab list: everything grabbable in
-  // this area's subtree, following the active filter. A county's
-  // list is the whole county, not just a boundary.
-  const grabbable = useMemo(
-    () => grabbableInArea(db, node.id, visiblePlaceIds, visibleLayerIds),
-    [db, node.id, visiblePlaceIds, visibleLayerIds],
-  );
+  // v0.33 Lane D (step 6, fixed step 9) — the grab list: everything
+  // grabbable in this area's subtree. The tap is the ask, so layer
+  // visibility does NOT gate it (step 9 demo: gating listed 0 rows
+  // on a clean map); the "Remaining only" toggle below is the filter.
+  // A county's list is the whole county, not just a boundary.
+  const grabbable = useMemo(() => grabbableInArea(db, node.id), [db, node.id]);
   const [remainingOnly, setRemainingOnly] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const shown = remainingOnly ? grabbable.filter((row) => !row.found) : grabbable;

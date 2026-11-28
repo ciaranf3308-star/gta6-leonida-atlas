@@ -222,17 +222,6 @@ export default function App() {
     () => visiblePlaces({ ...filters, area: null, countyId: null }),
     [visiblePlaces, filters],
   );
-  /** v0.33 Lane D (step 6) — the area grab list reads these two
-   * feeds: pinned rows must be in the geo-unfiltered place feed,
-   * likely-area rows must have their layer on. */
-  const visiblePlaceIds = useMemo(
-    () => new Set(likelyAreaPlaces.map((place) => place.id)),
-    [likelyAreaPlaces],
-  );
-  const visibleLayerIds = useMemo(
-    () => new Set(layers.filter((layer) => layer.visible).map((layer) => layer.id)),
-    [layers],
-  );
   /** Per-layer found / explored / total for the Progress section.
    * Counts every place in the layer. Explored is separate from found:
    * found is "got the thing", explored is "been here". Both come
@@ -308,10 +297,16 @@ export default function App() {
    * answer opens one), close it. The camera stays where the pin was
    * (the deselect recenter below reads the layer, not the pin), so
    * the player sees the pin vanish; the report lives in the
-   * Collections fix log. */
+   * Collections fix log. The pin must ALSO leave highlightIds:
+   * select() put it there (the reveal), and a highlight renders
+   * even with its layer off — without this the reported pin lingers
+   * on the map, ringed, after its sheet closes (caught by the step-9
+   * demo probe). Only this pin is removed; Ask highlights stay. */
   useEffect(() => {
     if (selectedId && gameDb?.rejectedPinPlaceIds.has(selectedId)) {
-      useMapStore.getState().select(null);
+      const store = useMapStore.getState();
+      store.setHighlights(store.highlightIds.filter((id) => id !== selectedId));
+      store.select(null);
     }
   }, [selectedId, gameDb]);
   /** Likely-area regions currently drawn — the gang-op layer's map
@@ -1029,8 +1024,6 @@ export default function App() {
             node={selectedAreaNode}
             nodes={areas!}
             db={gameDb}
-            visiblePlaceIds={visiblePlaceIds}
-            visibleLayerIds={visibleLayerIds}
             onSelectArea={selectArea}
             onSelectPlace={select}
             onClose={() => selectArea(null)}

@@ -91,6 +91,36 @@ const markerState = (prefix) =>
     return { present: true, isFound: pin.classList.contains('is-found') };
   }, prefix);
 
+/** Wait for a marker with the prefix (camera flights + marker
+ * rebuilds take a moment after a select). */
+async function waitMarker(prefix, wantFound, timeoutMs = 10000) {
+  try {
+    await page.waitForFunction(
+      ({ prefix, wantFound }) => {
+        const pin = [...document.querySelectorAll('.atlas-map-marker')].find((m) =>
+          (m.getAttribute('aria-label') ?? '').startsWith(prefix),
+        );
+        if (!pin) return false;
+        return wantFound ? pin.classList.contains('is-found') : true;
+      },
+      { prefix, wantFound },
+      { timeout: timeoutMs },
+    );
+    return markerState(prefix);
+  } catch {
+    return markerState(prefix);
+  }
+}
+
+const savedCamera = () =>
+  page.evaluate(() => {
+    try {
+      return JSON.parse(localStorage.getItem('leonida-map-camera-v1') ?? 'null');
+    } catch {
+      return null;
+    }
+  });
+
 async function openAreaBySearch(name) {
   await navTab('Map');
   await sleep(800);
@@ -98,8 +128,37 @@ async function openAreaBySearch(name) {
   await sleep(800);
   await page.locator('input[aria-label="Search areas"]').fill(name);
   await sleep(800);
-  await page.locator('button:has-text("' + name + '")').first().click();
+  // The result button also carries "Kelly County · N places" in a
+  // <small> — match the <strong> name exactly, or "Port Gellhorn"
+  // also matches "Port Gellhorn Abandoned Amusement Park".
+  await page
+    .locator('.area-search-results button', { has: page.locator(`strong:text-is("${name}")`) })
+    .first()
+    .click();
   await sleep(1200);
+}
+
+/** Turn every layer on (the first map chip). Ask name queries only
+ * search visible layers, so the (d) Ask checks need the cards layer
+ * on; the grab list no longer cares either way. */
+async function turnAllOn() {
+  await page.locator('.map-chip').first().click();
+  await sleep(2500);
+}
+
+/** Flip the "Not found yet" filter. The edge stack (filter button)
+ * hides while a place sheet is open, so close the sheet first. */
+async function toggleNotFoundYet() {
+  await page.keyboard.press('Escape');
+  await sleep(800);
+  await navTab('Map');
+  await sleep(800);
+  await page.locator('button[aria-label="Open map filters"]').click();
+  await sleep(800);
+  await page.locator('button:has-text("Not found yet")').first().click();
+  await sleep(600);
+  await page.locator('button[aria-label="Close map filters"]').click();
+  await sleep(600);
 }
 
 async function openEmmaSheet() {
@@ -129,9 +188,14 @@ async function askCards(query) {
   await page.locator('#ask-nylah-input').fill(query);
   await page.locator('button[aria-label="Send"]').click();
   await sleep(2500);
-  return page.evaluate(() =>
-    [...document.querySelectorAll('.ask-card')].map((c) => (c.textContent ?? '').trim()),
-  );
+  // Only the LATEST assistant answer — the panel accumulates
+  // messages, and the old answers' cards would pollute the check.
+  return page.evaluate(() => {
+    const messages = [...document.querySelectorAll('.ask-message.is-assistant')];
+    const last = messages.at(-1);
+    if (!last) return [];
+    return [...last.querySelectorAll('.ask-card')].map((c) => (c.textContent ?? '').trim());
+  });
 }
 
 try {
@@ -155,8 +219,50 @@ try {
   await shot('00-baseline-collections');
 
   // ---- (a) area grab list: district tap on the map ------------------
+  // Town labels live at -2.5 < zoom <= -0.5, but the default island
+  // fit is zoom -5 (counties only) and blind pan/zoom overshoots —
+  // so fly there first with the area search, tap a grab row (that
+  // closes the page but keeps the isolation + camera), close the
+  // sheet, and then tap the district name on the map. The label tap
+  // itself is the assertion. (Closing the page with its X would
+  // reset the camera to the island — the row-tap route keeps it.)
   await navTab('Map');
   await sleep(800);
+  await openAreaBySearch('Port Gellhorn');
+  let areaPage = await page.locator('.area-page').count();
+  check('a district search opens the area page', areaPage > 0, 'page open');
+  const grabHeader = await page.locator('.area-page-grabbable h3').innerText().catch(() => '');
+  const grabRows = await page.locator('.grabbable-row').count();
+  check('a Port Gellhorn grab list: 21 rows', grabHeader.includes('(21)') && grabRows === 21, `${grabHeader} · rows=${grabRows}`);
+  const harleyRow = page.locator('.grabbable-row', { hasText: 'Harley' }).first();
+  check('a Harley row: Delights Dancers (standard), pinned', (await harleyRow.innerText()).includes('Delights Dancers (standard)'), await harleyRow.innerText().then((t) => t.replace(/\n/g, ' ')));
+  await shot('a-district-grab-list');
+  // Row tap → pin dialog + centred map. L629 Delights sits at
+  // (-6373, 3577); the camera must land near it (the sheet offset
+  // puts the pin ~480u north of the raw centre, so the check is
+  // |dx| small and the pin north of centre). The sheet + camera are
+  // the assertion — the pin itself may cluster with its neighbours
+  // at this zoom, so its marker state is logged, not gated.
+  await harleyRow.locator('button[aria-label="Show Harley on the map"]').click();
+  await page.waitForSelector('.place-sheet', { timeout: 10000 });
+  const harleyMarker = await markerState('Delights');
+  const cam = await savedCamera();
+  const camNear =
+    !!cam?.center &&
+    Math.abs(cam.center.x - -6373) < 300 &&
+    cam.center.y - 3577 > -800 &&
+    cam.center.y - 3577 < -200;
+  const sheetTitle = await page.locator('.place-sheet h2').innerText();
+  check(
+    'a row tap opens the host pin dialog, map centred on it',
+    sheetTitle.toLowerCase().includes('delights') && camNear,
+    `sheet="${sheetTitle}" marker=${JSON.stringify(harleyMarker)} camera=${JSON.stringify(cam?.center)}`,
+  );
+  await shot('a-row-tap-sheet');
+  await page.keyboard.press('Escape');
+  await sleep(1500);
+  // Now the district name itself, on the map, with the camera
+  // still in the district.
   const labelTapped = await page.evaluate(() => {
     const label = [...document.querySelectorAll('.atlas-geo-label')].find((b) =>
       (b.getAttribute('aria-label') ?? '').includes('Port Gellhorn'),
@@ -166,29 +272,8 @@ try {
     return true;
   });
   await sleep(1200);
-  let areaPage = await page.locator('.area-page').count();
-  if (areaPage === 0) {
-    // Fallback: the area search opens the same page.
-    await openAreaBySearch('Port Gellhorn');
-    areaPage = await page.locator('.area-page').count();
-  }
-  check('a district tap opens the area page', areaPage > 0, `geo-label tap worked: ${labelTapped}`);
-  const grabHeader = await page.locator('.area-page-grabbable h3').innerText().catch(() => '');
-  const grabRows = await page.locator('.grabbable-row').count();
-  check('a Port Gellhorn grab list: 21 rows', grabHeader.includes('(21)') && grabRows === 21, `${grabHeader} · rows=${grabRows}`);
-  const harleyRow = page.locator('.grabbable-row', { hasText: 'Harley' }).first();
-  check('a Harley row: Delights Dancers (standard), pinned', (await harleyRow.innerText()).includes('Delights Dancers (standard)'), await harleyRow.innerText().then((t) => t.replace(/\n/g, ' ')));
-  await shot('a-district-grab-list');
-  // Row tap → pin dialog + centred map.
-  await harleyRow.locator('button[aria-label="Show Harley on the map"]').click();
-  await page.waitForSelector('.place-sheet', { timeout: 10000 });
-  await sleep(1000);
-  const sheetTitle = await page.locator('.place-sheet h2').innerText();
-  const harleyMarker = await markerState('Delights');
-  check('a row tap opens the host pin dialog, map centred on it', sheetTitle.toLowerCase().includes('delights') && harleyMarker.present, `sheet="${sheetTitle}" marker present=${harleyMarker.present}`);
-  await shot('a-row-tap-sheet');
-  await page.keyboard.press('Escape');
-  await sleep(800);
+  areaPage = await page.locator('.area-page').count();
+  check('a district-name tap on the map reopens the area page', labelTapped && areaPage > 0, `label tapped=${labelTapped} page open=${areaPage > 0}`);
 
   // ---- (a) county tap opens the county list -------------------------
   await openAreaBySearch('Kelly County');
@@ -196,19 +281,20 @@ try {
   const countyRows = await page.locator('.grabbable-row').count();
   check('a county tap opens the county grab list: 67 rows', countyHeader.includes('(67)') && countyRows === 67, `${countyHeader} · rows=${countyRows}`);
   await shot('a-county-grab-list');
+  // Leave the county isolation: it would hide Emma's pin (Leonard
+  // County) from the map feed for the (b)/(d) checks below.
+  await page.locator('.area-page-all').first().click();
+  await sleep(1200);
 
-  // ---- filter on: Not found yet (for the Ask checks) -----------------
-  await navTab('Map');
-  await sleep(800);
-  await page.locator('button[aria-label="Open map filters"]').click();
-  await sleep(800);
-  await page.locator('button:has-text("Not found yet")').first().click();
-  await sleep(600);
-  await page.keyboard.press('Escape');
-  await sleep(600);
+  // ---- filter on: Not found yet + all layers (for the Ask checks) ---
+  await toggleNotFoundYet();
+  await turnAllOn();
 
   // ---- (d0) Ask before collecting: Emma present ----------------------
-  const cardsBefore = await askCards('Vice City Club De Fútbol');
+  // Full card name WITH tier: the anchor matcher needs the title
+  // as printed ("Emma Croydon" alone never anchors — a finding
+  // flagged in the lane report, not changed here).
+  const cardsBefore = await askCards('Emma Croydon (silver)');
   check(
     'd0 Ask (Not found yet) lists Emma Croydon silver before collecting',
     cardsBefore.some((c) => c.includes('Emma Croydon (silver)')),
@@ -221,7 +307,16 @@ try {
   check('b "Not here" button on the candidate pin sheet', (await notHere.count()) === 1, 'button present');
   await shot('b-pin-sheet');
   await notHere.click();
-  await sleep(1500);
+  // The sheet closes and the pin must vanish — wait for both (the
+  // sheet has a close transition; the write + rebuild take a moment).
+  await page.waitForFunction(
+    () =>
+      document.querySelectorAll('.place-sheet').length === 0 &&
+      ![...document.querySelectorAll('.atlas-map-marker')].some((m) =>
+        (m.getAttribute('aria-label') ?? '').startsWith('Emma Croydon (silver)'),
+      ),
+    { timeout: 10000 },
+  ).catch(() => {});
   const sheetGone = (await page.locator('.place-sheet').count()) === 0;
   const emmaGone = await markerState('Emma Croydon (silver)');
   check('b Not here closes the sheet and drops the pin', sheetGone && !emmaGone.present, `sheet gone=${sheetGone} marker present=${emmaGone.present}`);
@@ -277,8 +372,18 @@ try {
   await sleep(1500);
   const foundLabel = await page.locator('.place-sheet').innerText();
   check('d Got it: sheet shows Found', foundLabel.includes('✓ Found — tap to unmark'), 'mark-found flipped');
-  const emmaFound = await markerState('Emma Croydon (silver)');
+  // The "Not found yet" filter hides found pins from the map feed,
+  // so the tick is checked with it OFF — then it goes back ON for
+  // the Ask check below. With every layer on, the pin can cluster
+  // with its neighbours, so zoom to street level first to split it.
+  await toggleNotFoundYet();
+  for (let i = 0; i < 3; i++) {
+    await page.locator('.atlas-edge-zoom button[aria-label="Zoom in"]').click().catch(() => {});
+    await sleep(600);
+  }
+  const emmaFound = await waitMarker('Emma Croydon (silver)', true);
   check('d map pin shows the found tick immediately', emmaFound.present && emmaFound.isFound, JSON.stringify(emmaFound));
+  await toggleNotFoundYet();
   await shot('d-collected-pin');
   const progress1 = await progressText();
   check('d progress moves per card: 1 of 1,790, card-sets 1 / 480', progress1.includes('1 of 1,790') && progress1.includes('1 / 480'), progress1.split('\n').slice(0, 4).join(' | '));
@@ -298,12 +403,14 @@ try {
   const progress2 = await progressText();
   check('d second card moves it again: 2 of 1,790', progress2.includes('2 of 1,790'), progress2.split('\n').slice(0, 2).join(' | '));
 
-  // ---- (d2) Ask after collecting: Emma gone --------------------------
-  const cardsAfter = await askCards('Vice City Club De Fútbol');
+  // ---- (d2) Ask after collecting: Emma gone, others still answer ----
+  const cardsAfter = await askCards('Emma Croydon (silver)');
+  const gerryCards = await askCards('Gerry Northgate (standard)');
   check(
-    'd Ask (Not found yet) drops Emma after collecting, keeps other set cards',
-    !cardsAfter.some((c) => c.includes('Emma Croydon (silver)')) && cardsAfter.length > 0,
-    `${cardsAfter.length} cards: ${cardsAfter.slice(0, 3).join(' | ')}`,
+    'd Ask (Not found yet) drops Emma after collecting, keeps other cards',
+    !cardsAfter.some((c) => c.includes('Emma Croydon (silver)')) &&
+      gerryCards.some((c) => c.includes('Gerry Northgate')),
+    `emma cards=${cardsAfter.length} gerry cards=${gerryCards.length}: ${gerryCards.slice(0, 2).join(' | ')}`,
   );
   await shot('d-ask-after');
 

@@ -26,18 +26,10 @@ function buildDb(records: CompletionRecord[] = []): GameDatabase {
   return buildGameDatabase({ places, records });
 }
 
-function allPlaceIds(): ReadonlySet<string> {
-  return new Set(places.map((place) => place.id));
-}
-
-function allLayerIds(): ReadonlySet<string> {
-  return new Set(places.map((place) => place.layerId));
-}
-
-describe('Lane D — area grab list (v0.33, step 6)', () => {
+describe('Lane D — area grab list (v0.33, step 6, fixed step 9)', () => {
   it('Port Gellhorn lists everything grabbable: 21 rows, pinned + likely-area', () => {
     const db = buildDb();
-    const rows = grabbableInArea(db, 'area:port-gellhorn', allPlaceIds(), allLayerIds());
+    const rows = grabbableInArea(db, 'area:port-gellhorn');
     expect(rows).toHaveLength(21);
     expect(rows.filter((row) => !row.likelyArea)).toHaveLength(17);
     expect(rows.filter((row) => row.likelyArea)).toHaveLength(4);
@@ -58,7 +50,7 @@ describe('Lane D — area grab list (v0.33, step 6)', () => {
 
   it('cards sort before loot, grouped by set then name', () => {
     const db = buildDb();
-    const rows = grabbableInArea(db, 'area:port-gellhorn', allPlaceIds(), allLayerIds());
+    const rows = grabbableInArea(db, 'area:port-gellhorn');
     expect(rows.slice(0, 2).map((row) => row.item.name)).toEqual(['Harley', 'Jason']);
     const last = rows.at(-1)!;
     expect(last.kind).toBe('loot');
@@ -70,11 +62,11 @@ describe('Lane D — area grab list (v0.33, step 6)', () => {
 
   it('a county tap opens the whole county list — Port Gellhorn inside Kelly', () => {
     const db = buildDb();
-    const county = grabbableInArea(db, 'county:kelly', allPlaceIds(), allLayerIds());
+    const county = grabbableInArea(db, 'county:kelly');
     expect(county).toHaveLength(67);
     expect(county.filter((row) => !row.likelyArea)).toHaveLength(54);
     expect(county.filter((row) => row.likelyArea)).toHaveLength(13);
-    const district = grabbableInArea(db, 'area:port-gellhorn', allPlaceIds(), allLayerIds());
+    const district = grabbableInArea(db, 'area:port-gellhorn');
     const countyIds = new Set(county.map((row) => row.item.id));
     for (const row of district) expect(countyIds.has(row.item.id)).toBe(true);
     expect(county.length).toBeGreaterThan(district.length);
@@ -86,7 +78,7 @@ describe('Lane D — area grab list (v0.33, step 6)', () => {
       (item) => item.id === 'card-checklist:vice-city-flamingos:jude-flores:standard',
     )!;
     expect(jude.placement).not.toBe('pinned');
-    const rows = grabbableInArea(db, jude.areaId!, allPlaceIds(), allLayerIds());
+    const rows = grabbableInArea(db, jude.areaId!);
     const row = rows.find((candidate) => candidate.item.id === jude.id)!;
     expect(row.likelyArea).toBe(true);
     expect(row.placeId).toBeNull();
@@ -97,22 +89,23 @@ describe('Lane D — area grab list (v0.33, step 6)', () => {
     expect(row.hint).toBe('Key Lento');
   });
 
-  it('the list follows the active filter: places feed gates pins, layers gate likely-area rows', () => {
+  it('the tap is the ask — the list is complete with every layer off', () => {
+    // Step 9: the step-6 build gated rows on the visible feed, and
+    // the demo proved that dead on a clean map (Port Gellhorn listed
+    // 0 rows with everything off). The tap asks for the district, so
+    // the list shows everything in the area; the map still follows
+    // layers, and the page's own "Remaining only" toggle is the
+    // filter. The builder takes no visibility input at all, so there
+    // is no feed to pass — the counts hold by construction.
     const db = buildDb();
-    // No visible places: pinned rows drop, likely-area rows stay.
-    const noPlaces = grabbableInArea(db, 'area:port-gellhorn', new Set(), allLayerIds());
-    expect(noPlaces).toHaveLength(4);
-    expect(noPlaces.every((row) => row.likelyArea)).toBe(true);
-    // Flamingos layer off: the likely-area Flamingos rows drop.
+    expect(grabbableInArea(db, 'area:port-gellhorn')).toHaveLength(21);
+    expect(grabbableInArea(db, 'county:kelly')).toHaveLength(67);
+    // A likely-area card with no place at all still lists.
     const jude = [...db.items.values()].find(
       (item) => item.id === 'card-checklist:vice-city-flamingos:jude-flores:standard',
     )!;
-    const layersOff = new Set([...allLayerIds()].filter((id) => id !== 'cards:vice-city-flamingos'));
-    const rows = grabbableInArea(db, jude.areaId!, allPlaceIds(), layersOff);
-    expect(rows.some((row) => row.item.id === jude.id)).toBe(false);
-    // No layers at all: no likely-area rows anywhere in the area.
-    const noLayers = grabbableInArea(db, jude.areaId!, new Set(), new Set());
-    expect(noLayers).toHaveLength(0);
+    const rows = grabbableInArea(db, jude.areaId!);
+    expect(rows.some((row) => row.item.id === jude.id)).toBe(true);
   });
 
   it('a found card shows its tick in the list', () => {
@@ -126,7 +119,7 @@ describe('Lane D — area grab list (v0.33, step 6)', () => {
         source: 'user',
       },
     ]);
-    const rows = grabbableInArea(db, 'area:port-gellhorn', allPlaceIds(), allLayerIds());
+    const rows = grabbableInArea(db, 'area:port-gellhorn');
     const harley = rows.find((row) => row.item.name === 'Harley')!;
     expect(harley.found).toBe(true);
     const jason = rows.find((row) => row.item.name === 'Jason')!;
@@ -141,8 +134,6 @@ describe('Lane D — area grab list (v0.33, step 6)', () => {
         node,
         nodes: db.areas,
         db,
-        visiblePlaceIds: allPlaceIds(),
-        visibleLayerIds: allLayerIds(),
         onSelectArea: () => {},
         onSelectPlace: () => {},
         onClose: () => {},
@@ -153,5 +144,32 @@ describe('Lane D — area grab list (v0.33, step 6)', () => {
     expect(page).toContain('Delights Dancers (standard)');
     expect(page).toContain('likely area');
     expect(page).toContain('Remaining only');
+  });
+
+  it('a collected row renders ticked, so Remaining only has something to hide', () => {
+    const db = buildDb([
+      {
+        id: 'rec:test:harley',
+        target: { type: 'item', id: 'card-checklist:delights-dancers:harley:standard' },
+        verb: 'collected',
+        count: 1,
+        at: '2026-11-28T00:00:00.000Z',
+        source: 'user',
+      },
+    ]);
+    const node = db.areas.get('area:port-gellhorn')!;
+    const page = renderToStaticMarkup(
+      createElement(AreaPage, {
+        node,
+        nodes: db.areas,
+        db,
+        onSelectArea: () => {},
+        onSelectPlace: () => {},
+        onClose: () => {},
+      }),
+    );
+    expect(page).toContain('Grabbable in Port Gellhorn (21)');
+    expect(page).toContain('✓ Harley');
+    expect(page).toContain('is-found');
   });
 });
