@@ -18,7 +18,7 @@
  * - Estimated — derived coverage (cards pinned vs the 480 checklist).
  *   The pinned fraction is NOT a completion fraction and is never
  *   presented as one.
- * The overall % is recorded + reconciled against the 1,325 required
+ * The overall % is recorded + reconciled against the 1,790 required
  * (19 categories), computed exactly as overallCompletion() does —
  * capped per category, so over-finding one category cannot mask
  * another. The §4.3 no-double-counting rule lives in
@@ -44,6 +44,7 @@ import {
 } from '../../data/completion';
 import {
   categoryProgress,
+  completedSetCount,
   overallProgress,
   setFoundLabel,
   setProgress,
@@ -237,6 +238,11 @@ export function CompletionPanel({ db }: { db: GameDatabase | null }) {
                     : ''}
                 </p>
                 {threshold.note && <p className="completion-row-note">{threshold.note}</p>}
+                {threshold.id === 'card-sets' && (
+                  <p className="completion-row-note">
+                    {completedSetCount(db)} of {db.sets.size} sets complete
+                  </p>
+                )}
                 {view.sizeDisputed && (
                   <p className="completion-row-note">
                     Total disputed: {view.sizeDisputed.low} vs {view.sizeDisputed.high} —{' '}

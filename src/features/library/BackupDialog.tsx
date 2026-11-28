@@ -104,7 +104,7 @@ export default function BackupDialog({ onClose }: { onClose: () => void }) {
       // under the stores' feet — re-read them now, or the journal,
       // Progress and Ask keep showing the pre-import log until the
       // next reload or write. (v0.32 demos: a restore showed 0/18 and
-      // 0 of 1,325 after merging a file with 12 records.)
+      // 0 of 1,790 after merging a file with 12 records.)
       await useCompletionLogStore.getState().refresh();
       await useMatchStore.getState().refresh();
       setBusy(false);

@@ -326,7 +326,7 @@ export interface ProgressView {
 export interface OverallView {
   /** Sum of min(displayed, required) across categories. */
   found: number;
-  /** Sum of required across categories (1,325). */
+  /** Sum of required across categories (1,790). */
   required: number;
   /** Overall progress toward 100% (0–1). */
   pct: number;
@@ -1002,6 +1002,21 @@ export function setFoundLabel(db: GameDatabase, setId: string): string {
 }
 
 /**
+ * v0.33 Lane D — the IN-GAME sets stat: how many of the 18 sets are
+ * fully collected (15 needed for 100%). Shown on the card-sets row
+ * in Progress; it is a display number only and is NEVER counted
+ * toward the 480-card derivation — one card = one slot, and the
+ * overall % moves per card (see categoryDerivation 'card-sets').
+ */
+export function completedSetCount(db: GameDatabase): number {
+  let complete = 0;
+  for (const set of db.sets.values()) {
+    if (set.itemIds.every((itemId) => db.completedItemIds.has(itemId))) complete += 1;
+  }
+  return complete;
+}
+
+/**
  * Category derivation table (§4.2). Each category has ONE authoritative
  * source at a time (§4.3): derived from completion records where
  * record-level coverage exists, or a `ReconciliationEntry` (game-stat
@@ -1016,11 +1031,13 @@ export function setFoundLabel(db: GameDatabase, setId: string): string {
 interface CategoryDerivation {
   /** Distinct 'collected' items of this kind. */
   itemsKind?: ItemKind;
+  /** Count only checklist-slot items of this kind (card-sets: the
+   * 117 extra game-text tiers share kind 'trading-card' but are
+   * not slots — they must never count toward the 480). */
+  checklistOnly?: boolean;
   /** Distinct 'looted' opportunities of this kind (+ detail filter). */
   opportunityKind?: OpportunityKind;
   opportunityDetail?: string;
-  /** Complete card sets (card-sets category only). */
-  completeSets?: true;
   importComplete: boolean;
   sizeDisputed?: { low: number; high: number; note: string };
 }
@@ -1052,8 +1069,13 @@ function categoryDerivation(categoryId: string): CategoryDerivation | null {
         },
       };
     case 'card-sets':
-      // All 480 slots ingested — derived, always.
-      return { completeSets: true, importComplete: true };
+      // v0.33 Lane D — ALL 480 slots ingested, counted PER CARD, so
+      // the row and the overall % move on every card collected.
+      // checklistOnly keeps the 117 extra game-text tiers (same
+      // kind, checklistSlot false) out of the 480. The in-game
+      // sets stat (15 of 18) lives in completedSetCount(), shown
+      // on the row — never counted here.
+      return { itemsKind: 'trading-card', checklistOnly: true, importComplete: true };
     case 'flamingos':
       // 0 flamingo items today.
       return { itemsKind: 'flamingo', importComplete: false };
@@ -1083,17 +1105,13 @@ function categoryDerivation(categoryId: string): CategoryDerivation | null {
 }
 
 function derivedCountFor(db: GameDatabase, derivation: CategoryDerivation): number {
-  if (derivation.completeSets) {
-    let complete = 0;
-    for (const set of db.sets.values()) {
-      if (set.itemIds.every((itemId) => db.completedItemIds.has(itemId))) complete += 1;
-    }
-    return complete;
-  }
   if (derivation.itemsKind) {
     let count = 0;
     for (const itemId of db.completedItemIds) {
-      if (db.items.get(itemId)?.kind === derivation.itemsKind) count += 1;
+      const item = db.items.get(itemId);
+      if (!item || item.kind !== derivation.itemsKind) continue;
+      if (derivation.checklistOnly && !item.checklistSlot) continue;
+      count += 1;
     }
     return count;
   }
@@ -1140,9 +1158,12 @@ export function categoryProgress(db: GameDatabase, categoryId: string): Progress
   const rawDerived = derivedCountFor(db, derivation);
   const derivedCount = Math.min(rawDerived, threshold.total);
   const hasRecordLevelSource =
-    derivation.completeSets === true ||
     (derivation.itemsKind !== undefined &&
-      [...db.items.values()].some((item) => item.kind === derivation.itemsKind)) ||
+      [...db.items.values()].some(
+        (item) =>
+          item.kind === derivation.itemsKind &&
+          (derivation.checklistOnly !== true || item.checklistSlot),
+      )) ||
     (derivation.opportunityKind !== undefined &&
       [...db.opportunities.values()].some(
         (opp) =>

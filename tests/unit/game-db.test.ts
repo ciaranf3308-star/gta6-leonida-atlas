@@ -642,7 +642,7 @@ describe('game-db — §3.4 selectors', () => {
     expect(categoryProgress(db1, 'smash-grabs').basis).toBe('reconciled');
   });
 
-  it('overall progress caps per category (1,325 required)', () => {
+  it('overall progress caps per category (1,790 required)', () => {
     const db = buildFullDb({
       reconciliation: [
         { categoryId: 'missions', count: 91, basis: 'game-stat', at: '2026-11-26T00:00:00.000Z' },
@@ -650,10 +650,10 @@ describe('game-db — §3.4 selectors', () => {
       ],
     });
     const overall = overallProgress(db);
-    expect(overall.required).toBe(1325);
+    expect(overall.required).toBe(1790);
     expect(overall.found).toBe(181);
     expect(overall.doneCategories).toBe(2);
-    expect(overall.pct).toBeCloseTo(181 / 1325);
+    expect(overall.pct).toBeCloseTo(181 / 1790);
     expect(overall.categories).toHaveLength(19);
     expect(() => categoryProgress(db, 'no-such-category')).toThrow(
       /Unknown completion category/,

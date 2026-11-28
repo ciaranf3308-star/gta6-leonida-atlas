@@ -309,7 +309,7 @@ function Credits() {
       <Section title="gta6-leonida-map-data / gta6maps.io">
         <p>
           County stunt-jump counts (130 across Leonida) and the 100%
-          completion thresholds (19 categories, 1,325 required) come from{" "}
+          completion thresholds (19 categories, 1,790 required) come from{" "}
           <a href={COMPLETION_SOURCE.repo} target="_blank" rel="noreferrer">
             gta6-leonida-map-data
           </a>{" "}
