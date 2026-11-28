@@ -45,6 +45,8 @@ const JASON = 'card-checklist:delights-dancers:jason:standard';
 const KANDI = 'card-checklist:delights-dancers:kandi:standard';
 const PERLA = 'card-checklist:delights-dancers:perla:standard';
 const HARLEY = 'card-checklist:delights-dancers:harley:standard';
+const AMBER = 'card-checklist:delights-dancers:amber:standard';
+const LANCE = 'card-checklist:delights-dancers:lance:standard';
 
 function dbWithCollected(...itemIds: string[]): GameDatabase {
   const records: CompletionRecord[] = itemIds.map((id, index) => ({
@@ -122,11 +124,16 @@ describe('v0.33 Lane C — D-5 count hygiene (one shared selector)', () => {
     expect(banner).toContain('Delights Dancers');
     expect(banner).not.toContain('Delights Dancers ·');
     // The pinned count is the separate number, labelled "pinned".
-    expect(banner).toContain('5 pinned of 18');
-    expect(banner).not.toContain('5 / 18 found');
+    // v0.33 ship: the fbrito import pinned all 18 Delights cards
+    // (was 5 of 18 pre-import), across 5 counties.
+    expect(banner).toContain('18 pinned of 18');
+    expect(banner).not.toContain('18 / 18 found');
     // Per-county breakdown counts PINNED cards by county.
+    expect(banner).toContain('Vice-Dale County 9');
     expect(banner).toContain('Kelly County 3');
-    expect(banner).toContain('Vice-Dale County 2');
+    expect(banner).toContain('Mariana County 3');
+    expect(banner).toContain('Lummox County 2');
+    expect(banner).toContain('Leonard County 1');
     expect(banner).toContain('Hide found');
     expect(banner).toContain('Show all');
   });
@@ -137,7 +144,8 @@ describe('v0.33 Lane C — D-5 count hygiene (one shared selector)', () => {
       createElement(Journal, { db, onShowSetOnMap: () => {} }),
     );
     expect(journal).toContain('Show on map');
-    expect(journal).toContain('5 pinned of 18');
+    // v0.33 ship: the fbrito import pinned all 18 Delights cards.
+    expect(journal).toContain('18 pinned of 18');
   });
 });
 
@@ -154,25 +162,53 @@ describe('v0.33 Lane C — D-5 count hygiene (one shared selector)', () => {
 // is covered above.
 
 describe('v0.33 Lane C — D-3 set drive members (measured from the data)', () => {
-  it('Delights Dancers is 5 pinned of 18 — counted, never hard-coded', () => {
+  it('Delights Dancers is 18 pinned of 18 — counted, never hard-coded', () => {
     const db = buildGameDatabase({ places });
-    expect(setPinnedCount(db, 'delights-dancers')).toEqual({ pinned: 5, total: 18 });
+    expect(setPinnedCount(db, 'delights-dancers')).toEqual({ pinned: 18, total: 18 });
     const { placeIds, pinnedItems } = setDriveMembers(db, places, 'delights-dancers');
+    // Set order is alphabetical by person; the 5 pre-import pins
+    // (Harley loot, Jason, Kandi, Perla, Vicki host) sit inside it.
     expect(pinnedItems.map((item) => item.name)).toEqual([
+      'Amber',
+      'Chip',
+      'Cleo',
+      'Crystal',
+      'Cyrus',
+      'Daisy',
       'Harley',
       'Jason',
       'Kandi',
+      'Lance',
+      'Lucky',
+      'Mario',
+      'Nevaeh',
+      'Nicole',
       'Perla',
+      'Thelma',
+      'Tracy',
       'Vicki',
     ]);
     expect(placeIds).toEqual([
+      'card:fbrito-collectible-card-036',
+      'card:fbrito-collectible-card-078',
+      'card:fbrito-hidden-package-010',
+      'card:fbrito-collectible-card-060',
+      'card:fbrito-collectible-card-065',
+      'card:fbrito-collectible-card-032',
       'loot:guide-harley-card',
       'card:jason',
       'card:kandi',
+      'card:fbrito-collectible-card-064',
+      'card:fbrito-collectible-card-035',
+      'card:fbrito-collectible-card-074',
+      'card:fbrito-collectible-card-001',
+      'card:fbrito-collectible-card-080',
       'card:perla',
+      'card:fbrito-collectible-card-085',
+      'card:fbrito-collectible-card-063',
       'card:vicki',
     ]);
-    // The 13 unpinned slots have no pin and are not in the drive.
+    // No unpinned slots remain — the whole set is drivable.
     expect(db.sets.get('delights-dancers')!.itemIds.length).toBe(18);
   });
 
@@ -189,14 +225,20 @@ describe('v0.33 Lane C — D-3 set drive members (measured from the data)', () =
       byLayer.set(place.layerId, [...(byLayer.get(place.layerId) ?? []), id]);
     }
     expect(byLayer.get('loot-collectibles')).toEqual(['loot:guide-harley-card']);
-    expect(byLayer.get('cards:delights-dancers')).toHaveLength(4);
+    // 17 fbrito/host cards:* pins + the 1 loot pin = all 18.
+    expect(byLayer.get('cards:delights-dancers')).toHaveLength(17);
   });
 
   it('per-county breakdown counts PINNED cards by county', () => {
     const db = buildGameDatabase({ places });
+    // v0.33 ship: 18 pinned across 5 counties (was kelly 3 +
+    // vice-dale 2 pre-import), count desc then name asc.
     expect(setPinnedByCounty(db, places, 'delights-dancers')).toEqual([
+      { countyId: 'vice-dale', countyName: 'Vice-Dale County', count: 9 },
       { countyId: 'kelly', countyName: 'Kelly County', count: 3 },
-      { countyId: 'vice-dale', countyName: 'Vice-Dale County', count: 2 },
+      { countyId: 'mariana', countyName: 'Mariana County', count: 3 },
+      { countyId: 'lummox', countyName: 'Lummox County', count: 2 },
+      { countyId: 'leonard', countyName: 'Leonard County', count: 1 },
     ]);
   });
 
@@ -233,10 +275,13 @@ describe('v0.33 Lane C — D-3 set drive members (measured from the data)', () =
 describe('v0.33 Lane C — Next in set', () => {
   it('walks the set in set order, wrapping from the last pinned card', () => {
     const db = buildGameDatabase({ places });
-    expect(nextInSet(db, places, 'delights-dancers', VICKI)?.item.id).toBe(HARLEY);
+    // Set order is alphabetical: … Tracy, Vicki (last) → Amber (first).
+    // v0.33 ship: all 18 pinned, so Vicki wraps to Amber (pre-import
+    // only 5 were pinned and Vicki wrapped to Harley).
+    expect(nextInSet(db, places, 'delights-dancers', VICKI)?.item.id).toBe(AMBER);
     expect(nextInSet(db, places, 'delights-dancers', HARLEY)?.item.id).toBe(JASON);
-    expect(nextInSet(db, places, 'delights-dancers', KANDI)?.item.id).toBe(PERLA);
-    expect(nextInSet(db, places, 'delights-dancers', null)?.item.id).toBe(HARLEY);
+    expect(nextInSet(db, places, 'delights-dancers', KANDI)?.item.id).toBe(LANCE);
+    expect(nextInSet(db, places, 'delights-dancers', null)?.item.id).toBe(AMBER);
   });
 
   it('skips collected cards and lands on the next uncollected pin', () => {
@@ -247,11 +292,24 @@ describe('v0.33 Lane C — Next in set', () => {
   });
 
   it('returns null when every pinned card is found', () => {
-    const db = dbWithCollected(HARLEY, JASON, KANDI, PERLA, VICKI);
-    expect(nextInSet(db, places, 'delights-dancers', VICKI)).toBeNull();
-    // The set is not complete — 13 unpinned slots remain in the journal.
-    expect(noNextInSetLabel(db, 'delights-dancers')).toBe(
-      'All pinned cards found — 13 still to find in the journal',
+    // v0.33 ship: Delights is 18 pinned of 18, so collecting all
+    // pinned cards IS the whole set — that case lives in the test
+    // below ("reads 'Set complete'"). The honest-remainder footer
+    // ("All pinned cards found — N still to find in the journal")
+    // needs a set with unpinned slots: Flamingos, 23 pinned of 24
+    // (Jude Flores has no pin). Collecting its 23 pinned cards
+    // leaves exactly 1 to find in the journal.
+    const db0 = buildGameDatabase({ places });
+    const flamingosPinned = setDriveMembers(
+      db0,
+      places,
+      'vice-city-flamingos',
+    ).pinnedItems.map((item) => item.id);
+    expect(flamingosPinned).toHaveLength(23);
+    const db = dbWithCollected(...flamingosPinned);
+    expect(nextInSet(db, places, 'vice-city-flamingos', flamingosPinned[0]!)).toBeNull();
+    expect(noNextInSetLabel(db, 'vice-city-flamingos')).toBe(
+      'All pinned cards found — 1 still to find in the journal',
     );
   });
 
@@ -265,7 +323,7 @@ describe('v0.33 Lane C — Next in set', () => {
 });
 
 describe('v0.33 Lane C — hero exemption by place id (set members, every layer)', () => {
-  it('all five Delights pins show at island zoom when the set is driven', () => {
+  it('all eighteen Delights pins show at island zoom when the set is driven', () => {
     const db = buildGameDatabase({ places });
     const { placeIds } = setDriveMembers(db, places, 'delights-dancers');
     const memberPlaces = placeIds.map((id) => places.find((p) => p.id === id)!);
@@ -292,7 +350,8 @@ describe('v0.33 Lane C — hero exemption by place id (set members, every layer)
     // (Lane B's "3" control ran on the soloed set alone, with no
     // regions in the input, so its cell was free.)
     expect(trio.length).toBeLessThanOrEqual(1);
-    expect(placeIds.length).toBe(5);
+    // v0.33 ship: all 18 Delights cards are pinned.
+    expect(placeIds.length).toBe(18);
   });
 
   it('the layer exemption still works for a soloed cards:* layer (Lane B)', () => {
