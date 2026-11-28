@@ -149,7 +149,7 @@ export default function PlaceDetails({
     const dataUrl = await downscalePhoto(file);
     if (!dataUrl) {
       setPhotoBusy(false);
-      setPhotoError('That file could not be read as a photo. Try a screenshot from your phone.');
+      setPhotoError('That file is not a photo — try a screenshot.');
       return;
     }
     const ok = await saveLocal(() => atlasRepository.savePlacePhoto(place.id, dataUrl));
@@ -170,7 +170,7 @@ export default function PlaceDetails({
     const parsed = parseUserTags(tagInput);
     if (parsed.length === 0) {
       setTagError(
-        'A tag needs at least 2 letters — try “sells t-shirts” or “workout equipment”.',
+        'Tags need at least 2 letters.',
       );
       return;
     }
@@ -219,6 +219,19 @@ export default function PlaceDetails({
         .replace(/Real-world reference \(analogue only\): .+$/, '')
         .trim()
     : place.description;
+  // v0.33 Lane D (step 8): candidate pins carry a provenance
+  // sentence that duplicates the evidence label below
+  // ("Community placement · approximate") — strip it at render
+  // time (the data keeps it). The spot stays.
+  const candidateDescription =
+    place.tags.includes('fbrito-import') && description
+      ? description
+          .replace(
+            / ?Pin is a candidate position from the Open GTA 6 Map.*?(?:not a verified building position\.)/,
+            '',
+          )
+          .trim()
+      : description;
   const layerColor =
     DEFAULT_LAYERS.find((l) => l.id === place.layerId)?.style.color ?? '#e8823a';
   // The county line on the card head (reference: "MARIANA COUNTY"):
@@ -263,7 +276,7 @@ export default function PlaceDetails({
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [description, descExpanded]);
+  }, [candidateDescription, descExpanded]);
   const showDescToggle = descOverflows || descExpanded;
   // Interior status, in plain words at the top of the sheet: enterable /
   // unknown (never a false no), what kind of venue, what you do inside,
@@ -636,7 +649,7 @@ export default function PlaceDetails({
     if (!activeDb || lootNoteBusy) return;
     const record = latestLootedRecordFor(activeDb, action.target.id);
     if (!record) {
-      setNoteError('Nothing looted here yet — mark it looted first, then add a note.');
+      setNoteError('Mark it looted first, then add a note.');
       return;
     }
     setLootNoteBusy(action.key);
@@ -734,13 +747,13 @@ export default function PlaceDetails({
                 headlined by its area, never by its missing name. */}
             <h2>{displayTitle}</h2>
             <span className="place-card-county">{cardSubtitle}</span>
-            {description.trim() ? (
+            {candidateDescription.trim() ? (
               <>
                 <p
                   ref={descRef}
                   className={`place-card-desc ${descExpanded ? 'is-expanded' : ''}`}
                 >
-                  {description}
+                  {candidateDescription}
                 </p>
                 {showDescToggle && (
                   <button
@@ -822,8 +835,8 @@ export default function PlaceDetails({
             {/* A region is not a building: "No photo of this building
                 yet" on a whole city is wrong. */}
             {place.layerId === 'regions'
-              ? 'No photo of this area yet — add your own in-game screenshot. Photos stay on this device and are never in backups.'
-              : 'No photo of this place yet — add your own in-game screenshot. Photos stay on this device and are never in backups.'}
+              ? 'No photo of this area yet — add your own in-game screenshot.'
+              : 'No photo of this place yet — add your own in-game screenshot.'}
           </p>
         )}
         {/* Reference action row — one row of three, for every place,
@@ -891,8 +904,7 @@ export default function PlaceDetails({
             </button>
             {cardFound && (
               <p className="mark-found-note">
-                Collected — every counter in the app moves with this one
-                write.
+                Collected — every counter moves with this write.
               </p>
             )}
             {/* v0.33 Lane D (step 7) — "Not here", candidate pins
@@ -1184,8 +1196,7 @@ export default function PlaceDetails({
             <Tag size={15} /> Your tags
           </h3>
           <p className="help-text">
-            Your own labels for this place — “sells t-shirts” on a gas station, “workout
-            equipment” on a house. They never change its real category.
+            Your own labels — they never change its real category.
           </p>
           {userTags.length > 0 && (
             <p className="detail-tags" aria-label="Your tags on this place">
@@ -1245,15 +1256,13 @@ export default function PlaceDetails({
               interior.venueType === 'trailer' ||
               interior.possibleBreakable) && (
               <p className="help-text">
-                Breakable? {DARK_BLUE_RULE} Most ordinary houses are decoration in
-                free roam — the Capri rob houses and story safehouses are the
-                exceptions.
+                Breakable? {DARK_BLUE_RULE}
               </p>
             )}
           {interior.possibleBreakable && !interior.breakable && (
             <p className="help-text">
-              <strong>Possible enterable house — check it.</strong> This house has no
-              tags in the data, so it reads as unknown, not closed.
+              <strong>Possible enterable house — check it.</strong> No tags in the data, so
+              it reads as unknown.
             </p>
           )}
           {place.position && onMarkBreakable && !interior.breakable && (
@@ -1266,9 +1275,8 @@ export default function PlaceDetails({
                 <Home size={16} /> Mark as a breakable home
               </button>
               <p className="help-text">
-                Found you can break into this house, apartment or trailer? Mark it
-                and it becomes a Breakable home pin on your map, with your loot
-                notes (safe, jewellery, special car in the garage).
+                Can you break in here? Mark it — it becomes a Breakable home pin with your
+                loot notes.
               </p>
             </>
           )}
@@ -1277,8 +1285,7 @@ export default function PlaceDetails({
           <section className="detail-section" aria-label="What is known about this place">
             <h3>What we know</h3>
             <p className="help-text">
-              No name yet — this place is still “?” in the source data. What the source does
-              say:
+              No name yet — still “?” in the source data.
             </p>
             <dl className="place-meta">
               {place.region && (
@@ -1291,8 +1298,7 @@ export default function PlaceDetails({
                 <div>
                   <dt>What it is</dt>
                   <dd>
-                    {tagResolution.label} — resolved from the map data's tags, not
-                    a name. The name is still unknown.
+                    {tagResolution.label} — from the map data's tags, not a name.
                   </dd>
                 </div>
               )}
@@ -1319,8 +1325,7 @@ export default function PlaceDetails({
               )}
             </dl>
             <p className="help-text">
-              If you find out what this place is in the game, add your own marker with the
-              name — or leave a note below.
+              Found out what it is? Add your own marker with the name.
             </p>
             {place.position && onAddMarkerHere && (
               <button
@@ -1342,9 +1347,7 @@ export default function PlaceDetails({
             )}
             {place.position && onMarkWorkout && (
               <p className="help-text">
-                Know there is workout equipment here — in a garage in a house?
-                Mark it and it becomes a Workout Equipment pin on your map,
-                with your note (e.g. bench in garage).
+                Workout equipment here? Mark it — it becomes a pin with your note.
               </p>
             )}
           </section>
@@ -1377,7 +1380,7 @@ export default function PlaceDetails({
                       setAiSaveError(
                         ok
                           ? ''
-                          : 'That confirmation could not be saved on this device — try again.',
+                          : 'Could not save that confirmation — try again.',
                       );
                     }}
                   >
@@ -1397,8 +1400,8 @@ export default function PlaceDetails({
               </>
             ) : (
               <p className="help-text">
-                The AI was not sure what this is yet, so it stays uncategorised rather than
-                guessing. If you know what it is, pick the type below.
+                The AI wasn&apos;t sure — it stays uncategorised. If you know what it is,
+                pick the type below.
               </p>
             )}
             {!correcting ? (
@@ -1455,7 +1458,7 @@ export default function PlaceDetails({
                         );
                       if (!ok) {
                         setAiSaveError(
-                          'That type could not be saved on this device — try again.',
+                          'Could not save that type — try again.',
                         );
                         return;
                       }
@@ -1568,8 +1571,8 @@ export default function PlaceDetails({
           </div>
           {draft.conflict && (
             <div className="inline-error" role="alert">
-              This note changed elsewhere or could not be saved. Your draft is preserved here. Copy
-              it before loading the latest saved note.
+              This note changed elsewhere. Your draft is preserved — copy it before loading
+              the latest.
               <button
                 className="text-button"
                 onClick={() => {

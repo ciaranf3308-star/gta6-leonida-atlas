@@ -931,7 +931,7 @@ export function buildGameDatabase(input: BuildGameDatabaseInput): GameDatabase {
             sizeDisputed: {
               low: 24,
               high: 30,
-              note: 'Manatees 24 vs 30: the 24 is the named checklist size; the 30-position list includes unnamed entries (addendum §1.1).',
+              note: 'the 24 is the named checklist size; the 30-position list includes unnamed entries.',
             },
           }
         : {}),

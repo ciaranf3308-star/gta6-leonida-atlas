@@ -145,15 +145,13 @@ export function CompletionPanel({ db }: { db: GameDatabase | null }) {
         {COMPLETION_REQUIRED_TOTAL.toLocaleString()} required
       </summary>
       <p className="panel-intro">
-        The game&rsquo;s own checklist (Map &gt; Progress &gt; Stats) is the source of truth.
-        Three numbers, never mixed: what you did, what you typed from the in-game counter,
-        and what the map can infer.
+        Three numbers, never mixed — finds, in-game counts, map estimate.
       </p>
       <div className="completion-totals">
         <div className="completion-total-row">
           <span className="completion-total-name">
             Recorded
-            <small>from your finds — CompletionRecords, the only number that can be called “done”</small>
+            <small>from your finds</small>
           </span>
           <span className="completion-total-count">
             {split.recorded.toLocaleString()} of {COMPLETION_REQUIRED_TOTAL.toLocaleString()}
@@ -163,7 +161,7 @@ export function CompletionPanel({ db }: { db: GameDatabase | null }) {
         <div className="completion-total-row">
           <span className="completion-total-name">
             Reconciled
-            <small>from your in-game stats — numbers typed from the in-game Progress screen</small>
+            <small>from your in-game stats</small>
           </span>
           <span className="completion-total-count">
             {split.reconciled.toLocaleString()} of {COMPLETION_REQUIRED_TOTAL.toLocaleString()}
@@ -173,9 +171,7 @@ export function CompletionPanel({ db }: { db: GameDatabase | null }) {
         <div className="completion-total-row">
           <span className="completion-total-name">
             Estimated
-            <small>
-              derived coverage — the pinned fraction is not a completion fraction
-            </small>
+            <small>map estimate — not completion</small>
           </span>
           <span className="completion-total-count">
             {coverage.pinnedItems} of {coverage.totalItems} cards pinned
@@ -234,7 +230,7 @@ export function CompletionPanel({ db }: { db: GameDatabase | null }) {
                 <p className="completion-row-note">
                   {view.basis === 'derived' ? 'from your finds' : 'from your in-game stats'}
                   {view.superseded
-                    ? ` · in-game count ${view.reconciledCount} — superseded by your finds, shown not counted`
+                    ? ` · in-game ${view.reconciledCount} — superseded, not counted`
                     : ''}
                 </p>
                 {threshold.note && <p className="completion-row-note">{threshold.note}</p>}
@@ -252,11 +248,8 @@ export function CompletionPanel({ db }: { db: GameDatabase | null }) {
                 {threshold.id === 'meditation' &&
                   meditationItems < meditationThreshold.total && (
                     <p className="completion-row-note">
-                      Gap, not a guess: our data lists {meditationItems} meditation spots; the
-                      checklist requires {meditationThreshold.total} —{' '}
-                      {meditationThreshold.total - meditationItems} spots unaccounted for, and
-                      the derived count can never pass {meditationItems} until a source names
-                      them.
+                      Gap: {meditationItems} spots listed, {meditationThreshold.total} required
+                      — {meditationThreshold.total - meditationItems} unaccounted for.
                     </p>
                   )}
                 {threshold.id === 'stunts' && (
@@ -312,8 +305,8 @@ export function CompletionPanel({ db }: { db: GameDatabase | null }) {
       </div>
       <div className="completion-footer">
         <p className="help-text">
-          Targets from gta6-leonida-map-data (gta6maps.io), CC BY 4.0, updated 2026-11-23.
-          Counts live on this device only — the completion log is in the Atlas backup (v4).
+          Targets: gta6-leonida-map-data (gta6maps.io), CC BY 4.0, updated 2026-11-23 ·
+          counts on this device, in the v4 backup.
         </p>
       </div>
     </details>

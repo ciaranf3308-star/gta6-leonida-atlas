@@ -50,8 +50,7 @@ export function RecordList({ db }: { db: GameDatabase | null }) {
       <div className="section-label">Recent activity</div>
       {rows.length === 0 ? (
         <p className="empty-state">
-          Nothing recorded yet — mark a card collected, loot a place, or explore somewhere
-          and it shows up here, with the date.
+          Nothing recorded yet.
         </p>
       ) : (
         <ul className="record-rows">

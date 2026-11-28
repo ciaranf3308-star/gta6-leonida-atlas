@@ -26,14 +26,13 @@ import { isEnterablePlace } from './tags';
  */
 
 export const DARK_BLUE_RULE =
-  'On the in-game map, a building drawn dark blue has an interior you can go in; light blue means it is closed. ' +
+  'Dark blue on the in-game map means you can go in; light blue means closed. ' +
   'Focus (L3+R3) highlights the doors — white is smashable, red is alarmed. ' +
-  'Dark blue does not promise every door works: try a side or back door, or the garage. ' +
-  'Some dark-blue buildings are mission-only until the mission.';
+  'Try a side or back door if the front won’t open.';
 
 export const BREAKABLE_GAP_NOTE =
-  'This list is examples and houses tagged in the data — not every breakable home. ' +
-  'Most houses have no tag in the data at all, so check the in-game map: dark blue means you can go in.';
+  'Examples and tagged houses only — not every breakable home. ' +
+  'Check the in-game map: dark blue means you can go in.';
 
 export type VenueType = 'house' | 'apartment' | 'trailer' | 'shop' | 'bar' | 'gym' | 'other';
 

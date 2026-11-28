@@ -345,11 +345,9 @@ export function Album({
     <section className="album" aria-label="Card album">
       <h3>Card album</h3>
       <p className="panel-intro">
-        All 480 cards, as an album — {counts.found} found
-        {counts.sold > 0 ? `, ${counts.sold} sold` : ''}. Uncollected cards show their name and
-        a silhouette only: the artwork is the reveal, earned by finding the card. No card face
-        here is generated — it is your own photo, or the honest empty slot until licensed art
-        exists.
+        All 480 cards — {counts.found} found
+        {counts.sold > 0 ? `, ${counts.sold} sold` : ''}. Uncollected cards show name +
+        silhouette only; the artwork is the reveal, earned by finding the card.
       </p>
       <div className="journal-filters" role="group" aria-label="Filter album cards">
         {ALBUM_FILTERS.map((option) => (

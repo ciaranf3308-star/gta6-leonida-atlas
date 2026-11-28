@@ -395,13 +395,12 @@ export function Journal({
     <section className="journal" aria-label="Collections journal">
       <h3>Trading cards</h3>
       <p className="panel-intro">
-        {sets.length} sets, {counts.slots} card slots in total — no set is hidden for
-        being unmapped. A card with no verified spot still lists here; its hint stays
-        hidden until you tap “Show where to look” on that card.
+        {sets.length} sets · {counts.slots} slots. Hints stay hidden until you tap “Show
+        where to look”.
       </p>
       <p className="panel-intro">
-        All lists {counts.all} rows: the {counts.slots} slots, {counts.extras} extra
-        game-text tiers, and {counts.other} other collectibles.
+        {counts.all} rows: {counts.slots} slots + {counts.extras} extra tiers +{' '}
+        {counts.other} other.
       </p>
       <div className="journal-filters" role="group" aria-label="Filter journal items">
         {JOURNAL_FILTERS.map((option) => (

@@ -1046,7 +1046,7 @@ export default function App() {
           <div className="empty-map-prompt" role="status">
             <strong>Nothing showing here</strong>
             <p>
-              Layers are on, but nothing matches in this area with these filters.
+              Nothing matches here with these filters.
             </p>
             <div className="empty-map-buttons">
               <button type="button" onClick={clearFiltersAndIsolation}>

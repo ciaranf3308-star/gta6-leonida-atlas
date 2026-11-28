@@ -230,24 +230,15 @@ export default function IndexPanel(props: IndexPanelProps) {
       <p className="panel-intro">
         {names.unknown.toLocaleString()} places have no confirmed name —{' '}
         {unnamed.length.toLocaleString()} are still “?” and this job sorts
-        those. It resolves each one from real data first, in order: the
-        map data’s own tags, then the same spot as a named place on the
-        map (within 15 units — checked against the snapshot, because at
-        50 units most “matches” are just neighbouring buildings), then
-        a verified guide pin (gyms and free equipment from the guides
-        already checked), then narrow rules on its real-world analogue
-        address. Only what survives all of that goes to the AI, with the
-        full context — the AI is the last resort, not the first guess.
-        A name is never invented. Low-confidence answers stay “not
-        sure” instead of guessed: with no tag and no analogue address
-        there is nothing to read, so a house with no evidence never
-        becomes a gym.
+        those, from real data first — the map data’s own tags, the same spot
+        as a named place on the map, a verified guide pin, narrow rules on
+        its real-world analogue address — and only then the AI. A name is
+        never invented; low-confidence answers stay “not sure”.
       </p>
       {counts.attempted === 0 && (
         <p className="panel-intro" role="status">
           <strong>0 sorted so far — this job has never run on this phone.</strong>{' '}
-          Nothing is indexed yet. No real AI call has ever run: the job
-          only starts when you add your key and tap Start below.
+          It only starts when you add your key and tap Start below.
         </p>
       )}
       <p className="panel-intro">
@@ -255,10 +246,8 @@ export default function IndexPanel(props: IndexPanelProps) {
           {tagCounts.resolved.toLocaleString()} of the {unnamed.length.toLocaleString()}{' '}
           “?” places already have a type from the map data's own tags
         </strong>{' '}
-        — houses, shops, petrol stations and more, no AI needed, and they
-        already show as “? · House” in Find. {tagCounts.remaining.toLocaleString()}{' '}
-        still have nothing to read (no tags, or only notes like “can go
-        inside”), and those are the ones this job is for.
+        — no AI needed. {tagCounts.remaining.toLocaleString()}{' '}
+        still have nothing to read, and those are the ones this job is for.
       </p>
       <div className="index-types" aria-label="Types resolved from the map data's tags">
         {AI_CATEGORIES.map((category) => {
@@ -325,12 +314,10 @@ export default function IndexPanel(props: IndexPanelProps) {
         </span>
       </div>
       <p className="help-text">
-        Guide matches come from the guide lists already checked and
-        bundled with the app (gyms and equipment pins, verified
-        23 Nov 2026). The shop guides publish counts but no positions
-        you can pull, so a shop the guides count but no map data pins
-        cannot be matched by coordinates — that gap is shown, not
-        hidden, and the job never invents a pin for it.
+        Guide matches come from the guide lists bundled with the app (gyms and equipment,
+        verified 23 Nov 2026). Shop guides publish counts but no positions — a shop they
+        count but no map data pins can&apos;t be matched, and the job never invents a pin
+        for it.
       </p>
       <div className="index-types" aria-label="Types resolved so far, with how many of each">
         {AI_CATEGORIES.map((category) => {
@@ -424,17 +411,15 @@ export default function IndexPanel(props: IndexPanelProps) {
       )}
       {lockNotice && (
         <p className="inline-error" role="status">
-          The index job is already running in another tab — this tab will
-          not start a second one. Finish or stop it there, then start
-          again here.
+          The index job is already running in another tab — finish or stop it there, then
+          start again here.
         </p>
       )}
       {!hasKey ? (
         <div className="index-no-key">
           <p>
-            Indexing needs your OpenAI key — the same one Ask Nylah uses. Add it
-            above, in Ask Nylah, then come back here. The key stays only on this
-            device, and places are sent nowhere except OpenAI while indexing.
+            Indexing needs your OpenAI key — the same one Ask uses. Add it above, then come
+            back here.
           </p>
           <button
             type="button"
@@ -517,14 +502,9 @@ export default function IndexPanel(props: IndexPanelProps) {
         </div>
       )}
       <p className="help-text">
-        Small and cheap: the small model, 8 places at a time, saved after each
-        batch — so you can stop any time and pick up where you left off.
-        Places the map data, a same-spot match, a guide pin or the analogue
-        address already resolve never reach the AI at all, so those cost
-        nothing. Once a “?” place has a type, it shows on the map with that
-        type when its layer is on — until then it draws no pin at all.
-        Saved after every batch on this phone — back up in Settings to keep
-        it forever, past a wipe or a new phone.
+        Small and cheap: 8 at a time, saved after each batch — stop any time. Places the
+        map data resolves never reach the AI, so they cost nothing. A “?” place draws no
+        pin until it has a type. Back up in Settings to keep it past a wipe or a new phone.
       </p>
     </section>
   );
