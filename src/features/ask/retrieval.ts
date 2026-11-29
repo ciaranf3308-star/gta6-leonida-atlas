@@ -695,6 +695,34 @@ function areaWordForQuestion(question: string, places: readonly Place[]): string
   for (const region of regions) {
     if (q.includes(region) && (!best || region.length > best.length)) best = region;
   }
+  if (best) return best;
+  // Bare short area name (v0.33.4): "Rialto" for "Rialto Islands" —
+  // the user says the short name, the map files the full one. The
+  // first word of a multi-word region matches as a whole word in the
+  // question (>= 4 letters, so "Port"/"Vice"/"Mount" count and a
+  // two-letter tail never anchors by accident). The full-region
+  // match above wins first, so a question naming the full name is
+  // never hijacked by the short one. And the first word must not be
+  // a NAME word: "Vice" starts "Vice Seven Condominiums Gym", so a
+  // question naming that gym keeps its named-place answer instead
+  // of being hijacked by the "Vice City" area scope.
+  const nameWords = new Set<string>();
+  for (const place of places) {
+    const firstSegment = (place.title.split(' — ')[0] ?? place.title).split(',')[0] ?? '';
+    const firstWord = normalizeAsk(firstSegment).split(' ')[0] ?? '';
+    if (firstWord.length >= 3) nameWords.add(firstWord);
+  }
+  for (const region of regions) {
+    if (!region.includes(' ')) continue;
+    const first = region.split(' ')[0] ?? '';
+    if (
+      first.length >= 4 &&
+      !nameWords.has(first) &&
+      hasWord(q, first) &&
+      (!best || region.length > best.length)
+    )
+      best = region;
+  }
   return best;
 }
 

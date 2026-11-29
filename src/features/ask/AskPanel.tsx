@@ -1241,9 +1241,15 @@ export default function AskPanel(props: AskPanelProps) {
           type="button"
           className="icon-button"
           aria-label="Close Ask Nylah"
+          // v0.33.4: closing the sheet KEEPS the highlight — the
+          // highlight IS the answer, and the chip on the map (with
+          // its own Clear button) is the explicit dismiss. The old
+          // close-cleared behaviour was from the text-answer era,
+          // when the highlight was a side effect; now it would
+          // delete the answer the moment the player tries to look
+          // at it.
           onClick={() => {
             props.onClose();
-            props.onClearHighlights();
           }}
         >
           <X size={18} />

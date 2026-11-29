@@ -102,6 +102,11 @@ async function ask(question) {
 }
 const lastAssistant = () => page.locator('.ask-message.is-assistant').last();
 const lastAssistantText = async () => (await lastAssistant().textContent()) ?? '';
+// The verdict line only — the whole message's textContent includes
+// every card's title/area/distance, so it is long by design. The
+// "short reply, not a text wall" rule is about the verdict.
+const lastVerdictText = async () =>
+  (await lastAssistant().locator('.ask-summary').textContent()) ?? '';
 const lastAssistantCards = () => lastAssistant().locator('.ask-card');
 async function closeAsk() {
   await page.getByRole('button', { name: 'Close Ask Nylah' }).click();
@@ -114,7 +119,7 @@ async function openAsk() {
 
 // (a) Real chat flow — free conversation, then settle on a set.
 await ask("I'm in Rialto, what can I grab?");
-const rialtoText = await lastAssistantText();
+const rialtoText = await lastVerdictText();
 const rialtoCards = await lastAssistantCards().count();
 console.log(`(a) Rialto reply: ${rialtoCards} cards — "${rialtoText.slice(0, 160)}"`);
 check('(a) chat: Rialto reply is short, not a text wall', rialtoText.length < 400, `${rialtoText.length} chars`);
@@ -127,7 +132,7 @@ await ask('Show me the Delights Dancers set');
 // personal-progress path (it needs the completion log, so keyless it
 // refuses honestly) — the keyless demo settles on the set with the
 // bare set ask, which the finder answers whole.
-const delightsText = await lastAssistantText();
+const delightsText = await lastVerdictText();
 const delightsCards = await lastAssistantCards().count();
 console.log(`(a) Delights reply: ${delightsCards} cards — "${delightsText.slice(0, 160)}"`);
 check('(a) chat: Delights reply is short', delightsText.length < 400, `${delightsText.length} chars`);
@@ -145,7 +150,7 @@ await shot('a3-delights-map');
 // (b) Kind flow — only gyms highlight, nothing else.
 await openAsk();
 await ask('gyms in Capri');
-const gymText = await lastAssistantText();
+const gymText = await lastVerdictText();
 const gymCards = await lastAssistantCards().count();
 console.log(`(b) gyms reply: ${gymCards} cards — "${gymText.slice(0, 160)}"`);
 check('(b) kind: gyms reply has cards', gymCards > 0, `${gymCards}`);

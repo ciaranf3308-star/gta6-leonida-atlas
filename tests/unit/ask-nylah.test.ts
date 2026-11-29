@@ -392,6 +392,39 @@ describe('Ask Nylah — the spoiler rule', () => {
     expect(result.records.map((p) => p.id)).not.toContain('gym:dynamix');
   });
 
+  it('a bare short area name resolves — "Rialto" means Rialto Islands (v0.33.4)', () => {
+    // The user says "Rialto"; the map files the full "Rialto Islands".
+    // Before the fix the area word never matched, the scope fell back
+    // to the whole grabbable list in catalogue order (30 of 450), and
+    // the first cards were in Washington Beach — nowhere near Rialto.
+    const places: Place[] = [
+      place({
+        id: 'card:rialto-1',
+        title: 'Nicky McVee — Delights Dancers',
+        layerId: 'cards:delights-dancers',
+        position: { x: -1000, y: -6000 },
+        region: 'Rialto Islands',
+        tags: ['collectible', 'card'],
+      }),
+      place({
+        id: 'card:far-1',
+        title: 'Far Card — Delights Dancers',
+        layerId: 'cards:delights-dancers',
+        position: { x: 5000, y: 5000 },
+        region: 'Vice City',
+        tags: ['collectible', 'card'],
+      }),
+    ];
+    const result = retrieveForAsk({
+      question: "I'm in Rialto, what can I grab?",
+      places,
+      layers: layers(),
+      filters: { hideFound: false, remainingOnly: false, countyId: null },
+    });
+    expect(result.areaLabel).toBe('rialto islands');
+    expect(result.records.map((p) => p.id)).toEqual(['card:rialto-1']);
+  });
+
   it('a collectable question with its layer off is still answered — asking opts it in', () => {
     const result = retrieveForAsk({
       question: 'Where is the Vicki card?',
