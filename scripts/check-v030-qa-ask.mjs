@@ -1,9 +1,10 @@
 // QA v0.30.0 — Ask failure modes the lead probe did not cover
 // (check-v030-spoiler.mjs already proves the abort-failure fallback
 // and Cancel; this proves the other two):
-//   (a) 30 s timeout: OpenAI stalls 35 s -> the app must give up
-//       at ~30 s with the honest "AI answer unavailable" label and
-//       local cards, not hang;
+//   (a) dead connection: OpenAI stalls 35 s -> the local answer
+//       lands immediately (grace window, <5 s) and the honest
+//       "AI answer unavailable" label lands by the ONE shared
+//       15 s deadline (v0.33.4), never ~60 s;
 //   (b) bad key (401): honest label + local cards, no crash, no
 //       key leaked into the UI.
 // Self-serves dist/ on port 4349. No key is real (sk-test-fake).
@@ -83,15 +84,13 @@ await page.evaluate(() => window.localStorage.setItem('leonida-ask-api-key', 'sk
 await page.getByRole('button', { name: 'Ask', exact: true }).click();
 await page.waitForSelector('.ask-panel', { timeout: 10000 });
 
-// (a) Timeout: stall OpenAI 35 s; the app must time out at ~30 s.
-// UPDATE NOTE (v0.32 Ask, 2026-11-28): the structured Ask makes TWO
-// sequential model calls per question (tool pass + answer pass), each
-// with its own 30 s timeout, so the honest fallback lands at ~60 s,
-// not ~30 s — measured live (diag 2026-11-28: first call aborted
-// ~28 s, second fired immediately, message landed ~58–60 s with the
-// gym cards). The wait/bound below are the two-call numbers; the
-// behaviour itself (two timeouts before the fallback) is a real
-// pre-existing wart for the ship lane to route, not a probe bug.
+// (a) Dead connection: stall OpenAI 35 s. The v0.33.4 chat has ONE
+// shared 15 s deadline (ASK_CHAT_DEADLINE_MS) and a 2.5 s grace
+// window (ASK_TOOLS_GRACE_MS): the local finder answer lands at the
+// grace window (<5 s), and the honest "AI answer unavailable" label
+// patches in when the deadline fires (<20 s). The old behaviour —
+// two sequential 30 s model calls, ~60 s before any answer — is
+// gone; this check would fail on it (first answer >5 s).
 await page.route('**/api.openai.com/**', async (route) => {
   await new Promise((resolve) => setTimeout(resolve, 35000));
   try {
@@ -101,7 +100,7 @@ await page.route('**/api.openai.com/**', async (route) => {
       body: JSON.stringify({ choices: [{ message: { content: 'Late answer that must never land.' } }] }),
     });
   } catch {
-    /* Request already aborted by the app's 30 s timeout — expected. */
+    /* Request already aborted by the app's 15 s deadline — expected. */
   }
 });
 const beforeTimeout = await page.locator('.ask-message.is-assistant').count();
@@ -111,14 +110,21 @@ await page.getByRole('button', { name: 'Send' }).click();
 await page.waitForFunction(
   (before) => document.querySelectorAll('.ask-message.is-assistant').length > before,
   beforeTimeout,
-  { timeout: 75000 },
+  { timeout: 10000 },
 );
-const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
-const timeoutText = (await page.locator('.ask-message.is-assistant').last().textContent()) ?? '';
-console.log(`timeout: assistant message landed after ${elapsed}s`);
-check('(a) timeout: answer lands at ~60 s (two 30 s timeouts), not 70 s+', Number(elapsed) < 65, `${elapsed}s`);
-check('(a) timeout: honest label shown', timeoutText.includes('AI answer unavailable'), timeoutText.slice(0, 160));
+const elapsedFirst = ((Date.now() - t0) / 1000).toFixed(1);
+console.log(`timeout: local answer landed after ${elapsedFirst}s`);
+check('(a) timeout: local answer lands fast (<5 s, grace window)', Number(elapsedFirst) < 5, `${elapsedFirst}s`);
 check('(a) timeout: local cards still land', (await page.locator('.ask-message.is-assistant .ask-card').count()) > 0);
+await page.waitForFunction(
+  () => [...document.querySelectorAll('.ask-message.is-assistant')].some((m) => m.textContent?.includes('AI answer unavailable')),
+  undefined,
+  { timeout: 20000 },
+);
+const elapsedLabel = ((Date.now() - t0) / 1000).toFixed(1);
+console.log(`timeout: honest label landed after ${elapsedLabel}s`);
+check('(a) timeout: honest label lands by the single deadline (<20 s)', Number(elapsedLabel) < 20, `${elapsedLabel}s`);
+const timeoutText = (await page.locator('.ask-message.is-assistant').last().textContent()) ?? '';
 check('(a) timeout: the late AI answer never lands', !timeoutText.includes('Late answer that must never land'));
 await page.waitForTimeout(6000);
 const afterLate = (await page.locator('.ask-message.is-assistant').last().textContent()) ?? '';
