@@ -70,6 +70,12 @@ export const useMapStore = create<{
   markerKindPreset: 'workout' | 'breakable' | 'vehicle-loot' | null;
   /** Ask Nylah highlights — ids the last answer pointed at. Never a layer. */
   highlightIds: string[];
+  /** What the highlight IS, for the map chip (v0.33.4) — e.g.
+   *  "Delights Dancers cards". Set only by Ask's showOnMap, so a
+   *  single place tap (select) never shows the chip. Null = no
+   *  Ask highlight on the map. Cleared with the ids. */
+  highlightLabel: string | null;
+  setHighlightLabel: (label: string | null) => void;
   /** Set drive (v0.33 Lane C, D-3): Collections → a set → "Show on
    * map" solos that set's pins island-wide. The drive remembers the
    * layer state it replaced (and the Hide found filter) so exiting
@@ -142,6 +148,7 @@ export const useMapStore = create<{
   draftPosition: null,
   markerKindPreset: null,
   highlightIds: [],
+  highlightLabel: null,
   highlightClearOnClose: null,
   setDrive: null,
   setSetDrive: (setDrive) => set({ setDrive }),
@@ -186,7 +193,8 @@ export const useMapStore = create<{
     })),
   setIsolation: (isolation) => set({ isolation }),
   setHighlights: (highlightIds) => set({ highlightIds }),
-  clearHighlights: () => set({ highlightIds: [] }),
+  clearHighlights: () => set({ highlightIds: [], highlightLabel: null }),
+  setHighlightLabel: (highlightLabel) => set({ highlightLabel }),
   setHighlightClearOnClose: (highlightClearOnClose) =>
     set({ highlightClearOnClose }),
   setMapCenter: (mapCenter) => set({ mapCenter }),
@@ -316,7 +324,7 @@ export function switchLocalWorkspace(workspaceId: string | null): Promise<void> 
     findOpen: false,
     filterSheetOpen: false,
   });
-  useMapStore.setState({ selectedId: null, focus: null, boundsFocus: null, isolation: null, editorMode: 'none', draftPosition: null, markerKindPreset: null, highlightIds: [], highlightClearOnClose: null, setDrive: null });
+  useMapStore.setState({ selectedId: null, focus: null, boundsFocus: null, isolation: null, editorMode: 'none', draftPosition: null, markerKindPreset: null, highlightIds: [], highlightLabel: null, highlightClearOnClose: null, setDrive: null });
   const operation = writeQueue.then(async () => {
     const previous = atlasRepository;
     const repository = previous.name === name ? previous : new AtlasDatabase(name);

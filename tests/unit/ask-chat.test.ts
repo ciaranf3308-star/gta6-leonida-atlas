@@ -19,7 +19,7 @@ function place(overrides: Partial<Place> & { id: string }): Place {
   return {
     title: overrides.id,
     description: '',
-    category: 'landmark',
+    category: 'personal',
     position: { x: 0, y: 0 },
     layerId: 'gyms',
     tags: [],

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
-import { Gem, LayoutGrid, MapPin, MapPinPlus, Palmtree, Scan, Search, ShoppingBag, X } from 'lucide-react';
+import { Gem, LayoutGrid, MapPin, MapPinPlus, Palmtree, Scan, Search, ShoppingBag, Sparkles, X } from 'lucide-react';
 import { loadCatalogue, markerToPlace } from '../data/catalogue';
 import { filterPlaces } from '../domain/filter';
 import { userTagsMap } from '../domain/user-tags';
@@ -108,6 +108,9 @@ export default function App() {
   const layers = useMapStore((s) => s.layers);
   const highlightIds = useMapStore((s) => s.highlightIds);
   const highlightSet = useMemo(() => new Set(highlightIds), [highlightIds]);
+  /** The Ask highlight label (v0.33.4) — what the highlight IS, for
+   *  the map chip. Null unless Ask put a highlight on the map. */
+  const highlightLabel = useMapStore((s) => s.highlightLabel);
   const offline = usePersistenceStore((s) => s.offline);
   const aiCategories = useAiIndexStore((s) => s.categories);
   const focus = useMapStore((s) => s.focus);
@@ -306,7 +309,9 @@ export default function App() {
   useEffect(() => {
     if (selectedId && gameDb?.rejectedPinPlaceIds.has(selectedId)) {
       const store = useMapStore.getState();
-      store.setHighlights(store.highlightIds.filter((id) => id !== selectedId));
+      const remaining = store.highlightIds.filter((id) => id !== selectedId);
+      store.setHighlights(remaining);
+      if (remaining.length === 0) store.setHighlightLabel(null);
       store.select(null);
     }
   }, [selectedId, gameDb]);
@@ -359,6 +364,10 @@ export default function App() {
         // an Ask card or a deep link switched on every marker in
         // that layer as a side effect.
         useMapStore.getState().setHighlights([place.id]);
+        // A single place tap replaces the Ask highlight — its label
+        // goes with it, or the chip would describe pins that are
+        // no longer highlighted (v0.33.4).
+        useMapStore.getState().setHighlightLabel(null);
         useMapStore.getState().select(place);
       }
     },
@@ -1054,6 +1063,33 @@ export default function App() {
             }
             onExit={exitSetDrive}
           />
+        )}
+        {/* The Ask highlight chip (v0.33.4): the settled target stays
+          visible on the map after Ask closes — "18 highlighted ·
+          Delights Dancers cards" + Clear. Tapping the label reopens
+          the chat. Only while an Ask highlight is on the map: a
+          single place tap never shows it (select clears the label),
+          and it hides while a sheet is open so it never covers one. */}
+        {highlightLabel && !askOpen && !selected && !filterSheetOpen && !findOpen && (
+          <div className="ask-highlight-chip" role="status">
+            <button
+              type="button"
+              className="ask-highlight-chip-label"
+              onClick={() => useUiStore.getState().setAskOpen(true)}
+            >
+              <Sparkles size={14} aria-hidden="true" />
+              <span>
+                {highlightIds.length} highlighted · {highlightLabel}
+              </span>
+            </button>
+            <button
+              type="button"
+              className="text-button"
+              onClick={() => useMapStore.getState().clearHighlights()}
+            >
+              Clear
+            </button>
+          </div>
         )}
         {areaPageOpen && selectedAreaNode && gameDb && (
           <AreaPage

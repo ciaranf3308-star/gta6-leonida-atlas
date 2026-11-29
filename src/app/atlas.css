@@ -3171,6 +3171,49 @@ h3 {
 .ask-clear {
   align-self: flex-start;
 }
+/* The Ask highlight chip (v0.33.4): the settled target stays visible
+ * on the map after Ask closes — "18 highlighted · Delights Dancers
+ * cards" + Clear. Tapping the label reopens the chat. Bottom-centre
+ * of the map workspace, above the bottom nav, below any sheet. */
+.ask-highlight-chip {
+  position: absolute;
+  z-index: 640;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100% - 24px);
+  padding: 4px 6px 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px #000a;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.ask-highlight-chip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text);
+  font-weight: 600;
+  background: none;
+  border: 0;
+  padding: 6px 4px;
+  cursor: pointer;
+}
+.ask-highlight-chip-label > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ask-highlight-chip .text-button {
+  flex-shrink: 0;
+}
 .ask-messages {
   flex: 1 1 auto;
   min-height: 60px;
@@ -3186,9 +3229,14 @@ h3 {
   border-radius: 14px;
   background: var(--surface-raised);
 }
+/* A real chat thread (v0.33.4): the player's messages sit in their
+ * own right-aligned bubble, the answers stay full-width — the
+ * conversation reads as a conversation, not a log. */
 .ask-message.is-user {
-  background: var(--surface-raised);
+  background: var(--surface);
   border: 1px solid var(--border);
+  margin-left: auto;
+  max-width: 85%;
 }
 .ask-message p {
   margin: 0 0 8px;
@@ -3217,6 +3265,15 @@ h3 {
 .ask-ai-note {
   color: var(--muted);
   font-size: 13px;
+}
+/* The AI note is still loading behind the local answer (v0.33.4):
+ * the local answer lands instantly, the chat reply patches in — this
+ * quiet line says the bot is still working, so the message never
+ * looks finished while it is not. */
+.ask-ai-pending {
+  color: var(--muted);
+  font-size: 13px;
+  font-style: italic;
 }
 /* The systemic rule, one quiet line under the verdict (breakable
  * questions only) — the rule is the answer, not a footnote behind
