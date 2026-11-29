@@ -390,7 +390,7 @@ describe("index resolver v2 — order and real-snapshot yields", () => {
     expect(resolvePlaceDeterministically(named, [named])).toBeNull();
   });
 
-  it("resolves 651 of 3,280 '?' from data alone on the real snapshot — 2,629 left for the LLM", { timeout: 30_000 }, () => {
+  it("resolves 651 of 3,280 '?' from data alone on the real snapshot — 2,629 left for the LLM", { timeout: 60_000 }, () => { // 30s -> 60s: the resolver now runs over 6,792 places (4,871 + 1,921 v0333-data pins); ~28s in isolation, over 30s under suite contention.
     const places = catalogueFromSnapshot(snapshot);
     const unnamed = places.filter(isUnnamedPlace);
     expect(unnamed).toHaveLength(3280);
