@@ -376,7 +376,7 @@ export interface ChatStorage {
 
 export function loadChatHistory(storage: ChatStorage | null | undefined): PersistedChatMessage[] {
   if (!storage) return [];
-  let raw: string | null = null;
+  let raw: string | null;
   try {
     raw = storage.getItem(ASK_CHAT_STORAGE_KEY);
   } catch {
