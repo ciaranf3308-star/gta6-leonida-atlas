@@ -3,7 +3,7 @@
 // 390px, DPR 2, Playwright Chromium, fresh profile `demo-gangop` (wiped).
 // Served from `vite preview` on $PORT (default 4330; final build, ATLAS_BASE_PATH set).
 //   - Gang operations row exists in the Layers sheet; turning it on draws
-//     the regions (dashed rects + permanent labels, 18 grouped rects for
+//     the regions (dashed rects + permanent labels, 19 grouped rects for
 //     35 regions: split 28 own / 7 county / 2 no-extent, lanes 4/4b + v0.33 import).
 //   - Kelly rect carries Walker Farm ALONE (county-estimate label);
 //     Port Gellhorn town rect carries the 6 Port Gellhorn ops;
@@ -28,6 +28,12 @@
 //     import positioned members in area:vespucci-island, so the
 //     Vespucci Mansion gang-op group gets its own rect; it leaves the
 //     no-extent set (Fishing Shacks / Chatfield only). App behaviour
+//   - UPDATE NOTE (v0.33.4 collectibles import, 2026-11-29): 18 -> 19
+//     grouped rects (36 regions: 29 own / 7 county / 1 no-extent) — the
+//     import positioned members on Waxman Island, so the Chatfield
+//     gang-op group gets its own rect (R6c); it leaves the no-extent
+//     set, leaving Fishing Shacks alone. App behaviour unchanged, only
+//     the probe's stale count moves.
 //     unchanged, only the probe's stale counts move.
 // Shots: g01* under shots/. Usage: PORT=4330 node demo-gangop-regions.mjs
 import { createRequire } from 'node:module';
@@ -80,7 +86,7 @@ const KELLY_1 = ['Walker Farm'];
 const PORT_GELLHORN_6 = ['Kingpin Bowling', 'June Warehouse', 'La Cascara Motel', 'Brooks Boatworks', 'Stash House', 'Backroom Weed Front'];
 const VICE_4 = ["JanJak's Garage", 'Leonida Carrier Warehouse', 'Cigar Import Front', 'Ocean Beach Lab'];
 const AMBROSIA_2 = ['Hog Stars Garage', 'Irons Building Supply'];
-const NO_EXTENT_2 = ['Fishing Shacks', 'Chatfield Storage & Logistics'];
+const NO_EXTENT_1 = ['Fishing Shacks'];
 
 /** Census of regions + labels + geo pills + gang-op pins + isolation mask. */
 async function measure(page) {
@@ -218,8 +224,8 @@ console.log('--- island, layer on ---');
 console.log(`labels=${m1.labelCount} dashedRects=${m1.dashedRectCount} geoPills=${m1.geoPillCount} markers=${m1.markerCount} gangOpPins=${m1.gangOpPins.length} nothingBanner=${m1.nothingBanner}`);
 for (const l of m1.labels) console.log(`  label ${l.rect.w}x${l.rect.h} @(${l.rect.x},${l.rect.y}) visible=${l.visible}: ${l.text.slice(0, 110)}`);
 console.log('dashed rects:', JSON.stringify(m1.dashedRects.map((d) => d.dash)));
-check('R2 layer on draws 18 grouped region rects', m1.dashedRectCount === 18, `rects=${m1.dashedRectCount}`);
-check('R2b layer on draws 18 region labels', m1.labelCount === 18, `labels=${m1.labelCount}`);
+check('R2 layer on draws 19 grouped region rects', m1.dashedRectCount === 19, `rects=${m1.dashedRectCount}`);
+check('R2b layer on draws 19 region labels', m1.labelCount === 19, `labels=${m1.labelCount}`);
 check('R2c regions are dashed (6 4) not pins', m1.dashedRects.length > 0 && m1.dashedRects.every((d) => d.dash === '6 4'), `dash=${m1.dashedRects[0]?.dash}`);
 check('R2d no gang-op pin exists with the layer on', m1.gangOpPins.length === 0, `gangOpPins=${JSON.stringify(m1.gangOpPins)} markers=${m1.markerCount}`);
 check('R2e "NOTHING SHOWING HERE" banner does not fire while regions are drawn', m1.nothingBanner === false, `banner=${m1.nothingBanner}`);
@@ -261,11 +267,11 @@ check(
   !!amb,
   amb ? `${amb.text.slice(0, 160)} | ${amb.rect.w}x${amb.rect.h}` : 'no Ambrosia label',
 );
-const noExtentDrawn = m1.labels.filter((l) => NO_EXTENT_2.some((n) => l.text.includes(n)));
+const noExtentDrawn = m1.labels.filter((l) => NO_EXTENT_1.some((n) => l.text.includes(n)));
 check(
-  'R6 no-extent ops draw no region (Fishing Shacks / Chatfield absent from all labels)',
+  'R6 no-extent op draws no region (Fishing Shacks absent from all labels)',
   noExtentDrawn.length === 0,
-  noExtentDrawn.length ? JSON.stringify(noExtentDrawn.map((l) => l.text.slice(0, 80))) : 'neither of the 2 in any label',
+  noExtentDrawn.length ? JSON.stringify(noExtentDrawn.map((l) => l.text.slice(0, 80))) : 'not in any label',
 );
 // v0.33: Vespucci Mansion is no longer no-extent — the fbrito import
 // positioned members in area:vespucci-island, so it draws its own
@@ -275,6 +281,15 @@ check(
   'R6b Vespucci Mansion draws its own region (fbrito pins positioned its area)',
   !!vespucciLabel,
   vespucciLabel ? `${vespucciLabel.text.slice(0, 120)} | ${vespucciLabel.rect.w}x${vespucciLabel.rect.h}` : 'no Vespucci label',
+);
+// v0.33.4: Chatfield is no longer no-extent — the collectibles import
+// positioned members on Waxman Island, so it draws its own region
+// (its label names the op). Fishing Shacks alone stays no-extent.
+const chatfieldLabel = m1.labels.find((l) => l.text.includes('Chatfield Storage'));
+check(
+  'R6c Chatfield draws its own region (import positioned Waxman Island)',
+  !!chatfieldLabel,
+  chatfieldLabel ? `${chatfieldLabel.text.slice(0, 120)} | ${chatfieldLabel.rect.w}x${chatfieldLabel.rect.h}` : 'no Chatfield label',
 );
 
 // ---------- 4. (5a) likely-area labels vs geo pills + vs each other, island zoom ----------
@@ -311,7 +326,7 @@ await page.waitForTimeout(900);
 console.log('gang-op checkbox with Kelly sheet open:', gangStillOn);
 check(
   'R8b regions survive opening the Kelly area page (layer on, sheet open)',
-  m2.labelCount === 18 && m2.dashedRectCount === 18,
+  m2.labelCount === 19 && m2.dashedRectCount === 19,
   `labels=${m2.labelCount} rects=${m2.dashedRectCount} (layer still on: ${gangStillOn}) — see probe-gangop-pillstate.mjs P1/P3 for the pill state`,
 );
 // Close the sheet via its X: this EXITS the isolation entirely.
@@ -322,7 +337,7 @@ const m2b = await measure(page);
 console.log('--- Kelly sheet CLOSED via X (isolation exited) ---');
 console.log(`labels=${m2b.labelCount} rects=${m2b.dashedRectCount} masks=${m2b.maskCount} markers=${m2b.markerCount} sheet=${m2b.areaSheetOpen} pill=${JSON.stringify(m2b.isolationPill)}`);
 check('R8c closing the sheet via X exits isolation (mask gone)', closed && m2b.maskCount === 0 && m2b.areaSheetOpen === false, `closed=${closed} masks=${m2b.maskCount} sheet=${m2b.areaSheetOpen}`);
-check('R8d regions return once isolation exits', m2b.labelCount === 18 && m2b.dashedRectCount === 18, `labels=${m2b.labelCount} rects=${m2b.dashedRectCount}`);
+check('R8d regions return once isolation exits', m2b.labelCount === 19 && m2b.dashedRectCount === 19, `labels=${m2b.labelCount} rects=${m2b.dashedRectCount}`);
 
 // Zoom right in on Kelly WITHOUT isolation: fly to Starlet Motel (L304,
 // Kelly County) via deep link, then zoom in. A region must never pin.
