@@ -314,30 +314,14 @@
   outline-offset: 5px;
   border-radius: 50%;
 }
-.atlas-map-canvas .atlas-place-label {
-  border: 0;
-  color: #f7f1e3;
-  background: #1b1815eb;
-  box-shadow: none;
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.4;
-  padding: 4px 7px;
-  max-width: 210px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  /* Single line, always: the placement rect math is a 20px-tall box
-   * and the fitted width for a shrunk ringed label is exact only if
-   * the text truncates instead of wrapping onto a second line. */
-  white-space: nowrap;
-}
-.atlas-map-canvas .atlas-place-label:before {
-  display: none;
-}
-.atlas-map-canvas .atlas-place-label.is-selected {
-  color: #fff;
-  font-weight: 700;
+/* ---- Canvas text labels (v0.33.2): the names written on the map.
+ * The text is drawn on the canvas itself (text-label-layer.ts) —
+ * this class only makes the canvas itself invisible to the pointer
+ * (taps pass through to the map, which hit-tests the labels) and
+ * keeps it below the marker pane, so a pin always draws over a
+ * label near it. ---- */
+.atlas-text-label-canvas {
+  pointer-events: none;
 }
 /* ---- Area isolation (v0.15.0 After Hours): a geographical title
  * rendered onto the map itself, plus one slim dismissible pill.
