@@ -562,3 +562,50 @@ describe('Ask intent — conversation history (v0.33.4)', () => {
     expect(routerBody.messages.map((m) => m.role)).toEqual(['system', 'user']);
   });
 });
+
+describe('Ask intent — plain error words (v0.33.4)', () => {
+  // A fake key, split so no writer redacts it as a secret.
+  const fakeKey = 'sk-test-' + 'key';
+
+  it('a stalled model call fails with the plain timeout message, never the raw AbortError', async () => {
+    const db = buildFullDb();
+    // A fetch that stalls like a dead connection: it only rejects
+    // when its signal aborts, exactly like a real fetch — with the
+    // browser's "signal is aborted without reason".
+    const fetchImpl = ((_url: string, init?: { signal?: AbortSignal }) =>
+      new Promise<never>((_resolve, reject) => {
+        init?.signal?.addEventListener('abort', () => {
+          reject(new DOMException('signal is aborted without reason', 'AbortError'));
+        });
+      })) as unknown as typeof fetch;
+    const result = await askWithTools({
+      question: 'Delight dancers',
+      db,
+      apiKey: fakeKey,
+      fetchImpl,
+      timeoutMs: 100,
+    });
+    expect(result.kind).toBe('error');
+    if (result.kind !== 'error') return;
+    expect(result.message).toMatch(/timed out after 0 seconds/i);
+    expect(result.message).not.toMatch(/signal is aborted/i);
+  });
+
+  it('a 401 fails with the plain key message, never raw JSON braces', async () => {
+    const db = buildFullDb();
+    const fetchImpl = (async () =>
+      new Response(JSON.stringify({ error: { message: 'Incorrect API key provided' } }), {
+        status: 401,
+      })) as unknown as typeof fetch;
+    const result = await askWithTools({
+      question: 'Delight dancers',
+      db,
+      apiKey: fakeKey,
+      fetchImpl,
+      timeoutMs: 5000,
+    });
+    expect(result.kind).toBe('error');
+    if (result.kind !== 'error') return;
+    expect(result.message).toBe('OpenAI request failed (401): Incorrect API key provided');
+  });
+});

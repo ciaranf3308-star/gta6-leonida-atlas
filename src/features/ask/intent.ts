@@ -3,6 +3,7 @@ import {
   buildAskSystemPrompt,
   CROSS_LAYER_KEYWORDS,
   DEFAULT_ASK_MODEL,
+  plainOpenAiErrorDetail,
 } from './openai';
 import { NEAR_DISTANCE_UNITS, normalizeAsk } from './retrieval';
 import {
@@ -245,7 +246,11 @@ async function callChatCompletions(input: {
     response = await Promise.race([fetchPromise, timeoutPromise]);
   } catch (error) {
     clearTimeout(timer);
-    if (timeoutController.signal.aborted && !(input.signal?.aborted ?? false)) {
+    // Our own timeout fired: the fetch's AbortError ("signal is
+    // aborted without reason") must never reach the player — see
+    // openai.ts, same rule. The caller swallows a user cancel
+    // quietly before this message is ever shown.
+    if (timeoutController.signal.aborted) {
       throw new Error(
         `Ask timed out after ${Math.round(input.timeoutMs / 1000)} seconds — the local map results below still work.`,
         { cause: error },
@@ -257,7 +262,7 @@ async function callChatCompletions(input: {
   if (!response.ok) {
     const detail = await response.text().catch(() => '');
     throw new Error(
-      `OpenAI request failed (${response.status})${detail ? `: ${detail.slice(0, 200)}` : ''}`,
+      `OpenAI request failed (${response.status})${detail ? `: ${plainOpenAiErrorDetail(detail)}` : ''}`,
     );
   }
   const data = (await response.json()) as {
