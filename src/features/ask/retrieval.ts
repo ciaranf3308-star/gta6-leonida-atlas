@@ -564,6 +564,25 @@ export function layersRequestedByQuestion(
     // collectibles too — a "collectibles" question asks for both.
     has('loot-collectibles');
   }
+  // "Grab" is free conversation for the collectibles (v0.33.4): "what
+  // can I grab in Rialto?" / "what can I grab first?" asks for the
+  // things you pick up — trading cards, the Loot Map collectibles
+  // and breakable loot homes. Without this the chat's own suggested
+  // prompt answered "Nothing in the map data" with every layer off,
+  // because a bare area question names no layer and the
+  // visible-layer fallback is empty on first launch.
+  if (
+    hasWord(q, 'grab') ||
+    hasWord(q, 'grabbed') ||
+    hasWord(q, 'collect') ||
+    ['pick up', 'pickup', 'pickups', 'snag', 'what can i get', 'anything to grab'].some((p) =>
+      hasPhrase(q, p),
+    )
+  ) {
+    for (const layer of layers) if (layer.id.startsWith('cards:')) ids.add(layer.id);
+    has('loot-collectibles');
+    has('breakable');
+  }
   // A NAMED set brings its own layer into scope — the word "card" is
   // not required (v0.32 step 7, the live bug: "Delight dancers" with
   // every layer off answered "Nothing in the map data for that",

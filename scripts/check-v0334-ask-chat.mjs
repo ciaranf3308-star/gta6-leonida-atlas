@@ -122,7 +122,11 @@ check('(a) chat: Rialto reply has cards', rialtoCards > 0, `${rialtoCards}`);
 check('(a) chat: Rialto reply names no other set', !/Delights|Nine1Nine|Jack of Hearts/i.test(rialtoText), rialtoText.slice(0, 120));
 await shot('a1-rialto-chat');
 
-await ask("What's left in the Delights Dancers set?");
+await ask('Show me the Delights Dancers set');
+// NOTE: "What's left in the Delights Dancers set?" is the keyed A4
+// personal-progress path (it needs the completion log, so keyless it
+// refuses honestly) — the keyless demo settles on the set with the
+// bare set ask, which the finder answers whole.
 const delightsText = await lastAssistantText();
 const delightsCards = await lastAssistantCards().count();
 console.log(`(a) Delights reply: ${delightsCards} cards — "${delightsText.slice(0, 160)}"`);

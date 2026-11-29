@@ -370,6 +370,28 @@ describe('Ask Nylah — the spoiler rule', () => {
     ]);
   });
 
+  it('a "grab" question asks for the collectibles — the chat’s own suggested prompt (v0.33.4)', () => {
+    // "I'm in Rialto, what can I grab first?" is a suggested prompt
+    // in the chat sheet. Before the fix it answered "Nothing in the
+    // map data" with every layer off, because a bare area question
+    // names no layer and the visible-layer fallback is empty on
+    // first launch. "Grab" means the things you pick up: trading
+    // cards, the Loot Map collectibles and breakable loot homes.
+    const ids = layersRequestedByQuestion("I'm in Rialto, what can I grab first?", layers());
+    expect(ids).toContain('cards:delights-dancers');
+    expect(ids).toContain('loot-collectibles');
+    expect(ids).toContain('breakable');
+    const result = retrieveForAsk({
+      question: "I'm in Capri, what can I grab?",
+      places: FIXTURES,
+      layers: layers(),
+      filters: { hideFound: false, remainingOnly: false, countyId: null },
+    });
+    expect(result.records.map((p) => p.id)).toContain('card:vicki');
+    expect(result.records.map((p) => p.id)).toContain('L3001');
+    expect(result.records.map((p) => p.id)).not.toContain('gym:dynamix');
+  });
+
   it('a collectable question with its layer off is still answered — asking opts it in', () => {
     const result = retrieveForAsk({
       question: 'Where is the Vicki card?',
