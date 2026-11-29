@@ -537,8 +537,13 @@ export default function MapView(props: MapViewProps) {
               // v0.33 Lane C: the drive's members are exempt by PLACE
               // id — Harley rides loot-collectibles, so a layer
               // exemption would exempt that whole layer's 20 pins.
-              props.setDriveMemberIds?.size
-                ? props.setDriveMemberIds
+              // v0.33.4: the Ask highlight is exempt the same way — a
+              // highlighted pin IS the answer, so it shows at island
+              // zoom like a drive member does, never dropped by the
+              // hero cap. (The plain fit used to land the gyms at
+              // zoom -3.5 and only 1 of 6 rendered.)
+              props.setDriveMemberIds?.size || props.highlightIds?.size
+                ? new Set([...(props.setDriveMemberIds ?? []), ...(props.highlightIds ?? [])])
                 : undefined,
             ).map((place) => ({
               id: place.id,
