@@ -123,7 +123,7 @@ describe('journal spoiler gating (DESIGN §3.5)', () => {
     );
     expect(revealed).toContain(first.spotDescription!);
     expect(revealed).not.toContain(second.spotDescription!);
-  });
+  }, 15000); // Renders the Journal over 2,535 rows (614 + 1,921 v0333-data pins); ~7s under suite contention, over the 5s default.
 
   it('a collected row shows the found treatment — and no artwork, ever', () => {
     const vickiId = buildFullDb().legacyItemIds.get('card:vicki')!;
@@ -191,7 +191,7 @@ describe('journal spoiler gating (DESIGN §3.5)', () => {
       createElement(Journal, { db, initialFilter: 'unpositioned' }),
     );
     expect(unpositioned).toContain('Delights Dancers');
-  });
+  }, 15000); // Renders the Journal over 2,535 rows (614 + 1,921 v0333-data pins); ~7s under suite contention, over the 5s default.
 
   it('Collections holds the journal (not the old per-set layer list)', () => {
     const html = renderToStaticMarkup(
@@ -243,13 +243,13 @@ describe('Progress dashboard (DESIGN §4)', () => {
     expect(html).toContain('41 / 91');
   });
 
-  it('carries the meditation 15-vs-10 gap as an honest note, not invented spots', () => {
+  it('carries the meditation 15-vs-11 gap as an honest note, not invented spots', () => {
     const html = renderToStaticMarkup(
       createElement(CompletionPanel, { db: buildFullDb() }),
     );
     expect(html).toContain('Meditation Spots');
-    expect(html).toContain('5 spots unaccounted for');
-    expect(html).toContain('our data lists 10 meditation spots');
+    expect(html).toContain('4 spots unaccounted for'); // 15 required - 11 listed (was 5: the 29 Nov 2026 import added 1 meditation pin)
+    expect(html).toContain('our data lists 11 meditation spots'); // 10 + 1 fbrito meditation pin (29 Nov 2026 import)
   });
 
   it('every category row carries a reconciliation input (in-game counter as source)', () => {
@@ -383,7 +383,7 @@ describe('store replacement — the log feeds the map (selector level)', () => {
     );
     expect(explored.ok).toBe(true);
     expect(exploredPlaceIds(explored.db!).has(bankJob.locationId)).toBe(true);
-  });
+  }, 15000); // Renders the Journal over 2,535 rows (614 + 1,921 v0333-data pins); ~6s under suite contention, over the 5s default.
 
   it('the log store load() runs the startup migration (step 2 handoff)', async () => {
     await repo.visited.put({ placeId: 'card:vicki', visitedAt: time });

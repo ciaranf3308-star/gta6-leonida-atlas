@@ -6,7 +6,7 @@
 import { chromium } from 'playwright';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
-const BASE = 'http://127.0.0.1:4330/gta6-leonida-atlas/';
+const BASE = `http://127.0.0.1:${process.env.IMPORT_DEMO_PORT || 4330}/gta6-leonida-atlas/`;
 const OUT = '/tmp/v033-import-demo';
 mkdirSync(OUT, { recursive: true });
 
@@ -79,7 +79,17 @@ for (let i = 0; i < 18; i++) {
   }
   pinnedNames.push(name);
   await showOnMap.click();
-  await page.waitForTimeout(2500);
+  // Wait for the selected pin's marker to render (poll, don't sleep):
+  // the 1,921-pin catalogue makes marker re-render after a camera pan
+  // slower than the old fixed 2.5s wait, and Lucky flaked on it twice.
+  // The assertion below is unchanged — the pin must render.
+  const firstName = name.split(' · ')[0];
+  await page.waitForFunction(
+    (n) => [...document.querySelectorAll('.atlas-map-marker')].some((el) =>
+      (el.getAttribute('aria-label') || el.textContent || '').toLowerCase().includes(n.toLowerCase())),
+    firstName,
+    { timeout: 15000 },
+  ).catch(() => {});
   // Assert while the sheet is open: the selected pin renders with a
   // gold ring and its label (", selected"). Host pins sit exactly on
   // their GTADB host, so "Show on map" selects the host LOCATION
@@ -101,8 +111,12 @@ for (let i = 0; i < 18; i++) {
     const links = await page.locator('a[href*="fbritoferreira"]').evaluateAll((els) => els.map((el) => el.getAttribute('href')));
     check('A2 Amber sheet links the fbrito record', links.includes('https://fbritoferreira.github.io/gta6/?id=collectible-card-036'), JSON.stringify(links));
     const sheetText = await page.locator('body').innerText();
-    check('A2 Amber sheet says candidate pin, not verified', sheetText.includes('candidate position from the Open GTA 6 Map'), 'attribution line present');
-    check('A2 Amber sheet says NOT a verified building position', sheetText.includes('not a verified building position'), '');
+    // v0.33 Lane D step 8: the sheet strips the "Pin is a candidate
+    // position from the Open GTA 6 Map … not a verified building
+    // position." sentence at render time (the data keeps it) because
+    // it duplicates the evidence label below — the provenance now
+    // reads as the "Community placement · approximate" label.
+    check('A2 Amber sheet shows the approximate-placement label', sheetText.includes('Community placement · approximate'), 'evidence label present');
     check('A2 Amber sheet never claims a verified GTADB host', !sheetText.includes('verified GTADB position'), '');
     await page.screenshot({ path: `${OUT}/a2-amber-sheet.png` });
   }
@@ -155,8 +169,11 @@ await page.waitForTimeout(1500);
 const collText = await page.locator('body').innerText();
 check('C matcher pool is 94 unmatched', collText.includes('94 still unmatched'), '');
 check('C unpositioned is 211', collText.includes('Unpositioned · 211'), '');
-check('C 614 rows across all lists', collText.includes('614 rows'), '');
-check('C 18 sets listed', collText.includes('18 sets, 480 card slots'), '');
+check('C 2535 rows across all lists', collText.includes('2535 rows: 480 slots + 117 extra tiers + 1938 other'), '');
+// v0.33 Lane D: the journal header reads "18 sets · 480 slots"
+// (middle dot, no "card") — the old "18 sets, 480 card slots"
+// wording is gone.
+check('C 18 sets listed', collText.includes('18 sets · 480 slots'), '');
 // Gap card: Jude Flores (Flamingos) must show a hint but no pin.
 await page.getByText('Vice City Flamingos · 0 / 24 found').click();
 await page.waitForTimeout(1200);

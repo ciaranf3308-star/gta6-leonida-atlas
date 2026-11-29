@@ -151,13 +151,15 @@ describe('Lane D — collections + progress logic (v0.33)', () => {
     expect(overallProgress(db).found).toBe(1);
   });
 
-  it('journal reconciliation holds with the imported pins: 614 = 480 + 62 + 55 + 17', () => {
+  it('journal reconciliation holds with the imported pins: 2535 = 480 + 62 + 55 + 1938', () => {
     const db = buildFullDb();
     const counts = journalCounts(db);
-    expect(counts.all).toBe(614);
+    // 614 + 1,921 collectible pins = 2,535; the pins land in the
+    // "other" bucket (17 + 1,921 = 1,938), slots and extras unchanged.
+    expect(counts.all).toBe(2535);
     expect(counts.slots).toBe(480);
     expect(counts.extras).toBe(117);
-    expect(counts.other).toBe(17);
+    expect(counts.other).toBe(1938);
     expect(counts.slots + counts.extras + counts.other).toBe(counts.all);
     const extras = [...db.items.values()].filter(
       (item) => item.kind === 'trading-card' && !item.checklistSlot,
@@ -165,7 +167,7 @@ describe('Lane D — collections + progress logic (v0.33)', () => {
     expect(extras.filter((item) => item.setId !== null)).toHaveLength(62);
     expect(extras.filter((item) => item.setId === null)).toHaveLength(55);
     expect(counts.found).toBe(0);
-    expect(counts.remaining).toBe(614);
+    expect(counts.remaining).toBe(2535);
   });
 
   it('per-set x/y is identical everywhere — one producer, one log', () => {
@@ -200,7 +202,8 @@ describe('Lane D — collections + progress logic (v0.33)', () => {
     expect(slotMatchesFilter(foundSlot, true, false, 'found')).toBe(true);
     expect(slotMatchesFilter(leftSlot, false, false, 'found')).toBe(false);
     // The journal's remaining filter is the same idea at journal level.
-    expect(journalCounts(db).remaining).toBe(614 - 5);
+    // 2,535 rows − 5 found = 2,530 remaining.
+    expect(journalCounts(db).remaining).toBe(2535 - 5);
   });
 
   it('the "not yet done" filter is exposed in the UI with counts, per set', () => {
@@ -217,11 +220,11 @@ describe('Lane D — collections + progress logic (v0.33)', () => {
     expect(album).toContain('Remaining · 475');
     expect(album).not.toContain('Amber');
     expect(album).toContain('Harley');
-    // Journal: same filter, same 5 hidden, count over all 614 rows.
+    // Journal: same filter, same 5 hidden, count over all 2535 rows.
     const journal = renderToStaticMarkup(
       createElement(Journal, { db, initialFilter: 'remaining' }),
     );
-    expect(journal).toContain('Remaining · 609');
+    expect(journal).toContain('Remaining · 2530');
     expect(journal).not.toContain('Amber');
     expect(journal).toContain('Harley');
   });

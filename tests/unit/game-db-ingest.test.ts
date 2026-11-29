@@ -23,11 +23,11 @@ function buildFullDb(): GameDatabase {
 }
 
 describe('game-db ingest — the 480-slot checklist becomes 597 items (26 Nov 2026)', () => {
-  it('carries 614 items: the 597 checklist items (480 slots + 117 extras) + 17 loot non-card items', () => {
+  it('carries 2,535 items: the 597 checklist items (480 slots + 117 extras) + 17 loot non-card items + 1,921 fbrito collectible pins', () => {
     const db = buildFullDb();
     const items = [...db.items.values()];
-    expect(items).toHaveLength(614);
-    expect(new Set(items.map((item) => item.id)).size).toBe(614);
+    expect(items).toHaveLength(2535); // 614 + 1,921 fbrito collectible pins (29 Nov 2026 import)
+    expect(new Set(items.map((item) => item.id)).size).toBe(2535); // 614 + 1,921
     const cards = items.filter((item) => item.kind === 'trading-card');
     expect(cards).toHaveLength(597);
     const slots = cards.filter((item) => item.checklistSlot);

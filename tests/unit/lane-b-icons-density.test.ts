@@ -46,10 +46,16 @@ function fakePlace(
 const D2_TABLE: Array<[KindId, string, IconKey]> = [
   ['cards', '#6FB7E8', 'gem'],
   ['loot-box', '#F2C230', 'package'],
+  // v0.33.3: drug stashes are their own kind (violet pill) — the sources
+  // split them from loot boxes by name; a stash is not a yellow box.
+  ['drug-stash', '#7C3AED', 'pill'],
   ['waink', '#A9805B', 'camera'],
   ['scoop', '#2EC4B6', 'package'],
   ['meteorite', '#9B7EDE', 'sparkles'],
-  ['hoops', '#F28C28', 'target'],
+  // v0.33.3: hoops are a ball (volleyball — Lucide has no basketball
+  // glyph) and cars are a red steering wheel (lifebuoy), as gtatown
+  // draws them. Red is the one warm hue no other kind uses.
+  ['hoops', '#F28C28', 'volleyball'],
   ['murals', '#F27FB0', 'brush'],
   ['flamingos', '#F27FB0', 'bird'],
   ['watches', '#B9BDC4', 'watch'],
@@ -59,7 +65,7 @@ const D2_TABLE: Array<[KindId, string, IconKey]> = [
   ['easter-eggs', '#A8D94A', 'egg'],
   ['bottles', '#4AD0D8', 'mail'],
   ['underwater', '#2E6FB0', 'waves'],
-  ['vehicles', '#F2A65A', 'car'],
+  ['vehicles', '#E5484D', 'lifebuoy'],
   ['breakable', '#E07A5F', 'home'],
   ['gyms', '#ff8a5c', 'gym'],
   ['equipment', '#7ddb8a', 'weight'],
@@ -94,7 +100,7 @@ describe('v0.33 Lane B — D-2 icon taxonomy', () => {
     }
     // The new keys the table needed (no invented brand marks, no
     // closed-site assets — plain Lucide, same stroke/weight).
-    for (const key of ['package', 'camera', 'bird', 'watch', 'moon', 'egg', 'mail', 'target'] as IconKey[]) {
+    for (const key of ['package', 'camera', 'bird', 'watch', 'moon', 'egg', 'mail', 'target', 'lifebuoy', 'volleyball', 'pill'] as IconKey[]) {
       expect(ICON_COMPONENTS[key], key).toBeDefined();
     }
   });
@@ -117,6 +123,21 @@ describe('v0.33 Lane B — D-2 icon taxonomy', () => {
     // The Wonder Whale sculpture scan is a phone scan — the WAiNK
     // interaction — and the D-2 table has no separate scan kind.
     expect(kindForPlace(fakePlace(['collectible', 'loot-map', 'scan'], 'loot-collectibles'))).toBe('waink');
+    // v0.33.3: the fbrito collectibles import pins every kind through
+    // this layer with its own singular tag.
+    expect(kindForPlace(fakePlace(['collectible', 'fbrito-import', 'hoop'], 'loot-collectibles'))).toBe('hoops');
+    expect(kindForPlace(fakePlace(['collectible', 'fbrito-import', 'vehicle'], 'loot-collectibles'))).toBe('vehicles');
+    expect(kindForPlace(fakePlace(['collectible', 'fbrito-import', 'flamingo'], 'loot-collectibles'))).toBe('flamingos');
+    expect(kindForPlace(fakePlace(['collectible', 'fbrito-import', 'loot-box'], 'loot-collectibles'))).toBe('loot-box');
+    expect(kindForPlace(fakePlace(['collectible', 'fbrito-import', 'drug-stash'], 'loot-collectibles'))).toBe('drug-stash');
+    expect(kindForPlace(fakePlace(['collectible', 'fbrito-import', 'waink'], 'loot-collectibles'))).toBe('waink');
+    expect(kindForPlace(fakePlace(['collectible', 'fbrito-import', 'meteorite'], 'loot-collectibles'))).toBe('meteorite');
+    expect(kindForPlace(fakePlace(['collectible', 'fbrito-import', 'treasure'], 'loot-collectibles'))).toBe('treasure');
+    expect(kindForPlace(fakePlace(['collectible', 'fbrito-import', 'mural'], 'loot-collectibles'))).toBe('murals');
+    expect(kindForPlace(fakePlace(['collectible', 'fbrito-import', 'bottle'], 'loot-collectibles'))).toBe('bottles');
+    expect(kindForPlace(fakePlace(['collectible', 'fbrito-import', 'scoop'], 'loot-collectibles'))).toBe('scoop');
+    expect(kindForPlace(fakePlace(['collectible', 'fbrito-import', 'easter-egg'], 'loot-collectibles'))).toBe('easter-eggs');
+    expect(kindForPlace(fakePlace(['collectible', 'fbrito-import', 'underwater'], 'loot-collectibles'))).toBe('underwater');
     expect(kindForPlace(fakePlace([], 'breakable'))).toBe('breakable');
     expect(kindForPlace(fakePlace(['gym'], 'gyms'))).toBe('gyms');
     expect(kindForPlace(fakePlace([], 'equipment'))).toBe('equipment');
@@ -247,7 +268,7 @@ describe('v0.33 Lane B — D-2 residential dot rule + D-6 dot-shrinkage', () => 
   it('every collectible kind in the table is dot-eligible', () => {
     for (const kind of Object.keys(KIND_STYLES) as KindId[]) {
       const collectible = [
-        'cards', 'loot-box', 'waink', 'scoop', 'meteorite', 'hoops', 'murals',
+        'cards', 'loot-box', 'drug-stash', 'waink', 'scoop', 'meteorite', 'hoops', 'murals',
         'flamingos', 'watches', 'meditations', 'magazines', 'treasure',
         'easter-eggs', 'bottles', 'underwater', 'vehicles',
       ].includes(kind);

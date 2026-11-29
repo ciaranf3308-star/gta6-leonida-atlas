@@ -230,9 +230,9 @@ export const DEFAULT_LAYERS: LayerDefinition[] = [
       `${GANG_OP_HOSTED_COUNT} ride on an existing building (${GANG_OP_HOSTED_NAMES}) and show there; ` +
       `the other ${GANG_OP_AREA_KNOWN_COUNT} are known by area only — no verified position exists for any of them, ` +
       `so the map shows each one's likely area, a dashed region over the area the guides name, never a pin. ` +
-      `28 draw their own area's extent, 7 draw a county extent instead — a whole-county region for a single ` +
-      `building, labelled as the county extent, because its named area has no extent of its own — and 2 have no ` +
-      `extent to draw and are listed by area only. Licence: ${GANG_OP_LICENSE}.`,
+      `29 draw their own area's extent, 7 draw a county extent instead — a whole-county region for a single ` +
+      `building, labelled as the county extent, because its named area has no extent of its own — and 1 has no ` +
+      `extent to draw and is listed by area only. Licence: ${GANG_OP_LICENSE}.`,
     category: 'activity',
     mapIndex: 'robberies',
     visible: false,
@@ -246,7 +246,7 @@ export const DEFAULT_LAYERS: LayerDefinition[] = [
     id: 'loot-collectibles',
     name: 'Collectibles · Loot Map',
     description:
-      'Meditations, magazines, cards and watches from the GTA 6 Loot Map community dataset — 20 places. Community-sourced guide positions, not in-game verified. Trading-card sets live in their own Cards layers. Each pin wears its own kind: meditations green/moon (10), magazines blue/book (5), cards light blue/gem (3), watch grey/watch (1), sculpture scan brown/camera (1).',
+      'Meditations, magazines, cards and watches from the GTA 6 Loot Map community dataset — 20 places — plus 1,921 candidate pins from the Open GTA 6 Map (fbritoferreira, CC BY 4.0): basketball hoops, magazines, standout vehicles, Cocaine Flamingos, yellow loot boxes, drug stashes, SCOOP containers, meteorites, murals, treasure, easter eggs, bottles, underwater packages, luxury watches, WAiNK scans and one meditation spot. Community-sourced positions, not in-game verified. Trading-card sets live in their own Cards layers. Each pin wears its own kind — Loot Map places: meditations green/moon (10), magazines blue/book (5), cards light blue/gem (3), watch grey/watch (1), sculpture scan brown/camera (1); candidate pins: cars red/steering-wheel, hoops orange/ball, yellow boxes yellow/package, drug stashes violet/pill, flamingos pink/bird, magazines blue/book.',
     category: 'collectible',
     mapIndex: 'collectibles',
     visible: false,

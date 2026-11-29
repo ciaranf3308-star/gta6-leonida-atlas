@@ -233,7 +233,7 @@ try {
   check('a district search opens the area page', areaPage > 0, 'page open');
   const grabHeader = await page.locator('.area-page-grabbable h3').innerText().catch(() => '');
   const grabRows = await page.locator('.grabbable-row').count();
-  check('a Port Gellhorn grab list: 21 rows', grabHeader.includes('(21)') && grabRows === 21, `${grabHeader} · rows=${grabRows}`);
+  check('a Port Gellhorn grab list: 85 rows', grabHeader.includes('(85)') && grabRows === 85, `${grabHeader} · rows=${grabRows}`); // 21 + 64 v0333-data pins in Port Gellhorn = 85 (measured 2026-11-29)
   const harleyRow = page.locator('.grabbable-row', { hasText: 'Harley' }).first();
   check('a Harley row: Delights Dancers (standard), pinned', (await harleyRow.innerText()).includes('Delights Dancers (standard)'), await harleyRow.innerText().then((t) => t.replace(/\n/g, ' ')));
   await shot('a-district-grab-list');
@@ -279,7 +279,7 @@ try {
   await openAreaBySearch('Kelly County');
   const countyHeader = await page.locator('.area-page-grabbable h3').innerText().catch(() => '');
   const countyRows = await page.locator('.grabbable-row').count();
-  check('a county tap opens the county grab list: 67 rows', countyHeader.includes('(67)') && countyRows === 67, `${countyHeader} · rows=${countyRows}`);
+  check('a county tap opens the county grab list: 264 rows', countyHeader.includes('(264)') && countyRows === 264, `${countyHeader} · rows=${countyRows}`); // 67 + 197 v0333-data grabbable pins in Kelly County = 264 (measured 2026-11-29)
   await shot('a-county-grab-list');
   // Leave the county isolation: it would hide Emma's pin (Leonard
   // County) from the map feed for the (b)/(d) checks below.
@@ -422,7 +422,7 @@ try {
   const grabHeader2 = await page.locator('.area-page-grabbable h3').innerText().catch(() => '');
   const grabRows2 = await page.locator('.grabbable-row').count();
   const harleyGone = (await page.locator('.grabbable-row', { hasText: 'Harley' }).count()) === 0;
-  check('a Remaining only hides the collected Harley: 20 rows', grabHeader2.includes('(20)') && grabRows2 === 20 && harleyGone, `${grabHeader2} · rows=${grabRows2} harley present=${!harleyGone}`);
+  check('a Remaining only hides the collected Harley: 84 rows', grabHeader2.includes('(84)') && grabRows2 === 84 && harleyGone, `${grabHeader2} · rows=${grabRows2} harley present=${!harleyGone}`); // 85 - 1 collected Harley = 84
   await shot('a-grab-list-remaining-only');
 
   // ---- (d3) restart sticks -------------------------------------------
@@ -440,8 +440,8 @@ try {
   const remainingLabel = await page.locator('.journal-filter', { hasText: 'Remaining' }).innerText();
   const remainingBody = await page.evaluate(() => document.querySelector('.journal')?.innerText ?? '');
   check(
-    'd Remaining filter shows only what is left (612 rows, no Emma/Harley)',
-    remainingLabel.includes('612') && !remainingBody.includes('Emma Croydon (silver)') && !remainingBody.includes('Harley'),
+    'd Remaining filter shows only what is left (2533 rows, no Emma/Harley)',
+    remainingLabel.includes('2533') && !remainingBody.includes('Emma Croydon (silver)') && !remainingBody.includes('Harley'), // 2535 items - 2 collected (Emma + Harley) = 2533
     remainingLabel,
   );
   await shot('d-remaining-filter');

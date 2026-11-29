@@ -390,7 +390,7 @@ describe("index resolver v2 — order and real-snapshot yields", () => {
     expect(resolvePlaceDeterministically(named, [named])).toBeNull();
   });
 
-  it("resolves 651 of 3,280 '?' from data alone on the real snapshot — 2,629 left for the LLM", { timeout: 30_000 }, () => {
+  it("resolves 651 of 3,280 '?' from data alone on the real snapshot — 2,629 left for the LLM", { timeout: 60_000 }, () => { // 30s -> 60s: the resolver now runs over 6,792 places (4,871 + 1,921 v0333-data pins); ~28s in isolation, over 30s under suite contention.
     const places = catalogueFromSnapshot(snapshot);
     const unnamed = places.filter(isUnnamedPlace);
     expect(unnamed).toHaveLength(3280);
@@ -401,9 +401,11 @@ describe("index resolver v2 — order and real-snapshot yields", () => {
       if (!resolved) unresolved += 1;
       else bySource[resolved.source] = (bySource[resolved.source] ?? 0) + 1;
     }
-    // Tags (extended rules) 580, same-spot coordinate 13, guide pin 1,
-    // analogue keywords 57 — measured, not estimated.
-    expect(bySource).toEqual({ tag: 580, coordinate: 13, guide: 1, analogue: 57 });
+    // Tags (extended rules) 580, same-spot coordinate 12, guide pin 2,
+    // analogue keywords 57 — measured, not estimated. The 29 Nov 2026
+    // collectible-pin import moved one '?' from coordinate to guide:
+    // a new pin put a guide pin near it, and guide fires first.
+    expect(bySource).toEqual({ tag: 580, coordinate: 12, guide: 2, analogue: 57 });
     expect(unresolved).toBe(2629);
     const tagCounts = tagResolutionCounts(places);
     expect(tagCounts.resolved).toBe(580);

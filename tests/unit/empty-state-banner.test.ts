@@ -34,10 +34,13 @@ function gangOpLayersOn(): typeof DEFAULT_LAYERS {
 }
 
 describe('empty-state banner showing computation (v0.32 lane 3, Finding 3)', () => {
-  it('regions drawn: the gang-op layer on draws 35 regions, so nothing is "not showing"', () => {
+  it('regions drawn: the gang-op layer on draws 36 regions, so nothing is "not showing"', () => {
     const db = buildFullDb();
     const regions = regionsDrawnCount(db.areas, GANG_OP_PLACES, gangOpLayersOn());
-    expect(regions).toBe(35);
+    // 35 + 1: the fbrito import gave Chatfield Storage & Logistics
+    // an area extent, so one more op draws (own-bounds 28 -> 29,
+    // no-extent 2 -> 1).
+    expect(regions).toBe(36);
     expect(regions).toBe(
       gangOpLikelyAreas(db.areas, GANG_OP_PLACES, gangOpLayersOn()).length,
     );
@@ -66,12 +69,15 @@ describe('empty-state banner showing computation (v0.32 lane 3, Finding 3)', () 
     expect(nothingShowing(0, 0)).toBe(true);
   });
 
-  it('nothing drawn: the 2 no-extent ops on their own draw nothing and must not count as showing', () => {
+  it('nothing drawn: the 1 no-extent op on its own draws nothing and must not count as showing', () => {
     const db = buildFullDb();
+    // Chatfield Storage & Logistics used to be the second no-extent
+    // op; the fbrito import gave its area an extent, so only Fishing
+    // Shacks is left with none (no-extent 2 -> 1).
     const noExtent = GANG_OP_PLACES.filter((p) =>
-      ['gang-op:fishing-shacks', 'gang-op:chatfield-storage-logistics'].includes(p.id),
+      ['gang-op:fishing-shacks'].includes(p.id),
     );
-    expect(noExtent).toHaveLength(2);
+    expect(noExtent).toHaveLength(1);
     expect(regionsDrawnCount(db.areas, noExtent, gangOpLayersOn())).toBe(0);
     expect(nothingShowing(0, 0)).toBe(true);
   });
@@ -158,7 +164,7 @@ describe('"Show everything" clears the narrow filters (v0.32.1, Finding 4)', () 
     },
   );
 
-  it('after the filter reset the same feed draws 34 regions again, so the banner goes away', () => {
+  it('after the filter reset the same feed draws 36 regions again, so the banner goes away', () => {
     const db = buildFullDb();
     useUiStore.getState().setFilters({ favoritesOnly: true });
     const before = filterPlaces(
@@ -178,7 +184,8 @@ describe('"Show everything" clears the narrow filters (v0.32.1, Finding 4)', () 
       [],
       [],
     );
-    expect(regionsDrawnCount(db.areas, after, gangOpLayersOn())).toBe(35);
-    expect(nothingShowing(0, 35)).toBe(false);
+    // 35 + 1: the fbrito import gave one more op an area extent.
+    expect(regionsDrawnCount(db.areas, after, gangOpLayersOn())).toBe(36);
+    expect(nothingShowing(0, 36)).toBe(false);
   });
 });

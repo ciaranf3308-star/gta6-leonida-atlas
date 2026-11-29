@@ -73,13 +73,15 @@ describe('geography — §6.1 hierarchy (step 4)', () => {
     expect(counts.exactlyOne).toBe(47);
   });
 
-  it('derives 198 area nodes: 1 state + 5 counties + 192 areas', () => {
+  it('derives 240 area nodes: 1 state + 5 counties + 234 areas', () => {
     const db = buildFullDb();
     // 126 + 7 from the v0.32 gang-op import (Demo C): six new towns +
     // one new district, all area-known with no positioned members.
     // + 65 from the 28 Nov 2026 fbrito import: 61 towns + 4 districts
     // the candidate pins' area leads named.
-    expect(db.areas.size).toBe(198);
+    // + 42 from the 29 Nov 2026 collectible-pin import: 41 towns +
+    // 1 district the pins' regions named.
+    expect(db.areas.size).toBe(240);
     const byLevel = new Map<string, number>();
     for (const node of db.areas.values()) {
       byLevel.set(node.level, (byLevel.get(node.level) ?? 0) + 1);
@@ -90,9 +92,9 @@ describe('geography — §6.1 hierarchy (step 4)', () => {
     // is a TOWN, so both Port Gellhorn nodes are towns — the
     // 1-member path node "Port Gellhorn, Kelly County" included.
     expect(byLevel.get('city')).toBe(2);
-    expect(byLevel.get('town')).toBe(156);
+    expect(byLevel.get('town')).toBe(197); // 156 + 41 new towns (29 Nov 2026 import)
     expect(byLevel.get('neighbourhood')).toBe(22);
-    expect(byLevel.get('district')).toBe(12);
+    expect(byLevel.get('district')).toBe(13); // 12 + 1 new district (29 Nov 2026 import)
   });
 
   it('parses region paths: streets drop, the last segment never does', () => {
@@ -191,8 +193,9 @@ describe('geography — §6.1 hierarchy (step 4)', () => {
   it('membership is the hierarchy: Vice City holds its neighbourhoods too', () => {
     const db = buildFullDb();
     const viceCity = db.areas.get('area:vice-city')!;
-    // 1157 + 13 gang-op places under Vice City (Demo C import).
-    expect(viceCity.locationIds.length).toBe(1170);
+    // 1157 + 13 gang-op places under Vice City (Demo C import)
+    // + 70 fbrito collectible pins (29 Nov 2026 import).
+    expect(viceCity.locationIds.length).toBe(1240);
     const downtown = db.areas.get('area:downtown--vice-city')!;
     expect(downtown.locationIds.length).toBe(141);
     for (const memberId of downtown.locationIds) {
@@ -200,14 +203,16 @@ describe('geography — §6.1 hierarchy (step 4)', () => {
     }
     // Direct members are the exact-path places only.
     expect(directLocationIds(db.areas, 'area:downtown--vice-city')).toHaveLength(141);
-    // 62 + 4 gang-op places whose exact path is Vice City itself.
-    expect(directLocationIds(db.areas, 'area:vice-city')).toHaveLength(66);
+    // 62 + 4 gang-op places whose exact path is Vice City itself
+    // + 70 fbrito collectible pins (29 Nov 2026 import).
+    expect(directLocationIds(db.areas, 'area:vice-city')).toHaveLength(136);
     // The state counts each place once, even Ambrosia's (listed
     // under both counties).
     // 4266 + 37 gang-op places (Demo C import — every one is a state member)
-    // + 346 fbrito candidate pins (28 Nov 2026 import).
-    expect(db.areas.get(STATE_NODE_ID)!.locationIds.length).toBe(4649);
-    expect(new Set(db.areas.get(STATE_NODE_ID)!.locationIds).size).toBe(4649);
+    // + 346 fbrito candidate pins (28 Nov 2026 import)
+    // + 1,921 fbrito collectible pins (29 Nov 2026 import).
+    expect(db.areas.get(STATE_NODE_ID)!.locationIds.length).toBe(6570);
+    expect(new Set(db.areas.get(STATE_NODE_ID)!.locationIds).size).toBe(6570);
   });
 
   it('Ambrosia is county-disputed: no single parent, both claims, listed under both', () => {
@@ -299,8 +304,9 @@ describe('geography — §6.1 extents (step 4)', () => {
     expect(nullBounds).toEqual([
       // 6 + 7 new areas from the v0.32 gang-op import (Demo C) — all
       // seven are area-known with no positioned members. Vespucci
-      // Island left this list with the 28 Nov 2026 fbrito import:
-      // candidate pins there gave it positioned members.
+      // Island left this list with the 28 Nov 2026 fbrito import and
+      // Waxman Island with the 29 Nov 2026 collectible-pin import:
+      // pins there gave each positioned members.
       'area:emerald-springs--kelly-county',
       'area:frogswater--kelly-county',
       'area:grassrivers--mariana-county',
@@ -311,7 +317,6 @@ describe('geography — §6.1 extents (step 4)', () => {
       'area:st-joseph--leonida',
       'area:sundown--leonida',
       'area:watson-bay--mariana-county',
-      'area:waxman-island',
       'area:wetman-bay--grassrivers',
     ]);
     const lostVista = db.areas.get('area:lost-vista')!;
@@ -370,7 +375,7 @@ describe('geography — §6.4 geo labels (step 4)', () => {
     expect(geoLabelVisibleAtZoom('state', -5)).toBe(false);
   });
 
-  it('labels for the whole map: 5 counties at island zoom, 147 at district zoom, 33 at street zoom', () => {
+  it('labels for the whole map: 5 counties at island zoom, 189 at district zoom, 34 at street zoom', () => {
     const db = buildFullDb();
     const whole = { ...BASEMAP_BOUNDS };
     const island = geoLabelsForView(db.areas, -5, whole);
@@ -381,9 +386,9 @@ describe('geography — §6.4 geo labels (step 4)', () => {
       'Mariana County',
       'Vice-Dale County',
     ]);
-    expect(geoLabelsForView(db.areas, -2, whole)).toHaveLength(147);
-    expect(geoLabelsForView(db.areas, 0, whole)).toHaveLength(33);
-    expect(geoLabelsForView(db.areas, 1, whole)).toHaveLength(33);
+    expect(geoLabelsForView(db.areas, -2, whole)).toHaveLength(189); // 147 + 41 new towns + Waxman Island, which gained bounds (and so a label) from the new pins
+    expect(geoLabelsForView(db.areas, 0, whole)).toHaveLength(34); // 33 + 1 new district (Frampton) with positioned members
+    expect(geoLabelsForView(db.areas, 1, whole)).toHaveLength(34); // 33 + 1 (Frampton)
     // Labels sit at the area centroid (member-bbox centre).
     const downtown = db.areas.get('area:downtown--vice-city')!;
     const centroid = areaCentroid(downtown)!;
