@@ -1,6 +1,7 @@
 // One-off: label counts + suppression rate at the user's view,
 // at street zoom (0.5) — the number the v0332 report needs.
 // Serves dist/ on port 4349, 390px DPR 2, fresh profile, no key.
+/* global document, indexedDB, localStorage, window */
 import { chromium } from 'playwright';
 import http from 'node:http';
 import { createReadStream, existsSync } from 'node:fs';

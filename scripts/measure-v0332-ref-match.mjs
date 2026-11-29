@@ -4,6 +4,7 @@
 // map content down 140px (camera north ~200 units — the island
 // sits lower in the frame, as in his gtatown shot), then steps to
 // zoom -0.25. Screenshots + diagnostics at both zooms.
+/* global document, indexedDB, localStorage, window */
 import { chromium } from 'playwright';
 import http from 'node:http';
 import { createReadStream, existsSync } from 'node:fs';

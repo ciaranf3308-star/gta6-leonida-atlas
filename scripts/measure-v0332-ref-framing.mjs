@@ -4,6 +4,7 @@
 // (510,1147) — his verified centre — at zooms -1.25, -1.5, -1.75,
 // plus street zoom 0.5 at the same centre (what the text layer
 // adds one zoom step in).
+/* global document, indexedDB, localStorage, window */
 import { chromium } from 'playwright';
 import http from 'node:http';
 import { createReadStream, existsSync } from 'node:fs';

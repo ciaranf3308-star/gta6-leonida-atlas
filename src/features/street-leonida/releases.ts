@@ -11,6 +11,23 @@ export interface LeonidaAtlasRelease {
 /** Retained public history starts at v0.5.0; the newest release stays first. */
 export const LEONIDA_ATLAS_RELEASES: readonly LeonidaAtlasRelease[] = [
   {
+    version: "v0.33.3",
+    date: "2026-11-29",
+    title: "Ask is a normal chat now — and it highlights the map",
+    summary:
+      "Your 2026-11-29 complaint, fixed: Ask is now a normal multi-turn chat you can talk away to — short replies, history on-device — and once you have settled on what you are looking for, the payoff is a map highlight: the pins, the camera pans to them, and a chip reads 'N highlighted · label · Clear'. The wait is fixed too: one shared 15-second deadline, so the first answer lands in about 3.6 seconds and the honest 'AI answer unavailable' label at about 15.6 seconds on a dead connection — against the old roughly 60 seconds of two sequential 30-second model calls. No streaming, no text wall, and a late answer never overwrites the honest one. BYOK is unchanged: without your key Ask is a finder only, and it says so honestly.",
+    status: "public",
+    highlights: [
+      "A normal chat, not a text wall: Ask keeps up to 30 messages of history on-device (localStorage leonida-ask-chat-v1), answers short, and follows up in the same thread — a follow-up like 'and near Capri?' resolves locally against the last answer, so it never re-asks the model for what it already knows. The spoiler rule is preserved: a highlight reveals only the places you have settled on, and the layer stays off. The key-gated tools path (what is left in a set, break-ins looted in Capri, places explored in Lummox, the whole hint ladder, a live research call, a live screenshot match) goes through the same highlight, but it still needs your OpenAI key on your phone — the sandbox has no key, so those steps are tool-level verified and on-device owed.",
+      "The payoff is the map, not the words: showOnMap puts the settled places on the map as amber-ringed pins, fits the camera to their span, and leaves a chip — '18 highlighted · Delights Dancers cards · Clear' — that stays after Ask closes (tapping it reopens the chat; Clear dismisses the highlight). Closing Ask re-fits the same bounds with the sheet-closed geometry, so the northern pins no longer land under the hero. Highlighted pins are exempt from the hero cap the same way set-drive members are, so all 6 gym pins show at the fitted zoom instead of 1. A single place tap replaces the highlight and clears its label, so the chip never describes pins that are gone.",
+      "The wait, measured: one shared 15-second deadline plus a 2.5-second tools grace — the local answer lands in the grace window, the honest label lands by the deadline, and a late AI answer never lands. On a dead connection: first answer 3.6s, honest 'AI answer unavailable — showing local map results only' label at 15.6s (was about 60s). A cancel never lands an error label, and an abort is always reported as a timeout in plain words — never 'signal is aborted without reason', never raw JSON braces on a 401.",
+      "Known issues, named: the Delights verdict says '3 are near delights' while showing all 18 set cards (the proximity line is about the anchor; the set-cap ruling shows the whole set). Ajax and Y-Hotel gym pins nearly touch at the fitted zoom (380u apart). A few Delights labels clip at the viewport edges. The data gap REMAINS: at your framing he shows about 21 distinct gameplay pins and we show 4 — the cars, hoops, loot-boxes, magazines and flamingos are the data lane's job (still building, next release). The 'Vespucci Mansion · likely area' pill overlaps pins at island zoom. The two John Morgan cards are coincident (1.3 units apart) and read as one gem — the tap chooser handles it.",
+    ],
+    verification: [
+      "VERIFICATION-PENDING — filled in from the merged-bytes probes before deploy.",
+    ],
+  },
+  {
     version: "v0.33.2",
     date: "2026-11-29",
     title: "House names written on the map — pins are just pins",
