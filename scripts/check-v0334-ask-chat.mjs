@@ -63,7 +63,16 @@ page.on('pageerror', (err) => consoleErrors.push(String(err)));
 page.on('console', (msg) => {
   if (msg.type() === 'error') consoleErrors.push(msg.text());
 });
-page.on('requestfailed', (req) => failedRequests.push(req.url()));
+page.on('requestfailed', (req) => {
+  const url = req.url();
+  const err = req.failure()?.errorText ?? '';
+  // Leaflet aborts in-flight tile loads whenever the camera moves
+  // mid-load — every highlight pan does this (check-v0331-icons
+  // established the pattern). That is normal, not a missing tile.
+  // Anything else failing is real.
+  if (err === 'net::ERR_ABORTED' && url.includes('tiles/graded')) return;
+  failedRequests.push(url);
+});
 // Keyless chat: no OpenAI call is ever made.
 await page.route('**/api.openai.com/**', (route) => route.abort());
 
@@ -226,7 +235,7 @@ await shot('c1-dead-connection');
 
 const realErrors = consoleErrors.filter((e) => !/api\.openai\.com/.test(e));
 check('no console errors (other than the expected OpenAI abort)', realErrors.length === 0, realErrors.slice(0, 3).join(' | '));
-check('no failed requests (other than the blocked OpenAI call)', failedRequests.filter((u) => !u.includes('api.openai.com')).length === 0, failedRequests.filter((u) => !u.includes('api.openai.com')).slice(0, 3).join(' | '));
+check('no failed requests (tile aborts on camera moves excluded)', failedRequests.filter((u) => !u.includes('api.openai.com')).length === 0, failedRequests.filter((u) => !u.includes('api.openai.com')).slice(0, 3).join(' | '));
 await browser.close();
 server.close();
 console.log(failures.length ? `ASK CHAT: ${failures.length} FAILURES — ${failures.join(', ')}` : 'ASK CHAT: ALL PASS');

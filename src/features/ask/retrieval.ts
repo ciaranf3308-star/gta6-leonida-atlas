@@ -1207,7 +1207,14 @@ export function retrieveForAsk(input: AskRetrievalInput): AskRetrievalResult {
   // plainly shows there. A place whose position falls inside the area's
   // own footprint (the bounding box of the places filed under that
   // area, expanded 10%) is in the area too. The box is derived from
-  // real place positions — no invented geometry.
+  // real place positions — no invented geometry. It only applies
+  // when the area fits inside a neighbourhood (max span at most
+  // NEAR_DISTANCE_UNITS): a sprawling region's box swallows its
+  // neighbours — "Capri" files 239 places across 7,800 units, and
+  // its box caught two Vice City gyms 5,900 units from Capri.
+  // Large areas rely on the string filter alone, which is enough
+  // there because their places carry the parent area as a region
+  // suffix ("Downtown, Vice City").
   if (scoped === eligible && areaWord) {
     const areaWords = [areaWord, ...(AREA_ALIASES[areaWord] ?? [])];
     const areaPlaces = places.filter((p) => {
@@ -1221,14 +1228,18 @@ export function retrieveForAsk(input: AskRetrievalInput): AskRetrievalResult {
     if (positionedArea.length > 0) {
       const xs = positionedArea.map((p) => p.position.x);
       const ys = positionedArea.map((p) => p.position.y);
-      const padX = Math.max((Math.max(...xs) - Math.min(...xs)) * 0.1, 200);
-      const padY = Math.max((Math.max(...ys) - Math.min(...ys)) * 0.1, 200);
-      bbox = {
-        west: Math.min(...xs) - padX,
-        east: Math.max(...xs) + padX,
-        south: Math.min(...ys) - padY,
-        north: Math.max(...ys) + padY,
-      };
+      const spanX = Math.max(...xs) - Math.min(...xs);
+      const spanY = Math.max(...ys) - Math.min(...ys);
+      if (Math.max(spanX, spanY) <= NEAR_DISTANCE_UNITS) {
+        const padX = Math.max(spanX * 0.1, 200);
+        const padY = Math.max(spanY * 0.1, 200);
+        bbox = {
+          west: Math.min(...xs) - padX,
+          east: Math.max(...xs) + padX,
+          south: Math.min(...ys) - padY,
+          north: Math.max(...ys) + padY,
+        };
+      }
     }
     const inArea = eligible.filter((p) => {
       if (

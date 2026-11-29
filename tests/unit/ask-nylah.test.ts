@@ -465,6 +465,50 @@ describe('Ask Nylah — the spoiler rule', () => {
     ]);
   });
 
+  it('a sprawling area never swallows its neighbours — the bbox gate (v0.33.4)', () => {
+    // "Capri" files places across 7,800 units; its bounding box
+    // caught two Vice City gyms 5,900 units from Capri and answered
+    // them as "in Capri". The positional inclusion only applies
+    // when the area fits inside a neighbourhood (max span at most
+    // NEAR_DISTANCE_UNITS) — otherwise the answer is the honest
+    // case-3 fallback (nearest first, area mismatch), never an
+    // in-area claim.
+    const places: Place[] = [
+      place({
+        id: 'capri-west',
+        title: 'West Capri',
+        layerId: 'lootable',
+        position: { x: -8000, y: 1000 },
+        region: 'Capri',
+        tags: [],
+      }),
+      place({
+        id: 'capri-east',
+        title: 'East Capri',
+        layerId: 'lootable',
+        position: { x: 0, y: 1000 },
+        region: 'Capri',
+        tags: [],
+      }),
+      place({
+        id: 'gym:near',
+        title: 'Near Gym',
+        layerId: 'gyms',
+        position: { x: -4000, y: 1000 },
+        region: 'Downtown, Vice City',
+        tags: ['gym'],
+      }),
+    ];
+    const result = retrieveForAsk({
+      question: 'gyms in Capri',
+      places,
+      layers: layers(),
+      filters: { hideFound: false, remainingOnly: false, countyId: null },
+    });
+    expect(result.records.map((p) => p.id)).toEqual(['gym:near']);
+    expect(result.areaMismatch).toBe(true);
+  });
+
   it('a collectable question with its layer off is still answered — asking opts it in', () => {
     const result = retrieveForAsk({
       question: 'Where is the Vicki card?',
