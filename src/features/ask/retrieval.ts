@@ -53,6 +53,17 @@ export const ASK_MAX_RECORDS = 30;
  */
 export const NEAR_DISTANCE_UNITS = 2000;
 
+/**
+ * Area aliases — two names for the same place, so the area string
+ * filter answers with both filings. The island is the live one:
+ * GTADB files the area as "Rialto Islands", the card data files
+ * its region as "Vespucci Island". Either name means the island.
+ */
+export const AREA_ALIASES: Readonly<Record<string, readonly string[]>> = {
+  'rialto islands': ['vespucci island'],
+  'vespucci island': ['rialto islands'],
+};
+
 export interface AskRetrievalInput {
   question: string;
   places: readonly Place[];
@@ -564,6 +575,25 @@ export function layersRequestedByQuestion(
     // collectibles too — a "collectibles" question asks for both.
     has('loot-collectibles');
   }
+  // "Grab" is free conversation for the collectibles (v0.33.4): "what
+  // can I grab in Rialto?" / "what can I grab first?" asks for the
+  // things you pick up — trading cards, the Loot Map collectibles
+  // and breakable loot homes. Without this the chat's own suggested
+  // prompt answered "Nothing in the map data" with every layer off,
+  // because a bare area question names no layer and the
+  // visible-layer fallback is empty on first launch.
+  if (
+    hasWord(q, 'grab') ||
+    hasWord(q, 'grabbed') ||
+    hasWord(q, 'collect') ||
+    ['pick up', 'pickup', 'pickups', 'snag', 'what can i get', 'anything to grab'].some((p) =>
+      hasPhrase(q, p),
+    )
+  ) {
+    for (const layer of layers) if (layer.id.startsWith('cards:')) ids.add(layer.id);
+    has('loot-collectibles');
+    has('breakable');
+  }
   // A NAMED set brings its own layer into scope — the word "card" is
   // not required (v0.32 step 7, the live bug: "Delight dancers" with
   // every layer off answered "Nothing in the map data for that",
@@ -675,6 +705,44 @@ function areaWordForQuestion(question: string, places: readonly Place[]): string
   let best: string | null = null;
   for (const region of regions) {
     if (q.includes(region) && (!best || region.length > best.length)) best = region;
+  }
+  if (best) return best;
+  // Bare short area name (v0.33.4): "Rialto" for "Rialto Islands" —
+  // the user says the short name, the map files the full one. The
+  // first word of a multi-word region matches as a whole word in the
+  // question (>= 4 letters, so "Port"/"Vice"/"Mount" count and a
+  // two-letter tail never anchors by accident). The full-region
+  // match above wins first, so a question naming the full name is
+  // never hijacked by the short one. And the first word must not be
+  // a NAME word: "Vice" starts "Vice Seven Condominiums Gym", so a
+  // question naming that gym keeps its named-place answer instead
+  // of being hijacked by the "Vice City" area scope.
+  //
+  // Preference among short matches is by PLACE COUNT, not length:
+  // the regions set also holds title areas ("Rialto Cswy, Bayside,
+  // Vice City" from a bus stop's title suffix), and the longest of
+  // those beat the real area name — "Rialto" resolved to a bus
+  // stop's title area instead of the island. A title area files
+  // zero places under its own name, so the true region the most
+  // places file under wins ("Rialto Islands", 79 places, over
+  // "Rialto Cswy", a handful).
+  const nameWords = new Set<string>();
+  const regionCounts = new Map<string, number>();
+  for (const place of places) {
+    const firstSegment = (place.title.split(' — ')[0] ?? place.title).split(',')[0] ?? '';
+    const firstWord = normalizeAsk(firstSegment).split(' ')[0] ?? '';
+    if (firstWord.length >= 3) nameWords.add(firstWord);
+    const segment = normalizeAsk(place.region.split(',')[0] ?? '');
+    if (segment.length >= 4) regionCounts.set(segment, (regionCounts.get(segment) ?? 0) + 1);
+  }
+  for (const region of regions) {
+    if (!region.includes(' ')) continue;
+    const first = region.split(' ')[0] ?? '';
+    if (first.length < 4 || nameWords.has(first) || !hasWord(q, first)) continue;
+    const count = regionCounts.get(region) ?? 0;
+    const bestCount = best === null ? -1 : (regionCounts.get(best) ?? 0);
+    if (count > bestCount || (count === bestCount && region.length < (best?.length ?? 0)))
+      best = region;
   }
   return best;
 }
@@ -828,7 +896,20 @@ function proximitySummaryFor(
   const near = positioned.filter((p) => (distances.get(p.id) ?? Infinity) <= NEAR_DISTANCE_UNITS);
   const area = nearest.region ? `, in ${nearest.region}` : '';
   if (near.length > 0) {
-    return `The nearest ${noun} to ${areaName} is ${nearest.title}${area} (${formatDistance(nearestDistance)}). ${near.length} ${near.length === 1 ? 'is' : 'are'} near ${areaName}.`;
+    // The noun is the NEAREST record's own kind, not the requested
+    // layers' priority: a "grab" question asks for cards + loot +
+    // breakable, and the priority noun ("breakable home") called the
+    // nearest card a breakable home ("The nearest breakable home to
+    // rialto islands is Angel (gold) — America's Next Top Hooker").
+    // The far branch below keeps the requested noun — "no gym near
+    // Capri" is a claim about the kind asked for, and it stays true
+    // there. The one exception is the player's own marker:
+    // my-markers carries no kind of its own — a marker answers
+    // because the player tagged it the thing asked for, so the
+    // requested noun IS its kind there.
+    const nearestNoun =
+      nearest.layerId === 'my-markers' ? noun : placeNounForLayers([nearest.layerId]);
+    return `The nearest ${nearestNoun} to ${areaName} is ${nearest.title}${area} (${formatDistance(nearestDistance)}). ${near.length} ${near.length === 1 ? 'is' : 'are'} near ${areaName}.`;
   }
   return `There is no ${noun} near ${areaName} in the map data. The nearest is ${nearest.title}${area} — ${formatDistance(nearestDistance)}, a long way across the map.`;
 }
@@ -1127,10 +1208,67 @@ export function retrieveForAsk(input: AskRetrievalInput): AskRetrievalResult {
   }
   // 1. A named area that actually holds matching places: answer from that
   // area only, nearest first. (Mount Kalaga gyms: only the gym in that area.)
+  // Area aliases (v0.33.4): the island has two names — GTADB files the
+  // area as "Rialto Islands", the card data files its region as
+  // "Vespucci Island" — and the string filter below only sees the
+  // region. Either name means the same island, so a "Rialto" grab
+  // answers with the island's cards too, not just the one breakable
+  // whose region happens to read "Rialto Islands".
+  // Positional inclusion (v0.33.4): a card's region string names its
+  // HOST's sub-area ("Casanova Island", "Catalan Key"), not the island
+  // it sits on — so the string filter alone drops island cards the map
+  // plainly shows there. A place whose position falls inside the area's
+  // own footprint (the bounding box of the places filed under that
+  // area, expanded 10%) is in the area too. The box is derived from
+  // real place positions — no invented geometry. It only applies
+  // when the area fits inside a neighbourhood (max span at most
+  // NEAR_DISTANCE_UNITS): a sprawling region's box swallows its
+  // neighbours — "Capri" files 239 places across 7,800 units, and
+  // its box caught two Vice City gyms 5,900 units from Capri.
+  // Large areas rely on the string filter alone, which is enough
+  // there because their places carry the parent area as a region
+  // suffix ("Downtown, Vice City").
   if (scoped === eligible && areaWord) {
-    const inArea = eligible.filter((p) =>
-      normalizeAsk(`${p.title} ${p.region}`).includes(areaWord),
+    const areaWords = [areaWord, ...(AREA_ALIASES[areaWord] ?? [])];
+    const areaPlaces = places.filter((p) => {
+      const segment = normalizeAsk(p.region.split(',')[0] ?? '');
+      return areaWords.some((word) => segment === word);
+    });
+    const positionedArea = areaPlaces.filter(
+      (p): p is Place & { position: NonNullable<Place['position']> } => p.position !== null,
     );
+    let bbox: { west: number; east: number; south: number; north: number } | null = null;
+    if (positionedArea.length > 0) {
+      const xs = positionedArea.map((p) => p.position.x);
+      const ys = positionedArea.map((p) => p.position.y);
+      const spanX = Math.max(...xs) - Math.min(...xs);
+      const spanY = Math.max(...ys) - Math.min(...ys);
+      if (Math.max(spanX, spanY) <= NEAR_DISTANCE_UNITS) {
+        const padX = Math.max(spanX * 0.1, 200);
+        const padY = Math.max(spanY * 0.1, 200);
+        bbox = {
+          west: Math.min(...xs) - padX,
+          east: Math.max(...xs) + padX,
+          south: Math.min(...ys) - padY,
+          north: Math.max(...ys) + padY,
+        };
+      }
+    }
+    const inArea = eligible.filter((p) => {
+      if (
+        areaWords.some((word) => normalizeAsk(`${p.title} ${p.region}`).includes(word))
+      )
+        return true;
+      if (bbox && p.position) {
+        return (
+          p.position.x >= bbox.west &&
+          p.position.x <= bbox.east &&
+          p.position.y >= bbox.south &&
+          p.position.y <= bbox.north
+        );
+      }
+      return false;
+    });
     if (inArea.length > 0) {
       areaLabel = areaWord;
       const areaAnchor = areaAnchorForWord(areaWord, places);

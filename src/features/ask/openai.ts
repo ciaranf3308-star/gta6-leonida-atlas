@@ -19,6 +19,26 @@ import { DEFAULT_ASK_MODEL } from './model';
 
 export { DEFAULT_ASK_MODEL } from './model';
 
+/** Plain words from an OpenAI error body (v0.33.4): the body's
+ * `error.message` ("Incorrect API key provided") when it has one,
+ * else the raw text trimmed — but never raw JSON braces, which read
+ * like a bug to the player. Returns '' when there is nothing plain
+ * to say; the caller still names the status. */
+export function plainOpenAiErrorDetail(body: string): string {
+  const text = body.trim().slice(0, 200);
+  if (!text) return '';
+  try {
+    const parsed: unknown = JSON.parse(text);
+    if (typeof parsed === 'object' && parsed !== null) {
+      const message = (parsed as { error?: { message?: unknown } }).error?.message;
+      if (typeof message === 'string' && message.trim()) return message.trim().slice(0, 200);
+    }
+    return '';
+  } catch {
+    return text;
+  }
+}
+
 export const ASK_API_KEY_STORAGE_KEY = 'leonida-ask-api-key';
 export const ASK_MODEL_STORAGE_KEY = 'leonida-ask-model';
 /** An Ask answer that takes longer than this is a failure, not a wait —
@@ -290,7 +310,18 @@ export async function askOpenAi(input: AskOpenAiInput): Promise<string> {
     response = await Promise.race([fetchPromise, timeoutPromise]);
   } catch (error) {
     clearTimeout(timer);
-    if (timeoutController.signal.aborted && !(input.signal?.aborted ?? false)) {
+    // Any abort here is a timeout: the fetch's AbortError ("signal
+    // is aborted without reason") must never reach the player. Our
+    // timeout controller and the caller's shared signal fire at the
+    // SAME deadline, so which abort wins the race is a coin flip —
+    // the shared signal firing first used to let the raw error
+    // through. A genuine user cancel is an abort too, but it never
+    // reaches the player: the caller swallows a cancelled submit
+    // quietly (active.cancelled) before this message is ever shown.
+    if (
+      timeoutController.signal.aborted ||
+      (error instanceof Error && error.name === 'AbortError')
+    ) {
       throw new Error(
         `Ask timed out after ${Math.round(timeoutMs / 1000)} seconds — the local map results below still work.`,
         { cause: error },
@@ -302,7 +333,7 @@ export async function askOpenAi(input: AskOpenAiInput): Promise<string> {
   if (!response.ok) {
     const detail = await response.text().catch(() => '');
     throw new Error(
-      `OpenAI request failed (${response.status})${detail ? `: ${detail.slice(0, 200)}` : ''}`,
+      `OpenAI request failed (${response.status})${detail ? `: ${plainOpenAiErrorDetail(detail)}` : ''}`,
     );
   }
   const data = (await response.json()) as {

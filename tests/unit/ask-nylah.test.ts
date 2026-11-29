@@ -370,6 +370,190 @@ describe('Ask Nylah — the spoiler rule', () => {
     ]);
   });
 
+  it('a "grab" question asks for the collectibles — the chat’s own suggested prompt (v0.33.4)', () => {
+    // "I'm in Rialto, what can I grab first?" is a suggested prompt
+    // in the chat sheet. Before the fix it answered "Nothing in the
+    // map data" with every layer off, because a bare area question
+    // names no layer and the visible-layer fallback is empty on
+    // first launch. "Grab" means the things you pick up: trading
+    // cards, the Loot Map collectibles and breakable loot homes.
+    const ids = layersRequestedByQuestion("I'm in Rialto, what can I grab first?", layers());
+    expect(ids).toContain('cards:delights-dancers');
+    expect(ids).toContain('loot-collectibles');
+    expect(ids).toContain('breakable');
+    const result = retrieveForAsk({
+      question: "I'm in Capri, what can I grab?",
+      places: FIXTURES,
+      layers: layers(),
+      filters: { hideFound: false, remainingOnly: false, countyId: null },
+    });
+    expect(result.records.map((p) => p.id)).toContain('card:vicki');
+    expect(result.records.map((p) => p.id)).toContain('L3001');
+    expect(result.records.map((p) => p.id)).not.toContain('gym:dynamix');
+  });
+
+  it('a bare short area name resolves — "Rialto" means Rialto Islands (v0.33.4)', () => {
+    // The user says "Rialto"; the map files the full "Rialto Islands".
+    // Before the fix the area word never matched, the scope fell back
+    // to the whole grabbable list in catalogue order (30 of 450), and
+    // the first cards were in Washington Beach — nowhere near Rialto.
+    // The first version of the fix matched the LONGEST region starting
+    // with the word — a bus stop's title area ("Rialto Cswy, Bayside,
+    // Vice City") beat the island. Preference is by place count: the
+    // true region the most places file under wins.
+    const places: Place[] = [
+      place({
+        id: 'card:rialto-1',
+        title: 'Nicky McVee — Delights Dancers',
+        layerId: 'cards:delights-dancers',
+        position: { x: -1000, y: -6000 },
+        region: 'Rialto Islands',
+        tags: ['collectible', 'card'],
+      }),
+      place({
+        id: 'card:rialto-2',
+        title: 'Anthony Ross — Delights Dancers',
+        layerId: 'cards:delights-dancers',
+        position: { x: -900, y: -5900 },
+        region: 'Rialto Islands',
+        tags: ['collectible', 'card'],
+      }),
+      place({
+        id: 'card:far-1',
+        title: 'Far Card — Delights Dancers',
+        layerId: 'cards:delights-dancers',
+        position: { x: 5000, y: 5000 },
+        region: 'Vice City',
+        tags: ['collectible', 'card'],
+      }),
+      // The trap: a bus stop whose title suffix is a longer region
+      // string starting with the same word. It must never win the
+      // area — it files one place under "Rialto Cswy", the island
+      // files two under "Rialto Islands".
+      place({
+        id: 'bus:rialto-cswy',
+        title: 'Bus Stop, Rialto Cswy, Bayside, Vice City',
+        layerId: 'shops-food',
+        position: { x: 100, y: 100 },
+        region: 'Rialto Cswy, Bayside, Vice City',
+        tags: [],
+      }),
+      // The positional trap: a card whose region names its host's
+      // sub-area ("Casanova Island"), not the island it sits on.
+      // Its position is inside the island's footprint, so it is
+      // an island card too — the string filter alone would drop it.
+      place({
+        id: 'card:rialto-3',
+        title: 'John Morgan — Vice City Manatees',
+        layerId: 'cards:vice-city-manatees',
+        position: { x: -950, y: -5950 },
+        region: 'Casanova Island',
+        tags: ['collectible', 'card'],
+      }),
+    ];
+    const result = retrieveForAsk({
+      question: "I'm in Rialto, what can I grab?",
+      places,
+      layers: layers(),
+      filters: { hideFound: false, remainingOnly: false, countyId: null },
+    });
+    expect(result.areaLabel).toBe('rialto islands');
+    expect(result.records.map((p) => p.id).sort()).toEqual([
+      'card:rialto-1',
+      'card:rialto-2',
+      'card:rialto-3',
+    ]);
+  });
+
+  it('a "grab" verdict names the nearest record’s own kind — a card is never called a breakable home (v0.33.4)', () => {
+    // The Rialto screenshot caught this: "The nearest breakable home
+    // to rialto islands is Angel (gold) — America's Next Top Hooker"
+    // — Angel is a card, not a breakable home. The grab question asks
+    // for cards + loot + breakable, and the old priority noun called
+    // the nearest record by the wrong kind. The third place (a
+    // community hall, not grab-eligible) shifts the centroid so the
+    // card is strictly nearest — two points always tie at their
+    // midpoint.
+    const places: Place[] = [
+      place({
+        id: 'card:near',
+        title: 'Near Card — Delights Dancers',
+        layerId: 'cards:delights-dancers',
+        position: { x: 0, y: 0 },
+        region: 'Rialto Islands',
+        tags: ['collectible', 'card'],
+      }),
+      place({
+        id: 'L3001',
+        title: '?, Rialto Islands',
+        layerId: 'breakable',
+        position: { x: 1000, y: 0 },
+        region: 'Rialto Islands',
+        tags: ['enterable', 'residential'],
+      }),
+      place({
+        id: 'hall:1',
+        title: 'Island Hall',
+        layerId: 'community',
+        position: { x: 0, y: 1000 },
+        region: 'Rialto Islands',
+        tags: [],
+      }),
+    ];
+    const result = retrieveForAsk({
+      question: "I'm in Rialto, what can I grab?",
+      places,
+      layers: layers(),
+      filters: { hideFound: false, remainingOnly: false, countyId: null },
+    });
+    expect(result.proximitySummary).toMatch(/nearest card to rialto islands/i);
+    expect(result.proximitySummary).not.toMatch(/breakable home to rialto islands/i);
+  });
+
+  it('a sprawling area never swallows its neighbours — the bbox gate (v0.33.4)', () => {
+    // "Capri" files places across 7,800 units; its bounding box
+    // caught two Vice City gyms 5,900 units from Capri and answered
+    // them as "in Capri". The positional inclusion only applies
+    // when the area fits inside a neighbourhood (max span at most
+    // NEAR_DISTANCE_UNITS) — otherwise the answer is the honest
+    // case-3 fallback (nearest first, area mismatch), never an
+    // in-area claim.
+    const places: Place[] = [
+      place({
+        id: 'capri-west',
+        title: 'West Capri',
+        layerId: 'lootable',
+        position: { x: -8000, y: 1000 },
+        region: 'Capri',
+        tags: [],
+      }),
+      place({
+        id: 'capri-east',
+        title: 'East Capri',
+        layerId: 'lootable',
+        position: { x: 0, y: 1000 },
+        region: 'Capri',
+        tags: [],
+      }),
+      place({
+        id: 'gym:near',
+        title: 'Near Gym',
+        layerId: 'gyms',
+        position: { x: -4000, y: 1000 },
+        region: 'Downtown, Vice City',
+        tags: ['gym'],
+      }),
+    ];
+    const result = retrieveForAsk({
+      question: 'gyms in Capri',
+      places,
+      layers: layers(),
+      filters: { hideFound: false, remainingOnly: false, countyId: null },
+    });
+    expect(result.records.map((p) => p.id)).toEqual(['gym:near']);
+    expect(result.areaMismatch).toBe(true);
+  });
+
   it('a collectable question with its layer off is still answered — asking opts it in', () => {
     const result = retrieveForAsk({
       question: 'Where is the Vicki card?',

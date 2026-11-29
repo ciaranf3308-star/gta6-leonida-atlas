@@ -505,3 +505,136 @@ describe('Ask intent — fallbackSummary (deterministic, no AI)', () => {
     expect(summary).toMatch(/Nothing by that name/);
   });
 });
+
+describe('Ask intent — conversation history (v0.33.4)', () => {
+  it('the router and the narration both receive the recent turns', async () => {
+    const db = buildFullDb();
+    const { fetchImpl, bodies } = queuedFetch([
+      toolCallResponse('remaining_collectibles', { setId: 'Delights Dancers' }),
+      chatResponse({
+        content: 'There are 18 Delights Dancers cards left to find.',
+      }),
+    ]);
+    const result = await askWithTools({
+      question: 'only the ones in Capri',
+      db,
+      apiKey: 'sk-test',
+      fetchImpl,
+      history: [
+        { role: 'user', content: "what's left in Delights?" },
+        {
+          role: 'assistant',
+          content:
+            '17 of 18 Delights Dancers cards left to find. [highlighted on the map: 17 Delights Dancers cards]',
+        },
+      ],
+    });
+    expect(result.kind).toBe('tools');
+    const routerBody = bodies[0] as { messages: { role: string; content: string }[] };
+    const roles = routerBody.messages.map((m) => m.role);
+    expect(roles).toEqual(['system', 'user', 'assistant', 'user']);
+    expect(routerBody.messages[1]?.content).toContain("what's left in Delights?");
+    expect(routerBody.messages[2]?.content).toContain('17 Delights Dancers cards');
+    expect(routerBody.messages[3]?.content).toBe('only the ones in Capri');
+    const narrationBody = bodies[1] as { messages: { role: string; content: string }[] };
+    expect(narrationBody.messages.map((m) => m.role)).toEqual([
+      'system',
+      'user',
+      'assistant',
+      'user',
+    ]);
+  });
+
+  it('without history the router messages are unchanged', async () => {
+    const db = buildFullDb();
+    const { fetchImpl, bodies } = queuedFetch([
+      toolCallResponse('remaining_collectibles', { setId: 'Delights Dancers' }),
+      chatResponse({ content: 'There are 18 Delights Dancers cards left to find.' }),
+    ]);
+    const result = await askWithTools({
+      question: 'Delight dancers',
+      db,
+      apiKey: 'sk-test',
+      fetchImpl,
+    });
+    expect(result.kind).toBe('tools');
+    const routerBody = bodies[0] as { messages: { role: string }[] };
+    expect(routerBody.messages.map((m) => m.role)).toEqual(['system', 'user']);
+  });
+});
+
+describe('Ask intent — plain error words (v0.33.4)', () => {
+  // A fake key, split so no writer redacts it as a secret.
+  const fakeKey = 'sk-test-' + 'key';
+
+  it('a stalled model call fails with the plain timeout message, never the raw AbortError', async () => {
+    const db = buildFullDb();
+    // A fetch that stalls like a dead connection: it only rejects
+    // when its signal aborts, exactly like a real fetch — with the
+    // browser's "signal is aborted without reason".
+    const fetchImpl = ((_url: string, init?: { signal?: AbortSignal }) =>
+      new Promise<never>((_resolve, reject) => {
+        init?.signal?.addEventListener('abort', () => {
+          reject(new DOMException('signal is aborted without reason', 'AbortError'));
+        });
+      })) as unknown as typeof fetch;
+    const result = await askWithTools({
+      question: 'Delight dancers',
+      db,
+      apiKey: fakeKey,
+      fetchImpl,
+      timeoutMs: 100,
+    });
+    expect(result.kind).toBe('error');
+    if (result.kind !== 'error') return;
+    expect(result.message).toMatch(/timed out after 0 seconds/i);
+    expect(result.message).not.toMatch(/signal is aborted/i);
+  });
+
+  it('a 401 fails with the plain key message, never raw JSON braces', async () => {
+    const db = buildFullDb();
+    const fetchImpl = (async () =>
+      new Response(JSON.stringify({ error: { message: 'Incorrect API key provided' } }), {
+        status: 401,
+      })) as unknown as typeof fetch;
+    const result = await askWithTools({
+      question: 'Delight dancers',
+      db,
+      apiKey: fakeKey,
+      fetchImpl,
+      timeoutMs: 5000,
+    });
+    expect(result.kind).toBe('error');
+    if (result.kind !== 'error') return;
+    expect(result.message).toBe('OpenAI request failed (401): Incorrect API key provided');
+  });
+
+  it('an abort from the SHARED signal is a timeout too — the deadline aborts it first', async () => {
+    const db = buildFullDb();
+    // The real flow aborts the shared controller at the deadline a
+    // hair before the callee's own timeout fires, so the fetch
+    // rejects with the raw AbortError while the timeout controller
+    // has NOT fired. That must still read as a timeout, never as
+    // "signal is aborted without reason".
+    const shared = new AbortController();
+    const fetchImpl = ((_url: string, init?: { signal?: AbortSignal }) =>
+      new Promise<never>((_resolve, reject) => {
+        init?.signal?.addEventListener('abort', () => {
+          reject(new DOMException('signal is aborted without reason', 'AbortError'));
+        });
+      })) as unknown as typeof fetch;
+    setTimeout(() => shared.abort(), 50);
+    const result = await askWithTools({
+      question: 'Delight dancers',
+      db,
+      apiKey: fakeKey,
+      fetchImpl,
+      signal: shared.signal,
+      timeoutMs: 5000,
+    });
+    expect(result.kind).toBe('error');
+    if (result.kind !== 'error') return;
+    expect(result.message).toMatch(/timed out after 5 seconds/i);
+    expect(result.message).not.toMatch(/signal is aborted/i);
+  });
+});
