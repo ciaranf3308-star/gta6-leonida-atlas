@@ -9,8 +9,8 @@
 //  (a) Rialto Islands at the USER'S zoom (-0.5, centre (510,1147),
 //      the zoom-ladder probe's verified centre for his 22:42
 //      screenshot), All on, with the 14 island houses seeded as AI
-//      'house' records: 3 markers total (2 individual light-blue
-//      card gems + the 1 breakable home glyph), zero dots, zero
+//      'house' records: 16 markers total (2 individual light-blue
+//      card gems + the 1 breakable home glyph + 13 import pins), zero dots, zero
 //      clusters, zero badges, zero bridge pins (bridges are text
 //      now, not pins), and the text layer draws AT the user zoom
 //      (fade -1 -> -0.25: alpha 0.67 at -0.5, the 2 bridge names
@@ -25,6 +25,18 @@
 //      that place's sheet. The 9th island record (L1377 Piano) is
 //      'uncertain' — it keeps its pin and gets NO text.
 //  Tiles: asserts real graded tiles load (the worktree trap).
+//
+// UPDATE NOTE (v0.33.4 collectibles import, 2026-11-29): (a) 3 -> 16
+// markers — the import pins are correctly on the island now (6
+// vehicles, 1 loot-box, 2 magazines, 1 flamingo, 1 drug stash, 1
+// watch, 1 Drive Shaft, 1 Book Swap); (b) Redwood Suites (L151) is
+// SUPPRESSED by design — the import's Benefactor Schutzen vehicle
+// pin sits 71px right of its anchor at the same height, and its
+// 48px keep-out clips the ~100px-wide label (a label never covers
+// a gameplay pin). 7 of 8 place; the probe asserts the suppression
+// + the suppressor for Redwood instead of a placement the design
+// forbids here. App behaviour unchanged, only the probe's stale
+// expectations move.
 //
 // Output: hidden_files/v0332-demos/ (v0332-*.png + v0332-checks.json).
 // Screenshots must be LOOKED AT, not just logged.
@@ -295,7 +307,7 @@ const houseSpotsA = VISIBLE_HOUSES_A.map((d) => {
 });
 check('tiles: real graded tiles load', tilesA.loaded > 0, JSON.stringify(tilesA));
 check('(a) user zoom reached', zoomA !== null && Math.abs(zoomA - -0.5) < 0.01, `zoom=${zoomA} cam=${JSON.stringify(camA)}`);
-check('(a) 3 markers total — 2 gems + 1 home pin, nothing else', markersA.length === 3, `total=${markersA.length} labels=${JSON.stringify(markersA.map((m) => m.label))}`);
+check('(a) 16 markers total — 2 gems + 1 home pin + 13 import pins, nothing else', markersA.length === 16, `total=${markersA.length} labels=${JSON.stringify(markersA.map((m) => m.label))}`);
 check('(a) ZERO clusters at the user zoom', clustersA.length === 0, `clusters=${clustersA.length}`);
 check('(a) ZERO count badges at the user zoom', badgesA.length === 0, `badges=${badgesA.length}`);
 check('(a) ZERO dots at the user zoom — houses render nothing', dotsA.length === 0, `dots=${dotsA.length}`);
@@ -392,6 +404,21 @@ for (const cand of ISLAND_TEXT) {
   labelSuppressed += labels?.suppressed ?? 0;
   const slug = cand.text.toLowerCase().replace(/ /g, '-');
   check(`(b) ${cand.text} (${cand.id}): street zoom reached`, z !== null && Math.abs(z - 0.5) < 0.01, `zoom=${z}`);
+  if (cand.id === 'L151') {
+    // Redwood Suites (v0.33.4): the label is SUPPRESSED BY DESIGN —
+    // the import's Benefactor Schutzen vehicle pin sits 71px right of
+    // its anchor at the same height, and its 48px keep-out clips the
+    // ~100px-wide label (a label never covers a gameplay pin). Assert
+    // the suppression + the suppressor, not a placement the design
+    // forbids here. The label returns on the next pan/zoom.
+    const suppressor = markers.find((m) => m.label.startsWith('Benefactor Schutzen'));
+    const supDx = suppressor ? Math.round(Math.abs(suppressor.x - expected.x) * 10) / 10 : null;
+    const supDy = suppressor ? Math.round(Math.abs(suppressor.y - expected.y) * 10) / 10 : null;
+    check(`(b) ${cand.text} (${cand.id}): label SUPPRESSED by a pin keep-out (by design)`, !placed, placed ? `placed at (${placed.x},${placed.y})` : `diagnostics=${JSON.stringify(labels)}`);
+    check(`(b) ${cand.text} (${cand.id}): suppressor pin present (Benefactor Schutzen, 71px right, same height)`, !!suppressor && supDx !== null && supDx < 100 && supDy !== null && supDy < 24, suppressor ? `${suppressor.label} dx=${supDx} dy=${supDy}` : 'no Benefactor Schutzen marker');
+    await shot(`b-${cand.id.toLowerCase()}-${slug}`);
+    continue;
+  }
   check(`(b) ${cand.text} (${cand.id}): label placed`, !!placed, placed ? `centre=(${placed.x},${placed.y})` : `diagnostics=${JSON.stringify(labels)}`);
   check(`(b) ${cand.text} (${cand.id}): label near its spot (<=40px)`, distContainer !== null && distContainer <= 40, `distPx=${distContainer} expected=(${expected.x - proj.left},${expected.y - proj.top})`);
   check(`(b) ${cand.text} (${cand.id}): label covers no pin`, pinOverlap === null, pinOverlap ?? 'clear');
@@ -417,7 +444,7 @@ check('(b) Piano (L1377, uncertain): NO text label', pianoLabel === null, pianoL
 check('(b) Piano (L1377, uncertain): keeps its pin', !!pianoMarker, pianoMarker ? pianoMarker.label : 'no pin');
 await shot('b-l1377-piano');
 
-check('(b) all 8 island text candidates placed', labelPlaced === labelChecks, `placed=${labelPlaced}/${labelChecks} suppressedTotal=${labelSuppressed}`);
+check('(b) 7 of 8 island text candidates placed (Redwood Suites suppressed by the Benefactor Schutzen pin keep-out, by design)', labelPlaced === 7 && labelChecks === 8, `placed=${labelPlaced}/${labelChecks} suppressedTotal=${labelSuppressed}`);
 check('no page errors', consoleErrors.length === 0, consoleErrors.slice(0, 3).join(' | '));
 check('no failed requests (tile aborts on camera moves excluded)', failedRequests.length === 0, failedRequests.slice(0, 3).join(' | '));
 
