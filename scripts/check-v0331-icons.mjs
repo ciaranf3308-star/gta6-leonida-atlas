@@ -16,9 +16,10 @@
 //      its own icon on its spot: zero house-glyph clusters, zero
 //      count badges, zero number-only circles. The 2 in-band cards
 //      are individual light-blue gems; the seeded breakable house
-//      is the only home glyph; seeded houses render as quiet dots,
-//      and no dot sits within a pin face (24px) of a gameplay pin
-//      (the dot-yields rule, live in the DOM). Angel / Jesenia /
+//      is the only home glyph; seeded houses render NOTHING at all
+//      (v0.33.2: plain-residential dots are removed — a named house
+//      shows its name as canvas text at street zoom, an unnamed one
+//      shows nothing, the basemap draws the building). Angel / Jesenia /
 //      the John Morgans / Nicky are outside the visible band at
 //      this framing — the shipped chrome clamp (v0.30), verified
 //      against the measured geometry, not a missing pin: they are
@@ -93,12 +94,13 @@ function check(name, pass, evidence) {
 }
 
 // 14 island houses, seeded as AI 'house' records — what the user's
-// on-device index job has done on his phone. L2626 is the Anthony
-// Ross host house: 8.6 game units (~6px at zoom -0.5) from its card,
-// the exact case the dot-yields rule exists for. L640/L641 sit
-// ~13–22px from the Noah Marcus card; L139 ~11px from Jesenia;
-// L712 ~7px from Angel; L1214 ~17px from John Morgan — all five
-// must yield (not render). L150 is the island's one breakable
+// on-device index job has done on his phone. Since v0.33.2 they
+// render NOTHING (no dot, no pin, no text — they are unnamed):
+// L2626 is the Anthony Ross host house, 8.6 game units (~6px at
+// zoom -0.5) from its card; L640/L641 sit ~13–22px from the Noah
+// Marcus card; L139 ~11px from Jesenia; L712 ~7px from Angel;
+// L1214 ~17px from John Morgan. The gems next to them must stay
+// individual and unobscured. L150 is the island's one breakable
 // house: unnamed, so it draws no pin until typed — seeded here as
 // the index job would type it, so the home glyph is proven too.
 const SEED_HOUSES = ['L791', 'L792', 'L640', 'L641', 'L1206', 'L137', 'L139', 'L712', 'L153', 'L152', 'L1214', 'L135', 'L2626', 'L150'];
@@ -112,9 +114,10 @@ const ISLAND_CARDS = [
   { id: 'card:fbrito-collectible-card-039', title: 'Jesenia', x: 435.2, y: 1417.6 },
 ];
 const VESPUCCI_CARDS = ISLAND_CARDS.filter((c) => ['Anthony Ross', 'Noah Marcus', 'Jesenia'].includes(c.title));
-// Seeded dots in the visible band at the (a) framing, with their
+// Seeded houses in the visible band at the (a) framing, with their
 // projected screen spots (verified against the clamp debug run).
-const VISIBLE_DOTS_A = [
+// Since v0.33.2 no marker may sit on any of these spots.
+const VISIBLE_HOUSES_A = [
   { id: 'L791', x: 494.5, y: 1207.5 },
   { id: 'L792', x: 509.6, y: 1220.7 },
   { id: 'L1206', x: 616.6, y: 1292.4 },
@@ -305,23 +308,17 @@ const gemsA = markersA.filter((m) => m.color === '#6fb7e8');
 // Home → House, keeping Home as an alias) — match both.
 const homesA = markersA.filter((m) => m.glyph === 'home' || m.glyph === 'house');
 const dotsA = markersA.filter((m) => m.isDot);
-const kindedA = markersA.filter((m) => m.glyph === 'gem' || m.glyph === 'home' || m.glyph === 'house');
-let minDotKindedA = Infinity;
-for (const d of dotsA) {
-  for (const k of kindedA) {
-    minDotKindedA = Math.min(minDotKindedA, Math.hypot(d.x - k.x, d.y - k.y));
-  }
-}
 const tilesA = await page.evaluate(() => {
   const imgs = [...document.querySelectorAll('.leaflet-tile-pane img')];
   const graded = imgs.filter((img) => (img.getAttribute('src') ?? '').includes('tiles/graded'));
   return { total: imgs.length, graded: graded.length, loaded: graded.filter((img) => img.naturalWidth > 0).length };
 });
-// Each in-band dot sits on its own house (<=5px from its projected spot).
-const dotSpotsA = VISIBLE_DOTS_A.map((d) => {
+// No marker sits on a seeded house's spot (<=5px from its
+// projected screen position) — an unnamed house renders nothing.
+const houseSpotsA = VISIBLE_HOUSES_A.map((d) => {
   const p = project(projA, d.x, d.y);
-  const near = dotsA.find((m) => Math.hypot(m.x - p.x, m.y - p.y) <= 5);
-  return { id: d.id, projected: p, found: !!near };
+  const near = markersA.find((m) => Math.hypot(m.x - p.x, m.y - p.y) <= 5);
+  return { id: d.id, projected: p, clear: !near, blocking: near?.label ?? null };
 });
 check('tiles: real graded tiles load', tilesA.loaded > 0, JSON.stringify(tilesA));
 check('(a) user zoom reached', zoomA !== null && Math.abs(zoomA - -0.5) < 0.01, `zoom=${zoomA} cam=${JSON.stringify(camA)}`);
@@ -340,13 +337,12 @@ check(
   homesA.length === 1 && !homesA[0].isCluster && homesA[0].label.includes('Rialto Islands'),
   JSON.stringify(homesA.map((h) => h.label)),
 );
-check('(a) seeded houses render as quiet dots', dotsA.length === 3, `dots=${dotsA.length}`);
+check('(a) ZERO dots at the user zoom — houses render nothing, not dots', dotsA.length === 0, `dots=${dotsA.length}`);
 check(
-  '(a) each in-band dot sits on its own house',
-  dotSpotsA.every((d) => d.found),
-  JSON.stringify(dotSpotsA),
+  '(a) no marker sits on a seeded house (unnamed houses render nothing)',
+  houseSpotsA.every((d) => d.clear),
+  JSON.stringify(houseSpotsA),
 );
-check('(a) no dot within a pin face (24px) of a gameplay pin — dots yield', minDotKindedA >= 24, `minDotKindedPx=${Math.round(minDotKindedA * 10) / 10}`);
 await shot('a-user-zoom');
 
 // ---- (a2) island zoom (-2): the in-band island cards, individual -------

@@ -1,212 +1,253 @@
-// Label placement — v0.30.0 map lane.
+// Label placement — v0.30.0 map lane, v0.33.2 canvas text labels.
 //
-// Proves the first-label-wins / skip-on-overlap rules and the
-// 65-label budget with synthetic geometry. The chrome-side rules
-// (flip off the edge stack / zoom pill) live in chrome-geometry.test.ts.
+// Proves the text-label classifier (named non-gameplay 'community'
+// places get text, everything else does not), the name extraction,
+// the fade-in, and the canvas placement rules (suppress-never-move,
+// never over a pin, never over another label). The geo-pill and
+// likely-area rules below are unchanged (v0.32).
 import { describe, expect, it } from 'vitest';
 import {
-  computeLabelPlacements,
   geoLabelRectFor,
   geoLabelWidthFor,
   GEO_LABEL_HEIGHT_PX,
-  labelOffsetForPin,
-  labelWidthFor,
+  isTextLabelPlace,
+  placeCanvasTextLabels,
   placeGeoLabels,
   placeLikelyAreaLabels,
+  textLabelAlpha,
+  textLabelFor,
+  TEXT_LABEL_HEIGHT_PX,
+  TEXT_LABEL_MAX_PER_DRAW,
+  type CanvasTextLabelCandidate,
   type GeoLabelCandidate,
   type GeoLabelRect,
-  type LabelCandidate,
   type LikelyAreaLabelCandidate,
 } from '../../src/features/map/label-placement';
-import type { ChromeGeometry } from '../../src/features/map/chrome-geometry';
 
-// Wide-open geometry: no chrome anywhere, so only the overlap and
-// budget rules can bite.
-const OPEN: ChromeGeometry = {
-  width: 1000,
-  height: 1000,
-  heroBottom: 0,
-  topChromeBottom: 0,
-  topBand: 12,
-  edgeStack: null,
-  zoomControls: null,
-  attributionTop: null,
-  promptHeight: null,
-  navHeight: 0,
+type TextPlace = {
+  id: string;
+  title: string;
+  layerId: string;
+  tags: string[];
+  position: { x: number; y: number } | null;
 };
+const textPlace = (over: Partial<TextPlace> = {}): TextPlace => ({
+  id: 'L1',
+  title: 'Vercetti Estate, Starfish Island',
+  layerId: 'community',
+  tags: [],
+  position: { x: 100, y: 100 },
+  ...over,
+});
 
-const candidate = (
-  index: number,
-  title: string,
-  x: number,
-  y: number,
-): LabelCandidate => ({ index, title, point: { x, y } });
-
-describe('computeLabelPlacements (v0.30.0)', () => {
-  it('places a lone label to the right', () => {
-    const placed = computeLabelPlacements(
-      [candidate(0, 'Vice City', 100, 400)],
-      [{ x: 100, y: 400 }],
-      OPEN,
-    );
-    expect(placed.get(0)).toEqual({ side: 'right', width: 70 });
+describe('textLabelFor (v0.33.2) — the name is the address first part, never invented', () => {
+  it('takes the first comma-part', () => {
+    expect(textLabelFor(textPlace())).toBe('Vercetti Estate');
+    expect(textLabelFor(textPlace({ title: 'Bridge, Rialto Islands' }))).toBe('Bridge');
+    expect(textLabelFor(textPlace({ title: 'Redwood Suites' }))).toBe('Redwood Suites');
   });
 
-  it('skips a later label that would land on an earlier one (first wins)', () => {
-    // Coincident pins: both labels run right from the same point, so
-    // the second rect lands exactly on the first and is skipped.
-    const placed = computeLabelPlacements(
-      [
-        candidate(0, 'Metro Station', 100, 400),
-        candidate(1, 'Parking Lot', 100, 400),
-      ],
-      [
-        { x: 100, y: 400 },
-        { x: 100, y: 400 },
-      ],
-      OPEN,
-    );
-    expect(placed.get(0)).toEqual({ side: 'right', width: 94 });
-    expect(placed.has(1)).toBe(false);
+  it('a "?" place has no name to write', () => {
+    expect(textLabelFor(textPlace({ title: '?, Washington Beach, Vice Beach' }))).toBeNull();
+    expect(textLabelFor(textPlace({ title: '? Flare, Vice City' }))).toBeNull();
+    expect(textLabelFor(textPlace({ title: 'Unnamed place, Vice City' }))).toBeNull();
   });
 
-  it('places a label that clears the earlier one', () => {
-    const placed = computeLabelPlacements(
-      [
-        candidate(0, 'Metro Station', 100, 400),
-        candidate(1, 'Parking Lot', 100, 460),
-      ],
-      [
-        { x: 100, y: 400 },
-        { x: 100, y: 460 },
-      ],
-      OPEN,
-    );
-    expect(placed.get(0)).toEqual({ side: 'right', width: 94 });
-    expect(placed.get(1)).toEqual({ side: 'right', width: 82 });
-  });
-
-  it('flips a label left when another pin sits just to its right', () => {
-    // v0.17.0: a label running right into the next pin flips left.
-    // The pin sits at x 200 so the flipped label has room (200 - 10
-    // - 88 = 102 >= 8); at x 100 it would be skipped outright.
-    const placed = computeLabelPlacements(
-      [candidate(0, 'Leonida Keys', 200, 400)],
-      [
-        { x: 200, y: 400 },
-        { x: 250, y: 405 },
-      ],
-      OPEN,
-    );
-    expect(placed.get(0)).toEqual({ side: 'left', width: 88 });
-  });
-
-  it('considers only the first 65 eligible pins', () => {
-    const many = Array.from({ length: 80 }, (_, i) =>
-      candidate(i, `Place ${i}`, 100 + (i % 8) * 100, 100 + Math.floor(i / 8) * 60),
-    );
-    const points = many.map((c) => c.point);
-    const placed = computeLabelPlacements(many, points, OPEN);
-    // Every placed label is within the first 65 candidates.
-    for (const index of placed.keys()) {
-      expect(index).toBeLessThan(65);
-    }
-    expect(placed.size).toBeGreaterThan(0);
-  });
-
-  it('measures label width from the title, capped at 210', () => {
-    expect(labelWidthFor('Vice City')).toBe(9 * 6 + 16);
-    expect(labelWidthFor('A'.repeat(100))).toBe(210);
+  it('a real name with a "?" qualifier is still a name', () => {
+    expect(textLabelFor(textPlace({ title: 'Parsons Hotel?, Vice City' }))).toBe('Parsons Hotel?');
   });
 });
 
-describe('labelOffsetForPin — the selected pin’s label clears the ring (v0.32 step-9, Demo A a08)', () => {
-  it('clears the pin face (18px, 21px at hero zoom) and the ring (32px, 35px hero)', () => {
-    // Base: past the 21px hero face, with a px to spare.
-    expect(labelOffsetForPin(false)).toBeGreaterThanOrEqual(22);
-    // Ringed: past the 35px hero ring, with a px to spare.
-    expect(labelOffsetForPin(true)).toBeGreaterThanOrEqual(36);
+describe('isTextLabelPlace (v0.33.2) — text for named non-gameplay community places only', () => {
+  it('a named community house is text', () => {
+    expect(isTextLabelPlace(textPlace())).toBe(true);
+    expect(isTextLabelPlace(textPlace({ title: 'Bridge, Rialto Islands', tags: [] }))).toBe(true);
+    // A named plain-residential house is text too — the 9 in the
+    // catalogue — not a dot, not a pin.
+    expect(isTextLabelPlace(textPlace({ tags: ['residential'] }))).toBe(true);
   });
 
-  it('a ringed label near the right edge flips left where a plain label still fits right', () => {
-    // "Gellhorn Motel" is 100px wide. At x 860 the plain label fits
-    // right (860 + 22 + 100 = 982 ≤ 992); the ringed one does not
-    // (860 + 36 + 100 = 996 > 992) and flips left
-    // (860 − 36 − 100 = 724 ≥ 8, room on the left).
-    const plain = computeLabelPlacements(
-      [candidate(0, 'Gellhorn Motel', 860, 400)],
-      [{ x: 860, y: 400 }],
-      OPEN,
-    );
-    expect(plain.get(0)).toEqual({ side: 'right', width: 100 });
-    const ringed = computeLabelPlacements(
-      [{ ...candidate(0, 'Gellhorn Motel', 860, 400), ringed: true }],
-      [{ x: 860, y: 400 }],
-      OPEN,
-    );
-    expect(ringed.get(0)).toEqual({ side: 'left', width: 100 });
+  it('an unnamed place is never text', () => {
+    expect(isTextLabelPlace(textPlace({ title: '?, Rialto Islands' }))).toBe(false);
   });
 
-  it('a ringed label with no room on the left is skipped, where a plain one fits', () => {
-    // Forced left by a pin just to the right. "Motel" is 46px wide
-    // (5 chars × 6 + 16). At x 88 the plain label fits left
-    // (88 − 22 − 46 = 20 ≥ 8); the ringed one does not
-    // (88 − 36 − 46 = 6 < 8) and is skipped rather than cut off.
-    const points = [
-      { x: 88, y: 400 },
-      { x: 138, y: 405 },
-    ];
-    const plain = computeLabelPlacements(
-      [candidate(0, 'Motel', 88, 400)],
-      points,
-      OPEN,
-    );
-    expect(plain.get(0)).toEqual({ side: 'left', width: 46 });
-    const ringed = computeLabelPlacements(
-      [{ ...candidate(0, 'Motel', 88, 400), ringed: true }],
-      points,
-      OPEN,
-    );
-    expect(ringed.has(0)).toBe(false);
+  it('an unpositioned place is never text', () => {
+    expect(isTextLabelPlace(textPlace({ position: null }))).toBe(false);
+  });
+
+  it('a kinded place keeps its pin, never text', () => {
+    expect(
+      isTextLabelPlace(
+        textPlace({ layerId: 'cards:delights-dancers', tags: ['collectible', 'trading-card'] }),
+      ),
+    ).toBe(false);
+    expect(
+      isTextLabelPlace(
+        textPlace({ layerId: 'loot-collectibles', tags: ['meditation'] }),
+      ),
+    ).toBe(false);
+    expect(isTextLabelPlace(textPlace({ layerId: 'gyms', tags: ['gym'] }))).toBe(false);
+    expect(isTextLabelPlace(textPlace({ layerId: 'breakable', tags: ['residential', 'enterable'] }))).toBe(false);
+  });
+
+  it('an enterable place keeps its pin', () => {
+    expect(isTextLabelPlace(textPlace({ tags: ['enterable'] }))).toBe(false);
+  });
+
+  it('shops, robbery targets, uncertain and region places keep their pins', () => {
+    expect(isTextLabelPlace(textPlace({ layerId: 'shops-food' }))).toBe(false);
+    expect(isTextLabelPlace(textPlace({ layerId: 'shops-vehicles' }))).toBe(false);
+    expect(isTextLabelPlace(textPlace({ layerId: 'loot-heists' }))).toBe(false);
+    // 'uncertain' named places carry unconfirmed / may-not-exist
+    // tags — writing them as map text would launder that.
+    expect(isTextLabelPlace(textPlace({ layerId: 'uncertain' }))).toBe(false);
+    // 'regions' places duplicate the geo pills.
+    expect(isTextLabelPlace(textPlace({ layerId: 'regions', title: 'Vice City' }))).toBe(false);
+  });
+
+  it("the player's own markers keep their pins", () => {
+    expect(isTextLabelPlace(textPlace({ layerId: 'my-markers' }))).toBe(false);
   });
 });
 
-describe('ringed labels shrink to fit instead of vanishing (v0.32 step-9)', () => {
-  // Phone geometry: the fly-to centres the selected pin, so at
-  // 390px a full-width label fits on neither side.
-  const PHONE: ChromeGeometry = { ...OPEN, width: 390 };
-  const LONG_TITLE = 'Easy Inn Motel, Moonstone Hwy, Port Gellhorn'; // 41 chars → 210px
+describe('textLabelAlpha (v0.33.2) — text fades in approaching the user framing', () => {
+  it('is 0 at district zoom and below, fully readable at his framing (-0.25)', () => {
+    expect(textLabelAlpha(-2)).toBe(0);
+    expect(textLabelAlpha(-1)).toBe(0);
+    expect(textLabelAlpha(-0.625)).toBeCloseTo(0.5);
+    expect(textLabelAlpha(-0.5)).toBeCloseTo(2 / 3);
+    expect(textLabelAlpha(-0.25)).toBe(1);
+    expect(textLabelAlpha(0)).toBe(1);
+    expect(textLabelAlpha(0.5)).toBe(1);
+    expect(textLabelAlpha(1)).toBe(1);
+  });
+});
 
-  it('a centred ringed label is placed fitted, not skipped', () => {
-    // Pin at x 195 (centred): left room 195 − 36 − 8 = 151, right
-    // room 390 − 8 − 195 − 36 = 151 — a 210px label fits nowhere
-    // at full width, so it truncates to 151px on the right (tie).
-    const placed = computeLabelPlacements(
-      [{ ...candidate(0, LONG_TITLE, 195, 400), ringed: true }],
-      [{ x: 195, y: 400 }],
-      PHONE,
-    );
-    expect(placed.get(0)).toEqual({ side: 'right', width: 151 });
+describe('placeCanvasTextLabels (v0.33.2) — suppress-never-move, never over a pin', () => {
+  const candidate = (
+    id: string,
+    text: string,
+    x: number,
+    y: number,
+    width = 80,
+  ): CanvasTextLabelCandidate => ({ id, text, point: { x, y }, width });
+  const viewport = { width: 1000, height: 1000 };
+  const pin = (left: number, top: number, w = 48, h = 48): GeoLabelRect => ({
+    left,
+    right: left + w,
+    top,
+    bottom: top + h,
   });
 
-  it('a plain centred label is still skipped — the fit is ringed-only', () => {
-    const placed = computeLabelPlacements(
-      [candidate(0, LONG_TITLE, 195, 400)],
-      [{ x: 195, y: 400 }],
-      PHONE,
+  it('a lone label centres on its place', () => {
+    const { placed, suppressed } = placeCanvasTextLabels(
+      [candidate('a', 'Vercetti Estate', 200, 200, 100)],
+      [],
+      viewport,
     );
-    expect(placed.has(0)).toBe(false);
+    expect(suppressed).toBe(0);
+    expect(placed.get('a')).toEqual({
+      rect: { left: 150, right: 250, top: 192, bottom: 208 },
+      anchor: { x: 200, y: 200 },
+    });
   });
 
-  it('a ringed label with under 80px on both sides stays skipped', () => {
-    // 200px-wide canvas, pin at x 100: 56px of room each way.
-    const narrow: ChromeGeometry = { ...OPEN, width: 200 };
-    const placed = computeLabelPlacements(
-      [{ ...candidate(0, LONG_TITLE, 100, 400), ringed: true }],
-      [{ x: 100, y: 400 }],
-      narrow,
+  it('a label nudges above when a pin below covers its centre', () => {
+    // Pin box (176–224, 196–244): the centred rect (160–240,
+    // 192–208) overlaps it, the above anchor (centre y 180, rect
+    // 172–188) clears its top edge.
+    const { placed, suppressed } = placeCanvasTextLabels(
+      [candidate('a', 'Vercetti Estate', 200, 200, 80)],
+      [pin(176, 196)],
+      viewport,
     );
-    expect(placed.has(0)).toBe(false);
+    expect(suppressed).toBe(0);
+    expect(placed.get('a')?.anchor).toEqual({ x: 200, y: 180 });
+  });
+
+  it('a label nudges below when a pin above covers its centre', () => {
+    // Pin box (176–224, 156–204): centre and above overlap it,
+    // the below anchor (centre y 220, rect 212–228) clears its
+    // bottom edge.
+    const { placed, suppressed } = placeCanvasTextLabels(
+      [candidate('a', 'Vercetti Estate', 200, 200, 80)],
+      [pin(176, 156)],
+      viewport,
+    );
+    expect(suppressed).toBe(0);
+    expect(placed.get('a')?.anchor).toEqual({ x: 200, y: 220 });
+  });
+
+  it('a label with all three anchors blocked is suppressed, never moved off its place', () => {
+    // Pin box centred on the place (176–224, 176–224): a 48px pin
+    // blocks the centre and both nudges — the label is skipped,
+    // and the pin wins.
+    const { placed, suppressed } = placeCanvasTextLabels(
+      [candidate('a', 'Vercetti Estate', 200, 200, 80)],
+      [pin(176, 176)],
+      viewport,
+    );
+    expect(placed.has('a')).toBe(false);
+    expect(suppressed).toBe(1);
+  });
+
+  it('a later label that would land on an earlier one nudges instead of overlapping it', () => {
+    // b's centred rect (170–250, 192–208) overlaps a's; its above
+    // anchor (centre y 180) clears a's top edge, so b draws above
+    // its own place rather than on top of a.
+    const { placed, suppressed } = placeCanvasTextLabels(
+      [
+        candidate('a', 'Bridge', 200, 200, 80),
+        candidate('b', 'Bridge', 210, 200, 80),
+      ],
+      [],
+      viewport,
+    );
+    expect(placed.has('a')).toBe(true);
+    expect(placed.get('b')?.anchor).toEqual({ x: 210, y: 180 });
+    expect(suppressed).toBe(0);
+  });
+
+  it('a label boxed in by three neighbours is suppressed (first wins)', () => {
+    // a, c and d take the centre, above and below anchors of b's
+    // own point; b has nowhere to go and is skipped.
+    const { placed, suppressed } = placeCanvasTextLabels(
+      [
+        candidate('a', 'Bridge', 200, 200, 80),
+        candidate('c', 'Bridge', 200, 180, 80),
+        candidate('d', 'Bridge', 200, 220, 80),
+        candidate('b', 'Bridge', 200, 200, 80),
+      ],
+      [],
+      viewport,
+    );
+    expect(placed.has('a')).toBe(true);
+    expect(placed.has('c')).toBe(true);
+    expect(placed.has('d')).toBe(true);
+    expect(placed.has('b')).toBe(false);
+    expect(suppressed).toBe(1);
+  });
+
+  it('a label whose rect would leave the viewport is suppressed', () => {
+    const { placed, suppressed } = placeCanvasTextLabels(
+      [candidate('a', 'Vercetti Estate', 30, 200, 100)],
+      [],
+      viewport,
+    );
+    // Centre (left -20) and above/below all leave the left edge.
+    expect(placed.has('a')).toBe(false);
+    expect(suppressed).toBe(1);
+  });
+
+  it('the per-draw cap bounds the placed set; the rest count as suppressed', () => {
+    const many = Array.from({ length: 12 }, (_, i) =>
+      candidate(`p${i}`, `Place ${i}`, 100 + (i % 4) * 200, 100 + Math.floor(i / 4) * 100, 60),
+    );
+    const { placed, suppressed } = placeCanvasTextLabels(many, [], viewport, 5);
+    expect(placed.size).toBe(5);
+    expect(suppressed).toBe(7);
+    expect(TEXT_LABEL_MAX_PER_DRAW).toBeGreaterThanOrEqual(24);
+    expect(TEXT_LABEL_HEIGHT_PX).toBe(16);
   });
 });
 
@@ -512,3 +553,4 @@ describe('likely-area labels vs geo pills and each other (v0.32 regions fix, lan
     expect(placed.get('c')).toEqual({ x: 200, y: 300 });
   });
 });
+

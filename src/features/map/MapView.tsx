@@ -33,12 +33,13 @@ import {
 import { markerIcon } from './marker-icon';
 import { isPlacePinnable } from './pin-visibility';
 import {
-  computeLabelPlacements,
-  labelOffsetForPin,
+  isTextLabelPlace,
   placeGeoLabels,
+  textLabelAlpha,
+  textLabelFor,
   type GeoLabelCandidate,
-  type LabelCandidate,
 } from './label-placement';
+import { createTextLabelLayer } from './text-label-layer';
 import { addIsolationLayers } from './isolation-layer';
 import { addLikelyAreaLayers } from './likely-area-layer';
 import { gangOpLikelyAreas, groupLikelyAreas } from './likely-area';
@@ -416,6 +417,14 @@ export default function MapView(props: MapViewProps) {
   useEffect(() => {
     if (!map) return;
     const markerGroup = L.layerGroup().addTo(map);
+    // v0.33.2: the canvas text layer — named non-gameplay places
+    // get their name written on the map, Google Maps style. The
+    // layer is created once per effect run and destroyed with it;
+    // the draw call lives at the end of renderMarkers, below.
+    const textLayer = createTextLabelLayer(map, {
+      onSelect: (id) => callbacks.current.onSelect(id),
+      isEditorActive: () => callbacks.current.editorMode !== 'none',
+    });
     const layersById = new Map(props.layers.map((layer) => [layer.id, layer]));
     let frame = 0;
     const renderMarkers = () => {
@@ -446,6 +455,25 @@ export default function MapView(props: MapViewProps) {
           (layer?.minZoom === undefined || currentZoom >= layer.minZoom) &&
           (layer?.maxZoom === undefined || currentZoom <= layer.maxZoom)
         );
+      });
+      // v0.33.2 (user rule 2026-11-29: "pins are just pins"):
+      // only gameplay draws a marker. A named non-gameplay
+      // 'community' place (a bridge, a named house, a landmark)
+      // shows its name as canvas text (the text layer below) and
+      // NO pin — and a plain-residential place draws no marker
+      // either: named → text, unnamed → nothing (the basemap
+      // already draws the building). The filter runs before hero
+      // selection and clustering, so a text place can never ride a
+      // cluster or a hero slot either. `visible` itself is
+      // unchanged, so a named house is still a text candidate —
+      // and every place still counts in the grab list, the journal
+      // and every count. Gameplay (kinded) keeps its pin first:
+      // a kinded place that also reads residential (a gym in a
+      // house) is still a pin.
+      const markerVisible = visible.filter((place) => {
+        if (kindForPlace(place) !== null) return true;
+        if (isTextLabelPlace(place)) return false;
+        return !isPlainResidential(place, props.aiCategories?.[place.id]);
       });
       // v0.16.0: full-map zoom shows hero pins only — about two dozen
       // small icon pins, no clustering, no counts. Zooming in brings
@@ -501,13 +529,15 @@ export default function MapView(props: MapViewProps) {
       } else {
         // v0.33.1 (user verdict 2026-11-28 22:42 — "our icons are
         // still super ambiguous and not placed like his"): gameplay
-        // pins never cluster with noise, plain residential never
-        // clusters at all, and clusters shrink to island zoom only.
-        // - PROTECTED: kinded pins (cards, loot, hoops...) and
-        //   plain-residential dots render as their own singleton at
-        //   every zoom, on their spot, never inside a count badge.
-        //   They ride clusterPlaces' protectedIds, so even the
-        //   over-budget fallback cannot absorb them.
+        // pins never cluster with noise, and clusters shrink to
+        // island zoom only. Plain residential draws no marker at
+        // all since v0.33.2 (its name is canvas text) — it never
+        // reaches this code.
+        // - PROTECTED: kinded pins (cards, loot, hoops...) render
+        //   as their own singleton at every zoom, on their spot,
+        //   never inside a count badge. They ride clusterPlaces'
+        //   protectedIds, so even the over-budget fallback cannot
+        //   absorb them.
         // - DISTRICT ZOOM AND CLOSER (zoom >= -1.5 — the user's
         //   island view is ≈ -0.5): no clustering at all. Every pin
         //   is individual; over the 120-DOM cap the list truncates
@@ -522,8 +552,8 @@ export default function MapView(props: MapViewProps) {
         //   kind glyph + colour (see the pinStyle below), never a
         //   bare number and never a house glyph.
         const protectedIds = new Set<string>();
-        for (const p of visible) {
-          if (kindForPlace(p) !== null || isPlainResidential(p, props.aiCategories?.[p.id])) {
+        for (const p of markerVisible) {
+          if (kindForPlace(p) !== null) {
             protectedIds.add(p.id);
           }
         }
@@ -531,7 +561,7 @@ export default function MapView(props: MapViewProps) {
           props.preferences.clusterMarkers && currentZoom < NO_CLUSTER_MIN_ZOOM;
         groups = heroMode
           ? selectHeroPlaces(
-              visible,
+              markerVisible,
               24,
               soloedSetLayerId ? new Set([soloedSetLayerId]) : undefined,
               // v0.33 Lane C: the drive's members are exempt by PLACE
@@ -546,7 +576,7 @@ export default function MapView(props: MapViewProps) {
               places: [place],
             }))
           : clusteringAllowed
-            ? clusterPlaces(visible, {
+            ? clusterPlaces(markerVisible, {
                 zoom: currentZoom,
                 enabled: false,
                 selectedId: props.selectedId,
@@ -563,7 +593,7 @@ export default function MapView(props: MapViewProps) {
                   return aProtected - bProtected;
                 })
                 .slice(0, 120)
-            : visible
+            : markerVisible
                 .map((place, order) => ({
                   group: {
                     id: place.id,
@@ -571,14 +601,10 @@ export default function MapView(props: MapViewProps) {
                     places: [place],
                   },
                   // Kinded-first cap order: a gameplay pin survives
-                  // a truncation, then named places, then the quiet
-                  // residential dots.
-                  rank:
-                    kindForPlace(place) !== null
-                      ? 0
-                      : isPlainResidential(place, props.aiCategories?.[place.id])
-                        ? 2
-                        : 1,
+                  // a truncation, then named places. (Plain
+                  // residential draws no marker since v0.33.2, so it
+                  // never reaches this sort.)
+                  rank: kindForPlace(place) !== null ? 0 : 1,
                   order,
                 }))
                 .sort((a, b) => a.rank - b.rank || a.order - b.order)
@@ -598,9 +624,6 @@ export default function MapView(props: MapViewProps) {
       // every render, so a resized chrome moves the clamp with it.
       // A pin whose 48px box touches any chrome rect is not
       // rendered at all (v0.25.0 clamp, v0.26.1 whole-box test).
-      const groupPoints = groups.map((g) =>
-        map.latLngToContainerPoint(toMapCoordinate(g.position)),
-      );
       const geometry = getGeometry();
       // Diagnostic hook for the geometry probe
       // (scripts/check-v030-geometry.mjs): the measured rects, so a
@@ -609,27 +632,17 @@ export default function MapView(props: MapViewProps) {
         geometry;
       const PIN_HALF = 24;
       const clamped = groups
-        .map((group, gi) => ({ group, point: groupPoints[gi]! }))
+        .map((group) => ({
+          group,
+          point: map.latLngToContainerPoint(toMapCoordinate(group.position)),
+        }))
         .filter(({ point }) => !markerBoxHidden(point, PIN_HALF, geometry));
-      // v0.33.1: a plain-residential dot never covers a gameplay
-      // pin — if a dot's centre lands within a pin face (24px) of a
-      // kinded singleton, the dot yields. Render-only: the place
-      // still counts in the grab list, the journal and every count;
-      // it is simply not drawn on top of a pin the player needs.
-      const kindedPoints = clamped
-        .filter(({ group }) => group.places.length === 1 && kindForPlace(group.places[0]!) !== null)
-        .map(({ point }) => point);
-      const DOT_YIELD_PX = 24;
-      const shown = clamped.filter(({ group, point }) => {
-        if (group.places.length !== 1) return true;
-        const p = group.places[0]!;
-        if (!isPlainResidential(p, props.aiCategories?.[p.id])) return true;
-        return !kindedPoints.some((kp) => Math.hypot(kp.x - point.x, kp.y - point.y) < DOT_YIELD_PX);
-      });
-      const markers: L.Marker[] = [];
-      const labelCandidates: LabelCandidate[] = [];
-      for (let si = 0; si < shown.length; si++) {
-        const { group, point: pinPoint } = shown[si]!;
+      // v0.33.2: plain residential draws no marker at all (the
+      // markerVisible filter above) — the v0.33.1 dot-yield block
+      // is dead with it. The place still counts in the grab list,
+      // the journal and every count; it is simply not drawn.
+      for (let si = 0; si < clamped.length; si++) {
+        const { group, point: pinPoint } = clamped[si]!;
         const place = group.places[0]!;
         const layer = layersById.get(place.layerId);
         const isCluster = group.places.length > 1;
@@ -665,7 +678,9 @@ export default function MapView(props: MapViewProps) {
         // v0.33.1: a cluster never contains plain residential
         // (protected — never merged), so a cluster always wears its
         // representative's glyph and is never a dot. Plain
-        // residential is a quiet dot at every zoom (pinFormForPlace).
+        // residential draws no marker at all since v0.33.2, so a
+        // dot here is a collectible kind at island zoom only
+        // (pinFormForPlace).
         const dot = isCluster
           ? false
           : pinFormForPlace(place, currentZoom, aiRecord) === 'dot';
@@ -700,7 +715,6 @@ export default function MapView(props: MapViewProps) {
           riseOnHover: true,
           zIndexOffset: selected ? 1500 : (layer?.order ?? 0) * 5,
         }).addTo(markerGroup);
-        markers.push(marker);
         const markerElement = marker.getElement();
         markerElement?.setAttribute('aria-label', title);
         if (interactive)
@@ -732,7 +746,7 @@ export default function MapView(props: MapViewProps) {
               // falls back to the focused marker's own point.
               const tap = event?.containerPoint ?? pinPoint;
               const candidates = tapOverlapCandidates(
-                shown
+                clamped
                   .filter(({ group: other }) => other.places.length === 1)
                   .map(({ group: other, point }) => ({
                     id: other.places[0]!.id,
@@ -815,69 +829,49 @@ export default function MapView(props: MapViewProps) {
             callbacks.current.onPlacePosition(position);
           });
         }
-        if (
-          !isCluster &&
-          props.preferences.showLabels &&
-          // Unnamed "?" places never get a name pill — their titles
-          // are "?, Downtown, Vice City" and at street zoom the pills
-          // overlapped the search, the chips and each other.
-          !place.title.startsWith('?') &&
-          // v0.16.0: labels only for regions / selected / highlights at
-          // normal zoom — every place labelling itself at zoom -1 was
-          // the overlapping-labels mess in his screenshot. Close in
-          // (zoom 0.5+) the labels come back for every place.
-          (selected || props.highlightIds?.has(place.id) || place.layerId === 'regions' || currentZoom >= 0.5)
-        ) {
-          // v0.30.0: placement (which side, or skipped) is decided
-          // after the loop by label-placement.ts — the 65-label
-          // budget and first-wins overlap rule live there.
-          // v0.32 step-9: the candidate carries whether its pin
-          // wears a ring (selected / Ask highlight), so placement
-          // uses the same clearance the tooltip offset uses.
-          labelCandidates.push({
-            index: si,
-            title: place.title,
-            point: pinPoint,
-            ringed: selected || (props.highlightIds?.has(place.id) ?? false),
-          });
-        }
       }
-      // v0.30.0: labels are placed (and bound) after all markers
-      // exist — placement is a pure function of the shown points and
-      // the measured chrome (label-placement.ts), not interleaved
-      // with marker creation.
-      const placements = computeLabelPlacements(
-        labelCandidates,
-        groupPoints,
-        geometry,
-      );
-      for (const [si, placement] of placements) {
-        const marker = markers[si];
-        const candidate = labelCandidates.find((c) => c.index === si);
-        if (!marker || !candidate) continue;
-        const label = document.createElement('span');
-        label.textContent = candidate.title;
-        // The placement carries the rendered width: a ringed label
-        // shrunk to fit (v0.32 step-9) truncates at exactly the
-        // width placement measured, never wider.
-        label.style.maxWidth = `${placement.width}px`;
-        const placed = shown[si]!.group.places[0]!;
-        const isSelected =
-          shown[si]!.group.places.length === 1 && placed.id === props.selectedId;
-        // v0.32 step-9: the label starts clear of the pin — a ringed
-        // pin (selected / Ask highlight) gets the ring clearance,
-        // so the gold ring no longer covers the label's middle.
-        const isHighlighted =
-          shown[si]!.group.places.length === 1 &&
-          (props.highlightIds?.has(placed.id) ?? false);
-        const clearance = labelOffsetForPin(isSelected || isHighlighted);
-        marker.bindTooltip(label, {
-          permanent: true,
-          direction: placement.side,
-          offset:
-            placement.side === 'left' ? [-clearance, 0] : [clearance, 0],
-          className: `atlas-place-label ${isSelected ? 'is-selected' : ''}`,
+      // v0.33.2: the canvas text layer — named non-gameplay
+      // places get their name written on the map (Google Maps
+      // style), pins stay pins. The draw runs with the markers on
+      // every moveend/zoomend/resize, so a label is never stale.
+      // The candidates come from `visible` (not markerVisible):
+      // a named house draws no pin, but it DOES get text.
+      const alpha = textLabelAlpha(currentZoom);
+      if (props.preferences.showLabels && alpha > 0) {
+        const size = map.getSize();
+        const textCandidates = visible
+          .filter((place) => isTextLabelPlace(place))
+          .map((place) => ({
+            id: place.id,
+            text: textLabelFor(place)!,
+            latLng: toMapCoordinate(place.position!),
+            point: map.latLngToContainerPoint(toMapCoordinate(place.position!)),
+          }));
+        // A label never covers a gameplay pin: the keep-outs are
+        // the rendered pins' boxes — 48px, 72px for a ringed pin
+        // (selected / Ask highlight, singleton).
+        const pinKeepOuts = clamped.map(({ group, point }) => {
+          const ringed =
+            group.places.length === 1 &&
+            (group.places[0]!.id === props.selectedId ||
+              (props.highlightIds?.has(group.places[0]!.id) ?? false));
+          const half = ringed ? 36 : 24;
+          return {
+            left: point.x - half,
+            right: point.x + half,
+            top: point.y - half,
+            bottom: point.y + half,
+          };
         });
+        textLayer.draw({
+          labels: textCandidates,
+          pinKeepOuts,
+          zoom: currentZoom,
+          alpha,
+          viewport: { width: size.x, height: size.y },
+        });
+      } else {
+        textLayer.clear();
       }
     };
     const scheduleRender = () => {
@@ -904,6 +898,7 @@ export default function MapView(props: MapViewProps) {
       map.off('moveend zoomend resize', scheduleRender);
       markerGroup.clearLayers();
       markerGroup.remove();
+      textLayer.destroy();
     };
   }, [
     map,

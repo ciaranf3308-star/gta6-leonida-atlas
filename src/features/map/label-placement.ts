@@ -1,157 +1,212 @@
-// Label placement — v0.30.0 map lane.
+// Label placement — v0.30.0 map lane, v0.33.2 canvas text layer.
 //
-// Moved out of MapView.tsx's marker render loop, which interleaved
-// label geometry with marker creation, click handling and drag
-// handling. The rules are unchanged:
-// - A label runs right from its pin unless another pin sits just to
-//   its right (v0.17.0), it would run off the screen edge, or it
-//   would run into the right-edge chrome (v0.25.0) — see
-//   decideLabelSide in chrome-geometry.ts for the chrome part.
-// - A label that would land on top of an earlier label is skipped
-//   instead of piling up (v0.25.0 — three 200px labels from pins
-//   30px apart read as one smudge). The first label wins; the
-//   skipped pin still shows.
-// - A RINGED label (selected / Ask highlight) that fits nowhere at
-//   full width is shrunk to the roomier side instead of being
-//   dropped (v0.32 step-9): the fly-to centres the pin, so at 390px
-//   a 210px label needs 246px of run and fits neither way —
-//   truncating to the ~150px that is there still reads, and the
-//   placement carries the fitted width so the tooltip renders
-//   exactly what was measured. Ordinary labels keep the old rule.
-// - At most 65 labels are considered per render (the first 65
-//   eligible pins in shown order).
-// The caller decides eligibility (not a cluster, labels on, not an
-// unnamed "?" pin, selected/highlight/region or zoomed in) and binds
-// the tooltip; this module only decides WHICH side each label runs,
-// or that it does not run at all.
+// Two systems live here, both pure (no Leaflet, no DOM —
+// node-testable):
+// - The canvas TEXT labels (v0.33.2): named non-gameplay places get
+//   their name WRITTEN on the map, Google Maps style — text, not a
+//   pin. Pins are gameplay only. The classifier (isTextLabelPlace),
+//   the name (textLabelFor) and the placement (placeCanvasTextLabels)
+//   are in this file; the canvas itself is text-label-layer.ts.
+// - The likely-area labels (v0.32 regions fix) and the geo-label
+//   pills (§6.4, v0.32 lane 3), unchanged below.
+//
+// What was removed, and why (v0.33.2, the user's 2026-11-29 rule:
+// "House names / addresses again should be handled like roads...
+// Means pins are just pins then"): the DOM pin-label tooltips
+// (computeLabelPlacements / labelOffsetForPin / labelWidthFor) —
+// every place labelling itself next to its pin at street zoom was
+// the overlapping-labels mess, and a gameplay pin's name now lives
+// in its sheet, not on the map. The selected pin's ringed-label
+// shrink-to-fit rule went with them (v0.32 step-9, Demo A a08) —
+// the ring stays, the tooltip does not.
 
-import { decideLabelSide, type ChromeGeometry } from './chrome-geometry';
+import { isUnnamedPlace, type Place } from '../../domain/types';
+import { kindForPlace } from './place-icons';
 
-export interface LabelCandidate {
-  /** Index into the shown-groups array (the caller maps it back). */
-  index: number;
-  title: string;
-  point: { x: number; y: number };
-  /** True when this pin wears a ring (selected, or an Ask
-   * highlight) — its label starts further out, clear of the ring. */
-  ringed?: boolean;
+// ---- Canvas text labels (v0.33.2) ----
+//
+// A named place that is NOT gameplay gets its name written on the
+// map as canvas text — Google Maps style. The source is the FIRST
+// part of its in-game address (the place name); a "?" place has no
+// name to write and gets no label, and no name is ever invented.
+//
+// What is gameplay (keeps a pin, gets NO map text): kinded pins
+// (cards, loot, gyms, equipment, weapons, breakables), shops,
+// enterables (interiors / lootable), gang-op regions, loot-heists,
+// and the player's own markers. What is text: the named GTADB
+// places in the 'community' layer — plain houses, bridges, named
+// landmarks. Deliberately NOT text:
+// - 'uncertain' named places: they carry unconfirmed / may-not-exist
+//   tags — writing their names as map text would launder the
+//   uncertainty. They keep their '?' pins.
+// - 'regions' places (Vice City, Leonida Keys, ...): they duplicate
+//   the geo-label pills, which already show the same names.
+// - Roads/corners: text-or-nothing, and we have NO road geometry
+//   (0 polylines). Measured 2026-11-29 (scripts/measure-text-labels.ts):
+//   27 distinct street tokens / 220 records, spans up to 2960x2896
+//   (SW 4th St) and 717x3296 (Catalan Blvd) — a single anchor per
+//   street is invented placement, and a street name drawn at a
+//   building's point reads as the building's name. Roads stay out.
+// A closed place (31 in 'community') still gets its name — the
+// building exists; the closed status is in its sheet, not the label.
+
+/**
+ * The label text for a place: the first comma-part of its title
+ * (the in-game address's name part) — "Vercetti Estate" from
+ * "Vercetti Estate, Starfish Island", "Bridge" from "Bridge,
+ * Rialto Islands". Null when there is no name to write: a "?"
+ * place, a bare address, an "Unnamed ..." record. Never invented.
+ */
+export function textLabelFor(place: Pick<Place, 'title'>): string | null {
+  if (isUnnamedPlace(place)) return null;
+  const name = place.title.split(',')[0]?.trim() ?? '';
+  return name === '' ? null : name;
 }
 
-export interface LabelPlacement {
-  side: 'left' | 'right';
-  /** Rendered width in px — labelWidthFor(title), or the fitted
-   * width when a ringed label was shrunk to the roomier side. The
-   * caller caps the tooltip at this width, so placement and
-   * rendering agree. */
+/**
+ * Whether a place's name belongs on the map as canvas text.
+ * Named + positioned + 'community' layer + not kinded + not
+ * enterable. Everything else is a pin (gameplay), a region label,
+ * an uncertain '?' pin, or nothing at all.
+ */
+export function isTextLabelPlace(
+  place: Pick<Place, 'title' | 'layerId' | 'tags' | 'position'>,
+): boolean {
+  if (!place.position) return false;
+  if (place.layerId !== 'community') return false;
+  if (kindForPlace(place) !== null) return false;
+  if (place.tags.includes('enterable')) return false;
+  return textLabelFor(place) !== null;
+}
+
+/** Text fades in as the camera approaches the island view and
+ *  is fully readable AT the user's framing. The first version
+ *  ramped 0.5 -> 0.75, which left the labels invisible at exactly
+ *  the zoom a player lands on (zoomSnap 0.25 — 0.5 is a snap step,
+ *  so alpha was 0 there); the v0332 probe caught it (0 of 8 island
+ *  labels placed at zoom 0.5). The second version ramped 0.25 ->
+ *  0.5 — readable at street zoom, but still invisible at his
+ *  locked reference framing (the gtatown Rialto shot, ~-0.3:
+ *  his words, 2026-11-29 00:41 — "the houses and road show as
+ *  text labels to give way more visual distinction to the
+ *  icons"). The fade now starts at district zoom (-1) and is
+ *  full at -0.25, so the names are readable at his framing
+ *  (alpha 0.67 at -0.5, 1 at -0.25) and the island zoom (-2)
+ *  stays clean. The density is tiny there (2 names in frame at
+ *  the island centre) — no clutter risk. */
+export const TEXT_LABEL_MIN_ZOOM = -1;
+export const TEXT_LABEL_FULL_ZOOM = -0.25;
+
+/** Label opacity for a zoom: 0 at district zoom and below, 1 from -0.25 up. */
+export function textLabelAlpha(zoom: number): number {
+  if (zoom < TEXT_LABEL_MIN_ZOOM) return 0;
+  if (zoom >= TEXT_LABEL_FULL_ZOOM) return 1;
+  return (zoom - TEXT_LABEL_MIN_ZOOM) / (TEXT_LABEL_FULL_ZOOM - TEXT_LABEL_MIN_ZOOM);
+}
+
+/** One line of canvas text: 12px font, 16px line box. */
+export const TEXT_LABEL_HEIGHT_PX = 16;
+
+/** The draw never places more than this many labels — the
+ *  collision suppression, not the cap, is the limiter (the densest
+ *  street-zoom window measured holds 24 candidates). */
+export const TEXT_LABEL_MAX_PER_DRAW = 100;
+
+/** Vertical nudge tried when the centred anchor is blocked: the
+ *  label moves at most this far from its place's point, never off
+ *  it. Centre first, then above, then below. */
+export const TEXT_LABEL_NUDGE_PX = 20;
+
+export interface CanvasTextLabelCandidate {
+  /** Place id — the caller maps it back. */
+  id: string;
+  text: string;
+  /** Container point of the place (its honest anchor). */
+  point: { x: number; y: number };
+  /** Measured text width in px (ctx.measureText, font already set
+   *  by the caller — the pure placement cannot measure text). */
   width: number;
 }
 
-/** A shrunk-to-fit ringed label still has to read: below this the
- * truncation ("Easy …") says nothing, so the label stays skipped. */
-export const FITTED_LABEL_MIN_WIDTH = 80;
+export interface CanvasTextLabelPlacement {
+  /** Label rect in container points. */
+  rect: GeoLabelRect;
+  /** The anchor actually used — the place's point, or up to 20px
+   *  above/below it. The label never leaves its place's neighbourhood. */
+  anchor: { x: number; y: number };
+}
 
 /**
- * How far a label's near edge sits from its pin's centre
- * (v0.32 step-9, Demo A shot a08: the selected pin's label was
- * partly obscured by the pin icon itself).
+ * Where each canvas text label draws: centred on its place's point
+ * when that clears everything, nudged up to 20px above or below
+ * when it does not, suppressed when no anchor clears. The same
+ * precedent as the geo pills and the old pin labels: suppression,
+ * never movement off the anchor — a label that fits nowhere is
+ * skipped, and it returns as soon as the geometry frees up (the
+ * draw re-runs on every moveend/zoomend).
  *
- * The pin face is 32px (38px at hero zoom) with a 2px border, so
- * its outer edge is 18px (21px hero) from the centre — a label
- * starting at the old 10px began underneath the face. A ringed pin
- * adds a 3px outline + 3px offset + 8px glow, so its outer edge
- * is 32px (35px hero) from the centre — the gold ring covered the
- * middle of the label ("GELLHORN MOTEL"). The clearance clears
- * both, with a couple of px to spare, at either zoom; the caller
- * uses the same number for the tooltip offset, and the rect math
- * below uses it too, so placement and rendering agree.
+ * A label NEVER covers a gameplay pin: the pin keep-outs are the
+ * rendered pins' 48px boxes (72px for a ringed pin — the caller
+ * passes the bigger box for those). Labels never overlap each
+ * other either. The gap convention is the file's usual one: 4px
+ * horizontal, 2px vertical between neighbouring rects. First in
+ * input order wins; the input order is the caller's (the visible
+ * places in layer order).
  */
-export function labelOffsetForPin(ringed: boolean): number {
-  return ringed ? 36 : 22;
-}
+export function placeCanvasTextLabels(
+  candidates: readonly CanvasTextLabelCandidate[],
+  pinKeepOuts: readonly GeoLabelRect[],
+  viewport: { width: number; height: number },
+  maxLabels = TEXT_LABEL_MAX_PER_DRAW,
+): { placed: Map<string, CanvasTextLabelPlacement>; suppressed: number } {
+  const placed = new Map<string, CanvasTextLabelPlacement>();
+  const placedRects: GeoLabelRect[] = [];
+  const overlaps = (
+    rect: GeoLabelRect,
+    other: GeoLabelRect,
+  ): boolean =>
+    rect.left < other.right + 4 &&
+    rect.right > other.left - 4 &&
+    rect.top < other.bottom + 2 &&
+    rect.bottom > other.top - 2;
+  const fits = (rect: GeoLabelRect): boolean =>
+    rect.left >= 0 &&
+    rect.right <= viewport.width &&
+    rect.top >= 0 &&
+    rect.bottom <= viewport.height &&
+    !pinKeepOuts.some((pin) => overlaps(rect, pin)) &&
+    !placedRects.some((other) => overlaps(rect, other));
 
-export function labelWidthFor(title: string): number {
-  return Math.min(210, title.length * 6 + 16);
-}
-
-export function computeLabelPlacements(
-  candidates: readonly LabelCandidate[],
-  /** Container points of ALL shown groups (labels avoid pins, not
-   * just other labelled pins). */
-  allPoints: readonly { x: number; y: number }[],
-  geometry: ChromeGeometry,
-  maxLabels = 65,
-): Map<number, LabelPlacement> {
-  const placed = new Map<number, LabelPlacement>();
-  const placedRects: { left: number; right: number; top: number; bottom: number }[] = [];
-  let considered = 0;
+  let suppressed = 0;
   for (const candidate of candidates) {
-    if (considered >= maxLabels) break;
-    considered++;
-    const clearance = labelOffsetForPin(candidate.ringed ?? false);
-    const fullWidth = labelWidthFor(candidate.title);
-    const hasPinToTheRight = allPoints.some(
-      (other, oi) =>
-        oi !== candidate.index &&
-        Math.abs(other.y - candidate.point.y) < 28 &&
-        other.x > candidate.point.x &&
-        other.x - candidate.point.x < 90,
-    );
-    const side = decideLabelSide(
-      candidate.point,
-      fullWidth,
-      geometry,
-      hasPinToTheRight,
-      clearance,
-    );
-    let placement: LabelPlacement | null = null;
-    if (side !== 'none') {
-      placement = { side, width: fullWidth };
-    } else if (candidate.ringed) {
-      // A selected/highlighted pin is the one the player is looking
-      // at — and the fly-to centres it, so at 390px a full-width
-      // label fits on neither side (a 210px label needs 246px of
-      // run from a centred pin). Shrink it to the roomier side
-      // instead of dropping it: the label truncates with an ellipsis
-      // (map.css, white-space: nowrap) and still reads. Ordinary
-      // labels keep the old rule and stay skipped, and a pin to the
-      // right still forbids running right.
-      const leftSpace = candidate.point.x - clearance - 8;
-      const rightSpace = geometry.width - 8 - candidate.point.x - clearance;
-      const fittedSide =
-        !hasPinToTheRight && rightSpace >= leftSpace ? 'right' : 'left';
-      const fittedWidth = fittedSide === 'left' ? leftSpace : rightSpace;
-      if (fittedWidth >= FITTED_LABEL_MIN_WIDTH) {
-        placement = { side: fittedSide, width: Math.min(fullWidth, fittedWidth) };
+    if (placed.size >= maxLabels) {
+      suppressed++;
+      continue;
+    }
+    const halfWidth = candidate.width / 2;
+    const halfHeight = TEXT_LABEL_HEIGHT_PX / 2;
+    let placement: CanvasTextLabelPlacement | null = null;
+    for (const dy of [0, -TEXT_LABEL_NUDGE_PX, TEXT_LABEL_NUDGE_PX]) {
+      const anchor = { x: candidate.point.x, y: candidate.point.y + dy };
+      const rect = {
+        left: anchor.x - halfWidth,
+        right: anchor.x + halfWidth,
+        top: anchor.y - halfHeight,
+        bottom: anchor.y + halfHeight,
+      };
+      if (fits(rect)) {
+        placement = { rect, anchor };
+        break;
       }
     }
-    if (!placement) continue;
-    // The rect is the label box as rendered: its near edge sits
-    // one clearance from the pin centre (labelOffsetForPin), never
-    // underneath the face or the ring.
-    const rect = {
-      left:
-        placement.side === 'left'
-          ? candidate.point.x - clearance - placement.width
-          : candidate.point.x + clearance,
-      right:
-        placement.side === 'left'
-          ? candidate.point.x - clearance
-          : candidate.point.x + clearance + placement.width,
-      top: candidate.point.y - 10,
-      bottom: candidate.point.y + 10,
-    };
-    const overlaps = placedRects.some(
-      (r) =>
-        rect.left < r.right + 4 &&
-        rect.right > r.left - 4 &&
-        rect.top < r.bottom + 2 &&
-        rect.bottom > r.top - 2,
-    );
-    if (overlaps) continue;
-    placed.set(candidate.index, placement);
-    placedRects.push(rect);
+    if (!placement) {
+      suppressed++;
+      continue;
+    }
+    placed.set(candidate.id, placement);
+    placedRects.push(placement.rect);
   }
-  return placed;
+  return { placed, suppressed };
 }
 
 // ---- Likely-area labels (v0.32 regions fix, lane 1) ----
@@ -428,10 +483,9 @@ export function geoLabelRectFor(
 
 /**
  * Half-size of a ringed pin's keep-out box: the pin face is 32px
- * and a ringed pin's outer edge sits 32px from its centre
- * (labelOffsetForPin), plus a 4px margin — the same clearance the
- * place-label tooltip uses, so the two label systems agree about
- * where a ringed pin ends.
+ * and a ringed pin's outer edge sits 32px from its centre, plus a
+ * 4px margin — the same clearance the canvas text labels use, so
+ * the two label systems agree about where a ringed pin ends.
  */
 export const RINGED_PIN_KEEPOUT_HALF_PX = 36;
 
@@ -452,7 +506,7 @@ export function placeGeoLabels(
         rect.bottom > pin.y - RINGED_PIN_KEEPOUT_HALF_PX,
     );
     if (underRingedPin) continue;
-    // Same gap convention as computeLabelPlacements above: 4px
+    // Same gap convention as the canvas text labels: 4px
     // horizontal, 2px vertical between neighbouring pills.
     const overlapsPlaced = placedRects.some(
       (other) =>
@@ -467,3 +521,4 @@ export function placeGeoLabels(
   }
   return placed;
 }
+

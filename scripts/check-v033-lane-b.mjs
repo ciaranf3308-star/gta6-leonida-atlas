@@ -29,11 +29,14 @@
 //      demo report rather than worked around silently.
 //  Wall-of-houses: Ocean Beach (the user's screenshot area — tall
 //  N-S peninsula) at district zoom, Rialto + Key Lento at district
-//  zoom: plain residential renders as dots, never full house pins.
+//  zoom: plain residential renders as NOTHING (v0.33.2 — the dots
+//  are gone; named houses are canvas text at street zoom, unnamed
+//  houses render nothing at every zoom), never full house pins.
+//  The only home glyph in frame is a breakable (L266, Key Lento).
 //
 // Output: hidden_files/v033-demos/ (lane-b-*.png + lane-b-checks.json).
 // Screenshots must be LOOKED AT, not just logged.
-/* global document, localStorage */
+/* global document, localStorage, window */
 import { chromium } from 'playwright';
 import http from 'node:http';
 import { createReadStream, existsSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -375,6 +378,11 @@ try {
   console.log(`  rialto district counts: ${JSON.stringify(rialto)} zoom=${await savedZoom()}`);
 
   // ---- (d) district zoom, Key Lento — 5 named houses --------------------
+  // v0.33.2 (user rule 2026-11-29: pins are just pins): the named
+  // houses render NOTHING at district zoom — zero dots, zero house
+  // pins. The only home glyph in frame is the breakable L266
+  // (Jason's House). At street zoom their names appear as canvas
+  // text instead (asserted below).
   await page.goto(`${base}?place=L1018`, { waitUntil: 'networkidle' });
   await page.waitForSelector('.place-sheet', { timeout: 15000 });
   await page.waitForTimeout(1500);
@@ -386,11 +394,28 @@ try {
   const keyLento = await markerCounts();
   await shot('06-district-key-lento');
   check(
-    'district Key Lento: the 5 named houses render as dots, not house pins',
-    keyLento.dots > 0,
+    'district Key Lento: ZERO dots — the named houses render nothing, not dots',
+    keyLento.dots === 0,
     `dots=${keyLento.dots} total=${keyLento.total} glyphs=${JSON.stringify(keyLento.glyphs)}`,
   );
+  check(
+    'district Key Lento: the only home glyph is the breakable (L266 Jason\'s House)',
+    (keyLento.glyphs['lucide-house'] ?? 0) + (keyLento.glyphs['lucide-home'] ?? 0) === 1,
+    `glyphs=${JSON.stringify(keyLento.glyphs)}`,
+  );
   console.log(`  key-lento district counts: ${JSON.stringify(keyLento)} zoom=${await savedZoom()}`);
+
+  // Street zoom: the named houses' names appear as canvas text.
+  await setZoom(0.5);
+  await page.waitForTimeout(2000);
+  const keyLentoText = await page.evaluate(() => window.__vicewireTextLabels ?? null);
+  const mandy = keyLentoText?.labels.find((l) => l.id === 'L1018') ?? null;
+  check(
+    "street Key Lento: Mandy's House is written on the map as text",
+    !!mandy && mandy.text === "Mandy's House",
+    mandy ? JSON.stringify(mandy) : JSON.stringify(keyLentoText),
+  );
+  await shot('06b-street-key-lento-text');
 
   // ---- (e) found Delights cards keep their colour + tick badge -----------
   // Cards share coordinates with their hosts, so Vicki/Victor/Bryson/

@@ -88,10 +88,14 @@ if ((await skipOnboarding.count()) > 0) {
   await skipOnboarding.first().click();
   await page.waitForTimeout(800);
 }
-// Close the first-open Vice City sheet so the Ask tab is reachable.
-await page.waitForSelector('.place-sheet', { timeout: 10000 });
-await page.getByRole('button', { name: /Close place details/i }).click();
-await page.waitForTimeout(800);
+// First launch is a clean map (v0.32 step 5): the v0.26 first-open
+// Vice City region sheet is gone, so there is no sheet to close —
+// assert the clean launch, then go to Ask.
+check(
+  'first launch is a clean map (no first-open place sheet)',
+  (await page.locator('.place-sheet').count()) === 0,
+  'a place sheet is open on first launch',
+);
 
 async function ask(question) {
   await page.getByPlaceholder('Ask about the map').fill(question);
