@@ -254,9 +254,17 @@ export function resolveFollowUp(input: FollowUpInput): FollowUpResolution | null
   const asksLeft = LEFT.test(q);
   // A question that only re-names the settled set/kind is a
   // refinement, not a fresh ask — "gyms in Capri" after a gyms
-  // answer narrows the settled gyms to Capri.
+  // answer narrows the settled gyms to Capri. But a real question
+  // that merely MENTIONS the kind ("Where can I train?" after gyms)
+  // is a fresh ask: it goes through the finder/tools, which answer
+  // it from the live data instead of re-showing the last answer.
+  // The (c) probe caught the greedy version — the follow-up
+  // answered locally, so the dead-connection timing check never
+  // ran a model call at all.
   const namesSettledSet = Boolean(namedSet && settled.setId && namedSet.id === settled.setId);
   const namesSettledKind = askedKinds.size > 0;
+  const renamesSettled =
+    (namesSettledSet || namesSettledKind) && !QUESTION_WORD.test(q);
 
   // A bare area word after a settled answer is a refinement ("in
   // Capri", "Capri") — but a real question about an area ("what's
@@ -268,8 +276,7 @@ export function resolveFollowUp(input: FollowUpInput): FollowUpResolution | null
     hasOnly ||
     hasShow ||
     asksLeft ||
-    namesSettledSet ||
-    namesSettledKind ||
+    renamesSettled ||
     bareAreaRefinement;
   if (!triggers) return null;
   // "What's left?" needs the found set — without it, the honest

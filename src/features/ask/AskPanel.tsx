@@ -949,11 +949,14 @@ export default function AskPanel(props: AskPanelProps) {
               // record asked about is area-known, or the kind
               // asked for has no layer yet — the advice says the
               // area instead of pointing at a layer that does not
-              // exist. Otherwise the existing line, which names
-              // only layers that exist.
+              // exist. The area-mismatch line never promises
+              // "nearest matches below": this message only ever
+              // lands with ZERO records, so there is nothing
+              // below it (v0.33.4 — the hoops question caught the
+              // old line promising matches that did not exist).
               result!.emptyAdvice ??
               (result!.areaMismatch
-                ? `Nothing${scope} in that area — nearest matches below.`
+                ? `Nothing${scope} in that area — nobody's published a spot yet.`
                 : `Nothing${scope} in the map data for that — try turning a layer on, or drop your own marker when you find one.`),
           cards: [],
           totalInScope: 0,

@@ -102,12 +102,17 @@ async function ask(question) {
 }
 const lastAssistant = () => page.locator('.ask-message.is-assistant').last();
 const lastAssistantText = async () => (await lastAssistant().textContent()) ?? '';
+// Cards in the answer's OWN list only — the houses-to-check section
+// below renders its houses with the same .ask-card class, so an
+// unscoped count double-counts (gyms in Capri: 8 gym cards + 8
+// house cards). The houses list sits inside .ask-houses, never as
+// a direct child of the message.
+const lastAssistantCards = () => lastAssistant().locator(':scope > ul.ask-cards .ask-card');
 // The verdict line only — the whole message's textContent includes
 // every card's title/area/distance, so it is long by design. The
 // "short reply, not a text wall" rule is about the verdict.
 const lastVerdictText = async () =>
   (await lastAssistant().locator('.ask-summary').textContent()) ?? '';
-const lastAssistantCards = () => lastAssistant().locator('.ask-card');
 async function closeAsk() {
   await page.getByRole('button', { name: 'Close Ask Nylah' }).click();
   await page.waitForTimeout(1200);
@@ -172,7 +177,7 @@ const hoopText = await lastAssistantText();
 const hoopCards = await lastAssistantCards().count();
 console.log(`(b) hoops reply: ${hoopCards} cards — "${hoopText.slice(0, 200)}"`);
 check('(b) hoops: no invented pins', hoopCards === 0, `${hoopCards} cards`);
-check('(b) hoops: honest empty answer', /Nothing in the map data|nobody/i.test(hoopText), hoopText.slice(0, 160));
+check('(b) hoops: honest empty answer', /Nothing in the map data|nobody's published a spot yet|Nothing in that area/i.test(hoopText), hoopText.slice(0, 160));
 await closeAsk();
 await page.waitForTimeout(800);
 check('(b) hoops: no highlight chip after an empty answer', (await page.locator('.ask-highlight-chip').count()) === 0);

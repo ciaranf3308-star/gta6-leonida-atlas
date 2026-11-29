@@ -182,6 +182,31 @@ describe('Ask chat — follow-ups resolve locally against the settled target', (
     expect(result?.placeIds).toEqual(capri.map((p) => p.id));
   });
 
+  it('a real question that merely mentions the settled kind is a fresh ask — "Where can I train?" after gyms', () => {
+    // The (c) probe caught this: "Where can I train?" after a gyms
+    // answer re-showed the settled gyms locally, so the
+    // dead-connection timing check never ran a model call at all. A
+    // leading question word means it is a real question — the
+    // finder/tools answer it from the live data instead of
+    // re-showing the last answer.
+    const gyms = [
+      place({ id: 'gym-capri', title: 'Gym Capri', layerId: 'gyms', region: 'Capri' }),
+      place({ id: 'gym-vc', title: 'Gym Vice City', layerId: 'gyms', region: 'Vice City' }),
+    ];
+    const result = resolveFollowUp({
+      question: 'Where can I train?',
+      settled: {
+        kind: 'kind',
+        label: 'gyms',
+        placeIds: gyms.map((g) => g.id),
+        layerIds: ['gyms'],
+      },
+      places: gyms,
+      completedIds: new Set(),
+    });
+    expect(result).toBeNull();
+  });
+
   it('"gyms in Capri" after a gyms answer narrows the settled gyms to Capri', () => {
     const gyms = [
       place({ id: 'gym-capri', title: 'Gym Capri', layerId: 'gyms', region: 'Capri' }),
