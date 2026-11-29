@@ -17,6 +17,7 @@ import {
 } from './tools';
 import type { GameDatabase, CollectibleItem } from '../../domain/game-db';
 import type { AiCategoryRecord } from '../categorise/categories';
+import type { ChatHistoryTurn } from './chat';
 
 /**
  * Ask Nylah — intent layer (DESIGN §7.3).
@@ -77,6 +78,16 @@ export interface AskWithToolsInput {
   signal?: AbortSignal;
   /** Total budget for router + narration — defaults to ASK_TIMEOUT_MS. */
   timeoutMs?: number;
+  /**
+   * The conversation so far (v0.33.4) — recent turns, short. The
+   * router maps "those" / "that set" / "the ones" against the last
+   * answer's scope, which its text names. The panel resolves the
+   * common follow-ups locally first; the history is the backstop
+   * for the ones it cannot (a pronoun the local resolver did not
+   * recognise, a refinement with a new area). Never more than a
+   * few turns — the router must not re-read the whole thread.
+   */
+  history?: ChatHistoryTurn[];
   /**
    * Nightlife evidence for the tools path (DESIGN §7.4 case 3): the
    * user's own tags and confident AI types, keyed by Place id —
@@ -145,6 +156,7 @@ export function buildToolRouterSystemPrompt(): string {
     '9. Call research_missing ONLY when the user explicitly asks for research into something not in the map.',
     '10. Answer ONLY the kind of thing asked for. Never volunteer extras from other kinds of places — a gym question never mentions cards, a shop question never mentions loot.',
     '11. If the question cannot be mapped to a tool call with valid arguments, make NO tool call and reply with the single word: no_tool. Never answer from memory. Never guess a place, a position, a price, or a detail. A question you cannot map is a job for the local finder, not for you.',
+    '12. The conversation so far is included before the question. "Those", "that set", "the ones" refer to the last answer — its text names the set or kind it settled on. Map such a reference to the same tool call the previous question mapped to, narrowed by any area or filter the question names ("only the ones in Capri" is the same call with sortNearAreaId = Capri).',
   ].join('\n');
 }
 
@@ -792,6 +804,10 @@ export async function askWithTools(input: AskWithToolsInput): Promise<AskWithToo
       model,
       messages: [
         { role: 'system', content: buildToolRouterSystemPrompt() },
+        ...(input.history ?? []).map((turn) => ({
+          role: turn.role,
+          content: turn.content,
+        })),
         { role: 'user', content: question },
       ],
       tools: ASK_TOOL_DEFINITIONS,
@@ -853,6 +869,10 @@ export async function askWithTools(input: AskWithToolsInput): Promise<AskWithToo
       model,
       messages: [
         { role: 'system', content: buildToolNarrationSystemPrompt(layerNames) },
+        ...(input.history ?? []).map((turn) => ({
+          role: turn.role,
+          content: turn.content,
+        })),
         {
           role: 'user',
           content: `Question: ${question}\n\nTool results (the only facts — do not add anything else):\n${truncated ? `${resultsJson.slice(0, 12_000)}\n[…truncated]` : resultsJson}`,

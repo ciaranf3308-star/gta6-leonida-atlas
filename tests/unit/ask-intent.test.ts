@@ -505,3 +505,60 @@ describe('Ask intent — fallbackSummary (deterministic, no AI)', () => {
     expect(summary).toMatch(/Nothing by that name/);
   });
 });
+
+describe('Ask intent — conversation history (v0.33.4)', () => {
+  it('the router and the narration both receive the recent turns', async () => {
+    const db = buildFullDb();
+    const { fetchImpl, bodies } = queuedFetch([
+      toolCallResponse('remaining_collectibles', { setId: 'Delights Dancers' }),
+      chatResponse({
+        content: 'There are 18 Delights Dancers cards left to find.',
+      }),
+    ]);
+    const result = await askWithTools({
+      question: 'only the ones in Capri',
+      db,
+      apiKey: 'sk-test',
+      fetchImpl,
+      history: [
+        { role: 'user', content: "what's left in Delights?" },
+        {
+          role: 'assistant',
+          content:
+            '17 of 18 Delights Dancers cards left to find. [highlighted on the map: 17 Delights Dancers cards]',
+        },
+      ],
+    });
+    expect(result.kind).toBe('tools');
+    const routerBody = bodies[0] as { messages: { role: string; content: string }[] };
+    const roles = routerBody.messages.map((m) => m.role);
+    expect(roles).toEqual(['system', 'user', 'assistant', 'user']);
+    expect(routerBody.messages[1]?.content).toContain("what's left in Delights?");
+    expect(routerBody.messages[2]?.content).toContain('17 Delights Dancers cards');
+    expect(routerBody.messages[3]?.content).toBe('only the ones in Capri');
+    const narrationBody = bodies[1] as { messages: { role: string; content: string }[] };
+    expect(narrationBody.messages.map((m) => m.role)).toEqual([
+      'system',
+      'user',
+      'assistant',
+      'user',
+    ]);
+  });
+
+  it('without history the router messages are unchanged', async () => {
+    const db = buildFullDb();
+    const { fetchImpl, bodies } = queuedFetch([
+      toolCallResponse('remaining_collectibles', { setId: 'Delights Dancers' }),
+      chatResponse({ content: 'There are 18 Delights Dancers cards left to find.' }),
+    ]);
+    const result = await askWithTools({
+      question: 'Delight dancers',
+      db,
+      apiKey: 'sk-test',
+      fetchImpl,
+    });
+    expect(result.kind).toBe('tools');
+    const routerBody = bodies[0] as { messages: { role: string }[] };
+    expect(routerBody.messages.map((m) => m.role)).toEqual(['system', 'user']);
+  });
+});
