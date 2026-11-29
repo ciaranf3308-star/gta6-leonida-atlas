@@ -636,12 +636,25 @@ export default function MapView(props: MapViewProps) {
       (window as unknown as { __vicewireChromeGeometry?: ChromeGeometry }).__vicewireChromeGeometry =
         geometry;
       const PIN_HALF = 24;
+      // v0.33.4: the selected pin is exempt from the chrome clamp.
+      // "Show on map" pans to it with its sheet open, and hiding it
+      // makes the action show nothing — Lucky's pin lands 1px above
+      // the top-band boundary, so the whole-box test hid it and the
+      // map panned to an empty spot (import-demo 49/50). The pin
+      // renders with its sheet open, so the player sees where it is
+      // even if its box touches the chrome. Every other pin still
+      // clamps, and a cluster containing the selected place still
+      // clamps (the exemption is the single selected pin only).
       const clamped = groups
         .map((group) => ({
           group,
           point: map.latLngToContainerPoint(toMapCoordinate(group.position)),
         }))
-        .filter(({ point }) => !markerBoxHidden(point, PIN_HALF, geometry));
+        .filter(({ group, point }) => {
+          const isSelectedPin =
+            group.places.length === 1 && group.places[0]!.id === props.selectedId;
+          return isSelectedPin || !markerBoxHidden(point, PIN_HALF, geometry);
+        });
       // v0.33.2: plain residential draws no marker at all (the
       // markerVisible filter above) — the v0.33.1 dot-yield block
       // is dead with it. The place still counts in the grab list,
