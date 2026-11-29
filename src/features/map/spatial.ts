@@ -122,12 +122,44 @@ export function selectHeroPlaces(
   const candidates = positioned
     .filter((place) => !pickedIds.has(place.id) && named(place))
     .sort((a, b) => priority(a) - priority(b));
+  // v0.33.4: a candidate pin never holds a hero cell against a pin
+  // that sits on a verified position. The 1,921-pin import flooded
+  // the western cells, so the spatial-index query order handed hero
+  // cells to candidate pins and the host-pinned cards dropped out of
+  // the island sample — Jason's cell -3:1 went to a candidate vehicle
+  // in the same 512-column, earlier row (Lane B (e) + Lane C TRAP
+  // failed on cardPin('Jason')). A candidate is any pin the generated
+  // files mark 'fbrito-import' or 'gtatown-api'; everything else in
+  // the catalogue sits on a GTADB / guide / host position. The rule
+  // only decides a contested cell: the first verified pin in query
+  // order takes it, and a verified pin arriving later displaces a
+  // candidate that claimed it — a candidate never displaces a
+  // verified pick, and neither ever displaces a region / exempt pick
+  // (those cells are in usedCells but not in cellOwner). The fill
+  // still stops adding NEW cells at maxHero, but the loop scans the
+  // whole candidate list so a verified pin past the cap can still
+  // displace a candidate.
+  const isCandidatePin = (place: PositionedPlace) =>
+    place.tags.includes('fbrito-import') || place.tags.includes('gtatown-api');
+  const cellOwner = new Map<string, number>();
   for (const place of candidates) {
-    if (picked.length >= maxHero) break;
     const key = `${Math.floor(place.position.x / cell)}:${Math.floor(place.position.y / cell)}`;
+    const ownerIdx = cellOwner.get(key);
+    if (ownerIdx !== undefined) {
+      const owner = picked[ownerIdx]!;
+      if (isCandidatePin(owner) && !isCandidatePin(place)) {
+        pickedIds.delete(owner.id);
+        picked[ownerIdx] = place;
+        pickedIds.add(place.id);
+      }
+      continue;
+    }
     if (usedCells.has(key)) continue;
+    if (picked.length >= maxHero) continue;
     usedCells.add(key);
+    cellOwner.set(key, picked.length);
     picked.push(place);
+    pickedIds.add(place.id);
   }
   return picked;
 }
