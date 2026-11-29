@@ -397,12 +397,24 @@ describe('Ask Nylah — the spoiler rule', () => {
     // Before the fix the area word never matched, the scope fell back
     // to the whole grabbable list in catalogue order (30 of 450), and
     // the first cards were in Washington Beach — nowhere near Rialto.
+    // The first version of the fix matched the LONGEST region starting
+    // with the word — a bus stop's title area ("Rialto Cswy, Bayside,
+    // Vice City") beat the island. Preference is by place count: the
+    // true region the most places file under wins.
     const places: Place[] = [
       place({
         id: 'card:rialto-1',
         title: 'Nicky McVee — Delights Dancers',
         layerId: 'cards:delights-dancers',
         position: { x: -1000, y: -6000 },
+        region: 'Rialto Islands',
+        tags: ['collectible', 'card'],
+      }),
+      place({
+        id: 'card:rialto-2',
+        title: 'Anthony Ross — Delights Dancers',
+        layerId: 'cards:delights-dancers',
+        position: { x: -900, y: -5900 },
         region: 'Rialto Islands',
         tags: ['collectible', 'card'],
       }),
@@ -414,6 +426,30 @@ describe('Ask Nylah — the spoiler rule', () => {
         region: 'Vice City',
         tags: ['collectible', 'card'],
       }),
+      // The trap: a bus stop whose title suffix is a longer region
+      // string starting with the same word. It must never win the
+      // area — it files one place under "Rialto Cswy", the island
+      // files two under "Rialto Islands".
+      place({
+        id: 'bus:rialto-cswy',
+        title: 'Bus Stop, Rialto Cswy, Bayside, Vice City',
+        layerId: 'shops-food',
+        position: { x: 100, y: 100 },
+        region: 'Rialto Cswy, Bayside, Vice City',
+        tags: [],
+      }),
+      // The positional trap: a card whose region names its host's
+      // sub-area ("Casanova Island"), not the island it sits on.
+      // Its position is inside the island's footprint, so it is
+      // an island card too — the string filter alone would drop it.
+      place({
+        id: 'card:rialto-3',
+        title: 'John Morgan — Vice City Manatees',
+        layerId: 'cards:vice-city-manatees',
+        position: { x: -950, y: -5950 },
+        region: 'Casanova Island',
+        tags: ['collectible', 'card'],
+      }),
     ];
     const result = retrieveForAsk({
       question: "I'm in Rialto, what can I grab?",
@@ -422,7 +458,11 @@ describe('Ask Nylah — the spoiler rule', () => {
       filters: { hideFound: false, remainingOnly: false, countyId: null },
     });
     expect(result.areaLabel).toBe('rialto islands');
-    expect(result.records.map((p) => p.id)).toEqual(['card:rialto-1']);
+    expect(result.records.map((p) => p.id).sort()).toEqual([
+      'card:rialto-1',
+      'card:rialto-2',
+      'card:rialto-3',
+    ]);
   });
 
   it('a collectable question with its layer off is still answered — asking opts it in', () => {
