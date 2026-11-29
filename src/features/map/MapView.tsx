@@ -457,17 +457,24 @@ export default function MapView(props: MapViewProps) {
         );
       });
       // v0.33.2 (user rule 2026-11-29: "pins are just pins"):
-      // plain-residential places draw NO marker at all — a named
-      // house shows its name as canvas text (the text layer below),
-      // an unnamed one shows nothing (the basemap already draws the
-      // building). The filter runs before hero selection and
-      // clustering, so a house can never ride a cluster or a hero
-      // slot either. `visible` itself is unchanged, so a named
-      // house is still a text candidate — and still counts in the
-      // grab list, the journal and every count.
-      const markerVisible = visible.filter(
-        (place) => !isPlainResidential(place, props.aiCategories?.[place.id]),
-      );
+      // only gameplay draws a marker. A named non-gameplay
+      // 'community' place (a bridge, a named house, a landmark)
+      // shows its name as canvas text (the text layer below) and
+      // NO pin — and a plain-residential place draws no marker
+      // either: named → text, unnamed → nothing (the basemap
+      // already draws the building). The filter runs before hero
+      // selection and clustering, so a text place can never ride a
+      // cluster or a hero slot either. `visible` itself is
+      // unchanged, so a named house is still a text candidate —
+      // and every place still counts in the grab list, the journal
+      // and every count. Gameplay (kinded) keeps its pin first:
+      // a kinded place that also reads residential (a gym in a
+      // house) is still a pin.
+      const markerVisible = visible.filter((place) => {
+        if (kindForPlace(place) !== null) return true;
+        if (isTextLabelPlace(place)) return false;
+        return !isPlainResidential(place, props.aiCategories?.[place.id]);
+      });
       // v0.16.0: full-map zoom shows hero pins only — about two dozen
       // small icon pins, no clustering, no counts. Zooming in brings
       // the full layers back, clustered, capped at 120 DOM markers.

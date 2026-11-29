@@ -57,8 +57,10 @@ export interface TextLabelDiagnostics {
   suppressed: number;
   zoom: number;
   alpha: number;
-  /** Placed labels' centres in container points at draw time. */
-  labels: { id: string; text: string; x: number; y: number }[];
+  /** Placed labels: centres in container points at draw time,
+   *  plus the rect size, so a probe can test label-vs-pin and
+   *  label-vs-label overlap exactly. */
+  labels: { id: string; text: string; x: number; y: number; w: number; h: number }[];
 }
 
 const LABEL_FONT = '500 12px Inter, system-ui, sans-serif';
@@ -200,6 +202,8 @@ export function createTextLabelLayer(
         text: label.text,
         x: placement.anchor.x,
         y: placement.anchor.y,
+        w: placement.rect.right - placement.rect.left,
+        h: placement.rect.bottom - placement.rect.top,
       });
     }
     ctx.globalAlpha = 1;
