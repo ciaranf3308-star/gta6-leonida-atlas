@@ -39,9 +39,10 @@ describe('onboarding audit — the places really are mapped', () => {
   const places = catalogueFromSnapshot(snapshot);
   const counts = new Map(layerCounts(places, DEFAULT_LAYERS).map((c) => [c.layerId, c]));
 
-  it('has 4,871 places in the catalogue', () => {
-    expect(places.length).toBe(4871);
-    expect(totalMappedPlaces(places)).toBe(4871);
+  it('has 6,792 places in the catalogue', () => {
+    // 4,871 + 1,921 collectible pins (v0.33.3 fbrito import).
+    expect(places.length).toBe(6792);
+    expect(totalMappedPlaces(places)).toBe(6792);
   });
 
   it('matches the counts the UI claims per layer', () => {
@@ -55,7 +56,8 @@ describe('onboarding audit — the places really are mapped', () => {
     expect(counts.get('shops-style')).toMatchObject({ total: 7, positioned: 7, unpositioned: 0 });
     expect(counts.get('lootable')).toMatchObject({ total: 47, positioned: 47, unpositioned: 0 });
     expect(counts.get('loot-heists')).toMatchObject({ total: 29, positioned: 29, unpositioned: 0 });
-    expect(counts.get('loot-collectibles')).toMatchObject({ total: 20, positioned: 20, unpositioned: 0 });
+    // 20 + 1,921 collectible pins (v0.33.3 fbrito import).
+    expect(counts.get('loot-collectibles')).toMatchObject({ total: 1941, positioned: 1941, unpositioned: 0 });
     expect(counts.get('gyms')).toMatchObject({ total: 8, positioned: 6, unpositioned: 2 });
     expect(counts.get('equipment')).toMatchObject({ total: 3, positioned: 2, unpositioned: 1 });
     expect(counts.get('community')).toMatchObject({ total: 747, positioned: 717 });

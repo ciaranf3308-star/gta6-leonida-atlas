@@ -401,9 +401,11 @@ describe("index resolver v2 — order and real-snapshot yields", () => {
       if (!resolved) unresolved += 1;
       else bySource[resolved.source] = (bySource[resolved.source] ?? 0) + 1;
     }
-    // Tags (extended rules) 580, same-spot coordinate 13, guide pin 1,
-    // analogue keywords 57 — measured, not estimated.
-    expect(bySource).toEqual({ tag: 580, coordinate: 13, guide: 1, analogue: 57 });
+    // Tags (extended rules) 580, same-spot coordinate 12, guide pin 2,
+    // analogue keywords 57 — measured, not estimated. The 29 Nov 2026
+    // collectible-pin import moved one '?' from coordinate to guide:
+    // a new pin put a guide pin near it, and guide fires first.
+    expect(bySource).toEqual({ tag: 580, coordinate: 12, guide: 2, analogue: 57 });
     expect(unresolved).toBe(2629);
     const tagCounts = tagResolutionCounts(places);
     expect(tagCounts.resolved).toBe(580);

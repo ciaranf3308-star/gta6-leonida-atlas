@@ -162,10 +162,14 @@ describe('search — §6.5b explicit POI search (database, not the visible subse
     const db = buildFullDb();
     const outcome = searchPoi(db, 'Delights');
     // 5 prefix matches (the place + its 4 opportunities), 13 fbrito
-    // candidate pins whose titles contain "Delights Dancers", and 3
-    // typo matches: "Afternoon Delight" (delight, distance 1) and
-    // "Bayfront Heights" (heights, distance 2) — the ≤2 rule working.
-    expect(outcome.totalMatching).toBe(21);
+    // candidate pins whose titles contain "Delights Dancers", and 9
+    // typo matches: "Afternoon Delight" (delight, distance 1),
+    // "Bayfront Heights" (heights, distance 2), and 6 "Lights, Camera,
+    // Affirmative Action" magazine pins (lights, distance 2) — the ≤2
+    // rule working. totalMatching counts all 27; results lists the
+    // first 25 (POI_RESULT_LIMIT), so the magazine items for -079 and
+    // -108 are counted but not shown.
+    expect(outcome.totalMatching).toBe(27);
     expect(outcome.results.map((r) => r.id)).toEqual([
       'card:fbrito-collectible-card-036',
       'card:fbrito-collectible-card-078',
@@ -187,7 +191,11 @@ describe('search — §6.5b explicit POI search (database, not the visible subse
       'opp:L629:shop:1',
       'loot:guide-afternoon-delight',
       'L22',
+      'collectible:fbrito-magazine-061',
+      'collectible:fbrito-magazine-079',
+      'collectible:fbrito-magazine-108',
       'opp:loot:guide-afternoon-delight:bank-job:1',
+      'collectible:fbrito-magazine-061',
     ]);
     // The first result is now a fbrito candidate pin (its title
     // contains "Delights Dancers"); L629 follows at index 6, still
@@ -258,13 +266,16 @@ describe('search — §6.5b explicit POI search (database, not the visible subse
 
   it('a POI no-match says what was searched and offers the nearest spelling', () => {
     const db = buildFullDb();
-    // "qux" matches nothing, but the 3-letter token "gun" is
-    // distance 2 away — a real suggestion from the data.
-    const outcome = searchPoi(db, 'qux');
+    // "xux" matches nothing, but the 3-letter token "gun" is
+    // distance 2 away — a real suggestion from the data. (The old
+    // query "qux" stopped being a no-match when the v0333-data
+    // import added the Aqua Stadium pins — "aqua" is distance 2
+    // from "qux" — so the query moved one letter, not the rule.)
+    const outcome = searchPoi(db, 'xux');
     expect(outcome.totalMatching).toBe(0);
     expect(outcome.suggestion).toBe('Pawn & Gun, Port Gellhorn');
-    expect(poiNoMatchMessage('qux', outcome.suggestion)).toBe(
-      'No place called “qux” — did you mean Pawn & Gun, Port Gellhorn?',
+    expect(poiNoMatchMessage('xux', outcome.suggestion)).toBe(
+      'No place called “xux” — did you mean Pawn & Gun, Port Gellhorn?',
     );
     // The brief's example shape, with the brief's spelling.
     expect(poiNoMatchMessage('Delites', 'Delights, Interstate 404, Port Gellhorn')).toBe(
@@ -288,7 +299,10 @@ describe('search — §6.5b explicit POI search (database, not the visible subse
   it('"Delites" does NOT no-match on this data: it typo-matches "Al Dentes" (distance 2), while "Delights" is distance 3', () => {
     const db = buildFullDb();
     const outcome = searchPoi(db, 'Delites');
-    expect(outcome.totalMatching).toBe(1);
+    // 3, not 1: "Al Dentes" (distance 2) still matches first, but the
+    // 29 Nov 2026 import added "Luxury Watch: Crowex Octane Elite" —
+    // "elite" is distance 2 from "delites" — as a location + its item.
+    expect(outcome.totalMatching).toBe(3);
     expect(outcome.results[0]!.name).toBe('Al Dentes, Crosstown, Vice City');
     expect(nearestSpelling(db, 'Delites')).toBe('Al Dentes, Crosstown, Vice City');
   });

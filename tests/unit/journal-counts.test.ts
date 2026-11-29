@@ -36,21 +36,24 @@ function dbWithCollected(...itemIds: string[]): GameDatabase {
 }
 
 describe('Journal header vs filter row — the row accounting (v0.32 gang-op follow-up)', () => {
-  it('counts every row: 614 = 480 slots + 117 extras + 17 other collectibles', () => {
+  it('counts every row: 2,535 = 480 slots + 117 extras + 1,938 other collectibles', () => {
     const db = buildGameDatabase({ places });
     const counts = journalCounts(db);
     expect(counts).toEqual({
-      all: 614,
+      all: 2535, // 614 + 1,921 fbrito collectible pins (29 Nov 2026 import)
       found: 0,
-      remaining: 614,
+      remaining: 2535, // 614 + 1,921
       unpositioned: 211,
       slots: 480,
       extras: 117,
-      other: 17,
+      other: 1938, // 17 + 1,921 fbrito collectible pins
     });
     expect(counts.slots + counts.extras + counts.other).toBe(counts.all);
-    // The 17 the demo lane could not place: loot/other items with no
-    // set — 10 meditations, 5 magazines, 1 watch, 1 WAiNK scan.
+    // The 1,938 other items: the 17 the demo lane could not place —
+    // loot/other items with no set (10 meditations, 5 magazines,
+    // 1 watch, 1 WAiNK scan) — + 1,921 fbrito collectible pins
+    // (29 Nov 2026 import): 127 magazines, 36 watches, 1 meditation,
+    // 1,757 filed under kind 'other'.
     const items = [...db.items.values()];
     const otherByKind = new Map<string, number>();
     for (const item of items) {
@@ -58,10 +61,11 @@ describe('Journal header vs filter row — the row accounting (v0.32 gang-op fol
       otherByKind.set(item.kind, (otherByKind.get(item.kind) ?? 0) + 1);
     }
     expect(Object.fromEntries(otherByKind)).toEqual({
-      meditation: 10,
-      magazine: 5,
-      watch: 1,
+      meditation: 11, // 10 + 1 fbrito meditation pin
+      magazine: 132, // 5 + 127 fbrito magazine pins
+      watch: 37, // 1 + 36 fbrito watch pins
       'waink-scan': 1,
+      other: 1757, // fbrito collectible pins with no narrower kind
     });
     // The 117 extras split 62 filed under a set + 55 with no set.
     expect(
@@ -72,10 +76,10 @@ describe('Journal header vs filter row — the row accounting (v0.32 gang-op fol
       items.filter((i) => !i.checklistSlot && i.kind === 'trading-card' && i.setId === null)
         .length,
     ).toBe(55);
-    // Pinned rows: 386 card slots (40 host + 346 fbrito) + all 17 other
-    // items = 403; the rest are unpositioned.
-    expect(items.filter((i) => i.placement === 'pinned').length).toBe(403);
-    expect(counts.unpositioned).toBe(614 - 403);
+    // Pinned rows: 386 card slots (40 host + 346 fbrito) + all 1,938
+    // other items = 2,324; the rest are unpositioned.
+    expect(items.filter((i) => i.placement === 'pinned').length).toBe(2324);
+    expect(counts.unpositioned).toBe(2535 - 2324);
   });
 
   it('found / remaining move together when a card is collected', () => {
@@ -85,18 +89,18 @@ describe('Journal header vs filter row — the row accounting (v0.32 gang-op fol
     const db = dbWithCollected(slot.id);
     const counts = journalCounts(db);
     expect(counts.found).toBe(1);
-    expect(counts.remaining).toBe(613);
-    expect(counts.all).toBe(614);
+    expect(counts.remaining).toBe(2534); // 2,535 - 1 collected
+    expect(counts.all).toBe(2535);
   });
 
   it('renders the header and the filter row from the same counts', () => {
     const db = buildGameDatabase({ places });
     const html = renderToStaticMarkup(createElement(Journal, { db }));
     expect(html).toContain('18 sets · 480 slots');
-    expect(html).toContain('614 rows: 480 slots + 117 extra tiers + 17 other.');
-    expect(html).toContain('All · 614');
+    expect(html).toContain('2535 rows: 480 slots + 117 extra tiers + 1938 other.');
+    expect(html).toContain('All · 2535');
     expect(html).toContain('Found · 0');
-    expect(html).toContain('Remaining · 614');
+    expect(html).toContain('Remaining · 2535');
     expect(html).toContain('Unpositioned · 211');
     // The set-less extras read as what they are, not a raw kind id.
     expect(html).toContain('Extra game-text tiers');

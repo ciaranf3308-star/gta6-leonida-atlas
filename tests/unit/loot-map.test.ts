@@ -182,7 +182,7 @@ describe('Loot Map import — v0.31.1', () => {
       expect(places.some((p) => p.id === loot.id)).toBe(true);
     }
     expect(places.filter((p) => p.layerId === 'loot-heists')).toHaveLength(29);
-    expect(places.filter((p) => p.layerId === 'loot-collectibles')).toHaveLength(20);
+    expect(places.filter((p) => p.layerId === 'loot-collectibles')).toHaveLength(1941); // 20 + 1,921 fbrito collectible pins (29 Nov 2026 import)
   });
 
   it('spoiler rule: a loot place is hidden until its layer is on or it is revealed', () => {

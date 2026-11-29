@@ -48,18 +48,23 @@ describe('gang-op likely-area measurement (v0.32 lane 1)', () => {
       '';
     expect(description).toContain(`${measured.own} draw their own area's extent`);
     expect(description).toContain(`${measured.county} draw a county extent instead`);
-    expect(description).toContain(`${measured.none} have no extent to draw`);
+    // The split is 29/7/1 since the v0333-data import (Chatfield moved
+    // from no-extent to own-bounds once Waxman Island got an extent);
+    // the sentence is singular at 1.
+    expect(description).toContain(
+      measured.none === 1 ? '1 has no extent to draw' : `${measured.none} have no extent to draw`,
+    );
   });
 
-  it('measures all 39 ops: 2 hosted, 28 own-bounds, 7 county-fallback, 2 no-extent, 35 drawn', () => {
+  it('measures all 39 ops: 2 hosted, 29 own-bounds, 7 county-fallback, 1 no-extent, 36 drawn', () => {
     const db = buildFullDb();
     const measured = measureGangOpBounds(db.areas);
     expect(measured.total).toBe(39);
     expect(measured.hosted).toBe(2);
-    expect(measured.own).toBe(28);
+    expect(measured.own).toBe(29);
     expect(measured.county).toBe(7);
-    expect(measured.none).toBe(2);
-    expect(measured.drawn).toBe(35);
+    expect(measured.none).toBe(1);
+    expect(measured.drawn).toBe(36);
     expect(measured.hosted + measured.own + measured.county + measured.none).toBe(39);
     expect(measured.rows).toHaveLength(39);
     expect(
@@ -68,7 +73,6 @@ describe('gang-op likely-area measurement (v0.32 lane 1)', () => {
     expect(
       measured.rows.filter((row) => row.kind === 'none').map((row) => row.name).sort(),
     ).toEqual([
-      'Chatfield Storage & Logistics',
       'Fishing Shacks',
     ]);
   });
@@ -108,12 +112,12 @@ describe('gang-op likely-area measurement (v0.32 lane 1)', () => {
     expect(region).not.toBeNull();
     // The guides name the ops "Port Gellhorn, Kelly County" and
     // the catalogue's Port Gellhorn is the TOWN area:port-gellhorn
-    // (337 member places, 335 positioned, parent county:kelly) —
-    // same place, county-qualified naming — so the gang-op
-    // resolution draws the town extent. The guides' words are
-    // untouched: the record region is still the qualified string,
-    // and the place still files under the qualified node; only
-    // this resolution changes.
+    // (412 member places, 410 positioned — 64 from the v0333-data
+    // import — parent county:kelly) — same place, county-qualified
+    // naming — so the gang-op resolution draws the town extent. The
+    // guides' words are untouched: the record region is still the
+    // qualified string, and the place still files under the qualified
+    // node; only this resolution changes.
     expect(place.region).toBe('Port Gellhorn, Kelly County');
     expect(db.locations.get('gang-op:brooks-boatworks')?.areaId).toBe(
       'area:port-gellhorn--kelly-county',
@@ -124,8 +128,8 @@ describe('gang-op likely-area measurement (v0.32 lane 1)', () => {
     expect(region?.areaName).toBe('Port Gellhorn');
     expect(region?.bounds).toEqual(db.areas.get('area:port-gellhorn')?.bounds);
     expect(region?.bounds).toEqual({
-      west: -8213.502793266167,
-      east: -5403.483414978226,
+      west: -8254.041286166252,
+      east: -5025.124147910759,
       south: 1829.856884400902,
       north: 5730.9954744969755,
     });
@@ -215,9 +219,10 @@ describe('gang-op likely-area measurement (v0.32 lane 1)', () => {
 
   it('the three newly-merged towns draw their own extents, with exact bounds', () => {
     const db = buildFullDb();
-    // Hamlet — M7 Compound. The town node: 192 direct members,
-    // all positioned, parent county:mariana (plus a Prison,
-    // Hamlet child node whose 10 members sit inside the bounds).
+    // Hamlet — M7 Compound. The town node: 219 direct members,
+    // all positioned (27 from the v0333-data import), parent
+    // county:mariana (plus a Prison, Hamlet child node whose 10
+    // members sit inside the bounds).
     const m7 = GANG_OP_PLACES.find((p) => p.id === 'gang-op:m7-compound')!;
     const m7Region = likelyAreaForPlace(db.areas, m7);
     expect(m7?.region).toBe('Hamlet, Mariana County');
@@ -229,18 +234,19 @@ describe('gang-op likely-area measurement (v0.32 lane 1)', () => {
     expect(m7Region?.bounds).toEqual({
       west: -7075.386277344187,
       east: -1683.5947447875933,
-      south: -4770.382951579394,
-      north: 4982.198173383506,
+      south: -5147.392,
+      north: 5022.592,
     });
     expect(m7Region?.label).toBe('M7 Compound · likely area');
     expect(m7Region?.reason).toBe('The area’s own extent.');
-    // Watson Bay — all three ops, one extent. The town node: 91
-    // members, all positioned, parent county:mariana.
+    // Watson Bay — all three ops, one extent. The town node: 114
+    // members, all positioned (23 from the v0333-data import),
+    // parent county:mariana.
     const watsonBayBounds = {
-      west: -6296.603723347343,
-      east: -2255.30674392707,
-      south: -6461.347363775301,
-      north: -1991.6912714305156,
+      west: -6355.839999999999,
+      east: -2248.9599999999996,
+      south: -6504.575999999999,
+      north: -1588.2240000000002,
     };
     for (const id of [
       'gang-op:palmer-fishing-warehouse',
@@ -259,9 +265,9 @@ describe('gang-op likely-area measurement (v0.32 lane 1)', () => {
       expect(region?.label).toBe(`${place.title} · likely area`);
       expect(region?.reason).toBe('The area’s own extent.');
     }
-    // Emerald Springs — Gas Station Meth Front. The town node: 9
-    // members, all positioned (L1111, L1627, L1778, L1779, L2889,
-    // L2899, L3812, plus 2 fbrito candidate pins), parent county:kelly.
+    // Emerald Springs — Gas Station Meth Front. The town node: 19
+    // members, all positioned (10 from the v0333-data import — the
+    // 9 original members plus 10 new pins), parent county:kelly.
     const gasStation = GANG_OP_PLACES.find(
       (p) => p.id === 'gang-op:gas-station-meth-front',
     )!;
@@ -275,10 +281,10 @@ describe('gang-op likely-area measurement (v0.32 lane 1)', () => {
       db.areas.get('area:emerald-springs')?.bounds,
     );
     expect(gasRegion?.bounds).toEqual({
-      west: -4729.169114876321,
+      west: -4960,
       east: -2968,
       south: 1235.362396286126,
-      north: 2952.7691507797717,
+      north: 3014,
     });
     expect(gasRegion?.label).toBe('Gas Station Meth Front · likely area');
     expect(gasRegion?.reason).toBe('The area’s own extent.');
@@ -380,15 +386,19 @@ describe('gang-op likely-area measurement (v0.32 lane 1)', () => {
     expect(countyRegion?.reason).toContain('labelled estimate');
   });
 
-  it('a no-extent op renders nothing: Fishing Shacks, Chatfield — Vespucci Mansion now draws (fbrito pins gave Vespucci Island an extent)', () => {
+  it('a no-extent op renders nothing: Fishing Shacks — Chatfield now draws (a v0333-data SCOOP pin gave Waxman Island an extent); Vespucci Mansion still draws', () => {
     const db = buildFullDb();
-    for (const id of [
-      'gang-op:fishing-shacks',
-      'gang-op:chatfield-storage-logistics',
-    ]) {
-      const place = GANG_OP_PLACES.find((p) => p.id === id)!;
-      expect(likelyAreaForPlace(db.areas, place)).toBeNull();
-    }
+    const fishing = GANG_OP_PLACES.find((p) => p.id === 'gang-op:fishing-shacks')!;
+    expect(likelyAreaForPlace(db.areas, fishing)).toBeNull();
+    // Chatfield is no longer no-extent: the v0333-data import put
+    // a SCOOP container pin in Waxman Island, so its area has
+    // bounds now (one pin, padded ±200).
+    const chatfield = GANG_OP_PLACES.find((p) => p.id === 'gang-op:chatfield-storage-logistics')!;
+    const chatfieldRegion = likelyAreaForPlace(db.areas, chatfield);
+    expect(chatfieldRegion).not.toBeNull();
+    expect(chatfieldRegion?.kind).toBe('own');
+    expect(chatfieldRegion?.areaId).toBe('area:waxman-island');
+    expect(chatfieldRegion?.bounds).toEqual({ west: -55, east: 345, south: 24, north: 424 });
     // Vespucci Mansion is no longer no-extent: the fbrito import put
     // candidate pins in Vespucci Island, so its area has bounds now.
     const vespucci = GANG_OP_PLACES.find((p) => p.id === 'gang-op:vespucci-mansion')!;
@@ -403,15 +413,14 @@ describe('gang-op likely-area measurement (v0.32 lane 1)', () => {
         .map((row) => row.reason),
     ).toEqual([
       'No positioned places in Wetman Bay, and no county extent to fall back to.',
-      'No positioned places in Waxman Island, and no county extent to fall back to.',
     ]);
   });
 
-  it('layer off → no regions; layer on → 35 regions, matching the measurement', () => {
+  it('layer off → no regions; layer on → 36 regions, matching the measurement', () => {
     const db = buildFullDb();
     expect(gangOpLikelyAreas(db.areas, GANG_OP_PLACES, DEFAULT_LAYERS)).toEqual([]);
     const regions = gangOpLikelyAreas(db.areas, GANG_OP_PLACES, gangOpLayersOn());
-    expect(regions).toHaveLength(35);
+    expect(regions).toHaveLength(36);
     expect(regions).toHaveLength(measureGangOpBounds(db.areas).drawn);
     // Every region is bounds, never a point.
     for (const region of regions) {
@@ -420,11 +429,11 @@ describe('gang-op likely-area measurement (v0.32 lane 1)', () => {
     }
   });
 
-  it('regions sharing one extent draw once: 35 regions group into 18 rects, Kelly County carrying Walker Farm alone, Mariana County carrying 2', () => {
+  it('regions sharing one extent draw once: 36 regions group into 19 rects, Kelly County carrying Walker Farm alone, Mariana County carrying 2', () => {
     const db = buildFullDb();
     const regions = gangOpLikelyAreas(db.areas, GANG_OP_PLACES, gangOpLayersOn());
     const groups = groupLikelyAreas(regions);
-    expect(groups).toHaveLength(18);
+    expect(groups).toHaveLength(19);
     // Kelly County: Gas Station Meth Front merged to its town
     // extent, so Walker Farm sits alone on the county rect.
     const kelly = groups.find((group) => group.countyName === 'Kelly County');

@@ -47,13 +47,13 @@ function findItem(db: GameDatabase, name: string, variant = 'standard') {
 }
 
 describe('game-db — §3.2 derivation from the real catalogue (26 Nov 2026)', () => {
-  it('derives the database at the measured counts: 4,826 locations, 980 opportunities, 614 items, 18 sets, 198 areas', () => {
+  it('derives the database at the measured counts: 6,747 locations, 1,043 opportunities, 2,535 items, 18 sets, 240 areas', () => {
     const db = buildFullDb();
-    expect(db.locations.size).toBe(4826); // 4,480 + 346 fbrito candidate pins
-    expect(db.opportunities.size).toBe(980);
-    expect(db.items.size).toBe(614);
+    expect(db.locations.size).toBe(6747); // 4,480 + 346 fbrito candidate pins + 1,921 fbrito collectible pins (29 Nov 2026 import)
+    expect(db.opportunities.size).toBe(1043); // 980 + 63 easter-egg pins (29 Nov 2026 import)
+    expect(db.items.size).toBe(2535); // 614 + 1,921 fbrito collectible pins (29 Nov 2026 import)
     expect(db.sets.size).toBe(18);
-    expect(db.areas.size).toBe(198); // 133 + 65 new area nodes from fbrito pin regions
+    expect(db.areas.size).toBe(240); // 133 + 65 new area nodes from fbrito pin regions + 42 from the 29 Nov 2026 collectible-pin regions
     expect(db.missionsEnabled).toBe(false);
     const byKind = new Map<string, number>();
     for (const opp of db.opportunities.values()) {
@@ -71,7 +71,7 @@ describe('game-db — §3.2 derivation from the real catalogue (26 Nov 2026)', (
     expect(byKind.get('gang-op') ?? 0).toBe(39);
     expect(byKind.get('mission') ?? 0).toBe(0);
     expect(byKind.get('vehicle-loot') ?? 0).toBe(16);
-    expect(byKind.get('easter-egg') ?? 0).toBe(0);
+    expect(byKind.get('easter-egg') ?? 0).toBe(63); // 63 easter-egg pins (29 Nov 2026 import)
   });
 
   it('Delights (L629) is ONE location with 4 opportunities + 2 items', () => {
@@ -377,7 +377,7 @@ describe('game-db — §3.2 derivation from the real catalogue (26 Nov 2026)', (
     for (const id of db.locations.keys()) {
       expect(id.startsWith('region:')).toBe(false);
     }
-    expect(db.areas.size).toBe(198); // 133 + 65 new area nodes from fbrito pin regions
+    expect(db.areas.size).toBe(240); // 133 + 65 new area nodes from fbrito pin regions + 42 from the 29 Nov 2026 collectible-pin regions
     const portGellhorn = db.areas.get('area:port-gellhorn')!;
     expect(portGellhorn.name).toBe('Port Gellhorn');
     expect(portGellhorn.level).toBe('town');

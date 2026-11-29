@@ -27,11 +27,14 @@ function buildDb(records: CompletionRecord[] = []): GameDatabase {
 }
 
 describe('Lane D — area grab list (v0.33, step 6, fixed step 9)', () => {
-  it('Port Gellhorn lists everything grabbable: 21 rows, pinned + likely-area', () => {
+  it('Port Gellhorn lists everything grabbable: 85 rows, pinned + likely-area', () => {
     const db = buildDb();
     const rows = grabbableInArea(db, 'area:port-gellhorn');
-    expect(rows).toHaveLength(21);
-    expect(rows.filter((row) => !row.likelyArea)).toHaveLength(17);
+    // 21 + 64: the fbrito import put 64 collectible pins in Port
+    // Gellhorn (54 Loot + 10 Magazine), all pinned; likely-area
+    // rows are unchanged at 4.
+    expect(rows).toHaveLength(85);
+    expect(rows.filter((row) => !row.likelyArea)).toHaveLength(81);
     expect(rows.filter((row) => row.likelyArea)).toHaveLength(4);
     const harley = rows.find((row) => row.item.name === 'Harley')!;
     expect(harley.placeId).toBe('L629');
@@ -63,8 +66,12 @@ describe('Lane D — area grab list (v0.33, step 6, fixed step 9)', () => {
   it('a county tap opens the whole county list — Port Gellhorn inside Kelly', () => {
     const db = buildDb();
     const county = grabbableInArea(db, 'county:kelly');
-    expect(county).toHaveLength(67);
-    expect(county.filter((row) => !row.likelyArea)).toHaveLength(54);
+    // 67 + 197: 191 imported collectible pins in Kelly, plus 6
+    // pre-existing cards (Buckskin Swamp x4, Frogswater x2) newly
+    // filed under Kelly by the area rebuild; likely-area rows
+    // unchanged at 13.
+    expect(county).toHaveLength(264);
+    expect(county.filter((row) => !row.likelyArea)).toHaveLength(251);
     expect(county.filter((row) => row.likelyArea)).toHaveLength(13);
     const district = grabbableInArea(db, 'area:port-gellhorn');
     const countyIds = new Set(county.map((row) => row.item.id));
@@ -98,8 +105,8 @@ describe('Lane D — area grab list (v0.33, step 6, fixed step 9)', () => {
     // filter. The builder takes no visibility input at all, so there
     // is no feed to pass — the counts hold by construction.
     const db = buildDb();
-    expect(grabbableInArea(db, 'area:port-gellhorn')).toHaveLength(21);
-    expect(grabbableInArea(db, 'county:kelly')).toHaveLength(67);
+    expect(grabbableInArea(db, 'area:port-gellhorn')).toHaveLength(85);
+    expect(grabbableInArea(db, 'county:kelly')).toHaveLength(264);
     // A likely-area card with no place at all still lists.
     const jude = [...db.items.values()].find(
       (item) => item.id === 'card-checklist:vice-city-flamingos:jude-flores:standard',
@@ -139,7 +146,7 @@ describe('Lane D — area grab list (v0.33, step 6, fixed step 9)', () => {
         onClose: () => {},
       }),
     );
-    expect(page).toContain('Grabbable in Port Gellhorn (21)');
+    expect(page).toContain('Grabbable in Port Gellhorn (85)');
     expect(page).toContain('Harley');
     expect(page).toContain('Delights Dancers (standard)');
     expect(page).toContain('likely area');
@@ -168,7 +175,7 @@ describe('Lane D — area grab list (v0.33, step 6, fixed step 9)', () => {
         onClose: () => {},
       }),
     );
-    expect(page).toContain('Grabbable in Port Gellhorn (21)');
+    expect(page).toContain('Grabbable in Port Gellhorn (85)');
     expect(page).toContain('✓ Harley');
     expect(page).toContain('is-found');
   });

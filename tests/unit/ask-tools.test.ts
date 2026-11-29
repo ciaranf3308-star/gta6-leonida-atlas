@@ -137,15 +137,19 @@ describe('Ask tools — §7.4 regression cases (DESIGN §7.2, real data)', () =>
     // All 18, nothing dropped — the area sorted, it did not filter.
     expect(data.total).toBe(18);
     expect(data.items).toHaveLength(18);
-    // The nearest is Perla, at the Railyard in Balsero — and it IS
-    // near Capri (1,999 units, inside the near threshold): the fbrito
-    // import pinned the set and its pins moved the Capri centroid, so
-    // the honest verdict changed with the data. Harley and Jason share
-    // host L629, 3,599 units from the old centroid.
+    // The nearest is Perla, at the Railyard in Balsero — but she is
+    // NOT near Capri any more: the v0333-data import moved the Capri
+    // centroid west (40 more pins in Capri, mostly western), so the
+    // honest distance is 2,055 units — just outside the 2,000-unit
+    // near radius, so nearCount is 0 and the tool says so instead of
+    // calling her near. (Before the import she was 1,999 units,
+    // inside the radius.) The area sorted, it did not filter: all 18
+    // are still here, nearest-first. Harley and Jason share host
+    // L629, 3,599 units from the old centroid.
     expect(data.nearest?.name).toBe('Perla');
     expect(data.nearest?.locationName).toMatch(/Railyard, Balsero/);
-    expect(data.nearest!.distanceUnits).toBe(1999);
-    expect(data.nearCount).toBe(1);
+    expect(data.nearest!.distanceUnits).toBe(2055);
+    expect(data.nearCount).toBe(0);
     // All 18 are positioned now — nothing trails as unpositioned.
     const positioned = data.items.filter((item) => item.placement === 'pinned');
     expect(positioned).toHaveLength(18);
