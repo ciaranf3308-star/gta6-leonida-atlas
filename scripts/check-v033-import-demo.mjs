@@ -1,3 +1,4 @@
+/* global document */
 // Acceptance demo for the v0.33 fbrito card import (346 candidate pins).
 // Runs against the production build on :4330 (ATLAS_BASE_PATH=/gta6-leonida-atlas/).
 // 390px, DPR 2. Run with: node scripts/check-v033-import-demo.mjs
