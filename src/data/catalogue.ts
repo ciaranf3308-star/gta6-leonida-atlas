@@ -1,6 +1,7 @@
 import type { Category, PersonalMarker, Place } from '../domain/types';
 import { COLLECTABLE_CARD_PLACES } from './collectables';
 import { LOOT_MAP_PLACES } from './loot-map';
+import { GENERATED_FBRITO_COLLECTIBLE_PLACES } from './collectibles-fbrito-pins.generated';
 import { BREAKABLE_HOME_PLACES } from './breakable-homes';
 import { GANG_OP_GTADB_HOSTS, GANG_OP_PLACES, gangOpHasVehicleLoot } from './gang-operations';
 import { EQUIPMENT_PLACES, GYM_PLACES } from './gyms';
@@ -317,6 +318,13 @@ export function catalogueFromSnapshot(input: unknown): Place[] {
     ...GANG_OP_PLACES,
     ...COLLECTABLE_CARD_PLACES,
     ...LOOT_MAP_PLACES,
+    // 29 Nov 2026: 1,921 candidate collectible pins from the Open GTA 6
+    // Map (fbritoferreira, CC BY 4.0) + 6 gtatown-API-only spots —
+    // hoops, magazines, vehicles, flamingos, loot boxes, drug stashes,
+    // scoop, meteorites, murals, treasure, easter eggs, bottles,
+    // underwater, watches, waink, meditations. Evidence "approximate";
+    // see the generated file + scripts/fbrito-collectibles-manifest.json.
+    ...GENERATED_FBRITO_COLLECTIBLE_PLACES,
   ];
 }
 

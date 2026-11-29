@@ -366,6 +366,25 @@ function Credits() {
           import provenance note (scripts/fbrito-import-manifest.json in
           the repository).
         </p>
+        <p>
+          The same file supplies 1,921 further candidate pins (29 Nov
+          2026): basketball hoops, magazines and books, standout
+          vehicles, Cocaine Flamingos, yellow loot boxes, drug stashes,
+          SCOOP containers, meteorites, murals and street art, shipwreck
+          treasure, easter eggs, messages in a bottle, underwater
+          packages, luxury watches, WAiNK scans and one meditation spot —
+          every kind the map had no pin for. The same rules hold: positions
+          come from the Open GTA 6 Map file, never from gtatown&apos;s
+          compilation, except 6 spots gtatown&apos;s public API alone
+          carries (4 WAiNK sculptures/landmarks, 1 SCOOP container, 1
+          luxury watch in a safe), each labelled with its gtatown page.
+          Drug stashes are split from loot boxes by name — a stash-named
+          package is a stash, a named item is a loot box — and a
+          &ldquo;Cocaine Flamingo&rdquo; named inside the package list is
+          a flamingo, not a stash. See the import provenance note
+          (hidden_files/v0333-data/IMPORT-OVERRIDE.md) and the manifest
+          (scripts/fbrito-collectibles-manifest.json).
+        </p>
       </Section>
       <Section title="Rockstar Games references">
         <p>

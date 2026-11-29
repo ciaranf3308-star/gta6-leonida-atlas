@@ -29,6 +29,7 @@ import {
   Home,
   Landmark,
   Layers,
+  LifeBuoy,
   Lock,
   Mail,
   MapPin,
@@ -57,6 +58,7 @@ import {
   Tv,
   Users,
   UtensilsCrossed,
+  Volleyball,
   Watch,
   Waves,
   Weight,
@@ -164,7 +166,9 @@ export type IconKey =
   | 'moon'
   | 'egg'
   | 'mail'
-  | 'target';
+  | 'target'
+  | 'lifebuoy'
+  | 'volleyball';
 
 export const ICON_COMPONENTS: Record<IconKey, LucideIcon> = {
   anchor: Anchor,
@@ -232,6 +236,8 @@ export const ICON_COMPONENTS: Record<IconKey, LucideIcon> = {
   key: KeyRound,
   search: Search,
   map: MapIcon,
+  lifebuoy: LifeBuoy,
+  volleyball: Volleyball,
 };
 
 /**
@@ -245,16 +251,28 @@ export const ICON_COMPONENTS: Record<IconKey, LucideIcon> = {
  * below (see pinStyleForPlace); existing shop / gym / interior layer
  * colours stay, and the weapons / gyms / interiors / breakable rows
  * below repeat those layer colours so the table is the single source
- * of truth. Kinds with no pinned places yet (loot boxes, WAiNK, SCOOP,
- * meteorites, hoops, murals, flamingos, treasure, easter eggs, bottles,
- * underwater finds, free cars) exist in the table so a future pin
- * never needs a redesign — the registry is the taxonomy, not a count.
+ * of truth.
+ * v0.33.3 (data lane): the six kinds the user named get their own
+ * unmistakable read — cards keep the light-blue gem; cars are a RED
+ * steering wheel (`lifebuoy` — Lucide's steering-wheel lookalike,
+ * the ring with spokes, as gtatown draws it; red is the one warm hue
+ * no other kind uses, so a car never reads as a basketball); hoops
+ * are an orange ball (`volleyball` — Lucide 1.61 has no basketball
+ * glyph; the volleyball reads as a ball at pin size, and the D-2
+ * "no basketball glyph" note is retired); yellow boxes keep the
+ * yellow package; flamingos keep the pink bird; drug stashes are
+ * their own kind — a violet pill, distinct glyph AND colour from the
+ * yellow box. Drug stashes are NOT the same thing as loot boxes:
+ * the sources split them by name (stash/drug/weed/cocaine/cannabis/
+ * acid in the name = a stash; a named item = a loot box). See
+ * hidden_files/v0333-data/JOIN-REPORT.md for the split.
  * Glyphs are all Lucide (ISC, same stroke/weight as the rest of the
- * set); `target` is the hoop ring — Lucide has no basketball glyph.
+ * set).
  */
 export type CollectibleKindId =
   | 'cards'
   | 'loot-box'
+  | 'drug-stash'
   | 'waink'
   | 'scoop'
   | 'meteorite'
@@ -280,10 +298,11 @@ export type KindId =
 export const KIND_STYLES: Record<KindId, { color: string; icon: IconKey }> = {
   cards: { color: '#6FB7E8', icon: 'gem' },
   'loot-box': { color: '#F2C230', icon: 'package' },
+  'drug-stash': { color: '#7C3AED', icon: 'pill' },
   waink: { color: '#A9805B', icon: 'camera' },
   scoop: { color: '#2EC4B6', icon: 'package' },
   meteorite: { color: '#9B7EDE', icon: 'sparkles' },
-  hoops: { color: '#F28C28', icon: 'target' },
+  hoops: { color: '#F28C28', icon: 'volleyball' },
   murals: { color: '#F27FB0', icon: 'brush' },
   flamingos: { color: '#F27FB0', icon: 'bird' },
   watches: { color: '#B9BDC4', icon: 'watch' },
@@ -293,7 +312,7 @@ export const KIND_STYLES: Record<KindId, { color: string; icon: IconKey }> = {
   'easter-eggs': { color: '#A8D94A', icon: 'egg' },
   bottles: { color: '#4AD0D8', icon: 'mail' },
   underwater: { color: '#2E6FB0', icon: 'waves' },
-  vehicles: { color: '#F2A65A', icon: 'car' },
+  vehicles: { color: '#E5484D', icon: 'lifebuoy' },
   breakable: { color: '#E07A5F', icon: 'home' },
   gyms: { color: '#ff8a5c', icon: 'gym' },
   equipment: { color: '#7ddb8a', icon: 'weight' },
@@ -304,6 +323,7 @@ export const KIND_STYLES: Record<KindId, { color: string; icon: IconKey }> = {
 export const COLLECTIBLE_KIND_IDS: ReadonlySet<CollectibleKindId> = new Set([
   'cards',
   'loot-box',
+  'drug-stash',
   'waink',
   'scoop',
   'meteorite',
@@ -343,6 +363,13 @@ export const ISLAND_DOT_ZOOM_MAX = -2.5;
  *   scan of a sculpture, the same interaction as a WAiNK spot, and
  *   the D-2 table has no separate scan kind. If a scan kind is ever
  *   added, this line moves to it.
+ * - v0.33.3: the fbrito collectibles import pins every kind through
+ *   this layer with its own singular tag — `hoop` → hoops,
+ *   `vehicle` → vehicles, `flamingo` → flamingos,
+ *   `loot-box` → loot-box, `drug-stash` → drug-stash,
+ *   `waink` → waink, `meteorite` → meteorite, `treasure` → treasure,
+ *   `mural` → murals, `bottle` → bottles, `scoop` → scoop,
+ *   `easter-egg` → easter-eggs, `underwater` → underwater.
  */
 export function kindForPlace(
   place: Pick<Place, 'tags' | 'layerId'> & { kind?: string },
@@ -355,6 +382,19 @@ export function kindForPlace(
     if (place.tags.includes('watch')) return 'watches';
     if (place.tags.includes('trading-card')) return 'cards';
     if (place.tags.includes('scan')) return 'waink';
+    if (place.tags.includes('hoop')) return 'hoops';
+    if (place.tags.includes('vehicle')) return 'vehicles';
+    if (place.tags.includes('flamingo')) return 'flamingos';
+    if (place.tags.includes('loot-box')) return 'loot-box';
+    if (place.tags.includes('drug-stash')) return 'drug-stash';
+    if (place.tags.includes('waink')) return 'waink';
+    if (place.tags.includes('meteorite')) return 'meteorite';
+    if (place.tags.includes('treasure')) return 'treasure';
+    if (place.tags.includes('mural')) return 'murals';
+    if (place.tags.includes('bottle')) return 'bottles';
+    if (place.tags.includes('scoop')) return 'scoop';
+    if (place.tags.includes('easter-egg')) return 'easter-eggs';
+    if (place.tags.includes('underwater')) return 'underwater';
     return null;
   }
   if (place.layerId === 'breakable') return 'breakable';
