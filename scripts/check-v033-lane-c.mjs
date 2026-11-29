@@ -126,6 +126,13 @@ const markerCounts = () =>
     };
   });
 
+const markerLabels = () =>
+  page.evaluate(() =>
+    [...document.querySelectorAll('.atlas-map-marker')].map(
+      (m) => m.getAttribute('aria-label') ?? '(no label)',
+    ),
+  );
+
 const savedZoom = () =>
   page.evaluate(() => {
     try {
@@ -302,6 +309,7 @@ try {
   // Island zoom is hero mode: ~19 hero pins, not the whole catalogue.
   await turnAllOn();
   const islandAllOn = await markerCounts();
+  const islandAllOnLabels = await markerLabels();
   const islandZoom = await savedZoom();
   // The camera the drive must restore on exit (v0.33 drive fix):
   // the island-fit camera from the last viewport report.
@@ -521,6 +529,12 @@ try {
   await shot('06-count-identity-album');
 
   // ---- (a3) exit the drive: previous layer state returns ---------------
+  // The banner goes, the pre-drive layers and camera come back, and
+  // the marker SET is the baseline plus at most the one revealed card
+  // the probe itself tapped in (d) — see the check below: a tap
+  // reveals its place by design (v0.30.0), and exitSetDrive does not
+  // clear highlights, so the tapped card legitimately stays on the
+  // map. A stray extra pin, or a missing baseline pin, still fails.
   await page.getByRole('button', { name: 'Map', exact: true }).click();
   await page.waitForTimeout(1200);
   await page.locator('.set-drive-exit').click();
@@ -531,6 +545,7 @@ try {
   await page.waitForTimeout(2500);
   const bannerGone = await page.locator('.set-drive-bar').count();
   const afterExit = await markerCounts();
+  const afterExitLabels = await markerLabels();
   const exitCamera = await page.evaluate(() => {
     try {
       return JSON.parse(localStorage.getItem('leonida-map-camera-v1') ?? 'null');
@@ -544,10 +559,31 @@ try {
     Math.abs(exitCamera.center.x - preDriveCamera.center.x) < 50 &&
     Math.abs(exitCamera.center.y - preDriveCamera.center.y) < 50 &&
     Math.abs(exitCamera.zoom - preDriveCamera.zoom) < 0.05;
+  // Exit restores layers + camera + filters — NOT highlights. A tap
+  // reveals its place (select() sets highlightIds, v0.30.0: a reveal
+  // survives closing its sheet), and exitSetDrive deliberately does
+  // not clear highlightIds — the card just tapped stays on the map,
+  // exactly like an Ask highlight stays after Ask closes. The probe
+  // itself taps Kandi in (d), so the exit count is the baseline plus
+  // at most that one revealed set member — never a stray pin, never
+  // a missing baseline pin. (Whether the reveal has rendered by the
+  // 2.5s count is timing — both 19 and 20 are correct states — so
+  // the check asserts the SET, not the raw total. The strict total
+  // equality this replaces failed deterministically from the import
+  // onward: the import's slower marker re-render let the reveal
+  // land before the count, where the v0.33.3 run counted first.)
+  const removedAfterExit = islandAllOnLabels.filter((l) => !afterExitLabels.includes(l));
+  const addedAfterExit = afterExitLabels.filter((l) => !islandAllOnLabels.includes(l));
+  const addedIsRevealedTap =
+    addedAfterExit.length === 0 ||
+    (addedAfterExit.length === 1 && addedAfterExit[0].startsWith('Kandi'));
   check(
     'exit drive: banner gone, All-on layer state restored, camera restored to pre-drive',
-    bannerGone === 0 && afterExit.total === islandAllOn.total && cameraRestored,
-    `banner=${bannerGone} total=${afterExit.total} (was ${islandAllOn.total}) camera=${JSON.stringify(exitCamera)} (was ${JSON.stringify(preDriveCamera)})`,
+    bannerGone === 0 &&
+      removedAfterExit.length === 0 &&
+      addedIsRevealedTap &&
+      cameraRestored,
+    `banner=${bannerGone} total=${afterExit.total} (was ${islandAllOn.total}) removed=${JSON.stringify(removedAfterExit)} added=${JSON.stringify(addedAfterExit)} camera=${JSON.stringify(exitCamera)} (was ${JSON.stringify(preDriveCamera)})`,
   );
   await shot('07-exit-drive');
 
