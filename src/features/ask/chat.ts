@@ -82,8 +82,27 @@ function kindKeyOfPlace(
   itemKindOf?: (placeId: string) => string | null | undefined,
 ): string {
   if (place.layerId.startsWith('cards:')) return 'cards';
-  const itemKind = kindKeyForItemKind(itemKindOf?.(place.id));
-  if (itemKind) return itemKind;
+  // The LAYER is the place's kind when it defines one — a gym that
+  // hosts a card is a gym, not a card. The db lookup below matches
+  // by locationId, so a trading-card item hosted at Dynamix Gym
+  // used to type the whole gym as 'cards': "show me a card near
+  // Capri" after a gyms answer re-highlighted Dynamix instead of
+  // being a fresh ask. Only the mixed loot-collectibles layer lets
+  // the item decide (a magazine, a watch and a card share it).
+  const layerKind: Record<string, string> = {
+    gyms: 'gyms',
+    breakable: 'breakable',
+    equipment: 'equipment',
+    'loot-heists': 'loot-heists',
+    lootable: 'lootable',
+    interiors: 'interiors',
+  };
+  if (layerKind[place.layerId]) return layerKind[place.layerId]!;
+  if (place.layerId.startsWith('shops-')) return 'shops';
+  if (place.layerId === 'loot-collectibles') {
+    const itemKind = kindKeyForItemKind(itemKindOf?.(place.id));
+    if (itemKind) return itemKind;
+  }
   return baseLayerId(place.layerId);
 }
 

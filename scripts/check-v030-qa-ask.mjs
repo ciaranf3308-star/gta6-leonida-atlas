@@ -131,7 +131,11 @@ const afterLate = (await page.locator('.ask-message.is-assistant').last().textCo
 check('(a) timeout: still no late answer 6 s after the stall ends', !afterLate.includes('Late answer that must never land'));
 await page.unroute('**/api.openai.com/**');
 
-// (b) Bad key: 401 from OpenAI.
+// (b) Bad key: 401 from OpenAI. The question must be a FRESH ask,
+// not a follow-up of (a): (a) settled on gyms, and "Show me a gym
+// near Capri" would resolve locally through the follow-up resolver
+// (no model call, so no 401 to test). Cards are a new kind, so the
+// tools path runs and the key is actually tried.
 await page.route('**/api.openai.com/**', (route) =>
   route.fulfill({
     status: 401,
@@ -140,7 +144,7 @@ await page.route('**/api.openai.com/**', (route) =>
   }),
 );
 const before401 = await page.locator('.ask-message.is-assistant').count();
-await page.getByPlaceholder('Ask about the map…').fill('Show me a gym near Capri');
+await page.getByPlaceholder('Ask about the map…').fill('Show me a card near Capri');
 await page.getByRole('button', { name: 'Send' }).click();
 await page.waitForFunction(
   (before) => document.querySelectorAll('.ask-message.is-assistant').length > before,

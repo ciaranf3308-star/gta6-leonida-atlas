@@ -155,6 +155,48 @@ describe('Ask chat — follow-ups resolve locally against the settled target', (
     expect(result).toBeNull();
   });
 
+  it('"show me a card near Capri" after gyms is a fresh ask — a gym hosting a card is a gym, not a card', () => {
+    // Dynamix Gym hosts a trading card (the db item's locationId
+    // is the gym), so itemKindOf calls the gym a card — the layer
+    // must win, or the follow-up re-highlights the gym instead of
+    // asking for cards.
+    const places = [
+      place({ id: 'gym:grand-majestic', title: 'Grand Majestic Gym', region: 'Tequesta, Vice City' }),
+      place({ id: 'gym:dynamix', title: 'Dynamix Fitness', region: 'Vice City' }),
+    ];
+    const settled: SettledTarget = {
+      kind: 'kind',
+      label: 'Gyms',
+      placeIds: places.map((p) => p.id),
+    };
+    const result = resolveFollowUp({
+      question: 'Show me a card near Capri',
+      settled,
+      places,
+      itemKindOf: (id) => (id === 'gym:dynamix' ? 'trading-card' : null),
+    });
+    expect(result).toBeNull();
+  });
+
+  it('a loot-collectibles place is still typed by its item — the mixed layer lets the item decide', () => {
+    const places = [
+      place({ id: 'loot:mag-1', title: 'Magazine 1', layerId: 'loot-collectibles', region: 'Capri' }),
+      place({ id: 'loot:card-1', title: 'Card 1', layerId: 'loot-collectibles', region: 'Capri' }),
+    ];
+    const settled: SettledTarget = {
+      kind: 'kind',
+      label: 'Loot',
+      placeIds: places.map((p) => p.id),
+    };
+    const result = resolveFollowUp({
+      question: 'only the magazines',
+      settled,
+      places,
+      itemKindOf: (id) => (id === 'loot:mag-1' ? 'magazine' : 'trading-card'),
+    });
+    expect(result?.placeIds).toEqual(['loot:mag-1']);
+  });
+
   it('a real question about an area is a fresh ask, not a refinement', () => {
     const places = delightsPlaces(18);
     const result = resolveFollowUp({
