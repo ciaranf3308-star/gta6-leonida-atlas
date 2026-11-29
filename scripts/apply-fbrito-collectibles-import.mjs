@@ -60,7 +60,7 @@ export const KIND_LABEL = {
   'loot-box': 'Yellow loot box',
   'drug-stash': 'Drug stash',
   waink: 'WAiNK scan',
-  meteorites: 'Meteorite',
+  meteorite: 'Meteorite',
   treasure: 'Shipwreck treasure',
   murals: 'Mural / street art',
   bottles: 'Message in a bottle',

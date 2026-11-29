@@ -17,7 +17,7 @@
  * These are CANDIDATE pins, evidence "approximate": the pin sits on the
  * converted coordinate, not on a verified in-game position. Never move
  * a host-pinned slot to match one. No screenshots or printed text are
- * bundled. Counts: 1921 pins — loot-box 493, vehicles 439, waink 131, magazines 127, meteorites 117, scoop 110, hoops 100, murals 90, flamingos 88, drug-stash 69, easter-eggs 63, treasure 48, watches 36, bottles 6, underwater 3, meditations 1.
+ * bundled. Counts: 1921 pins — loot-box 493, vehicles 439, waink 131, magazines 127, meteorite 117, scoop 110, hoops 100, murals 90, flamingos 88, drug-stash 69, easter-eggs 63, treasure 48, watches 36, bottles 6, underwater 3, meditations 1.
  */
 import type { Place } from '../domain/types';
 

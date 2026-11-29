@@ -96,6 +96,7 @@ const GT = {
   carsRialto: loadGt('gt-cars-rialto.json')?.spots ?? [],
   scoopLegs: loadGt('gt-scoop-route.json')?.legs ?? [],
   watches: loadGt('gt-watches.json')?.spots ?? [],
+  yellowRialto: loadGt('gt-yellow-rialto.json')?.spots ?? [],
 };
 
 function fbKind(r) {
@@ -117,7 +118,7 @@ function fbKind(r) {
     return null; // helipad / kitty-litter-lab / wyman-car / car-meet -> held
   }
   const m = { hoop: 'hoops', magazine: 'magazines', flamingo: 'flamingos', waink: 'waink',
-    meteorite: 'meteorites', treasure: 'treasure', mural: 'murals', streetart: 'murals',
+    meteorite: 'meteorite', treasure: 'treasure', mural: 'murals', streetart: 'murals',
     bottle: 'bottles', meditation: 'meditations' };
   return m[r.kind] ?? null;
 }
@@ -128,7 +129,7 @@ function gtKind(s, listName) {
     return 'loot-box';
   }
   const m = { hoops: 'hoops', flamingos: 'flamingos', magazines: 'magazines',
-    meteorites: 'meteorites', treasure: 'treasure', murals1010: 'murals',
+    meteorites: 'meteorite', treasure: 'treasure', murals1010: 'murals',
     streetart: 'murals', bottles: 'bottles', meditations: 'meditations', waink: 'waink',
     watches: 'watches' };
   return m[listName];
@@ -300,7 +301,34 @@ for (const [kind, arr] of FBK) {
   }
 }
 
-// --- gt cross-reference + gt-only ---
+// --- cross-reference pool (full lists + the 50-samples) ---
+// GTK above is the gt-only DISCOVERY pool (full lists only — the samples
+// are handled separately below, so they must not re-enter it). GTX is
+// the CROSS-REFERENCE pool: the same lists PLUS the yellow-box sample,
+// the free-cars sample and the full Rialto cars list, so an fbrito pin
+// records the gtatown spot that shows it (gtUrl + gtAgreementU + gtArea).
+const GTX = new Map([...GTK].map(([k, v]) => [k, [...v]]));
+for (const s of [...GT.yellowSample, ...GT.yellowRialto]) {
+  if (!GTX.has('loot-box')) GTX.set('loot-box', []);
+  GTX.get('loot-box').push({ ...s, pos: gt(s.x, s.y) });
+}
+for (const s of [...GT.carsSample, ...GT.carsRialto]) {
+  if (!GTX.has('vehicles')) GTX.set('vehicles', []);
+  GTX.get('vehicles').push({ ...s, pos: gt(s.x, s.y) });
+}
+// Sample agreement (the two kinds whose full gtatown list the map
+// endpoint caps at 50/call): how many of the 50 sampled gtatown spots
+// sit on an fbrito record.
+const sampleAgreement = {};
+for (const [kind, sample] of [['loot-box', GT.yellowSample], ['vehicles', GT.carsSample]]) {
+  const pool = FBK.get(kind) ?? [];
+  let le10 = 0, le100 = 0;
+  for (const s of sample) {
+    const { d } = nearest(gt(s.x, s.y), pool);
+    if (d <= 10) le10++; else if (d <= 100) le100++;
+  }
+  sampleAgreement[kind] = { sampled: sample.length, le10, le100 };
+}
 // pool per kind for the gt-only check (underwater shares the stash pool)
 const poolFor = (kind) => {
   if (kind === 'drug-stash') return [...(FBK.get('drug-stash') ?? []), ...(FBK.get('underwater') ?? [])];
@@ -356,10 +384,9 @@ for (const { kind, s, d } of gtOnlyPins) {
 }
 
 // --- build resolved pins ---
-const KIND_TAG = { hoops: 'hoop', magazines: 'magazine', vehicles: 'vehicle', flamingos: 'flamingo', 'loot-box': 'loot-box', 'drug-stash': 'drug-stash', waink: 'waink', meteorites: 'meteorite', treasure: 'treasure', murals: 'mural', bottles: 'bottle', meditations: 'meditation', scoop: 'scoop', 'easter-eggs': 'easter-egg', underwater: 'underwater', watches: 'watch' };
-const KIND_LABEL = { hoops: 'Basketball hoop', magazines: 'Magazine / book', vehicles: 'Standout vehicle', flamingos: 'Cocaine Flamingo', 'loot-box': 'Yellow loot box', 'drug-stash': 'Drug stash', waink: 'WAiNK scan', meteorites: 'Meteorite', treasure: 'Shipwreck treasure', murals: 'Mural / street art', bottles: 'Message in a bottle', meditations: 'Meditation spot', scoop: 'SCOOP container', 'easter-eggs': 'Easter egg', underwater: 'Underwater package', watches: 'Luxury watch' };
+const KIND_TAG = { hoops: 'hoop', magazines: 'magazine', vehicles: 'vehicle', flamingos: 'flamingo', 'loot-box': 'loot-box', 'drug-stash': 'drug-stash', waink: 'waink', meteorite: 'meteorite', treasure: 'treasure', murals: 'mural', bottles: 'bottle', meditations: 'meditation', scoop: 'scoop', 'easter-eggs': 'easter-egg', underwater: 'underwater', watches: 'watch' };
 function pinForFbrito(r, kind) {
-  const gtPool = GTK.get(kind) ?? [];
+  const gtPool = GTX.get(kind) ?? [];
   const { d, s } = gtPool.length ? nearest(r.pos, gtPool) : { d: Infinity, s: null };
   const gtAgreement = d <= 100 ? round1(d) : null;
   const note = gtBookswapNotes.get(r.id);
@@ -367,9 +394,11 @@ function pinForFbrito(r, kind) {
     pinId: `collectible:fbrito-${r.id}`,
     kind, tag: KIND_TAG[kind],
     fbritoId: r.id,
+    fbritoKind: r.kind,
     title: r.name,
     position: { x: round1(r.pos.x), y: round1(r.pos.y) },
     area: r.area ?? null,
+    gtArea: d <= 100 ? (s.area ?? null) : null,
     sourceUrl: 'https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json',
     gtUrl: d <= 100 ? gtUrlOf(s) : (note ? note.url : null),
     gtAgreementU: gtAgreement,
@@ -473,6 +502,7 @@ const manifest = {
   removed: [],
   stats: {
     agreement: stats.agreement,
+    sampleAgreement,
     rialtoBbox: { ...BBOX, note: 'GTADB member bbox for Rialto Islands (77 catalogue records)' },
     rialto: Object.fromEntries(Object.entries(rialto).map(([k, v]) => [k, v.length])),
     rialtoPins: rialto,

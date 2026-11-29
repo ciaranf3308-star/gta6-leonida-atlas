@@ -35,7 +35,7 @@ const EXPECTED_COUNTS: Record<string, number> = {
   vehicles: 439,
   waink: 131,
   magazines: 127,
-  meteorites: 117,
+  meteorite: 117,
   scoop: 110,
   hoops: 100,
   murals: 90,
@@ -99,8 +99,10 @@ describe('fbrito collectibles import — manifest', () => {
       expect(r.title, r.fbritoId).not.toMatch(STASH_RE);
     }
     // Flamingos hide inside kind 'package' — the name wins over the kind.
+    // (3 kind-'flamingo' records carry hidden-package- ids, so the
+    // fbrito kind, not the id prefix, is the test.)
     const packageFlamingos = manifest.resolved.filter(
-      (r: { kind: string; fbritoId?: string }) => r.kind === 'flamingos' && r.fbritoId?.startsWith('hidden-package-'),
+      (r: { kind: string; fbritoKind?: string }) => r.kind === 'flamingos' && r.fbritoKind === 'package',
     );
     expect(packageFlamingos.length).toBe(55);
     for (const r of packageFlamingos) expect(r.title, r.fbritoId).toMatch(FLAM_RE);
