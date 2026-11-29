@@ -310,14 +310,18 @@ export async function askOpenAi(input: AskOpenAiInput): Promise<string> {
     response = await Promise.race([fetchPromise, timeoutPromise]);
   } catch (error) {
     clearTimeout(timer);
-    // Our own timeout fired: the fetch's AbortError ("signal is
-    // aborted without reason") must never reach the player — the
-    // plain timeout message is the honest label. The shared
-    // signal's state cannot tell a user cancel from our deadline
-    // (the deadline aborts the shared controller too), and it does
-    // not need to: the caller swallows a user cancel quietly via
-    // active.cancelled before this message is ever shown.
-    if (timeoutController.signal.aborted) {
+    // Any abort here is a timeout: the fetch's AbortError ("signal
+    // is aborted without reason") must never reach the player. Our
+    // timeout controller and the caller's shared signal fire at the
+    // SAME deadline, so which abort wins the race is a coin flip —
+    // the shared signal firing first used to let the raw error
+    // through. A genuine user cancel is an abort too, but it never
+    // reaches the player: the caller swallows a cancelled submit
+    // quietly (active.cancelled) before this message is ever shown.
+    if (
+      timeoutController.signal.aborted ||
+      (error instanceof Error && error.name === 'AbortError')
+    ) {
       throw new Error(
         `Ask timed out after ${Math.round(timeoutMs / 1000)} seconds — the local map results below still work.`,
         { cause: error },

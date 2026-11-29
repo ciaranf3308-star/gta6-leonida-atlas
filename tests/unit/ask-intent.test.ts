@@ -608,4 +608,33 @@ describe('Ask intent — plain error words (v0.33.4)', () => {
     if (result.kind !== 'error') return;
     expect(result.message).toBe('OpenAI request failed (401): Incorrect API key provided');
   });
+
+  it('an abort from the SHARED signal is a timeout too — the deadline aborts it first', async () => {
+    const db = buildFullDb();
+    // The real flow aborts the shared controller at the deadline a
+    // hair before the callee's own timeout fires, so the fetch
+    // rejects with the raw AbortError while the timeout controller
+    // has NOT fired. That must still read as a timeout, never as
+    // "signal is aborted without reason".
+    const shared = new AbortController();
+    const fetchImpl = ((_url: string, init?: { signal?: AbortSignal }) =>
+      new Promise<never>((_resolve, reject) => {
+        init?.signal?.addEventListener('abort', () => {
+          reject(new DOMException('signal is aborted without reason', 'AbortError'));
+        });
+      })) as unknown as typeof fetch;
+    setTimeout(() => shared.abort(), 50);
+    const result = await askWithTools({
+      question: 'Delight dancers',
+      db,
+      apiKey: fakeKey,
+      fetchImpl,
+      signal: shared.signal,
+      timeoutMs: 5000,
+    });
+    expect(result.kind).toBe('error');
+    if (result.kind !== 'error') return;
+    expect(result.message).toMatch(/timed out after 5 seconds/i);
+    expect(result.message).not.toMatch(/signal is aborted/i);
+  });
 });

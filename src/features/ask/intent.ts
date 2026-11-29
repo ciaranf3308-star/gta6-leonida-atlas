@@ -246,11 +246,14 @@ async function callChatCompletions(input: {
     response = await Promise.race([fetchPromise, timeoutPromise]);
   } catch (error) {
     clearTimeout(timer);
-    // Our own timeout fired: the fetch's AbortError ("signal is
-    // aborted without reason") must never reach the player — see
-    // openai.ts, same rule. The caller swallows a user cancel
-    // quietly before this message is ever shown.
-    if (timeoutController.signal.aborted) {
+    // Any abort here is a timeout — see openai.ts, same rule: our
+    // timeout controller and the caller's shared signal fire at the
+    // same deadline, so which abort wins is a coin flip, and the
+    // caller swallows a genuine user cancel quietly.
+    if (
+      timeoutController.signal.aborted ||
+      (error instanceof Error && error.name === 'AbortError')
+    ) {
       throw new Error(
         `Ask timed out after ${Math.round(input.timeoutMs / 1000)} seconds — the local map results below still work.`,
         { cause: error },

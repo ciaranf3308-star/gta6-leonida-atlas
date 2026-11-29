@@ -1101,6 +1101,10 @@ export default function AskPanel(props: AskPanelProps) {
           toolsPromise.then((r) => ({ kind: 'tools' as const, result: r })),
           grace.then(() => ({ kind: 'grace' as const })),
         ]);
+        // A cancel while the tools call was in flight lands here as
+        // an 'error' (the abort) — it must stay quiet, never land an
+        // answer or an error label after the player walked away.
+        if (active.cancelled) return;
         if (winner.kind === 'tools') {
           clearActive();
           const toolsResult = winner.result;
