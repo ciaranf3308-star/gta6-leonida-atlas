@@ -345,7 +345,10 @@ export interface PersistedChatMessage {
   role: 'user' | 'assistant';
   text: string;
   aiNote?: string;
-  cardPlaceIds: string[];
+  /** Cards as place ids + their anchor distances — rebuildable with
+   *  buildAskCard, so the restored thread keeps its cards (name,
+   *  area, distance, badges) instead of bare text. */
+  cards: { placeId: string; distanceUnits: number | null }[];
   totalInScope: number;
   anchorLabel: string | null;
   highlight?: { label: string; placeIds: string[] };
@@ -374,10 +377,19 @@ export function loadChatHistory(storage: ChatStorage | null | undefined): Persis
       const record = entry as Record<string, unknown>;
       if (record['role'] !== 'user' && record['role'] !== 'assistant') continue;
       if (typeof record['text'] !== 'string' || !record['text']) continue;
-      const cardPlaceIds = Array.isArray(record['cardPlaceIds'])
-        ? (record['cardPlaceIds'] as unknown[]).filter(
-            (id): id is string => typeof id === 'string',
-          )
+      const cards = Array.isArray(record['cards'])
+        ? (record['cards'] as unknown[])
+            .filter(
+              (card): card is { placeId: string; distanceUnits: number | null } =>
+                typeof card === 'object' &&
+                card !== null &&
+                typeof (card as Record<string, unknown>)['placeId'] === 'string',
+            )
+            .map((card) => ({
+              placeId: card.placeId,
+              distanceUnits:
+                typeof card.distanceUnits === 'number' ? card.distanceUnits : null,
+            }))
         : [];
       const highlight =
         typeof record['highlight'] === 'object' && record['highlight'] !== null
@@ -394,7 +406,7 @@ export function loadChatHistory(storage: ChatStorage | null | undefined): Persis
         role: record['role'] as 'user' | 'assistant',
         text: record['text'],
         ...(typeof record['aiNote'] === 'string' ? { aiNote: record['aiNote'] } : {}),
-        cardPlaceIds,
+        cards,
         totalInScope: typeof record['totalInScope'] === 'number' ? record['totalInScope'] : 0,
         anchorLabel: typeof record['anchorLabel'] === 'string' ? record['anchorLabel'] : null,
         ...(highlight ? { highlight } : {}),

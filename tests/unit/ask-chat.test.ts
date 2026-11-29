@@ -326,7 +326,7 @@ describe('Ask chat — on-device persistence', () => {
     {
       role: 'user',
       text: "what's left in Delights?",
-      cardPlaceIds: [],
+      cards: [],
       totalInScope: 0,
       anchorLabel: null,
     },
@@ -334,7 +334,10 @@ describe('Ask chat — on-device persistence', () => {
       role: 'assistant',
       text: '17 of 18 Delights Dancers cards left to find.',
       aiNote: 'Nearest is Vicki, in Port Gellhorn.',
-      cardPlaceIds: ['card-1', 'card-2'],
+      cards: [
+        { placeId: 'card-1', distanceUnits: 1200 },
+        { placeId: 'card-2', distanceUnits: null },
+      ],
       totalInScope: 17,
       anchorLabel: 'Near Port Gellhorn',
       highlight: { label: '17 Delights Dancers cards', placeIds: ['card-1', 'card-2'] },
@@ -353,10 +356,20 @@ describe('Ask chat — on-device persistence', () => {
     expect(loadChatHistory(memoryStorage(JSON.stringify([{ role: 'user' }])))).toEqual([]);
     expect(
       loadChatHistory(
-        memoryStorage(JSON.stringify([{ role: 'user', text: 'hi', cardPlaceIds: ['a'] }])),
+        memoryStorage(
+          JSON.stringify([
+            { role: 'user', text: 'hi', cards: [{ placeId: 'a', distanceUnits: null }] },
+          ]),
+        ),
       ),
     ).toEqual([
-      { role: 'user', text: 'hi', cardPlaceIds: ['a'], totalInScope: 0, anchorLabel: null },
+      {
+        role: 'user',
+        text: 'hi',
+        cards: [{ placeId: 'a', distanceUnits: null }],
+        totalInScope: 0,
+        anchorLabel: null,
+      },
     ]);
   });
 
@@ -365,7 +378,7 @@ describe('Ask chat — on-device persistence', () => {
     const many: PersistedChatMessage[] = Array.from({ length: 40 }, (_, i) => ({
       role: 'user' as const,
       text: `q${i}`,
-      cardPlaceIds: [],
+      cards: [],
       totalInScope: 0,
       anchorLabel: null,
     }));
