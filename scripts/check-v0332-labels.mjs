@@ -28,7 +28,7 @@
 //
 // Output: hidden_files/v0332-demos/ (v0332-*.png + v0332-checks.json).
 // Screenshots must be LOOKED AT, not just logged.
-/* global document, localStorage, indexedDB */
+/* global document, localStorage, indexedDB, window */
 import { chromium } from 'playwright';
 import http from 'node:http';
 import { createReadStream, existsSync, mkdirSync, writeFileSync } from 'node:fs';
