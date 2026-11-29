@@ -79,11 +79,16 @@ export function isTextLabelPlace(
   return textLabelFor(place) !== null;
 }
 
-/** Text appears at street zoom and fades in over this range. */
-export const TEXT_LABEL_MIN_ZOOM = 0.5;
-export const TEXT_LABEL_FULL_ZOOM = 0.75;
+/** Text fades in as the camera approaches street zoom and is
+ *  fully readable AT street zoom (0.5, the street-pin threshold).
+ *  The first version ramped 0.5 -> 0.75, which left the labels
+ *  invisible at exactly the zoom a player lands on (zoomSnap 0.25
+ *  — 0.5 is a snap step, so alpha was 0 there); the v0332 probe
+ *  caught it (0 of 8 island labels placed at zoom 0.5). */
+export const TEXT_LABEL_MIN_ZOOM = 0.25;
+export const TEXT_LABEL_FULL_ZOOM = 0.5;
 
-/** Label opacity for a zoom: 0 below street zoom, 1 by 0.75. */
+/** Label opacity for a zoom: 0 below 0.25, 1 at street zoom. */
 export function textLabelAlpha(zoom: number): number {
   if (zoom < TEXT_LABEL_MIN_ZOOM) return 0;
   if (zoom >= TEXT_LABEL_FULL_ZOOM) return 1;
@@ -492,7 +497,7 @@ export function placeGeoLabels(
         rect.bottom > pin.y - RINGED_PIN_KEEPOUT_HALF_PX,
     );
     if (underRingedPin) continue;
-    // Same gap convention as computeLabelPlacements above: 4px
+    // Same gap convention as the canvas text labels: 4px
     // horizontal, 2px vertical between neighbouring pills.
     const overlapsPlaced = placedRects.some(
       (other) =>

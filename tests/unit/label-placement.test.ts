@@ -110,12 +110,13 @@ describe('isTextLabelPlace (v0.33.2) — text for named non-gameplay community p
   });
 });
 
-describe('textLabelAlpha (v0.33.2) — text fades in at street zoom', () => {
-  it('is 0 below street zoom, 1 by 0.75', () => {
+describe('textLabelAlpha (v0.33.2) — text fades in approaching street zoom', () => {
+  it('is 0 below 0.25 and fully readable AT street zoom (0.5)', () => {
     expect(textLabelAlpha(-2)).toBe(0);
-    expect(textLabelAlpha(0.49)).toBe(0);
-    expect(textLabelAlpha(0.5)).toBe(0);
-    expect(textLabelAlpha(0.625)).toBeCloseTo(0.5);
+    expect(textLabelAlpha(0.24)).toBe(0);
+    expect(textLabelAlpha(0.25)).toBe(0);
+    expect(textLabelAlpha(0.375)).toBeCloseTo(0.5);
+    expect(textLabelAlpha(0.5)).toBe(1);
     expect(textLabelAlpha(0.75)).toBe(1);
     expect(textLabelAlpha(1)).toBe(1);
   });
