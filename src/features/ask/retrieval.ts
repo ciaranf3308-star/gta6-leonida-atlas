@@ -903,8 +903,12 @@ function proximitySummaryFor(
     // rialto islands is Angel (gold) — America's Next Top Hooker").
     // The far branch below keeps the requested noun — "no gym near
     // Capri" is a claim about the kind asked for, and it stays true
-    // there.
-    const nearestNoun = placeNounForLayers([nearest.layerId]);
+    // there. The one exception is the player's own marker:
+    // my-markers carries no kind of its own — a marker answers
+    // because the player tagged it the thing asked for, so the
+    // requested noun IS its kind there.
+    const nearestNoun =
+      nearest.layerId === 'my-markers' ? noun : placeNounForLayers([nearest.layerId]);
     return `The nearest ${nearestNoun} to ${areaName} is ${nearest.title}${area} (${formatDistance(nearestDistance)}). ${near.length} ${near.length === 1 ? 'is' : 'are'} near ${areaName}.`;
   }
   return `There is no ${noun} near ${areaName} in the map data. The nearest is ${nearest.title}${area} — ${formatDistance(nearestDistance)}, a long way across the map.`;
