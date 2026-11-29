@@ -636,6 +636,30 @@ export default function App() {
     useUiStore.getState().setAskOpen(false);
     if (useUiStore.getState().navTab === 'ask') useUiStore.getState().setNavTab('map');
   }, []);
+  // v0.33.4: Ask just closed — re-fit the highlight once with the
+  // sheet-closed geometry. The fit that ran when the answer landed
+  // used the sheet-open geometry (hero hidden, topBand 12), so the
+  // northern pins landed under the hero once it came back and the
+  // chrome clamp dropped them from the DOM — the chip said "8
+  // highlighted" while 3 pins showed. The guards keep a single
+  // place tap from re-fitting: select() replaces the highlight set
+  // and clears its label, so a stale bounds never flies the camera.
+  const prevAskOpenRef = useRef(askOpen);
+  useEffect(() => {
+    if (prevAskOpenRef.current && !askOpen) {
+      const state = useMapStore.getState();
+      if (
+        state.highlightBounds &&
+        state.highlightIds.length > 0 &&
+        state.highlightLabel !== null &&
+        !state.selectedId
+      ) {
+        state.setBoundsFocus(state.highlightBounds, { pinBounds: true });
+        state.setHighlightBounds(null);
+      }
+    }
+    prevAskOpenRef.current = askOpen;
+  }, [askOpen]);
   /** One tap on a house-to-check (Ask, the Find hint, or a place
    * detail): start a workout-equipment marker at that place's position.
    * The observation becomes real data; nothing is invented. */

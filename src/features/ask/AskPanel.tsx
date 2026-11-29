@@ -458,15 +458,19 @@ export default function AskPanel(props: AskPanelProps) {
     // 24 hero pins, so 5 of the 6 positioned gyms never rendered
     // even though the chip said "8 highlighted". The sheet covers
     // the bottom while it is open; the payoff is after it closes.
-    useMapStore.getState().setBoundsFocus(
-      {
-        west: Math.min(...xs) - padX,
-        east: Math.max(...xs) + padX,
-        south: Math.min(...ys) - padY,
-        north: Math.max(...ys) + padY,
-      },
-      { pinBounds: true },
-    );
+    // The bounds are also kept as highlightBounds: this fit runs
+    // while the sheet is open (hero hidden, topBand 12), so the
+    // northern pins land under the hero once it comes back — App
+    // re-fits the same bounds when Ask closes, with the
+    // sheet-closed geometry.
+    const bounds = {
+      west: Math.min(...xs) - padX,
+      east: Math.max(...xs) + padX,
+      south: Math.min(...ys) - padY,
+      north: Math.max(...ys) + padY,
+    };
+    useMapStore.getState().setHighlightBounds(bounds);
+    useMapStore.getState().setBoundsFocus(bounds, { pinBounds: true });
   }
 
   /** One tap on a card: highlight just that place, fly to it, open its sheet. */

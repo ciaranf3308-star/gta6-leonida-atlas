@@ -76,6 +76,15 @@ export const useMapStore = create<{
    *  Ask highlight on the map. Cleared with the ids. */
   highlightLabel: string | null;
   setHighlightLabel: (label: string | null) => void;
+  /** The Ask highlight's bounds (v0.33.4) — the pin span showOnMap
+   * fitted. Kept so closing Ask can re-fit the SAME bounds with
+   * the sheet-closed geometry: the fit that ran when the answer
+   * landed used the sheet-open geometry (hero hidden, topBand 12),
+   * so the northern pins landed under the hero and the chrome
+   * clamp dropped them. Null = no pending re-fit (consumed on
+   * close, or cleared with the highlight). */
+  highlightBounds: MapBounds | null;
+  setHighlightBounds: (bounds: MapBounds | null) => void;
   /** Set drive (v0.33 Lane C, D-3): Collections → a set → "Show on
    * map" solos that set's pins island-wide. The drive remembers the
    * layer state it replaced (and the Hide found filter) so exiting
@@ -149,6 +158,7 @@ export const useMapStore = create<{
   markerKindPreset: null,
   highlightIds: [],
   highlightLabel: null,
+  highlightBounds: null,
   highlightClearOnClose: null,
   setDrive: null,
   setSetDrive: (setDrive) => set({ setDrive }),
@@ -193,8 +203,9 @@ export const useMapStore = create<{
     })),
   setIsolation: (isolation) => set({ isolation }),
   setHighlights: (highlightIds) => set({ highlightIds }),
-  clearHighlights: () => set({ highlightIds: [], highlightLabel: null }),
+  clearHighlights: () => set({ highlightIds: [], highlightLabel: null, highlightBounds: null }),
   setHighlightLabel: (highlightLabel) => set({ highlightLabel }),
+  setHighlightBounds: (highlightBounds) => set({ highlightBounds }),
   setHighlightClearOnClose: (highlightClearOnClose) =>
     set({ highlightClearOnClose }),
   setMapCenter: (mapCenter) => set({ mapCenter }),
@@ -324,7 +335,7 @@ export function switchLocalWorkspace(workspaceId: string | null): Promise<void> 
     findOpen: false,
     filterSheetOpen: false,
   });
-  useMapStore.setState({ selectedId: null, focus: null, boundsFocus: null, isolation: null, editorMode: 'none', draftPosition: null, markerKindPreset: null, highlightIds: [], highlightLabel: null, highlightClearOnClose: null, setDrive: null });
+  useMapStore.setState({ selectedId: null, focus: null, boundsFocus: null, isolation: null, editorMode: 'none', draftPosition: null, markerKindPreset: null, highlightIds: [], highlightLabel: null, highlightBounds: null, highlightClearOnClose: null, setDrive: null });
   const operation = writeQueue.then(async () => {
     const previous = atlasRepository;
     const repository = previous.name === name ? previous : new AtlasDatabase(name);
