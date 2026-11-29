@@ -79,16 +79,25 @@ export function isTextLabelPlace(
   return textLabelFor(place) !== null;
 }
 
-/** Text fades in as the camera approaches street zoom and is
- *  fully readable AT street zoom (0.5, the street-pin threshold).
- *  The first version ramped 0.5 -> 0.75, which left the labels
- *  invisible at exactly the zoom a player lands on (zoomSnap 0.25
- *  — 0.5 is a snap step, so alpha was 0 there); the v0332 probe
- *  caught it (0 of 8 island labels placed at zoom 0.5). */
-export const TEXT_LABEL_MIN_ZOOM = 0.25;
-export const TEXT_LABEL_FULL_ZOOM = 0.5;
+/** Text fades in as the camera approaches the island view and
+ *  is fully readable AT the user's framing. The first version
+ *  ramped 0.5 -> 0.75, which left the labels invisible at exactly
+ *  the zoom a player lands on (zoomSnap 0.25 — 0.5 is a snap step,
+ *  so alpha was 0 there); the v0332 probe caught it (0 of 8 island
+ *  labels placed at zoom 0.5). The second version ramped 0.25 ->
+ *  0.5 — readable at street zoom, but still invisible at his
+ *  locked reference framing (the gtatown Rialto shot, ~-0.3:
+ *  his words, 2026-11-29 00:41 — "the houses and road show as
+ *  text labels to give way more visual distinction to the
+ *  icons"). The fade now starts at district zoom (-1) and is
+ *  full at -0.25, so the names are readable at his framing
+ *  (alpha 0.67 at -0.5, 1 at -0.25) and the island zoom (-2)
+ *  stays clean. The density is tiny there (2 names in frame at
+ *  the island centre) — no clutter risk. */
+export const TEXT_LABEL_MIN_ZOOM = -1;
+export const TEXT_LABEL_FULL_ZOOM = -0.25;
 
-/** Label opacity for a zoom: 0 below 0.25, 1 at street zoom. */
+/** Label opacity for a zoom: 0 at district zoom and below, 1 from -0.25 up. */
 export function textLabelAlpha(zoom: number): number {
   if (zoom < TEXT_LABEL_MIN_ZOOM) return 0;
   if (zoom >= TEXT_LABEL_FULL_ZOOM) return 1;

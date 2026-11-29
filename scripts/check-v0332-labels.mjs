@@ -12,9 +12,11 @@
 //      'house' records: 3 markers total (2 individual light-blue
 //      card gems + the 1 breakable home glyph), zero dots, zero
 //      clusters, zero badges, zero bridge pins (bridges are text
-//      now, not pins), and the text layer draws NOTHING below the
-//      street-zoom threshold (alpha 0, 0 placed). No marker sits
-//      on a seeded house. No DOM pin tooltips exist anywhere.
+//      now, not pins), and the text layer draws AT the user zoom
+//      (fade -1 -> -0.25: alpha 0.67 at -0.5, the 2 bridge names
+//      placed — the names are readable at his locked reference
+//      framing, per his 00:41 words). No marker sits on a seeded
+//      house. No DOM pin tooltips exist anywhere.
 //  (b) Street zoom (0.5): the 8 Rialto Islands text candidates,
 //      deep-linked one by one — each one's label is placed near
 //      its projected spot (within 40px — the placement may nudge
@@ -316,8 +318,9 @@ check(
   JSON.stringify(houseSpotsA),
 );
 check(
-  '(a) text layer draws NOTHING below street zoom (alpha 0, 0 placed)',
-  labelsA !== null && labelsA.alpha === 0 && labelsA.placed === 0,
+  '(a) text layer draws AT the user zoom (alpha 0.67, the 2 bridge names)',
+  labelsA !== null && Math.abs(labelsA.alpha - 2 / 3) < 0.02 && labelsA.placed === 2 &&
+    labelsA.labels.every((l) => l.text === 'Bridge'),
   JSON.stringify(labelsA),
 );
 check('(a) ZERO DOM pin tooltips anywhere — pins are just pins', tooltipsA === 0, `tooltips=${tooltipsA}`);
