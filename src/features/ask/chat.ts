@@ -351,7 +351,15 @@ export interface PersistedChatMessage {
   cards: { placeId: string; distanceUnits: number | null }[];
   totalInScope: number;
   anchorLabel: string | null;
-  highlight?: { label: string; placeIds: string[] };
+  highlight?: {
+    label: string;
+    placeIds: string[];
+    /** The settled scope — so a restored thread still resolves
+     *  "show me those" and "only the ones in Capri" the same way. */
+    kind?: SettledTarget['kind'];
+    setId?: string;
+    layerIds?: string[];
+  };
 }
 
 export interface ChatStorage {
@@ -399,7 +407,21 @@ export function loadChatHistory(storage: ChatStorage | null | undefined): Persis
               const placeIds = (h['placeIds'] as unknown[]).filter(
                 (id): id is string => typeof id === 'string',
               );
-              return { label: h['label'], placeIds };
+              const layerIds = Array.isArray(h['layerIds'])
+                ? (h['layerIds'] as unknown[]).filter(
+                    (id): id is string => typeof id === 'string',
+                  )
+                : undefined;
+              return {
+                label: h['label'],
+                placeIds,
+                ...(typeof h['kind'] === 'string' &&
+                ['set', 'kind', 'area', 'place', 'list'].includes(h['kind'])
+                  ? { kind: h['kind'] as SettledTarget['kind'] }
+                  : {}),
+                ...(typeof h['setId'] === 'string' ? { setId: h['setId'] } : {}),
+                ...(layerIds && layerIds.length > 0 ? { layerIds } : {}),
+              };
             })()
           : undefined;
       messages.push({
