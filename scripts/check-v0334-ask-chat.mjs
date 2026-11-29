@@ -175,6 +175,15 @@ const gymChip = (await page.locator('.ask-highlight-chip').textContent()) ?? '';
 console.log(`(b) chip: "${gymChip.trim()}"`);
 check('(b) kind: chip names gyms, not cards', /gym/i.test(gymChip) && !/card/i.test(gymChip), gymChip.trim());
 check('(b) kind: chip count matches the gym cards shown', new RegExp(`${gymCards} highlighted`).test(gymChip), gymChip.trim());
+// The pins themselves must render, not just the chip: 6 of the 8
+// gyms have positions (Vice Seven + Venus are unpositioned, so no
+// pin is possible for them). The plain fit used to squeeze the span
+// above the open sheet (zoom -3.5, heroMode) and only 1 pin
+// rendered — the pinBounds fit is what makes all 6 show.
+await page.waitForTimeout(1500);
+const gymMarkers = await page.locator('.atlas-map-marker').count();
+console.log(`(b) gym pins in the DOM: ${gymMarkers}`);
+check('(b) kind: all 6 positioned gym pins render', gymMarkers === 6, `${gymMarkers}`);
 await page.waitForTimeout(1200);
 await shot('b1-gyms-map');
 

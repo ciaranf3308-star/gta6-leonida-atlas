@@ -451,12 +451,22 @@ export default function AskPanel(props: AskPanelProps) {
     const ys = positioned.map((place) => place.position.y);
     const padX = Math.max((Math.max(...xs) - Math.min(...xs)) * 0.15, 400);
     const padY = Math.max((Math.max(...ys) - Math.min(...ys)) * 0.15, 400);
-    useMapStore.getState().setBoundsFocus({
-      west: Math.min(...xs) - padX,
-      east: Math.max(...xs) + padX,
-      south: Math.min(...ys) - padY,
-      north: Math.max(...ys) + padY,
-    });
+    // pinBounds (v0.33.4): the bounds ARE pins — fit the pin span in
+    // the clear band, like the set drive does. The plain fit squeezes
+    // the span into the strip above the open Ask sheet, which forced
+    // zoom -3.5 for the gyms — and at that zoom heroMode shows only
+    // 24 hero pins, so 5 of the 6 positioned gyms never rendered
+    // even though the chip said "8 highlighted". The sheet covers
+    // the bottom while it is open; the payoff is after it closes.
+    useMapStore.getState().setBoundsFocus(
+      {
+        west: Math.min(...xs) - padX,
+        east: Math.max(...xs) + padX,
+        south: Math.min(...ys) - padY,
+        north: Math.max(...ys) + padY,
+      },
+      { pinBounds: true },
+    );
   }
 
   /** One tap on a card: highlight just that place, fly to it, open its sheet. */

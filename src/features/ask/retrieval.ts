@@ -896,7 +896,16 @@ function proximitySummaryFor(
   const near = positioned.filter((p) => (distances.get(p.id) ?? Infinity) <= NEAR_DISTANCE_UNITS);
   const area = nearest.region ? `, in ${nearest.region}` : '';
   if (near.length > 0) {
-    return `The nearest ${noun} to ${areaName} is ${nearest.title}${area} (${formatDistance(nearestDistance)}). ${near.length} ${near.length === 1 ? 'is' : 'are'} near ${areaName}.`;
+    // The noun is the NEAREST record's own kind, not the requested
+    // layers' priority: a "grab" question asks for cards + loot +
+    // breakable, and the priority noun ("breakable home") called the
+    // nearest card a breakable home ("The nearest breakable home to
+    // rialto islands is Angel (gold) — America's Next Top Hooker").
+    // The far branch below keeps the requested noun — "no gym near
+    // Capri" is a claim about the kind asked for, and it stays true
+    // there.
+    const nearestNoun = placeNounForLayers([nearest.layerId]);
+    return `The nearest ${nearestNoun} to ${areaName} is ${nearest.title}${area} (${formatDistance(nearestDistance)}). ${near.length} ${near.length === 1 ? 'is' : 'are'} near ${areaName}.`;
   }
   return `There is no ${noun} near ${areaName} in the map data. The nearest is ${nearest.title}${area} — ${formatDistance(nearestDistance)}, a long way across the map.`;
 }

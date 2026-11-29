@@ -465,6 +465,51 @@ describe('Ask Nylah — the spoiler rule', () => {
     ]);
   });
 
+  it('a "grab" verdict names the nearest record’s own kind — a card is never called a breakable home (v0.33.4)', () => {
+    // The Rialto screenshot caught this: "The nearest breakable home
+    // to rialto islands is Angel (gold) — America's Next Top Hooker"
+    // — Angel is a card, not a breakable home. The grab question asks
+    // for cards + loot + breakable, and the old priority noun called
+    // the nearest record by the wrong kind. The third place (a
+    // community hall, not grab-eligible) shifts the centroid so the
+    // card is strictly nearest — two points always tie at their
+    // midpoint.
+    const places: Place[] = [
+      place({
+        id: 'card:near',
+        title: 'Near Card — Delights Dancers',
+        layerId: 'cards:delights-dancers',
+        position: { x: 0, y: 0 },
+        region: 'Rialto Islands',
+        tags: ['collectible', 'card'],
+      }),
+      place({
+        id: 'L3001',
+        title: '?, Rialto Islands',
+        layerId: 'breakable',
+        position: { x: 1000, y: 0 },
+        region: 'Rialto Islands',
+        tags: ['enterable', 'residential'],
+      }),
+      place({
+        id: 'hall:1',
+        title: 'Island Hall',
+        layerId: 'community',
+        position: { x: 0, y: 1000 },
+        region: 'Rialto Islands',
+        tags: [],
+      }),
+    ];
+    const result = retrieveForAsk({
+      question: "I'm in Rialto, what can I grab?",
+      places,
+      layers: layers(),
+      filters: { hideFound: false, remainingOnly: false, countyId: null },
+    });
+    expect(result.proximitySummary).toMatch(/nearest card to rialto islands/i);
+    expect(result.proximitySummary).not.toMatch(/breakable home to rialto islands/i);
+  });
+
   it('a sprawling area never swallows its neighbours — the bbox gate (v0.33.4)', () => {
     // "Capri" files places across 7,800 units; its bounding box
     // caught two Vice City gyms 5,900 units from Capri and answered
