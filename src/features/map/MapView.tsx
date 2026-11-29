@@ -608,8 +608,24 @@ export default function MapView(props: MapViewProps) {
                   // Kinded-first cap order: a gameplay pin survives
                   // a truncation, then named places. (Plain
                   // residential draws no marker since v0.33.2, so it
-                  // never reaches this sort.)
-                  rank: kindForPlace(place) !== null ? 0 : 1,
+                  // never reaches this sort.) v0.33.4: the selected
+                  // pin and any highlighted pin rank FIRST — a place
+                  // the player explicitly asked to see ("Show on map",
+                  // an Ask answer) must never be the one the 120-DOM
+                  // cap drops. Lucky proved it: at zoom -1.5 with
+                  // the Collectibles layer on, the viewport holds
+                  // more than 120 kinded pins, the slice cut him
+                  // (late in catalogue order), and "Show on map"
+                  // panned to an empty spot. clusterPlaces already
+                  // protects the selected pin this way (spatial.ts);
+                  // this branch did not.
+                  rank:
+                    place.id === props.selectedId ||
+                    (props.highlightIds?.has(place.id) ?? false)
+                      ? -1
+                      : kindForPlace(place) !== null
+                        ? 0
+                        : 1,
                   order,
                 }))
                 .sort((a, b) => a.rank - b.rank || a.order - b.order)
