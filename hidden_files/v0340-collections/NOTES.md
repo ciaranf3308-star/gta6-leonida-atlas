@@ -117,10 +117,15 @@ the backup parser so notes survive restore). Nothing else on that screen.
   Log: `hidden_files/v0340-collections/regression.log`.
   Results on build 3 so far: icons 29/29, lane-a 14/14, lane-b 21/22
   (Hamlet-only, expected), lane-c 31/31 (solo re-run after a load crash),
-  lane-d-text PASS. lane-d-demo best 14/15 — the (d1) crash was the
-  stranded-detail nav gap (fixed: re-tap resets to the list) plus the
-  already-open set toggle (fixed: openEmma helpers guard on row
-  visibility); needs one clean 23/23 run.
+  lane-d-text PASS, ask-chat ALL PASS, ask-qa ALL PASS, ask-cards ALL
+  PASS, banner 8/8, regions 41/41, demo-c 16/16 (after wiping the
+  demo-c profiles — the ship lane's run had contaminated the shared
+  profile with 2 gang-op records; the acceptance workflow itself is
+  green), small PASS, killswitch 3/3, labels 65/65 (re-run after the
+  4348 server was killed mid-run), v0333 37/37. lane-d-demo best 14/15
+  — the (d1) crash was the stranded-detail nav gap (fixed: re-tap
+  resets to the list) plus the already-open set toggle (fixed:
+  openEmma helpers guard on row visibility); needs one clean 23/23 run.
 - Batch-1 failures that were LOAD, not the app (re-run green or
   explained): lane-a EADDRINUSE 4345 (ship lane held it), lane-b/c
   EADDRINUSE 4346 (same), lane-c enterDrive timeout + lane-d-demo
