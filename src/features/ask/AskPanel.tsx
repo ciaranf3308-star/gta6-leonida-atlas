@@ -10,6 +10,7 @@ import { retrieveForAsk, isPersonalProgressQuestion, normalizeAsk } from './retr
 import { executeGetHint, type ToolCall, type ToolResult } from './tools';
 import {
   askOpenAi,
+  ASK_CIARAN_FOR_KEY,
   getAskApiKey,
   getAskModel,
   sanitizeAiNote,
@@ -1600,7 +1601,7 @@ export default function AskPanel(props: AskPanelProps) {
               autoComplete="off"
               autoCapitalize="off"
               spellCheck={false}
-              placeholder="Paste your OpenAI key (sk-…)"
+              placeholder="Paste your key (sk-…)"
               value={keyInput}
               onChange={(event) => setKeyInput(event.target.value)}
             />
@@ -1608,6 +1609,10 @@ export default function AskPanel(props: AskPanelProps) {
               <KeyRound size={16} /> Save key
             </button>
           </div>
+          <p>{ASK_CIARAN_FOR_KEY}</p>
+          <p>
+            No key? Just ask anyway — the finder still lists matching places.
+          </p>
           <p>
             <button type="button" className="text-button" onClick={props.onOpenSettings}>
               Or add it in Settings instead
@@ -1620,7 +1625,8 @@ export default function AskPanel(props: AskPanelProps) {
           Written answers need your OpenAI key.{' '}
           <button type="button" className="text-button" onClick={props.onOpenSettings}>
             Add it in Settings
-          </button>
+          </button>{' '}
+          {ASK_CIARAN_FOR_KEY}
         </p>
       )}
       {hasKey && (

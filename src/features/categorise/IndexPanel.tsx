@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { Pause, Play, Sparkles, Square } from "lucide-react";
 import type { Place } from "../../domain/types";
 import { isUnnamedPlace } from "../../domain/types";
-import { getAskApiKey, getAskModel } from "../ask/openai";
+import { ASK_CIARAN_FOR_KEY, getAskApiKey, getAskModel } from "../ask/openai";
 import { indexJobCounts, useAiIndexStore } from "./store";
 import { remainingUnnamedPlaces, runIndexJob } from "./runner";
 import { resolutionSourceCounts } from "./resolver";
@@ -421,6 +421,7 @@ export default function IndexPanel(props: IndexPanelProps) {
             Indexing needs your OpenAI key — the same one Ask uses. Add it above, then come
             back here.
           </p>
+          <p>{ASK_CIARAN_FOR_KEY}</p>
           <button
             type="button"
             className="button primary"

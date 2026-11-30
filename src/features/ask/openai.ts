@@ -41,6 +41,13 @@ export function plainOpenAiErrorDetail(body: string): string {
 
 export const ASK_API_KEY_STORAGE_KEY = 'leonida-ask-api-key';
 export const ASK_MODEL_STORAGE_KEY = 'leonida-ask-model';
+/**
+ * Wherever the app asks for an OpenAI key, a player without one sees
+ * this — the user's own words (2026-11-30, for Dean onboarding
+ * without a key). One constant so the three surfaces (Ask panel,
+ * Settings key row, index job) can never drift apart.
+ */
+export const ASK_CIARAN_FOR_KEY = "Can't get one? Ask Ciaran, he will give it to ya.";
 /** An Ask answer that takes longer than this is a failure, not a wait —
  * the local map results below it are the fallback, not a spinner. */
 export const ASK_TIMEOUT_MS = 30_000;
