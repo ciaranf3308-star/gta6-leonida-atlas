@@ -1,0 +1,273 @@
+=== v0336 probe run 2026-11-30T09:30:08Z ===
+
+##### check-v0331-icons #####
+PASS (b) Jesenia: individual light-blue card — Jesenia (gold) — Nine1Nine Dancers
+PASS (b) Jesenia: card sits on its building (<=30px from its projected spot) — distPx=0.5
+PASS no page errors — 
+PASS no failed requests (tile aborts on camera moves excluded) — 
+
+29/29 checks passed
+exit=0
+
+##### check-v033-lane-a #####
+FAIL index job: panel unreachable in the app (before) — mounted=true
+PASS no page errors — none
+PASS no failed requests — none (only fly-cancelled tile loads)
+
+5/8 checks passed (before mode)
+FAILED: region card: "Discover Leonida" present (before) | Settings: "County art" present (before) | index job: panel unreachable in the app (before)
+exit=1
+
+##### check-v033-lane-b #####
+PASS found Kandi pin: tick survives a reload — {"present":true,"isCluster":false,"isDot":false,"isFound":true,"badge":true,"color":"#6fb7e8","glyph":"lucide lucide-card"}
+PASS no page errors — none
+PASS no failed requests — none (only fly-cancelled tile loads)
+
+21/22 checks passed
+FAILED: street Hamlet: markers readable (min separation >= 20px, coincident pairs excepted)
+exit=1
+
+##### check-v033-lane-c #####
+PASS Kandi tick survives a reload (completion log persisted) — {"present":true,"isCluster":false,"isDot":true,"isFound":true,"badge":true,"color":"#6fb7e8","glyph":null}
+PASS final state: Kandi unmarked again (0 / 18 found) — {"present":true,"isCluster":false,"isDot":true,"isFound":false,"badge":false,"color":"#6fb7e8","glyph":null}
+PASS no page errors — none
+PASS no failed requests — none (only fly-cancelled tile loads)
+
+31/31 checks passed
+exit=0
+
+##### check-v033-lane-d-demo #####
+PASS d Ask (Not found yet) drops Emma after collecting, keeps other cards — emma cards=10 gerry cards=10: Gerry Northgate (standard) — Vice City Club De FútbolOcean BeachClose by · Right here | Ian Harris (silver) — Vice City Club De FútbolOcean BeachClose by · about 1,400 map units away
+PASS a Remaining only hides the collected Harley: 84 rows — GRABBABLE IN PORT GELLHORN (84) · rows=84 harley present=false
+PASS d restart: progress still 2 of 1,790 — 100% completion — 2 of 1,790 required · 0% | 
+PASS d Remaining filter shows only what is left (2533 rows, no Emma/Harley) — Remaining · 2533
+
+23/23 checks passed
+exit=0
+
+##### check-v033-lane-d-text #####
+progress: 515 words (229 prose), longest 17w — "Targets: gta6-leonida-map-data (gta6maps.io), CC BY 4.0, updated 2026-11-23 · counts on this device, in the v4 backup."
+ask-panel: 91 words (59 prose), longest 22w — "Written answers need your OpenAI key — paste it here. It stays on this phone, sent to OpenAI only when you ask."
+settings: 565 words (410 prose), longest 55w — "are still “?” and this job sorts those, from real data first — the map data’s own tags, the same spot as a named place on the map, a verified guide pin, narrow rules on its real-world analogue address"
+area-page: 1729 words (188 prose), longest 12w — "The estimated extent comes from member locations — no official boundary published."
+
+Wrote /home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v033-lane-d-text/text-run.json
+exit=0
+
+##### check-v0332-labels #####
+PASS (b) Piano (L1377, uncertain): keeps its pin — Piano, Vice-Dale County
+PASS (b) 7 of 8 island text candidates placed (Redwood Suites suppressed by the Benefactor Schutzen pin keep-out, by design) — placed=7/8 suppressedTotal=5
+PASS no page errors — 
+PASS no failed requests (tile aborts on camera moves excluded) — 
+
+65/65 checks passed
+exit=0
+
+##### check-v0333-data #####
+PASS (c) Jack of Hearts stack measured (report, do not redesign) — [{"title":"Body Copy 1","found":true,"isCluster":false,"distPx":0.6,"x":194,"y":380},{"title":"Ashes of Glory","found":true,"isCluster":false,"distPx":23.1,"x":194,"y":380},{"title":"Lethal by Design","found":true,"isCluster":false,"distPx":22.6,"x":194,"y":380},{"title":"Orca: A Whole Different Animal","found":true,"isCluster":false,"distPx":13.9,"x":194,"y":380},{"title":"Off the Hook magazine","found":true,"isCluster":false,"distPx":18.9,"x":194,"y":380}]
+(c) Jack of Hearts: 5/5 magazine pins individually visible at street zoom
+PASS no page errors — 
+PASS no failed requests (tile aborts on camera moves excluded) — 
+
+37/37 checks passed
+exit=0
+
+##### check-v033-import-demo #####
+    '  - navigating to "http://127.0.0.1:4330/gta6-leonida-atlas/", waiting until "networkidle"'
+  ],
+  name: 'Error'
+}
+
+Node.js v24.22.1
+exit=1
+
+##### check-v0334-ask-chat #####
+(c) honest label after 15.9s
+PASS  (c) timeout: honest label lands by the single deadline (<20 s)
+PASS  (c) timeout: late AI answer never lands
+PASS  no console errors (other than the expected OpenAI abort)
+PASS  no failed requests (tile aborts on camera moves excluded)
+ASK CHAT: ALL PASS
+exit=0
+
+##### check-v030-qa-ask #####
+PASS  (b) 401: honest label shown
+PASS  (b) 401: local cards still land
+PASS  (b) 401: no key material in the UI
+PASS  (b) 401: spinner stops
+PASS  no console errors (other than the expected 401 resource log)
+QA ASK: ALL PASS
+exit=0
+
+##### check-v0314-ask-cards #####
+PASS  Brooks answer shows the op (card once the gang-op layer lands)
+PASS  gang-op kind ask is not "Nothing in the map data"
+PASS  gang-op kind ask never says "turn a layer on"
+PASS  gang-op kind ask shows the ops (or the area-only advice)
+PASS  no console errors
+ASK CARDS PROBE: all checks passed
+exit=0
+
+##### lane3-banner-probe #####
+
+=== v0336 probe run part 2 2026-11-30T09:48:57Z (after runtime restart) ===
+
+##### lane3-banner-probe #####
+    "  - waiting for getByRole('button', { name: 'Open map filters' }).first()"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.1
+exit=1
+
+##### demo-gangop-regions #####
+    "  - waiting for getByRole('button', { name: 'Open map filters' }).first()"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.1
+exit=1
+
+##### demo-c #####
+    at async file:///home/hatch/workspace/gta6-leonida-atlas-icons2/scripts/demo-c.mjs:313:7 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.1
+exit=1
+
+##### demo-small #####
+    "  - waiting for getByRole('button', { name: 'Collections', exact: true })"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.1
+exit=1
+
+##### check-v0331-killswitch #####
+PASS kill-switch (1/3): clean launch is 0 markers — markers=0
+PASS kill-switch (2/3): All on shows markers — markers=19
+PASS kill-switch (3/3): one tap returns to 0 markers — markers=0
+
+3/3 checks passed
+exit=0
+
+##### check-v033-lane-a --after #####
+PASS index job: "Sort the unnamed places" lists the unnamed queue — 0 of 3,280 indexed | To go · 3,280
+PASS index job: panel says a name is never invented — copy present
+PASS no page errors — none
+PASS no failed requests — none (only fly-cancelled tile loads)
+
+14/14 checks passed (after mode)
+exit=0
+
+##### check-v033-import-demo #####
+    "  - waiting for locator('.leaflet-tile-loaded').first() to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.1
+exit=1
+
+=== DONE part 2 ===
+
+=== v0336 probe run part 3 2026-11-30T10:03:43Z (static serves on 4330/4336/4338, profiles wiped) ===
+
+##### demo-f-album #####
+Match button present after upload: 1
+Match button disabled after upload (no key): true
+Photo saved note: true
+shot: /home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v032-demos/shots/f17-screenshot-saved.png
+Still 1 found after sheet close: false
+PROBE DONE
+exit=0
+
+##### lane3-banner-probe #####
+PASS L3-2b pill-state isolation: all 19 regions kept, banner absent (lane 2 consequence) :: labels=19 rects=19 banner=false pill="Ambrosia×" masks=1
+PASS L3-2 no regions drawn (gang-op on + Saved only, 0 saved): banner present and visible :: labels=0 rects=0 banner=true visible=true markers=0 bannerText="NOTHING SHOWING HERE CLEAR FILTERS SHOW EVERYTHING"
+PASS L3-3 "Clear filters": Saved-only cleared, 19 grouped rects back, banner gone :: labels=19 rects=19 banner=false masks=0
+PASS L3-4a no-regions state reached again: banner present :: labels=0 rects=0 banner=true
+PASS L3-4b "Show everything": layers on, places showing, banner gone :: banner=false markers=19 labels=19 rects=19 — NOTE (v0.32.1 Finding 4 fix): turnOnLayers now clears the narrow filter too; if this FAILS it is a real regression of that fix (see DEMOS-REGIONS.md), not a probe bug
+PASS L3-5 all layers off again: banner absent, no regions (hint stays dismissed — persisted, by design) :: banner=false hint=false (dismissed for good once any layer was turned on — App.tsx first-open comment) labels=0 rects=0
+exit=0
+
+##### demo-gangop-regions #####
+PASS R9b zoomed-in Kelly rect still renders (dashed) :: rects=19
+PASS R9c zoomed-in labels do not overlap geo pills :: max=0px² worst=null
+PASS R10 Ambrosia rect visible close-up with both ops named :: Hog Stars Garage · Irons Building Supply · likely area | 200x40
+PASS R10b no gang-op pin at Ambrosia close-up :: gangOpPins=[]
+PASS R11 no-extent op card is honest (area only, no invented extent/pin) :: card names the op and says no verified position
+PASS R12 turning the layer off removes all regions :: labels=0 rects=0
+exit=0
+
+##### probe-regions-fix-r8b #####
+PASS R8a Kelly area page opens with the isolation mask live (sheet open) :: sheet=true masks=1
+PASS R8b regions survive opening the Kelly area page (layer on, sheet open) :: labels=19 rects=19 (layer still on: true)
+PASS R8b2 the Kelly region itself is still drawn under the Kelly page :: Walker Farm · likely area — Kelly County extent (estimate)
+PASS R8b3 the Port Gellhorn town rect is still drawn under the Kelly page :: Kingpin Bowling · June Warehouse · La Cascara Motel · Brooks Boatworks · Stash House · Backroom Weed Front · likely area
+PASS R8c closing the sheet via X exits isolation (mask gone) :: closed=true masks=0 sheet=false
+PASS R8d regions return once isolation exits :: labels=19 rects=19
+exit=0
+
+##### probe-regions-fix-pillstate #####
+PASS P0 island baseline: 19 labels + 19 rects :: labels=19 rects=19
+PASS P1 Ambrosia sheet open: regions KEPT (fix — was 0/0 as the defect) :: labels=19 rects=19
+PASS P2 pill state keeps Ambrosia isolation (pill visible, mask live) :: sheet=false pill="Ambrosia×" masks=1
+PASS P3 pill-state isolation: the Ambrosia region still renders :: labels=19 rects=19
+PASS P3b pill-state isolation: ALL 19 regions still render :: labels=19 rects=19
+PASS P6 exiting isolation restores all 19 regions :: labels=19 rects=19 masks=0
+exit=0
+
+##### demo-c #####
+PASS C-A11 restored record keeps its original `at` on re-export :: original at=2026-11-30T10:10:34.121Z after-restore at=2026-11-30T10:10:34.121Z
+PASS C-B1 Sidebar offers "Add vehicle-loot spot" :: button present on the Collections tab
+PASS C-B2 editor opens with kind preset to Vehicle loot :: kind=vehicle-loot
+PASS C-B3 jot card offers a vehicle-loot "Mark as looted" (no invented loot) :: vehicle-loot opportunity, detail "Vehicle or safe the player marked", no code line
+PASS C-B4 jot id resolves for the restart deep link :: id=custom:97cecacc-bd4a-489b-b56a-8a0ab232b9a7
+PASS C-B5 restart: jot still Looted x1 with its note :: jotted spot survives restart with loot + note
+exit=0
+
+##### demo-small #####
+PASS S2 card back to 0 loots after list Undo :: card no longer shows Looted ×N
+PASS "Bigger hint" button present in Ask after a hint question :: button renders on the hint answer
+PASS S3 Bigger hint click refuses honestly without a key (no faked level) :: honest refusal, no invented hint level
+PASS S4 D3 refused honestly without a key (no proximity verdict, no cards) :: honest refusal; Redshaw answer on-device-owed
+PASS S5 hero "Go to Leonida" crumb clickable with the area sheet open :: {"heroCrumb":"area-crumb -> hit: BUTTON.area-crumb (same=true)","standaloneCrumb":"MISSING","searchBtn":"area-search-button -> hit: SPAN. (same=true)","sheetOpen":true}
+PASS S5 "Search for an area" button clickable with the area sheet open :: area-search-button -> hit: SPAN. (same=true)
+exit=0
+
+##### check-v033-import-demo #####
+D3 merge message: Backup merged. AI index: 0 new, 0 updated, 0 kept as yours. 0 markers, 0 notes, 0 saved places, 1 completion record. Your local data is saved.
+PASS  D3 v0.32.1-shaped backup merges without error
+PASS  D3 after old backup: fbrito pins still render
+PASS  No failed requests / page errors during the demo — []
+
+50 passed, 0 failed
+exit=0
+
+=== DONE part 3 ===
+
+=== v0336 serving fix (2026-11-30 ~10:00 GMT) ===
+Root cause of the part-2 probe failures: vite preview serves dist/ at the
+ROOT (/assets/...), NOT under the configured base /gta6-leonida-atlas/.
+Every path under the base returns the 4562-byte SPA fallback index.html
+for document requests and 404 for script fetches (Sec-Fetch-Dest: script
+alone reproduces the 404; stale service worker EXCLUDED - a fresh profile
+404s identically). The app never mounts, so any probe waiting on a UI
+button or .leaflet-tile-loaded times out. Same failure class as the
+v0.33.4 lane ("vite preview 404s something the app needs - probe fails,
+app is fine", overhaul-checkpoint.md:373).
+Fix: scripts/serve-v0336-preview.mjs - a tiny node static server that
+strips the /gta6-leonida-atlas/ base prefix and serves dist/, with SPA
+fallback for navigations only (asset fetches 404 honestly). Now running
+on 4330 / 4336 / 4338 (replacing the vite previews). Verified: bundle,
+sw.js and graded tile all 200 with real bytes under the base; fresh
+profile mounts (filters button present, 28 tiles loaded, 0 failed reqs).
+Profiles wiped before the part-3 re-run: demo-gangop-lane3, demo-gangop,
+demo-c, demo-c-wipe, demo-c-jot, demo-small, demo-f-album (f-album then
+re-run to restore Vicki collected for demo-small F-persist).
