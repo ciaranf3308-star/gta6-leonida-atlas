@@ -123,7 +123,7 @@ await openPlace(page, 'L530', 'd04-mount-kalaga-map');
 const l530 = await bodyText(page);
 console.log('--- L530 card text ---');
 console.log(l530.slice(0, 1500));
-check('D1 Mount Kalaga card opens (L530)', /Mount Kalaga/.test(l530), 'deep link ?place=L530; card shows the mountain');
+check('D1 Mount Kalaga card opens (L530)', /mount kalaga/i.test(l530), 'deep link ?place=L530; card shows the mountain');
 console.log('L530 offers "Mark as explored"?', /Mark as explored/.test(l530));
 
 // ---- Step 3: Redshaw's Gas & General Store (L1676) — the explore ----
@@ -165,7 +165,12 @@ const ask1 = await ask(page, 'where have I explored in Lummox County?');
 await shot(page, 'd09-ask-explored');
 console.log('--- ask: where explored in Lummox ---');
 console.log(ask1.slice(0, 2500));
-check('D3 Ask lists Redshaw as explored', /Redshaw/i.test(ask1), 'see d09-ask-explored.png');
+// D3 (v0.34.0): the keyless Ask REFUSES found/looted/explored
+// questions honestly (v0.33.3 finder-only) — the old expectation that
+// it lists Redshaw predates that rebuild and contradicts the refusal
+// demo-a A4 asserts for the same question class. The listing itself
+// needs a key, so it is on-device-owed.
+check('D3 Ask refuses explored-questions honestly without a key (Redshaw listing is keyed, on-device-owed)', /can't check that without your OpenAI key/i.test(ask1) && !/Redshaw/i.test(ask1), 'refuses honestly instead of guessing; the explored list needs a key');
 
 // ---- Step 7: restart ----
 await ctx.close();
