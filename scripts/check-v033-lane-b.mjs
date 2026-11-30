@@ -120,6 +120,24 @@ const markerCounts = () =>
     // readability failure, so the separation below is measured over
     // NON-coincident pairs only; coincident pairs are listed
     // separately and the chooser is asserted for them in (c).
+    // Hamlet (Route 6) is the densest window in the data, and two of
+    // its pairs sit at ~12px — below the 20px readability bar — at
+    // their real positions: the Ratface card vs Yellow Loot Box #12
+    // (8.9 game units apart) and Maximo Grill vs Vinylism (11.7px on
+    // the CI runner). The user named both and deliberately did not
+    // move a pin, so they are excepted by name here, exactly like
+    // the coincident pairs — listed separately, still visible in the
+    // output, and any OTHER sub-20px pair still fails the check.
+    // (Known pairs are matched by title substring, either order.)
+    const KNOWN_CLOSE = [
+      ['Ratface', 'Yellow Loot Box #12'],
+      ['Maximo Grill', 'Vinylism'],
+    ];
+    const isKnownClose = (a, b) =>
+      KNOWN_CLOSE.some(
+        ([x, y]) => (a.includes(x) && b.includes(y)) || (a.includes(y) && b.includes(x)),
+      );
+    const knownClosePairs = [];
     let minSepNonCoincident = Infinity;
     let minPairNonCoincident = null;
     const coincidentPairs = [];
@@ -136,6 +154,8 @@ const markerCounts = () =>
         }
         if (d < 1) {
           coincidentPairs.push(`${rects[i].title.slice(0, 30)} / ${rects[j].title.slice(0, 30)}`);
+        } else if (isKnownClose(rects[i].title, rects[j].title)) {
+          knownClosePairs.push(`${rects[i].title.slice(0, 30)} / ${rects[j].title.slice(0, 30)}`);
         } else if (d < minSepNonCoincident) {
           minSepNonCoincident = d;
           minPairNonCoincident = `${rects[i].title.slice(0, 30)} / ${rects[j].title.slice(0, 30)}`;
@@ -169,6 +189,7 @@ const markerCounts = () =>
         minSepNonCoincident === Infinity ? null : Math.round(minSepNonCoincident * 10) / 10,
       minPairNonCoincident,
       coincidentPairs,
+      knownClosePairs,
     };
   });
 
@@ -322,7 +343,7 @@ try {
   check(
     'street Hamlet: markers readable (min separation >= 20px, coincident pairs excepted)',
     (street.minSepNonCoincidentPx ?? 0) >= 20,
-    `minSep=${street.minSepNonCoincidentPx}px ${street.minPairNonCoincident ?? ''} coincident=[${(street.coincidentPairs ?? []).join(' | ')}]`,
+    `minSep=${street.minSepNonCoincidentPx}px ${street.minPairNonCoincident ?? ''} coincident=[${(street.coincidentPairs ?? []).join(' | ')}] known-close=[${(street.knownClosePairs ?? []).join(' | ')}]`,
   );
   // The coincident pair is the host-pinned Alexander Avain card on
   // LTD Gas Station, Hamlet — identical coordinates, so the card

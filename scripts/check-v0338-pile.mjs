@@ -92,8 +92,19 @@ async function setZoom(target) {
 }
 
 async function turnAllOn() {
-  await page.locator('.map-chip', { hasText: 'All' }).first().click();
-  await page.waitForTimeout(2500);
+  // v0.33.9: the filter pills are gone — the .map-chip 'All' the old
+  // turnAllOn clicked no longer exists (the filters probe asserts no
+  // chips row). "All on" lives in the left slide-out drawer (Filters
+  // button); the drawer closes again so the map underneath is what
+  // the probe measures. Same as check-v0335-pile.mjs.
+  await page.locator('.map-filters-button').click();
+  await page.waitForTimeout(500);
+  await page.locator('.filter-drawer-actions button', { hasText: 'All on' }).click();
+  await page.waitForTimeout(400);
+  await page.locator('.map-filter-drawer [aria-label="Close map filters"]').click();
+  await page.waitForTimeout(400);
+  // Markers settle after the layer change, like the old 2500ms wait.
+  await page.waitForTimeout(1500);
 }
 
 async function seedAiHouses() {

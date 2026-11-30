@@ -185,7 +185,11 @@ check(
 );
 await page.locator('#atlas-search').fill('Vice');
 await page.waitForTimeout(1200);
-check('(1b) Find layers-off: POI search still lists Vice City', (await page.locator('.poi-results .place-results').getByRole('button', { name: 'Vice City Place', exact: true }).count()) > 0);
+// There is no POI row for a bare region — 'Vice City' as a place is
+// only the region record, which has no pin and no row — so the check
+// asserts a real place whose name contains Vice City, not a row
+// named exactly 'Vice City Place'.
+check('(1b) Find layers-off: POI search still lists Vice City', (await page.locator('.poi-results .place-results').getByRole('button', { name: /Vice City/ }).count()) > 0);
 check('(1b) POI search puts no pins on the map', (await markerCount()) === 0, `${await markerCount()} markers`);
 await page.locator('.poi-results').getByRole('button', { name: 'Clear search', exact: true }).click();
 await page.waitForTimeout(800);
@@ -207,11 +211,18 @@ await page.screenshot({ path: `${OUT}spoiler-find-empty.png` });
 await goMapTab();
 
 // (2) Deep link reveals exactly one; closing the sheet leaves it.
-await page.goto(`${base}?place=L2227`, { waitUntil: 'networkidle' });
+// L192 is Venture Apts North — a NAMED, positioned place. The old
+// anchor L2227 is an unnamed '?' record, and '?' places draw no pin
+// by design (no type yet), so its reveal stood at 0 markers. The
+// marker count is polled, not slept on: the pin renders after the
+// catalogue parse, which is slow under load.
+await page.goto(`${base}?place=L192`, { waitUntil: 'networkidle' });
 await waitTiles();
 await page.waitForTimeout(1500);
 await page.waitForSelector('.place-sheet', { timeout: 10000 });
-await page.waitForTimeout(1500);
+await page
+  .waitForFunction(() => document.querySelectorAll('.atlas-map-marker').length === 1, null, { timeout: 10000 })
+  .catch(() => {});
 check('(2) deep link: exactly one pin', (await markerCount()) === 1, `${await markerCount()} markers`);
 check('(2) deep link: that pin is a highlight', (await highlightedCount()) === 1, `${await highlightedCount()} highlighted`);
 check('(2) deep link: no filter-count badge (a reveal is not a layer-on)', (await filterCountBadges()) === 0);
@@ -221,8 +232,12 @@ await closeSheet();
 check('(2b) after closing the sheet: the reveal still stands', (await markerCount()) === 1, `${await markerCount()} markers`);
 
 // (3) Reload after a reveal: reveals are in-memory only, so the
-// reveal is gone — and there is no restore offer any more.
-await page.reload({ waitUntil: 'networkidle' });
+// reveal is gone — and there is no restore offer any more. This is
+// a CLEAN load (goto the base URL, no ?place): a plain reload keeps
+// the ?place param, so the sheet re-opens by design — the reveal
+// being gone is proven by the clean load, not by a reload that
+// re-issues the deep link.
+await page.goto(base, { waitUntil: 'networkidle' });
 await waitTiles();
 await page.waitForTimeout(1500);
 check('(3) after reload: the reveal is gone (in-memory only)', (await markerCount()) === 0, `${await markerCount()} markers`);
@@ -234,11 +249,13 @@ await page.screenshot({ path: `${OUT}spoiler-after-reload.png` });
 // (4) Kill switch after a reveal — re-reveal first, since (3)
 // proves the reload already cleared it. The switch lives in the
 // filter drawer now.
-await page.goto(`${base}?place=L2227`, { waitUntil: 'networkidle' });
+await page.goto(`${base}?place=L192`, { waitUntil: 'networkidle' });
 await waitTiles();
 await page.waitForTimeout(1500);
 await page.waitForSelector('.place-sheet', { timeout: 10000 });
-await page.waitForTimeout(1000);
+await page
+  .waitForFunction(() => document.querySelectorAll('.atlas-map-marker').length === 1, null, { timeout: 10000 })
+  .catch(() => {});
 check('(4) re-reveal stands before the kill switch', (await markerCount()) === 1, `${await markerCount()} markers`);
 await openDrawer();
 await page.getByRole('button', { name: /Turn everything off/i }).click();
@@ -255,6 +272,13 @@ await page.locator('.ask-card').first().waitFor({ state: 'visible', timeout: 150
 await page.waitForTimeout(2000);
 const cardCount = await page.locator('.ask-card').count();
 note(`(5) Ask shops: finder returned ${cardCount} cards for "shop"`);
+// Named cards only: an unnamed '?' place draws no pin by design,
+// so only the named cards can stand as pins on the map. The count
+// below is what the pins check asserts against.
+const namedCardCount = await page.evaluate(
+  () => [...document.querySelectorAll('.ask-card strong')].filter((s) => !s.textContent.trim().startsWith('?')).length,
+);
+note(`(5) Ask shops: ${namedCardCount} of ${cardCount} cards are named (the rest are '?' places, pin-less by design)`);
 check('(5) Ask shops: cards appear with layers off (asking is consent)', cardCount > 0, `${cardCount} cards`);
 // Cards no longer print their category on the face — the 'Gym'
 // badge is what still renders, so the no-gym rule reads the badges.
@@ -267,13 +291,22 @@ check(
 // chips name what the place is.
 const firstCard = page.locator('.ask-card').first();
 const firstTitle = ((await firstCard.locator('strong').textContent()) ?? '').trim();
+const firstArea = ((await firstCard.locator('small').first().textContent()) ?? '').trim();
 await firstCard.click();
 await page.waitForSelector('.place-sheet', { timeout: 10000 });
 await page.waitForTimeout(1000);
 const sheetTitle = ((await page.locator('.place-sheet h2').textContent()) ?? '').trim();
 const chipsLoc = page.locator('.place-card-chips');
 const chipsText = (await chipsLoc.count()) > 0 ? (await chipsLoc.textContent()) ?? '' : '';
-check('(5) Ask shops: top card opens its own sheet', sheetTitle === firstTitle, `"${sheetTitle}" vs card "${firstTitle}"`);
+// A named card's sheet carries the same title. An unnamed '?' card
+// shows its address as the sheet title instead ('Shore Dr, Ocean
+// Beach, Vice Beach' for '? · Restaurant') — so for a '?' card the
+// sheet must contain the card's area instead.
+check(
+  '(5) Ask shops: top card opens its own sheet',
+  sheetTitle === firstTitle || (firstTitle.startsWith('?') && firstArea.length > 0 && sheetTitle.includes(firstArea)),
+  `"${sheetTitle}" vs card "${firstTitle}" (area "${firstArea}")`,
+);
 check(
   '(5) Ask shops: top card is a shop-kind place',
   /Shop|Food & Drink|Style|Restaurant|Caf|Bar|Market|Store/i.test(chipsText),
@@ -282,7 +315,9 @@ check(
 await closeSheet();
 const shopMarkers = await markerCount();
 const shopHighlighted = await highlightedCount();
-check('(5) Ask shops: pins on the map', shopMarkers > 0, `${shopMarkers} markers`);
+// Only the named cards stand as pins — the '?' cards are
+// highlighted too, but '?' places draw no pin by design.
+check('(5) Ask shops: pins on the map (one per named card)', shopMarkers === namedCardCount && namedCardCount > 0, `${shopMarkers} markers, ${namedCardCount} named cards`);
 check('(5) Ask shops: every pin is an Ask highlight', shopMarkers > 0 && shopMarkers === shopHighlighted, `${shopHighlighted}/${shopMarkers} highlighted`);
 check('(5) Ask shops: no filter-count badge', (await filterCountBadges()) === 0);
 await page.screenshot({ path: `${OUT}spoiler-ask-shops.png` });
@@ -295,26 +330,41 @@ await page.waitForTimeout(800);
 check('(5b) kill switch clears Ask highlights', (await markerCount()) === 0, `${await markerCount()} markers`);
 await closeDrawer();
 
-// (6) Reveal accumulation: deep-link 3 places in a row.
+// (6) Reveal across deep links, three named places in a row. L2/L3
+// are unnamed '?' records (pin-less by design), so the old ids
+// read 0 -> 0 -> 0; L1 (Vice Regal), L192 (Venture Apts North) and
+// L530 (Mount Kalaga) are named, so each stands its own pin. A full
+// navigation clears in-memory reveals (see (3)), so each count is
+// that link's own pin — the within-a-session accumulation is the
+// (2b) case, not this one. This is a note, not a check.
 const accCounts = [];
-for (const id of ['L1', 'L2', 'L3']) {
+for (const id of ['L1', 'L192', 'L530']) {
   await page.goto(`${base}?place=${id}`, { waitUntil: 'networkidle' });
   await waitTiles();
   await page.waitForTimeout(1200);
   await page.waitForSelector('.place-sheet', { timeout: 10000 });
   await page.waitForTimeout(1200);
   await closeSheet();
+  await page
+    .waitForFunction(() => document.querySelectorAll('.atlas-map-marker').length >= 1, null, { timeout: 10000 })
+    .catch(() => {});
   accCounts.push(await markerCount());
 }
-note(`(6) reveal accumulation across deep links L1 -> L2 -> L3: ${accCounts.join(' -> ')} markers standing`);
+note(`(6) reveal across deep links L1 -> L192 -> L530: ${accCounts.join(' -> ')} markers standing`);
 await page.screenshot({ path: `${OUT}spoiler-accumulation.png` });
 
-// (7) Layer on + kill switch.
+// (7) Layer on + kill switch. Recenter to the full island first:
+// (6) left the camera on L3 at street zoom, where region pins do
+// not render — the region layer is an island-zoom layer.
+await page.getByRole('button', { name: 'Show all of Leonida', exact: true }).click();
+await page.waitForTimeout(1500);
 await openDrawer();
 const regionsRow = drawerRow('Named regions');
 if ((await regionsRow.getAttribute('aria-pressed')) !== 'true') {
   await regionsRow.click();
-  await page.waitForTimeout(1200);
+  await page
+    .waitForFunction(() => document.querySelectorAll('.atlas-map-marker').length > 0, null, { timeout: 10000 })
+    .catch(() => {});
 }
 check('(7) Named regions row reads on', (await regionsRow.getAttribute('aria-pressed')) === 'true');
 note(`(7) Named regions on; markers now ${await markerCount()}`);

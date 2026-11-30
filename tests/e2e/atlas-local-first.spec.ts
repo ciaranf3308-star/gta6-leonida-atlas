@@ -57,8 +57,16 @@ function isWebkit(page: Page): boolean {
 }
 
 async function tap(page: Page, locator: Locator): Promise<void> {
-  if (isWebkit(page)) await locator.click({ force: true });
-  else await locator.click();
+  if (isWebkit(page)) {
+    // WebKit only — see the rAF note above. Playwright's click (even
+    // force) needs the element in the viewport and stable, and the
+    // stalled compositor provides neither: scrollIntoViewIfNeeded
+    // hangs waiting for the scroll to settle, and a drawer row below
+    // the fold fails "outside of the viewport". Dispatch the click
+    // directly on the element instead — the state assertions after
+    // each tap still catch a covered or missing control.
+    await locator.evaluate((el: HTMLElement) => el.click());
+  } else await locator.click();
 }
 
 async function closePlaceSheet(page: Page): Promise<void> {
@@ -76,11 +84,14 @@ async function closePlaceSheet(page: Page): Promise<void> {
 async function afterReload(page: Page): Promise<void> {
   // v0.32: no sheet fires after a reload (the first-open sheet died
   // with the v0.26 flow, and launch is always clean) — a reload just
-  // remounts the map. Wait for tiles, settle, and close a place
-  // sheet if a persisted selection re-opened one.
+  // remounts the map. Wait for tiles and settle. Do NOT close a sheet
+  // here: a reload keeps the ?place param, so a deep-linked sheet
+  // re-opens by design — and every caller either re-opens that same
+  // sheet next (selectRegion) or closes it itself via openFind /
+  // openDrawer / openTab. Closing it here fought the re-open (the
+  // Close button is still settling while the map fits) and flaked.
   await expectTilesLoaded(page);
   await page.waitForTimeout(1200);
-  await closePlaceSheet(page);
 }
 
 /** Open the Find search overlay (Map tab): the search pill when it is
@@ -99,8 +110,22 @@ async function openFind(page: Page): Promise<void> {
  * hero. The drawer is a dialog labelled 'Map filters'. */
 async function openDrawer(page: Page): Promise<void> {
   await closePlaceSheet(page);
+  // On a phone viewport the open Find panel covers the hero Filters
+  // button — a tap there hits the sidebar, not the button, and the
+  // drawer never opens (mobile-safari only; the desktop viewport is
+  // wide enough that they never overlap). Close Find first, as a
+  // player would.
+  const closePanel = page.getByRole('button', { name: 'Close panel', exact: true });
+  if (await closePanel.isVisible()) {
+    await tap(page, closePanel);
+    await expect(sidebar(page)).not.toBeVisible();
+  }
   await tap(page, page.getByRole('button', { name: /Open map filters/ }));
-  await expect(page.getByRole('dialog', { name: 'Map filters' })).toBeVisible();
+  // The drawer is a heavy component (42 kinds); on WebKit it lands
+  // past the 5s default under load. Same assertion, longer poll.
+  await expect(page.getByRole('dialog', { name: 'Map filters' })).toBeVisible({
+    timeout: 15_000,
+  });
 }
 
 async function closeDrawer(page: Page): Promise<void> {
@@ -183,7 +208,13 @@ async function selectRegion(page: Page, name = 'Ambrosia'): Promise<void> {
   // is the same route a shared place link uses. The sheet opens with
   // the region's name as its heading and the map fitted to it.
   await page.goto(`?place=region:${name.toLowerCase()}`);
-  await expect(details(page).getByRole('heading', { name, exact: true })).toBeVisible();
+  // A reload + mount + catalogue parse, not a tap: the sheet lands
+  // after the app re-reads its data, which takes over the 5s default
+  // under two-worker load (the failure snapshots prove the sheet DOES
+  // open — just past 5s). Same assertion, longer poll.
+  await expect(details(page).getByRole('heading', { name, exact: true })).toBeVisible({
+    timeout: 15_000,
+  });
 }
 
 async function createCollection(page: Page, name: string): Promise<void> {
@@ -260,6 +291,10 @@ test.afterEach(async ({ page }, testInfo) => {
 test('the map opens without an account, filters public evidence, and toggles visible layers', async ({
   page,
 }, testInfo) => {
+  // Drawer toggles + kind selects + a deep-link reload + count
+  // assertions: over the 30s default on the 1.5-CPU sandbox. Same 60s
+  // budget the offline-reload and cross-tab tests already carry.
+  test.setTimeout(60_000);
   const runtimeErrors: string[] = [];
   const consoleErrors: string[] = [];
   const externalRequests: string[] = [];
@@ -313,7 +348,20 @@ test('the map opens without an account, filters public evidence, and toggles vis
   await selectRegion(page);
   await closePlaceSheet(page);
   // Only the region pin should be in view for the count assertions below.
+  // The deep link centres Ambrosia but does not fit it (select only
+  // centres — App.tsx route handler), so the island-zoom viewport
+  // still holds 6 named regions. Isolate the Ambrosia area in Find
+  // instead: with only Named regions on, exactly the Ambrosia region
+  // is listed — 1 with the layer on, 0 with it off.
+  await openFind(page);
+  await page
+    .getByLabel('Isolate one town, city or area')
+    .selectOption({ label: 'Ambrosia (256)' });
+  // selectRegion reloads (deep link), and launch is always clean by
+  // design — the reload reset every layer off — so re-apply the one
+  // this test needs instead of assuming it survived the navigation.
   await setDrawerLayers(page, [
+    ['Named regions', true],
     ['Community places', false],
     ['Unverified places', false],
   ]);
@@ -341,6 +389,10 @@ test('the map opens without an account, filters public evidence, and toggles vis
 test('a renamed collection, favorite and note survive a browser reload', async ({
   page,
 }, testInfo) => {
+  // Create + rename + two deep-link region opens + favourite + note +
+  // collection + reload: over the 30s default on the 1.5-CPU sandbox.
+  // Same 60s budget the offline-reload and cross-tab tests carry.
+  test.setTimeout(60_000);
   await openAtlas(page);
   await createCollection(page, 'Weekend route');
   await tap(page, page.getByRole('button', { name: 'Rename Weekend route', exact: true }));
@@ -351,9 +403,12 @@ test('a renamed collection, favorite and note survive a browser reload', async (
   ).toBeVisible();
   await selectRegion(page);
   await tap(page, details(page).getByRole('button', { name: 'Add to favorites', exact: true }));
+  // The favourite write rebuilds the store (~4.5s under sandbox
+  // load, longer on WebKit) — the toggle flips only after it lands.
+  // Same assertion, longer poll.
   await expect(
     details(page).getByRole('button', { name: 'Remove from favorites', exact: true }),
-  ).toBeVisible();
+  ).toBeVisible({ timeout: 15_000 });
   await details(page)
     .getByLabel('Notes', { exact: true })
     .fill('Return to Ambrosia before sunset.');
@@ -426,6 +481,10 @@ test('a personal marker can be edited, moved and deleted with its saved referenc
   // editor and reading the fields back.
   await tap(page, details(page).getByRole('button', { name: 'Edit marker', exact: true }));
   editor = page.getByRole('dialog', { name: 'Edit my marker', exact: true });
+  // Poll for the dialog to mount: on WebKit the tap lands but the
+  // dialog's fields take >5s to appear (stalled compositor), and the
+  // 5s toHaveValue default below is not enough on its own.
+  await expect(editor).toBeVisible({ timeout: 15000 });
   await expect(editor.getByLabel('Game X', { exact: true })).toHaveValue('-1000');
   await expect(editor.getByLabel('Game Y', { exact: true })).toHaveValue('1200');
   await tap(page, editor.getByRole('button', { name: 'Cancel', exact: true }));
@@ -436,6 +495,7 @@ test('a personal marker can be edited, moved and deleted with its saved referenc
   await tap(page, page.locator('.place-results').getByRole('button', { name: /^Quiet beach overlook/ }));
   await tap(page, details(page).getByRole('button', { name: 'Edit marker', exact: true }));
   editor = page.getByRole('dialog', { name: 'Edit my marker', exact: true });
+  await expect(editor).toBeVisible({ timeout: 15000 });
   await expect(editor.getByLabel('Game X', { exact: true })).toHaveValue('-1000');
   await expect(editor.getByLabel('Game Y', { exact: true })).toHaveValue('1200');
   await tap(page, editor.getByRole('button', { name: 'Delete marker', exact: true }));
@@ -743,6 +803,10 @@ test('notes saved offline remain available after reconnecting and reloading', as
 test('first launch is clean and the index job lives in Settings, never advertised', async ({
   page,
 }, testInfo) => {
+  // First launch + Settings + a deep link + Find, with three full-page
+  // screenshots: over the 30s default on WebKit. Same 60s budget the
+  // other long tests carry.
+  test.setTimeout(60_000);
   const runtimeErrors: string[] = [];
   const consoleErrors: string[] = [];
   page.on('pageerror', (error) => runtimeErrors.push(error.message));

@@ -299,7 +299,16 @@ await cardSheet.getByRole('button', { name: 'Add tag', exact: true }).click();
 await page.waitForTimeout(800);
 check('tag appears as Your tag', ((await cardSheet.textContent()) ?? '').includes('Your tag: sells t-shirts'));
 await cardSheet.getByRole('button', { name: 'Add to favorites', exact: true }).click();
-await page.waitForTimeout(800);
+// Poll for the flip, don't sleep: the favourite write rebuilds the
+// store and takes ~4.5s under load (the collections lane proved
+// this for the checkbox) — the fixed 800ms missed it on CI.
+await page
+  .waitForFunction(
+    () => document.querySelector('.place-sheet')?.textContent?.includes('Remove from favorites'),
+    null,
+    { timeout: 15000 },
+  )
+  .catch(() => {});
 check('favourite flips to Remove from favorites', ((await cardSheet.textContent()) ?? '').includes('Remove from favorites'));
 await cardSheet.getByLabel('Notes', { exact: true }).fill('Return to Ambrosia before sunset.');
 await cardSheet.getByRole('button', { name: 'Save note', exact: true }).click();
@@ -311,12 +320,17 @@ await page.reload({ waitUntil: 'networkidle' });
 await page.waitForSelector('.leaflet-tile-loaded[src*="tiles/"]', { timeout: 20000 });
 await page.waitForTimeout(1200);
 // Launch is always clean now: no sheet fires on reload, there is
-// no restore offer any more, and the layers persist on their own
-// (Interiors was turned on in (b), so pins are still standing).
+// no restore offer any more, and the layers do NOT come back —
+// view-persistence.ts saves them but deliberately never re-applies
+// them on launch (a saved "Show everything" reopened as a wall of
+// pins). Interiors was on in (b); after a reload the map is clean
+// (0 markers) and the layer is re-enabled from the drawer, not
+// restored. The tag / favourite / note below are user data
+// (IndexedDB) — those DO survive, and that is what this step proves.
 check('no sheet fires on reload', (await page.locator('.place-sheet').count()) === 0);
 check('no restore offer on reload', (await page.getByRole('button', { name: /Restore my last layers/ }).count()) === 0);
 check('no welcome dialog on reload', (await page.getByRole('dialog', { name: 'Welcome to Leonida' }).count()) === 0);
-check('layers persist across reload', (await markerCount()) > 0);
+check('layers do NOT persist across reload (clean launch)', (await markerCount()) === 0, `${await markerCount()} markers`);
 await openFind();
 await page.locator('#atlas-search').fill(cardTitle);
 await page.waitForTimeout(1000);

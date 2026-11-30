@@ -104,7 +104,11 @@ const TSX = join(ROOT, 'node_modules', '.bin', 'tsx');
 const GATE = [
   ['v026 walk', [NODE, 'scripts/check-v026-app.mjs'], {}, 4331, true],
   ['v030 spoiler', [NODE, 'scripts/check-v030-qa-spoiler.mjs'], {}, 4346, true],
-  ['lane-a', [NODE, 'scripts/check-v033-lane-a.mjs'], {}, 4345, true],
+  // lane-a runs in --after mode: the bare (before) run documents the
+  // pre-fix state and fails 3 checks by design ("Discover Leonida" /
+  // "County art" / index job panel — expected v0.32.1 behaviour). The
+  // gate asserts the AFTER state (14/14 on the ship lane).
+  ['lane-a', [NODE, 'scripts/check-v033-lane-a.mjs', '--after'], {}, 4345, true],
   ['lane-b', [NODE, 'scripts/check-v033-lane-b.mjs'], {}, 4346, true],
   ['lane-c', [NODE, 'scripts/check-v033-lane-c.mjs'], {}, 4346, true],
   ['lane-d-text', [NODE, 'scripts/check-v033-lane-d-text.mjs'], {}, 4347, true],
