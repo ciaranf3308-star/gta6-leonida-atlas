@@ -1,7 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import { Layers, LocateFixed, Minus, Plus } from 'lucide-react';
-import { useUiStore } from '../../stores/atlas';
+import { useMapStore, useUiStore } from '../../stores/atlas';
+import { activeFilterCount } from './kinds';
 import type { LayerDefinition, Place, Position, Preferences } from '../../domain/types';
 import { displayTitleFor } from '../../domain/types';
 import {
@@ -57,6 +58,7 @@ import {
 } from './place-icons';
 import type { AiCategoryRecord } from '../categorise/categories';
 import type { Isolation } from './isolation';
+import type { KindId } from './kinds';
 import { isPlaceVisible } from '../spoiler/visibility';
 import { loadSavedCamera, shouldResumeCamera } from './camera-persistence';
 import { tapOverlapCandidates } from './tap-overlap';
@@ -77,6 +79,14 @@ export interface MapViewProps {
    * `places`. */
   likelyAreaPlaces?: readonly Place[];
   layers: LayerDefinition[];
+  /**
+   * v0.33.9 — the drawer's per-kind filter (kinds.ts). Null = no
+   * restriction (layer visibility alone rules). Passed to
+   * isPlaceVisible alongside the layers, and into the group cache
+   * key so a kind toggle at a stationary camera never reuses stale
+   * groups.
+   */
+  visibleKinds?: readonly KindId[] | null;
   selectedId: string | null;
   focus: { position: Position; requestId: number } | null;
   /** Fit the map to these bounds (county picker). `pinBounds` — the
@@ -145,6 +155,11 @@ export default function MapView(props: MapViewProps) {
   const [previewPosition, setPreviewPosition] = useState<Position | null>(null);
   const [placementMessage, setPlacementMessage] = useState('');
   const [zoom, setZoom] = useState(-5);
+  // v0.33.9: the edge-stack filter button carries the same active
+  // count as the hero Filters button.
+  const activeFilterCountValue = useMapStore((s) =>
+    activeFilterCount(s.layers, s.visibleKinds),
+  );
   // Retina (DPR >= 2): the tile layer loads one pyramid level deeper
   // and displays each 256px tile at 128 CSS px — see the tile-layer
   // comment in the map effect below. The illustration label must
@@ -432,6 +447,12 @@ export default function MapView(props: MapViewProps) {
       markerGroup.clearLayers();
       const bounds = map.getBounds();
       const currentZoom = map.getZoom();
+      // v0.33.9: the drawer's kind filter, as a set (null = no
+      // restriction) — built once per render, not per place.
+      const visibleKindSet =
+        props.visibleKinds === null || props.visibleKinds === undefined
+          ? null
+          : new Set(props.visibleKinds);
       const visible = querySpatialIndex(index, {
         west: bounds.getWest(),
         east: bounds.getEast(),
@@ -451,7 +472,7 @@ export default function MapView(props: MapViewProps) {
         // (usable index-job category) pins with its type glyph; a
         // named place pins as before.
         return (
-          isPlaceVisible(place, props.layers, props.highlightIds) &&
+          isPlaceVisible(place, props.layers, props.highlightIds, visibleKindSet) &&
           isPlacePinnable(place, props.aiCategories) &&
           (layer?.minZoom === undefined || currentZoom >= layer.minZoom) &&
           (layer?.maxZoom === undefined || currentZoom <= layer.maxZoom)
@@ -510,6 +531,7 @@ export default function MapView(props: MapViewProps) {
           .sort()
           .join(','),
         [...(props.highlightIds ?? [])].sort().join(','),
+        [...(props.visibleKinds ?? [])].sort().join(','),
         [...(props.setDriveMemberIds ?? [])].sort().join(','),
         props.selectedId ?? '',
         props.preferences.clusterMarkers ? '1' : '0',
@@ -982,6 +1004,7 @@ export default function MapView(props: MapViewProps) {
     props.foundIds,
     props.exploredIds,
     props.highlightIds,
+    props.visibleKinds,
     props.setDriveActive,
     props.setDriveMemberIds,
     props.aiCategories,
@@ -1352,11 +1375,24 @@ export default function MapView(props: MapViewProps) {
       <div className="atlas-edge-stack" aria-label="Map shortcuts">
         <button
           type="button"
-          aria-label="Open map filters"
-          title="Map filters"
+          aria-label={
+            activeFilterCountValue > 0
+              ? `Map filters, ${activeFilterCountValue} active`
+              : 'Map filters'
+          }
+          title={
+            activeFilterCountValue > 0
+              ? `Map filters, ${activeFilterCountValue} active`
+              : 'Map filters'
+          }
           onClick={() => useUiStore.getState().setFilterSheetOpen(true)}
         >
           <Layers size={20} />
+          {activeFilterCountValue > 0 && (
+            <span className="atlas-edge-filter-count" aria-hidden="true">
+              {activeFilterCountValue}
+            </span>
+          )}
         </button>
         <button
           type="button"

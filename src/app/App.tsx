@@ -1,9 +1,10 @@
 import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
-import { Gem, LayoutGrid, MapPin, MapPinPlus, Palmtree, Scan, Search, ShoppingBag, Sparkles, X } from 'lucide-react';
+import { MapPinPlus, Scan, Search, SlidersHorizontal, Sparkles, X } from 'lucide-react';
 import { loadCatalogue, markerToPlace } from '../data/catalogue';
 import { filterPlaces } from '../domain/filter';
 import { userTagsMap } from '../domain/user-tags';
-import { DEFAULT_LAYERS, collectiblesChipLayerIds, filterByVisibleLayers } from '../features/map/layers';
+import { DEFAULT_LAYERS, filterByVisibleLayers } from '../features/map/layers';
+import { activeFilterCount, kindCounts } from '../features/map/kinds';
 import { layersTurnedOn, nothingShowing, regionsDrawnCount } from '../features/map/empty-state';
 import { revealSet } from '../features/spoiler/visibility';
 import MapView from '../features/map/MapView';
@@ -37,6 +38,7 @@ import {
 } from '../features/onboarding/first-open';
 import { atlasRegistry } from '../plugins/registry';
 import {
+  DEFAULT_FILTERS,
   hydrateUserData,
   useDomainStore,
   useMapStore,
@@ -106,6 +108,13 @@ export default function App() {
   const selectedId = useMapStore((s) => s.selectedId);
   const setDrive = useMapStore((s) => s.setDrive);
   const layers = useMapStore((s) => s.layers);
+  const visibleKinds = useMapStore((s) => s.visibleKinds);
+  /** The kind filter as a set for the visibility pipeline (null =
+   * no restriction — an empty set would hide everything). */
+  const visibleKindSet = useMemo(
+    () => (visibleKinds === null ? null : new Set(visibleKinds)),
+    [visibleKinds],
+  );
   const highlightIds = useMapStore((s) => s.highlightIds);
   const highlightSet = useMemo(() => new Set(highlightIds), [highlightIds]);
   /** The Ask highlight label (v0.33.4) — what the highlight IS, for
@@ -215,8 +224,10 @@ export default function App() {
           [...atlasRegistry.filters.values()].every((filter) => filter.matches(place)),
         ),
         layers,
+        new Set<string>(),
+        visibleKindSet,
       ).filter((place) => !gameDb?.rejectedPinPlaceIds.has(place.id)),
-    [allPlaces, deferredQuery, favorites, notes, collections, gameDb, layers, aiCategories, placeTags],
+    [allPlaces, deferredQuery, favorites, notes, collections, gameDb, layers, aiCategories, placeTags, visibleKindSet],
   );
   const filtered = useMemo(
     () => visiblePlaces(filters),
@@ -246,6 +257,14 @@ export default function App() {
   }, [allPlaces, gameDb, layers]);
   const anyPublicLayerVisible = layers.some(
     (layer) => layer.visible && layer.id !== 'my-markers',
+  );
+  /** Per-kind pin counts for the filter drawer (v0.33.9) — catalogue
+   * metadata, never locations. */
+  const kindCountMap = useMemo(() => kindCounts(allPlaces), [allPlaces]);
+  /** The Filters button badge: how many filters are active now. */
+  const activeFilterCountValue = useMemo(
+    () => activeFilterCount(layers, visibleKinds),
+    [layers, visibleKinds],
   );
   /** Positioned places currently matching — what the overlay pill counts. */
   const showingCount = useMemo(
@@ -460,58 +479,6 @@ export default function App() {
     );
     clearFiltersAndIsolation();
   }, [dismissFirstOpen, clearFiltersAndIsolation]);
-  /** Map chips (v0.16.0, reference row: All / Locations / Activities /
-   * Stores / Collectibles): one group on, the rest off — the map stays
-   * fast and readable. "All" is the only one that turns everything on,
-   * and only on an explicit tap. */
-  const showOnlyLayers = useCallback((layerIds: string[] | 'all') => {
-    // A chip tap is an explicit "show places" — first-open ends.
-    dismissFirstOpen();
-    useMapStore.getState().setLayers(
-      useMapStore
-        .getState()
-        .layers.map((layer) =>
-          layer.id === 'my-markers'
-            ? layer
-            : layerIds === 'all' || layerIds.includes(layer.id)
-              ? { ...layer, visible: true }
-              : { ...layer, visible: false },
-        ),
-    );
-  }, [dismissFirstOpen]);
-  const chipGroups: { id: string; label: string; icon: typeof LayoutGrid; layers: string[] | 'all' }[] = [
-    { id: 'all', label: 'All', icon: LayoutGrid, layers: 'all' },
-    { id: 'locations', label: 'Locations', icon: MapPin, layers: ['regions', 'community'] },
-    {
-      id: 'activities',
-      label: 'Activities',
-      icon: Palmtree,
-      layers: ['interiors', 'breakable', 'gyms', 'equipment', 'activities-arcade'],
-    },
-    { id: 'stores', label: 'Stores', icon: ShoppingBag, layers: ['shops-food', 'shops-vehicles', 'shops-weapons', 'shops-style', 'shops-pawn', 'lootable'] },
-    {
-      id: 'collectibles',
-      label: 'Collectibles',
-      icon: Gem,
-      layers: collectiblesChipLayerIds(layers),
-    },
-  ];
-  const activeChip = useMemo(() => {
-    const visible = new Set(layers.filter((l) => l.visible && l.id !== 'my-markers').map((l) => l.id));
-    if (visible.size === 0) return null;
-    for (const chip of chipGroups) {
-      if (chip.layers === 'all') {
-        if (visible.size === layers.filter((l) => l.id !== 'my-markers').length) return 'all';
-      } else if (
-        chip.layers.length > 0 &&
-        chip.layers.every((id) => visible.has(id)) &&
-        [...visible].every((id) => chip.layers.includes(id))
-      ) {
-        return chip.id;
-      }
-    }
-    return null;
-  }, [layers]);
   /** Fit the drive's set bounds (v0.33 drive fix): the SET's pin
    * bounds, not INITIAL_BOUNDS — the island fit needs zoom ≈ −5.7
    * and Leaflet clamps at −5, which shoves the island north
@@ -553,6 +520,7 @@ export default function App() {
         previousVisibleLayerIds: mapStore.layers
           .filter((layer) => layer.visible)
           .map((layer) => layer.id),
+        previousVisibleKinds: mapStore.visibleKinds,
         previousHideFound: useUiStore.getState().filters.hideFound,
         previousCamera: loadSavedCamera(),
       });
@@ -594,7 +562,9 @@ export default function App() {
             ? layer
             : { ...layer, visible: previousVisible.has(layer.id) },
         ),
+      { keepKindFilter: true },
     );
+    useMapStore.getState().setVisibleKinds(drive.previousVisibleKinds);
     useUiStore.getState().setFilters({ hideFound: drive.previousHideFound });
     useMapStore.getState().setSetDrive(null);
     if (drive.previousCamera) {
@@ -907,17 +877,31 @@ export default function App() {
   useEffect(() => {
     document.documentElement.dataset.reducedMotion = String(preferences.reducedMotion);
   }, [preferences.reducedMotion]);
+  // v0.33.9: the mount writes the clean launch state (every public
+  // layer off, no kind filter) — that is NOT a choice, so it must not
+  // overwrite the saved view's record of the user's last choice. The
+  // first save is skipped while the state still IS the launch state;
+  // once the user changes anything, every change saves — including an
+  // explicit turn-everything-off, which correctly records a clean view.
+  const saveArmed = useRef(false);
   /** Persist layer + filter choices on this device, so a reload or PWA
    * restart brings the map back exactly as the user left it. */
   useEffect(() => {
     if (!viewRestored || layers.length === 0) return;
+    const isLaunchState =
+      visibleKinds === null &&
+      JSON.stringify(filters) === JSON.stringify(DEFAULT_FILTERS) &&
+      layers.every((layer) => layer.id === 'my-markers' || !layer.visible);
+    if (isLaunchState && !saveArmed.current) return;
+    saveArmed.current = true;
     saveMapView(
       mapViewFromState(
         layers.filter((layer) => layer.visible).map((layer) => layer.id),
         filters,
+        visibleKinds,
       ),
     );
-  }, [layers, filters, viewRestored]);
+  }, [layers, filters, visibleKinds, viewRestored]);
   if (route.view === 'project')
     return (
       <Suspense fallback={<div className="full-loading">Loading project information…</div>}>
@@ -949,6 +933,7 @@ export default function App() {
           places={mapPlaces}
           likelyAreaPlaces={likelyAreaPlaces}
           layers={layers}
+          visibleKinds={visibleKinds}
           selectedId={selectedId}
           focus={focus}
           boundsFocus={boundsFocus}
@@ -1026,20 +1011,24 @@ export default function App() {
                 <Scan size={16} />
               </span>
             </button>
-            <div className="map-chips" role="group" aria-label="Quick filters">
-              {chipGroups.map((chip) => (
-                <button
-                  key={chip.id}
-                  type="button"
-                  className={`map-chip ${activeChip === chip.id ? 'is-active' : ''}`}
-                  aria-pressed={activeChip === chip.id}
-                  onClick={() => showOnlyLayers(chip.layers)}
-                >
-                  <chip.icon size={15} aria-hidden="true" />
-                  {chip.label}
-                </button>
-              ))}
-            </div>
+            <button
+              type="button"
+              className="map-filters-button"
+              onClick={() => useUiStore.getState().setFilterSheetOpen(true)}
+              aria-label={
+                activeFilterCountValue > 0
+                  ? `Open map filters, ${activeFilterCountValue} active`
+                  : 'Open map filters'
+              }
+            >
+              <SlidersHorizontal size={18} aria-hidden="true" />
+              <span>Filters</span>
+              {activeFilterCountValue > 0 && (
+                <span className="map-filters-count" aria-hidden="true">
+                  {activeFilterCountValue}
+                </span>
+              )}
+            </button>
             {areas && (
               <AreaSelector
                 nodes={areas}
@@ -1175,6 +1164,7 @@ export default function App() {
         {filterSheetOpen && (
           <MapFilterSheet
             progress={progress}
+            kindCounts={kindCountMap}
             onClose={() => useUiStore.getState().setFilterSheetOpen(false)}
           />
         )}

@@ -1,4 +1,5 @@
 import type { Category, LayerDefinition, Place } from '../../domain/types';
+import type { KindId } from './kinds';
 import { COLLECTABLE_CARD_PLACES, COLLECTABLE_SETS } from '../../data/collectables';
 import {
   GANG_OPERATIONS,
@@ -370,8 +371,10 @@ export function filterByVisibleLayers(
   places: readonly Place[],
   layers: readonly LayerDefinition[],
   revealIds: ReadonlySet<string> = new Set(),
+  /** v0.33.9 — the drawer's per-kind filter (visibility.ts). Null = off. */
+  enabledKinds: ReadonlySet<KindId> | null = null,
 ): Place[] {
-  return visiblePlaces(places, layers, revealIds);
+  return visiblePlaces(places, layers, revealIds, enabledKinds);
 }
 
 /**

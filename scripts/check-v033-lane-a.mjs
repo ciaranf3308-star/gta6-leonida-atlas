@@ -98,6 +98,20 @@ const markerCounts = () =>
 
 const shot = (name) => page.screenshot({ path: `${OUT}${PREFIX}-${name}.png` });
 
+// v0.33.9: the filter pills are gone — "All on" lives in the left
+// slide-out drawer (Filters button); the drawer closes again so the
+// map underneath is what the probe measures.
+async function turnAllOn() {
+  await page.locator('.map-filters-button').click();
+  await page.waitForTimeout(500);
+  await page.locator('.filter-drawer-actions button', { hasText: 'All on' }).click();
+  await page.waitForTimeout(400);
+  await page.locator('.map-filter-drawer [aria-label="Close map filters"]').click();
+  await page.waitForTimeout(400);
+  // Markers settle after the layer change, like the old 2500ms wait.
+  await page.waitForTimeout(1500);
+}
+
 try {
   // ---- (0) clean launch: island, everything off -------------------------
   await page.goto(base, { waitUntil: 'networkidle' });
@@ -108,7 +122,7 @@ try {
   await shot('00-clean-launch');
 
   // ---- (a/b) island zoom, layers on --------------------------------------
-  await page.locator('.map-chip').first().click(); // "All"
+  await turnAllOn();
   await page.waitForTimeout(2500);
   const island = await markerCounts();
   await shot('01-island-all-on');
@@ -128,7 +142,7 @@ try {
   await page.waitForTimeout(1500);
   await page.keyboard.press('Escape'); // close the sheet; camera stays
   await page.waitForTimeout(800);
-  await page.locator('.map-chip').first().click(); // "All" again post-reload
+  await turnAllOn();
   await page.waitForTimeout(1500);
   const zoomIn = page.locator('.atlas-edge-zoom button[aria-label="Zoom in"]');
   for (let i = 0; i < 12; i++) {

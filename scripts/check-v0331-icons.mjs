@@ -219,11 +219,6 @@ async function setZoom(target) {
   return (await savedCamera())?.zoom;
 }
 
-async function turnAllOn() {
-  await page.locator('.map-chip', { hasText: 'All' }).first().click();
-  await page.waitForTimeout(2500);
-}
-
 async function seedAiHouses() {
   // The app creates the Dexie DB (leonida-atlas-ai, store
   // aiCategories, keyPath placeId) on first load; seed after that,
@@ -271,6 +266,20 @@ async function seedAiHouses() {
 }
 
 const shot = (name) => page.screenshot({ path: `${OUT}v0331-${name}.png` });
+
+// v0.33.9: the filter pills are gone — "All on" lives in the left
+// slide-out drawer (Filters button); the drawer closes again so the
+// map underneath is what the probe measures.
+async function turnAllOn() {
+  await page.locator('.map-filters-button').click();
+  await page.waitForTimeout(500);
+  await page.locator('.filter-drawer-actions button', { hasText: 'All on' }).click();
+  await page.waitForTimeout(400);
+  await page.locator('.map-filter-drawer [aria-label="Close map filters"]').click();
+  await page.waitForTimeout(400);
+  // Markers settle after the layer change, like the old 2500ms wait.
+  await page.waitForTimeout(1500);
+}
 
 // ---- clean launch -------------------------------------------------------
 await page.goto(base, { waitUntil: 'networkidle' });

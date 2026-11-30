@@ -210,11 +210,6 @@ async function setZoom(target) {
   return (await savedCamera())?.zoom;
 }
 
-async function turnAllOn() {
-  await page.locator('.map-chip', { hasText: 'All' }).first().click();
-  await page.waitForTimeout(2500);
-}
-
 async function seedAiHouses() {
   const seeded = await page.evaluate(async (ids) => {
     const open = () =>
@@ -257,6 +252,20 @@ async function seedAiHouses() {
 }
 
 const shot = (name) => page.screenshot({ path: `${OUT}v0332-${name}.png` });
+
+// v0.33.9: the filter pills are gone — "All on" lives in the left
+// slide-out drawer (Filters button); the drawer closes again so the
+// map underneath is what the probe measures.
+async function turnAllOn() {
+  await page.locator('.map-filters-button').click();
+  await page.waitForTimeout(500);
+  await page.locator('.filter-drawer-actions button', { hasText: 'All on' }).click();
+  await page.waitForTimeout(400);
+  await page.locator('.map-filter-drawer [aria-label="Close map filters"]').click();
+  await page.waitForTimeout(400);
+  // Markers settle after the layer change, like the old 2500ms wait.
+  await page.waitForTimeout(1500);
+}
 
 // ---- clean launch -------------------------------------------------------
 await page.goto(base, { waitUntil: 'networkidle' });
@@ -307,7 +316,13 @@ const houseSpotsA = VISIBLE_HOUSES_A.map((d) => {
 });
 check('tiles: real graded tiles load', tilesA.loaded > 0, JSON.stringify(tilesA));
 check('(a) user zoom reached', zoomA !== null && Math.abs(zoomA - -0.5) < 0.01, `zoom=${zoomA} cam=${JSON.stringify(camA)}`);
-check('(a) 16 markers total — 2 cards + 1 home pin + 13 import pins, nothing else', markersA.length === 16, `total=${markersA.length} labels=${JSON.stringify(markersA.map((m) => m.label))}`);
+// v0.33.9: the count moved 16 -> 18 when the filter pills left —
+// the hero shrank 42px (bottom 242 -> 200), so the measured pin
+// clamp's top band moved 254 -> 212 and unclamped exactly two
+// mid-frame pins: Benefactor Schutzen (box top 249) and Hoop 54
+// (box top 220). Both are real import pins, not a visibility leak —
+// the layer set and the kind filter (null under All on) are unchanged.
+check('(a) 18 markers total — 2 cards + 1 home pin + 15 import pins, nothing else', markersA.length === 18, `total=${markersA.length} labels=${JSON.stringify(markersA.map((m) => m.label))}`);
 check('(a) ZERO clusters at the user zoom', clustersA.length === 0, `clusters=${clustersA.length}`);
 check('(a) ZERO count badges at the user zoom', badgesA.length === 0, `badges=${badgesA.length}`);
 check('(a) ZERO dots at the user zoom — houses render nothing', dotsA.length === 0, `dots=${dotsA.length}`);

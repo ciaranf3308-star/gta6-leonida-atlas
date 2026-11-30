@@ -12,6 +12,7 @@ import {
   workspaceDatabaseName,
 } from '../db/repository';
 import { atlasRegistry } from '../plugins/registry';
+import { ALL_KIND_IDS, isKindOn, kindLayerIds, type KindId } from '../features/map/kinds';
 import { parseBackupFileWithDrops, parseBackupV4 } from '../db/backup';
 import { exportAiIndex } from '../db/ai-index';
 import { importAtlasBackup } from '../db/backup-import';
@@ -95,6 +96,9 @@ export const useMapStore = create<{
   setDrive: {
     setId: string;
     previousVisibleLayerIds: string[];
+    /** The kind filter the drive replaced (v0.33.9) — exit restores
+     * it exactly, like the layers. Null = no filter was active. */
+    previousVisibleKinds: KindId[] | null;
     previousHideFound: boolean;
     /** The camera the drive replaced (centre + zoom, from the last
      * viewport report) — exit restores it exactly, so the player
@@ -107,6 +111,7 @@ export const useMapStore = create<{
     drive: {
       setId: string;
       previousVisibleLayerIds: string[];
+      previousVisibleKinds: KindId[] | null;
       previousHideFound: boolean;
       previousCamera: SavedCamera | null;
     } | null,
@@ -114,7 +119,37 @@ export const useMapStore = create<{
   /** The map centre, from the map's own viewport reports — the Find list
    * sorts nearest-first from here. Null until the map reports. */
   mapCenter: Position | null;
-  setLayers: (layers: LayerDefinition[]) => void;
+  /**
+   * v0.33.9 — the drawer's per-kind filter. Null = no restriction
+   * (layer visibility alone rules, today's behaviour). Non-null =
+   * only the listed kinds show inside kind-managed layers
+   * (visibility.ts). A plain setLayers call CLEARS the filter unless
+   * `keepKindFilter` is set — layer-level actions (turnOnLayers, set
+   * drive, Find kind picks, "Show everything", the kill switch) reset
+   * to layer mode; only the drawer's kind toggles set the filter.
+   * The filter is NOT re-applied on launch: the clean-launch rule
+   * (view-persistence.ts) opens every public layer off, so the
+   * filter is null at mount; the saved view still records the ids.
+   */
+  visibleKinds: KindId[] | null;
+  setLayers: (
+    layers: LayerDefinition[],
+    options?: { keepKindFilter?: boolean },
+  ) => void;
+  setVisibleKinds: (kinds: KindId[] | null) => void;
+  /**
+   * One kind toggle, atomically: the kind joins/leaves the filter
+   * AND its layers turn on/off. Turning a kind off turns its layers
+   * off only when no other enabled kind still needs them. Toggling
+   * from a null filter materialises the filter from the kinds
+   * currently on first — turning hoops off from "All on" leaves the
+   * other 41 kinds showing instead of killing the whole
+   * loot-collectibles layer.
+   */
+  setKindVisible: (kind: KindId, visible: boolean) => void;
+  /** All kinds on/off: every public layer on (filter cleared) or
+   * every public layer off (filter cleared). My markers untouched. */
+  setAllKinds: (visible: boolean) => void;
   select: (place: Place | null) => void;
   /** Move the camera to a position WITHOUT selecting anything — the
    * sheet-close recenter (v0.30.0): the focus had centred the place
@@ -163,7 +198,40 @@ export const useMapStore = create<{
   setDrive: null,
   setSetDrive: (setDrive) => set({ setDrive }),
   mapCenter: null,
-  setLayers: (layers) => set({ layers }),
+  visibleKinds: null,
+  setLayers: (layers, options) =>
+    set((state) => ({
+      layers,
+      visibleKinds: options?.keepKindFilter ? state.visibleKinds : null,
+    })),
+  setVisibleKinds: (visibleKinds) => set({ visibleKinds }),
+  setKindVisible: (kind, visible) =>
+    set((state) => {
+      const current =
+        state.visibleKinds ??
+        ALL_KIND_IDS.filter((candidate) => isKindOn(candidate, state.layers, null));
+      const next = visible
+        ? [...new Set([...current, kind])]
+        : current.filter((candidate) => candidate !== kind);
+      const owned = kindLayerIds(kind, state.layers);
+      const needed = new Set<string>();
+      for (const candidate of next) {
+        for (const id of kindLayerIds(candidate, state.layers)) needed.add(id);
+      }
+      const layers = state.layers.map((layer) => {
+        if (layer.id === 'my-markers' || !owned.includes(layer.id)) return layer;
+        if (visible) return { ...layer, visible: true };
+        return needed.has(layer.id) ? layer : { ...layer, visible: false };
+      });
+      return { layers, visibleKinds: next.length === 0 ? null : next };
+    }),
+  setAllKinds: (visible) =>
+    set((state) => ({
+      layers: state.layers.map((layer) =>
+        layer.id === 'my-markers' ? layer : { ...layer, visible },
+      ),
+      visibleKinds: null,
+    })),
   select: (place) => {
     set((state) => ({
       selectedId: place?.id ?? null,

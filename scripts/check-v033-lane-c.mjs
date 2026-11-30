@@ -162,10 +162,40 @@ async function setZoom(target) {
 
 const shot = (name) => page.screenshot({ path: `${OUT}lane-c-${name}.png` });
 
+// v0.33.9: the filter pills are gone — "All on" lives in the left
+// slide-out drawer (Filters button); the drawer closes again so the
+// map underneath is what the probe measures.
 async function turnAllOn() {
-  await page.locator('.map-chip').first().click();
-  await page.waitForTimeout(2500);
+  await page.locator('.map-filters-button').click();
+  await page.waitForTimeout(500);
+  await page.locator('.filter-drawer-actions button', { hasText: 'All on' }).click();
+  await page.waitForTimeout(400);
+  await page.locator('.map-filter-drawer [aria-label="Close map filters"]').click();
+  await page.waitForTimeout(400);
+  // Markers settle after the layer change, like the old 2500ms wait.
+  await page.waitForTimeout(1500);
 }
+
+// v0.33.9: the Collectibles chip is gone — its job (cards:* +
+// loot-collectibles on, everything else off) is All off plus the 17
+// Collectibles kind rows. The layer set is identical, and no
+// collectible place is unkinded, so the visible set is the same.
+async function turnCollectiblesOn() {
+  await page.locator('.map-filters-button').click();
+  await page.waitForTimeout(500);
+  await page.locator('.filter-drawer-actions button', { hasText: 'All off' }).click();
+  await page.waitForTimeout(400);
+  const rows = page.locator('section[aria-label="Collectibles"] .kind-row');
+  for (let i = 0; i < (await rows.count()); i++) {
+    await rows.nth(i).click();
+    await page.waitForTimeout(300);
+  }
+  await page.locator('.map-filter-drawer [aria-label="Close map filters"]').click();
+  await page.waitForTimeout(400);
+  // Markers settle after the layer change, like the old 2500ms wait.
+  await page.waitForTimeout(1500);
+}
+
 
 const cardPin = (prefix) =>
   page.evaluate((prefix) => {
@@ -629,7 +659,7 @@ try {
   await page.waitForTimeout(2500);
   // Sheet closed now, so the hero chips are back: turn the
   // collectibles layers on, then out to island zoom.
-  await page.locator('.map-chip', { hasText: 'Collectibles' }).click();
+  await turnCollectiblesOn();
   await page.waitForTimeout(2500);
   await setZoom(-5);
   await page.waitForTimeout(2000);
@@ -664,7 +694,7 @@ try {
   // Layers reset on reload: Collectibles back on, out to island
   // zoom. Below hero zoom Jason + Harley merge into one cluster, so
   // the assertion reads the hero dot at −5.
-  await page.locator('.map-chip', { hasText: 'Collectibles' }).click();
+  await turnCollectiblesOn();
   await page.waitForTimeout(2500);
   await setZoom(-5);
   await page.waitForTimeout(2000);

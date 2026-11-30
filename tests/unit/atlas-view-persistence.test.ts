@@ -20,6 +20,9 @@ function memoryStorage(initial: Record<string, string> = {}) {
 
 const VIEW: SavedMapView = {
   visibleLayerIds: ['lootable', 'shops-food'],
+  // v0.33.9: the drawer's kind filter rides in the saved view (null =
+  // no filter was active).
+  visibleKindIds: null,
   countyId: 'kelly',
   area: null,
   hideFound: true,

@@ -602,6 +602,28 @@
   box-shadow: 0 4px 16px #0009;
   cursor: pointer;
 }
+.atlas-edge-stack button {
+  position: relative;
+}
+/* v0.33.9: active-filter count on the edge-stack filter button —
+ * the same coral pill the hero Filters button wears. */
+.atlas-edge-filter-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--coral);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
 .atlas-edge-stack button:hover {
   background: #19232f;
   color: #ffb56b;
@@ -817,7 +839,7 @@
    * tall: every overlay that sits below it moves down with it.
    * Step 4: the hero gained the area-selector row (+44px). */
   .county-map-title {
-    top: 240px;
+    top: 208px;
   }
   /* v0.33 Lane C: the drive bar ends ~374px down on phones, so
    * the county title drops below it while a drive is active. */
@@ -825,7 +847,7 @@
     top: 386px;
   }
   .atlas-edge-stack {
-    top: 240px;
+    top: 208px;
   }
   .atlas-app[data-details='true'] .atlas-map-editor-hint {
     bottom: calc(52dvh + 20px);

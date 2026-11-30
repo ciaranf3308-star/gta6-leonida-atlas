@@ -1,22 +1,40 @@
 /**
- * Contextual map-filter sheet (v0.32 step 5) — filters only.
+ * Contextual map-filter drawer (v0.32 step 5, rebuilt v0.33.9) —
+ * filters only.
  *
- * This is what "Layers" became: the layer toggles grouped by the
- * game's Map Index, the narrowing toggles, the one-tap kill switch,
- * and the "Hide completed" toggle. No statistics, no paragraphs, no
- * county cards, no completion panel, no indexing panel, no Add
- * section, no trading-card sets, no basemap credit — those all left
- * for their step-5 homes (Progress / Collections / Settings / About).
- * The sheet is contextual: it opens over the Map tab from the map
- * filter button, and picking a place closes it (one sheet at a time).
+ * v0.33.9 (user, 2026-11-30): the quick-filter pills are gone. The
+ * filter is a full menu that slides out from the LEFT: one toggle
+ * per distinct kind — all 42 in the taxonomy, each with its bespoke
+ * icon, its name and its pin count — grouped into sections, with a
+ * search box on top. The old bottom sheet (layer toggles by the
+ * game's Map Index) became this drawer; the layer toggles survive
+ * only for the layers no kind covers (Named regions, Community,
+ * Interiors, Bank jobs, Gang ops, Unverified, My markers). The
+ * narrowing toggles and the one-tap kill switch ride along, so this
+ * is the ONE filter UI on the map.
+ *
+ * The drawer is a menu, not a full-screen filter page: ~320px wide
+ * on a phone, full height, a sliver of map still visible on the
+ * right, tap the scrim (or the X) to close. It slides in with a
+ * 220ms transform; reduced motion kills the transition (map.css).
+ * Picking a place closes it (one sheet at a time).
  */
-import { X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Search, X } from 'lucide-react';
 import { useMapStore, useUiStore } from '../../stores/atlas';
 import {
   PlaceIcon,
   iconKeyForLayer,
 } from './place-icons';
-import { CATEGORY_GROUPS, EMPTY_GROUP_NOTES, MAP_INDEX_GROUPS } from '../../app/categories';
+import {
+  activeFilterCount,
+  isKindOn,
+  KIND_LABELS,
+  KIND_SECTIONS,
+  KIND_STYLES,
+  kindMatchesQuery,
+  type KindId,
+} from './kinds';
 import {
   VENUE_TYPE_OPTIONS,
   type VenueType,
@@ -80,7 +98,7 @@ export function hideCompletedChecked(filters: {
  * places you already found or finished (filters.hideFound, the same
  * flag Ask's retrieval mirrors when it leaves found places out).
  * Toggles carry no statistics. */
-function NarrowFilters() {
+export function NarrowFilters() {
   const layers = useMapStore((s) => s.layers);
   const filters = useUiStore((s) => s.filters);
   const interiorsOn =
@@ -181,98 +199,283 @@ function NarrowFilters() {
   );
 }
 
+/** The layers no kind covers — they keep a layer row in the drawer. */
+const UNKINDED_LAYER_IDS = [
+  'regions',
+  'community',
+  'interiors',
+  'loot-heists',
+  'gang-op',
+  'uncertain',
+  'my-markers',
+];
+
+/** One kind toggle row: bespoke icon in the kind colour, name, pin count. */
+function KindRow({
+  kind,
+  count,
+  on,
+}: {
+  kind: KindId;
+  count: number | undefined;
+  on: boolean;
+}) {
+  const style = KIND_STYLES[kind];
+  const hasNoPins = count === 0;
+  return (
+    <button
+      type="button"
+      className={`kind-row ${on ? 'is-on' : ''}`}
+      aria-pressed={on}
+      disabled={hasNoPins}
+      aria-label={
+        `${KIND_LABELS[kind]}` +
+        (count !== undefined ? `, ${count} pin${count === 1 ? '' : 's'}` : '') +
+        (hasNoPins ? ' — no pins yet' : '')
+      }
+      onClick={() => useMapStore.getState().setKindVisible(kind, !on)}
+    >
+      <span
+        className="kind-icon"
+        style={{ background: style.color }}
+        aria-hidden="true"
+      >
+        <PlaceIcon icon={style.icon} size={15} />
+      </span>
+      <span className="kind-row-label">{KIND_LABELS[kind]}</span>
+      {count !== undefined && (
+        <span className="kind-row-count">{count.toLocaleString()}</span>
+      )}
+      <span className="kind-row-check" aria-hidden="true">
+        {on ? '✓' : ''}
+      </span>
+    </button>
+  );
+}
+
+/** One compact layer row for the unkinded layers: icon, name, total. */
+function DrawerLayerRow({
+  layer,
+  total,
+}: {
+  layer: LayerDefinition;
+  total: number;
+}) {
+  const layers = useMapStore((s) => s.layers);
+  return (
+    <button
+      type="button"
+      className={`kind-row ${layer.visible ? 'is-on' : ''}`}
+      aria-pressed={layer.visible}
+      aria-label={`${layer.name}, ${total} place${total === 1 ? '' : 's'}`}
+      onClick={() =>
+        useMapStore
+          .getState()
+          .setLayers(
+            layers.map((l) =>
+              l.id === layer.id ? { ...l, visible: !l.visible } : l,
+            ),
+          )
+      }
+    >
+      <span
+        className="kind-icon"
+        style={{ background: layer.style.color }}
+        aria-hidden="true"
+      >
+        <PlaceIcon icon={iconKeyForLayer(layer.id)} size={15} />
+      </span>
+      <span className="kind-row-label">{layer.name}</span>
+      <span className="kind-row-count">{total.toLocaleString()}</span>
+      <span className="kind-row-check" aria-hidden="true">
+        {layer.visible ? '✓' : ''}
+      </span>
+    </button>
+  );
+}
+
+// Re-exported so callers that already import it from the sheet keep
+// working; the implementation lives in kinds.ts (pure, unit-tested).
+export { kindMatchesQuery };
+
 export default function MapFilterSheet({
   progress,
+  kindCounts,
   onClose,
 }: {
-  /** Per-layer totals (from App) — only used to hide layer groups
+  /** Per-layer totals (from App) — only used to hide layer rows
    * with no verified places yet. */
   progress: readonly { layerId: string; total: number }[];
+  /** Per-kind pin counts (from App) — catalogue metadata, never
+   * locations. A kind with no count yet renders without one; a kind
+   * with 0 pins renders disabled. Optional so the step-5 tests keep
+   * rendering the sheet bare. */
+  kindCounts?: ReadonlyMap<KindId, number>;
   onClose: () => void;
 }) {
   const layers = useMapStore((s) => s.layers);
+  const visibleKinds = useMapStore((s) => s.visibleKinds);
   const highlightIds = useMapStore((s) => s.highlightIds);
+  const [query, setQuery] = useState('');
+  // Slide-in: mount off-canvas, then open on the next frame; close
+  // slides back out before onClose unmounts. Reduced motion kills
+  // the transition (map.css) and the close is immediate.
+  const [phase, setPhase] = useState<'entering' | 'open' | 'closing'>('entering');
+  const closeTimer = useRef<number | null>(null);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setPhase('open'));
+    return () => {
+      cancelAnimationFrame(frame);
+      if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
+    };
+  }, []);
+  const requestClose = () => {
+    if (phase === 'closing') return;
+    setPhase('closing');
+    const reduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    closeTimer.current = window.setTimeout(onClose, reduced ? 0 : 220);
+  };
+  const activeCount = activeFilterCount(layers, visibleKinds);
   const totalById = new Map(progress.map((entry) => [entry.layerId, entry.total]));
   const ordered = [...layers].sort((a, b) => b.order - a.order);
-  // Trading-card sets are NOT here any more (step 5: they live in
-  // Collections) — only the main layers toggle from this sheet.
-  const mainLayers = ordered.filter((layer) => !layer.id.startsWith('cards:'));
-  // Layers grouped by the game's Map Index (v0.21.0) — the nine
-  // filters the pause map offers, in the game's order, then
-  // Collectibles, My markers and Unverified. A layer with no verified
-  // places yet (Weapons, Style) is hidden and the group says why,
-  // instead of showing an empty toggle.
-  function groupSection(group: (typeof CATEGORY_GROUPS)[number]) {
-    const groupLayers = mainLayers.filter(
-      (layer) =>
-        layer.mapIndex === group.id &&
-        (layer.id === 'my-markers' || (totalById.get(layer.id) ?? 0) > 0),
-    );
-    if (groupLayers.length === 0 && !EMPTY_GROUP_NOTES[group.id]) return null;
-    return (
-      <section className="layer-group-section" key={group.id} aria-label={group.name}>
-        <h3 className="layer-group-title">
-          <PlaceIcon icon={group.icon} size={18} />
-          {group.name}
-        </h3>
-        {/* Step 4 (§6.5c): the map-filter sheet is filter toggles
-          only — no explanatory paragraphs under the group titles. */}
-        {groupLayers.map((layer) => (
-          <LayerRow key={layer.id} layer={layer} />
-        ))}
-        {groupLayers.length === 0 && EMPTY_GROUP_NOTES[group.id] && (
-          <p className="empty-state">{EMPTY_GROUP_NOTES[group.id]}</p>
-        )}
-      </section>
-    );
-  }
+  const unkindedLayers = ordered.filter(
+    (layer) =>
+      UNKINDED_LAYER_IDS.includes(layer.id) &&
+      (layer.id === 'my-markers' || (totalById.get(layer.id) ?? 0) > 0),
+  );
+  const needle = query.trim().toLowerCase();
+  const visibleSections = KIND_SECTIONS.map((section) => ({
+    ...section,
+    kinds: section.kinds.filter((kind) => kindMatchesQuery(kind, query)),
+  })).filter((section) => section.kinds.length > 0);
+  const visibleLayers = unkindedLayers.filter((layer) =>
+    needle ? layer.name.toLowerCase().includes(needle) : true,
+  );
+  const nothingMatches =
+    needle !== '' && visibleSections.length === 0 && visibleLayers.length === 0;
   return (
-    <aside className="map-filter-sheet" aria-label="Map filters">
-      <div className="sheet-grabber" aria-hidden="true" />
-      <header className="map-filter-head">
-        <h2 className="panel-title">Map filters</h2>
-        <button
-          type="button"
-          className="icon-button"
-          aria-label="Close map filters"
-          onClick={onClose}
-        >
-          <X size={21} />
-        </button>
-      </header>
-      <div className="sidebar-content">
-        <button
-          type="button"
-          className="button"
-          disabled={
-            !layers.some((l) => l.visible && l.id !== 'my-markers') && highlightIds.length === 0
-          }
-          onClick={() => {
-            // The one-tap kill switch (v0.30.0): layers off AND the reveal
-            // cleared. A revealed pin is visible with every layer off, so
-            // turning the layers off alone would leave a pin on screen
-            // after "everything" was turned off — the spoiler promise is
-            // that one tap leaves zero markers. My markers are untouched.
-            const store = useMapStore.getState();
-            store.setLayers(
-              layers.map((l) =>
-                l.id === 'my-markers' ? l : { ...l, visible: false },
-              ),
-            );
-            store.clearHighlights();
-          }}
-        >
-          Turn everything off
-        </button>
-        {MAP_INDEX_GROUPS.map((group) => groupSection(group))}
-        {CATEGORY_GROUPS.filter(
-          (group) =>
-            group.id === 'my-markers' ||
-            group.id === 'unverified' ||
-            group.id === 'collectibles',
-        ).map((group) => groupSection(group))}
-        <NarrowFilters />
-      </div>
-    </aside>
+    <>
+      <div
+        className="map-filter-scrim"
+        onClick={requestClose}
+        aria-hidden="true"
+      />
+      <aside
+        className={`map-filter-drawer ${phase === 'open' ? 'is-open' : ''} ${phase === 'closing' ? 'is-closing' : ''}`}
+        aria-label="Map filters"
+        role="dialog"
+      >
+        <header className="map-filter-head">
+          <h2 className="panel-title">
+            Map filters
+            {activeCount > 0 && (
+              <span className="map-filter-active-count">
+                {activeCount} on
+              </span>
+            )}
+          </h2>
+          <button
+            type="button"
+            className="icon-button"
+            aria-label="Close map filters"
+            onClick={requestClose}
+          >
+            <X size={21} />
+          </button>
+        </header>
+        <label className="filter-drawer-search">
+          <Search size={16} aria-hidden="true" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Find a kind — hoops, shoes…"
+            aria-label="Find a filter"
+          />
+          {query !== '' && (
+            <button
+              type="button"
+              className="icon-button"
+              aria-label="Clear search"
+              onClick={() => setQuery('')}
+            >
+              <X size={16} />
+            </button>
+          )}
+        </label>
+        <div className="filter-drawer-actions" role="group" aria-label="Bulk filter actions">
+          <button type="button" onClick={() => useMapStore.getState().setAllKinds(true)}>
+            All on
+          </button>
+          <button type="button" onClick={() => useMapStore.getState().setAllKinds(false)}>
+            All off
+          </button>
+          <button
+            type="button"
+            className="button"
+            disabled={
+              !layers.some((l) => l.visible && l.id !== 'my-markers') &&
+              highlightIds.length === 0
+            }
+            onClick={() => {
+              // The one-tap kill switch (v0.30.0): layers off AND the reveal
+              // cleared. A revealed pin is visible with every layer off, so
+              // turning the layers off alone would leave a pin on screen
+              // after "everything" was turned off — the spoiler promise is
+              // that one tap leaves zero markers. My markers are untouched.
+              // setLayers also clears the kind filter (v0.33.9).
+              const store = useMapStore.getState();
+              store.setLayers(
+                layers.map((l) =>
+                  l.id === 'my-markers' ? l : { ...l, visible: false },
+                ),
+              );
+              store.clearHighlights();
+            }}
+          >
+            Turn everything off
+          </button>
+        </div>
+        <div className="sidebar-content filter-drawer-body">
+          {nothingMatches && (
+            <p className="empty-state">
+              Nothing matches “{query.trim()}” — try “hoops”, “shoes” or “cars”.
+            </p>
+          )}
+          {visibleSections.map((section) => (
+            <section
+              className="layer-group-section"
+              key={section.id}
+              aria-label={section.label}
+            >
+              <h3 className="layer-group-title">{section.label}</h3>
+              {section.kinds.map((kind) => (
+                <KindRow
+                  key={kind}
+                  kind={kind}
+                  count={kindCounts?.get(kind)}
+                  on={isKindOn(kind, layers, visibleKinds)}
+                />
+              ))}
+            </section>
+          ))}
+          {visibleLayers.length > 0 && (
+            <section className="layer-group-section" aria-label="Layers">
+              <h3 className="layer-group-title">Layers</h3>
+              {visibleLayers.map((layer) => (
+                <DrawerLayerRow
+                  key={layer.id}
+                  layer={layer}
+                  total={totalById.get(layer.id) ?? 0}
+                />
+              ))}
+            </section>
+          )}
+          <NarrowFilters />
+        </div>
+      </aside>
+    </>
   );
 }
