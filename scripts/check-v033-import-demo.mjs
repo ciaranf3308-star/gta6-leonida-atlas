@@ -41,7 +41,7 @@ async function turnCollectiblesOn(pg) {
   const rows = pg.locator('section[aria-label="Collectibles"] .kind-row');
   for (let i = 0; i < (await rows.count()); i++) {
     await rows.nth(i).click();
-    await pg.waitForTimeout(120);
+    await pg.waitForTimeout(300);
   }
   await pg.locator('.map-filter-drawer [aria-label="Close map filters"]').click();
   await pg.waitForTimeout(400);

@@ -222,7 +222,7 @@ async function turnCollectiblesOn() {
   const rows = page.locator('section[aria-label="Collectibles"] .kind-row');
   for (let i = 0; i < (await rows.count()); i++) {
     await rows.nth(i).click();
-    await page.waitForTimeout(120);
+    await page.waitForTimeout(300);
   }
   await page.locator('.map-filter-drawer [aria-label="Close map filters"]').click();
   await page.waitForTimeout(400);

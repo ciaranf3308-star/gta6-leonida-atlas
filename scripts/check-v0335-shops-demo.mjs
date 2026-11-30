@@ -271,7 +271,7 @@ async function turnStoresOn() {
   await page.waitForTimeout(400);
   for (const label of STORE_KIND_LABELS) {
     await page.locator('section[aria-label="Shops"] .kind-row', { hasText: label }).first().click();
-    await page.waitForTimeout(120);
+    await page.waitForTimeout(300);
   }
   await page.locator('.map-filter-drawer [aria-label="Close map filters"]').click();
   await page.waitForTimeout(400);
