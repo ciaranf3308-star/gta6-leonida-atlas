@@ -192,7 +192,9 @@ await page.waitForTimeout(800);
 check('(1b) after clearing the search: 0 results again', (await page.locator('.place-result').count()) === 0);
 // Picking a kind turns on its layers — the pick is the request to
 // see those places — so the browser populates from the tap.
-const activitiesTile = page.locator('.sidebar').getByRole('button', { name: 'Activities', exact: true });
+const activitiesTile = page
+  .locator('.category-tiles')
+  .getByRole('button', { name: /^Activities/ });
 check('(1b) category browser has an Activities tile', (await activitiesTile.count()) === 1);
 await activitiesTile.first().click();
 await page.waitForTimeout(1200);
