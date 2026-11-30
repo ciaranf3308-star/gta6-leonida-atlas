@@ -1,7 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import { Layers, LocateFixed, Minus, Plus } from 'lucide-react';
-import { useUiStore } from '../../stores/atlas';
+import { useMapStore, useUiStore } from '../../stores/atlas';
+import { activeFilterCount } from './kinds';
 import type { LayerDefinition, Place, Position, Preferences } from '../../domain/types';
 import { displayTitleFor } from '../../domain/types';
 import {
@@ -153,6 +154,11 @@ export default function MapView(props: MapViewProps) {
   const [previewPosition, setPreviewPosition] = useState<Position | null>(null);
   const [placementMessage, setPlacementMessage] = useState('');
   const [zoom, setZoom] = useState(-5);
+  // v0.33.9: the edge-stack filter button carries the same active
+  // count as the hero Filters button.
+  const activeFilterCountValue = useMapStore((s) =>
+    activeFilterCount(s.layers, s.visibleKinds),
+  );
   // Retina (DPR >= 2): the tile layer loads one pyramid level deeper
   // and displays each 256px tile at 128 CSS px — see the tile-layer
   // comment in the map effect below. The illustration label must
@@ -1352,11 +1358,24 @@ export default function MapView(props: MapViewProps) {
       <div className="atlas-edge-stack" aria-label="Map shortcuts">
         <button
           type="button"
-          aria-label="Open map filters"
-          title="Map filters"
+          aria-label={
+            activeFilterCountValue > 0
+              ? `Open map filters, ${activeFilterCountValue} active`
+              : 'Open map filters'
+          }
+          title={
+            activeFilterCountValue > 0
+              ? `Map filters, ${activeFilterCountValue} active`
+              : 'Map filters'
+          }
           onClick={() => useUiStore.getState().setFilterSheetOpen(true)}
         >
           <Layers size={20} />
+          {activeFilterCountValue > 0 && (
+            <span className="atlas-edge-filter-count" aria-hidden="true">
+              {activeFilterCountValue}
+            </span>
+          )}
         </button>
         <button
           type="button"

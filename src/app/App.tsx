@@ -38,6 +38,7 @@ import {
 } from '../features/onboarding/first-open';
 import { atlasRegistry } from '../plugins/registry';
 import {
+  DEFAULT_FILTERS,
   hydrateUserData,
   useDomainStore,
   useMapStore,
@@ -876,10 +877,23 @@ export default function App() {
   useEffect(() => {
     document.documentElement.dataset.reducedMotion = String(preferences.reducedMotion);
   }, [preferences.reducedMotion]);
+  // v0.33.9: the mount writes the clean launch state (every public
+  // layer off, no kind filter) — that is NOT a choice, so it must not
+  // overwrite the saved view's record of the user's last choice. The
+  // first save is skipped while the state still IS the launch state;
+  // once the user changes anything, every change saves — including an
+  // explicit turn-everything-off, which correctly records a clean view.
+  const saveArmed = useRef(false);
   /** Persist layer + filter choices on this device, so a reload or PWA
    * restart brings the map back exactly as the user left it. */
   useEffect(() => {
     if (!viewRestored || layers.length === 0) return;
+    const isLaunchState =
+      visibleKinds === null &&
+      JSON.stringify(filters) === JSON.stringify(DEFAULT_FILTERS) &&
+      layers.every((layer) => layer.id === 'my-markers' || !layer.visible);
+    if (isLaunchState && !saveArmed.current) return;
+    saveArmed.current = true;
     saveMapView(
       mapViewFromState(
         layers.filter((layer) => layer.visible).map((layer) => layer.id),
