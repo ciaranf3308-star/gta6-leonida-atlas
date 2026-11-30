@@ -234,8 +234,8 @@ describe('game-db ingest — the 480-slot checklist becomes 597 items (26 Nov 20
     expect(withArt).toHaveLength(264);
     for (const item of withArt) {
       expect(CARD_ART[item.id]).toBeDefined();
-      expect(item.artwork.front?.url ?? null).toBe(CARD_ART[item.id].front?.url ?? null);
-      expect(item.artwork.back?.url ?? null).toBe(CARD_ART[item.id].back?.url ?? null);
+      expect(item.artwork.front?.url ?? null).toBe(CARD_ART[item.id]?.front?.url ?? null);
+      expect(item.artwork.back?.url ?? null).toBe(CARD_ART[item.id]?.back?.url ?? null);
     }
   });
 
