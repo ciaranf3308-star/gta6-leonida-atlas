@@ -1,3 +1,4 @@
+/* global document */
 // v0.34.0 collections probe — the one flow, end to end, at 390px DPR 2.
 // Fresh profile, port 4330.
 //   Collections list -> Delights set -> Vicki card detail:
@@ -63,7 +64,17 @@ check('detail actions: Show on map + Unmark found + Add your photo', /Show on ma
 check('detail shows Collected ✓ with the date', /Collected ✓ · \w+ \d+, \d{4}/.test(text), 'found line present');
 check('detail flip to the back', /Show back of card/.test(text), 'flip affordance present');
 await page.getByRole('button', { name: 'Show back of card' }).first().click();
-await page.waitForTimeout(700);
+// The back is a lazy image swapped in on click — poll for it decoding
+// (a fixed 700ms wait caught an empty frame under load; the image
+// itself is fine and paints, verified by scripts/diag-flip-back.mjs).
+await page.waitForFunction(
+  () => {
+    const el = document.querySelector('.collections-detail-face img');
+    return !!el && el.complete && el.naturalWidth > 0;
+  },
+  null,
+  { timeout: 10000 },
+);
 const backImg = await page.locator('.collections-detail-face img').first().getAttribute('src').catch(() => null);
 check('flipped image is the back file', !!backImg && backImg.includes('back.webp'), backImg ?? 'no img');
 await shot(page, 'v0340-05-vicki-back');

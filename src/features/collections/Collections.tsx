@@ -274,11 +274,15 @@ function CardDetail({
           <img className="album-photo" src={artwork.url} alt={`Your photo of the ${item.name} card`} />
         ) : artwork.kind === 'bundled' ? (
           <figure className="album-bundled">
+            {/* v0.34.0: the detail picture is the point of the screen —
+              load it eagerly. It shipped lazy, and under load the hero
+              frame photographed empty twice (front after reload,
+              back after the flip) while the bytes were fine. */}
             <img
               className="album-photo album-bundled-img"
               src={showBack && artwork.backUrl ? artwork.backUrl : artwork.url}
               alt={`${item.name} card${artwork.backOnly || showBack ? ' — back view' : ''}`}
-              loading="lazy"
+              loading="eager"
             />
             {artwork.backOnly ? (
               <figcaption className="album-bundled-caption">
