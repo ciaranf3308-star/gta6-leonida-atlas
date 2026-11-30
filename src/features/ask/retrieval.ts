@@ -430,6 +430,117 @@ export function isPersonalProgressQuestion(question: string): boolean {
   return PERSONAL_PROGRESS_PHRASES.some((phrase) => q.includes(` ${phrase} `));
 }
 
+/**
+ * Plain-English kind names that are ALSO place names in the catalogue
+ * (v0.33.5). A place literally called "Pawn Shop" (L1009, L1104) or
+ * "Pool" (L1159, L1470) or "Gas Station" (13 of them) must not hijack
+ * a KIND question: "where is a pawn shop?" asks for the 17 pawn
+ * shops, not the one interiors place that happens to be named "Pawn
+ * Shop" — and "where can I play pool?" asks for the 17 pool tables,
+ * not the Starlet Motel swimming pool. The anchor only wins when its
+ * name adds words beyond the kind ("Gas Station Meth Front",
+ * "Pawn & Gun") — those stay specific places. A name is generic
+ * only when the question asks for that kind's layer (a bare "pool"
+ * asks for nothing, so it never counts).
+ */
+const GENERIC_KIND_NAMES: {
+  name: string;
+  matches: (requestedLayerIds: readonly string[]) => boolean;
+}[] = [
+  {
+    name: 'pawn shop',
+    matches: (ids) => ids.some((id) => id.startsWith('shops-')),
+  },
+  {
+    name: 'gas station',
+    matches: (ids) => ids.some((id) => id.startsWith('shops-')),
+  },
+  {
+    name: 'pool',
+    matches: (ids) => ids.includes('activities-arcade'),
+  },
+];
+
+/** The anchor's short name is a generic kind name for the question's scope. */
+export function isGenericKindName(
+  shortName: string,
+  requestedLayerIds: readonly string[],
+): boolean {
+  const name = normalizeAsk(shortName);
+  return GENERIC_KIND_NAMES.some(
+    (entry) => entry.name === name && entry.matches(requestedLayerIds),
+  );
+}
+
+/**
+ * The shop / arcade kind a question names, as the tags that prove it
+ * (v0.33.5). A kind question asks for a whole shops-* family, and the
+ * 805-shop bucket drowns the kind asked for — "where is a pawn shop?"
+ * must answer with pawn shops, "where can I rent a car?" with the 5
+ * rental pins, "where can I play pool?" with the 17 pool tables, not
+ * the first 30 shops in catalogue order. The tags are the kind tag
+ * the import pins carry plus the GTADB tag for the same kind, so a
+ * GTADB gas station counts the same as an fbrito one.
+ */
+export function shopKindTagsForQuestion(question: string): string[] {
+  const q = normalizeAsk(question);
+  const tags: string[] = [];
+  if (hasWord(q, 'pawn') || hasWord(q, 'pawnshop') || hasPhrase(q, 'pawn shop')) {
+    tags.push('pawn-shop', '#fence');
+  }
+  if (
+    hasPhrase(q, 'rent a car') ||
+    hasPhrase(q, 'rent a bike') ||
+    hasPhrase(q, 'rent a vehicle') ||
+    hasPhrase(q, 'hire a car') ||
+    hasWord(q, 'rental')
+  ) {
+    tags.push('vehicle-rental', '#rental');
+  }
+  if (
+    hasPhrase(q, 'play pool') ||
+    hasPhrase(q, 'pool table') ||
+    hasPhrase(q, '8-ball') ||
+    hasPhrase(q, '8 ball')
+  ) {
+    tags.push('pool');
+  }
+  if (hasWord(q, 'arcade') || hasWord(q, 'arcades')) tags.push('arcade');
+  if (
+    hasPhrase(q, 'mini golf') ||
+    hasPhrase(q, 'mini-golf') ||
+    hasWord(q, 'minigolf') ||
+    hasPhrase(q, 'adventure golf') ||
+    hasPhrase(q, 'dino golf') ||
+    hasPhrase(q, 'king gator')
+  ) {
+    tags.push('mini-golf');
+  }
+  if (hasWord(q, 'gas') || hasPhrase(q, 'gas station')) {
+    tags.push('gas-station', '#gas');
+  }
+  return tags;
+}
+
+/**
+ * Kind tag → the layer that owns it, so a narrowed kind question
+ * labels its highlight with the kind's layer ("Pawn shops"), not the
+ * first shops-* layer in registry order ("Weapons shops" — a pawn
+ * question's highlight chip read that until v0.33.5 fixed it, while
+ * showing 19 pawn shops).
+ */
+export const SHOP_KIND_TAG_LAYER: Record<string, string> = {
+  'pawn-shop': 'shops-pawn',
+  '#fence': 'shops-pawn',
+  'vehicle-rental': 'shops-vehicles',
+  '#rental': 'shops-vehicles',
+  'gas-station': 'shops-vehicles',
+  '#gas': 'shops-vehicles',
+  pool: 'activities-arcade',
+  arcade: 'activities-arcade',
+  'mini-golf': 'activities-arcade',
+};
+
 export function layersRequestedByQuestion(
   question: string,
   layers: readonly LayerDefinition[],
@@ -488,6 +599,21 @@ export function layersRequestedByQuestion(
   ) {
     has('gyms');
   }
+  // Arcades, pool tables and mini golf (v0.33.5): "where can I play
+  // pool?" / "arcade near me" asks for the activities-arcade layer.
+  // A bare "pool" is ambiguous (a swimming pool vs an 8-ball table),
+  // so only the play phrases fire — never the bare word.
+  const arcadeWords = ['arcade', 'arcades', 'minigolf'];
+  const arcadePhrases = [
+    'pool table', 'play pool', '8-ball', '8 ball', 'mini golf',
+    'mini-golf', 'adventure golf', 'dino golf', 'king gator',
+  ];
+  if (
+    arcadeWords.some((w) => hasWord(q, w)) ||
+    arcadePhrases.some((p) => hasPhrase(q, p))
+  ) {
+    has('activities-arcade');
+  }
   const lootPhrases = [
     'burglar', 'burglary', 'burglaries', 'loot', 'rob', 'robbery', 'robberies',
     'hold up', 'holdup', 'steal', 'break in', 'break-in', 'hit tonight',
@@ -500,7 +626,7 @@ export function layersRequestedByQuestion(
   const shopWords = [
     'shop', 'shops', 'store', 'clothes', 'clothing', 'guns', 'ammo', 'food', 'gas',
     'supermarket', 'pharmacy', 'tattoo', 'tattoos', 'hair', 'shoes',
-    'electronics', 'vendor', 'restaurant',
+    'electronics', 'vendor', 'restaurant', 'pawn', 'pawnshop', 'rental',
   ];
   const houseWords = [
     'house', 'houses', 'home', 'homes', 'apartment', 'apartments', 'apts',
@@ -545,7 +671,12 @@ export function layersRequestedByQuestion(
   if (
     shopWords.some((w) => hasWord(q, w)) ||
     hasPhrase(q, 'buy') ||
-    hasPhrase(q, 'where can i buy')
+    hasPhrase(q, 'where can i buy') ||
+    // "rent a car" has neither 'shop' nor 'rental' in it — the rental
+    // phrases ask for the shops too (v0.33.5 vehicle-rental pins).
+    ['rent a car', 'rent a bike', 'rent a vehicle', 'hire a car'].some((p) =>
+      hasPhrase(q, p),
+    )
   ) {
     // Shops split four ways in v0.21.0 (Weapons / Style / Food & Drink
     // / Vehicles) — a shop question asks for all of them; the question
@@ -800,6 +931,7 @@ function placeNounForLayers(layerIds: readonly string[]): string {
     if (layerIds[0] === 'gang-op') return 'gang operation';
     if (layerIds[0] === 'loot-collectibles') return 'collectible';
     if (layerIds[0]?.startsWith('shops-')) return 'shop';
+    if (layerIds[0] === 'activities-arcade') return 'arcade game';
     if (layerIds[0] === 'interiors') return 'enterable building';
     if (layerIds[0]?.startsWith('cards:')) return 'card';
     if (layerIds[0] === 'my-markers') return 'marker of yours';
@@ -942,6 +1074,11 @@ export function tagMatchesLayer(place: Place, layerId: string): boolean {
     );
   if (layerId.startsWith('shops-'))
     return tags.some((tag) => (SHOP_TAGS as readonly string[]).includes(tag));
+  // Arcades, pool tables and mini golf (v0.33.5): the kind tag itself
+  // is the evidence — an untyped place tagged 'arcade' answers an
+  // arcade question whatever layer it sits in.
+  if (layerId === 'activities-arcade')
+    return tags.some((tag) => ['arcade', 'pool', 'mini-golf'].includes(tag));
   if (layerId === 'lootable')
     return (
       tags.includes('enterable') &&
@@ -1000,10 +1137,15 @@ export function retrieveForAsk(input: AskRetrievalInput): AskRetrievalResult {
     // layer in instead. A kind question that ALSO names a kind
     // outside the place ("shops near Starlet Motel") keeps its scope
     // — the remainder still asks for it.
+    //
+    // A generic kind name is the exception (v0.33.5): when the
+    // anchor's short name IS the kind ("Pawn Shop", "Pool", "Gas
+    // Station"), the question asks for the kind, not that one place —
+    // the scope stands, and the kind narrowing below does the rest.
     const short = normalizeAsk(
       (anchorForPlace.title.split(' — ')[0] ?? anchorForPlace.title).split(',')[0] ?? '',
     );
-    if (short.length > 0) {
+    if (short.length > 0 && !isGenericKindName(short, requestedLayerIds)) {
       const withoutAnchor = normalizeAsk(question).split(short).join(' ');
       if (layersRequestedByQuestion(withoutAnchor, layers).length === 0) {
         requestedLayerIds = [];
@@ -1090,6 +1232,47 @@ export function retrieveForAsk(input: AskRetrievalInput): AskRetrievalResult {
       ),
     );
   }
+  // Shop-kind narrowing (v0.33.5, same shape as nightlife): a kind
+  // question asks for a whole shops-* family, and the 805-shop bucket
+  // drowns the kind asked for — "where is a pawn shop?" must answer
+  // with pawn shops, "where can I rent a car?" with the 5 rental
+  // pins, "where can I play pool?" with the 17 pool tables, not the
+  // first 30 shops in catalogue order. The kind is read from the
+  // question OUTSIDE the anchor's name: "where is Gas Station Meth
+  // Front?" names the op, not the gas kind, so the anchor's words
+  // never fire the narrowing — except a generic kind name ("Pawn
+  // Shop", "Pool"), which IS the kind and stays in.
+  const kindAnchor = anchorForQuestion(question, places);
+  let kindQuestion = question;
+  if (kindAnchor) {
+    const short = normalizeAsk(
+      (kindAnchor.title.split(' — ')[0] ?? kindAnchor.title).split(',')[0] ?? '',
+    );
+    if (short.length > 0 && !isGenericKindName(short, requestedLayerIds)) {
+      kindQuestion = normalizeAsk(question).split(short).join(' ');
+    }
+  }
+  const kindTags = shopKindTagsForQuestion(kindQuestion);
+  if (kindTags.length > 0) {
+    eligible = eligible.filter((place) =>
+      kindTags.some((tag) => place.tags.includes(tag)),
+    );
+    // The chip label (AskPanel settledForFinder) reads
+    // requestedLayerNames[0] — the first requested layer. A kind
+    // question asks for the whole shops family, but the answer is one
+    // kind, so the narrowed kind's layer leads: "where is a pawn
+    // shop?" highlights "Pawn shops", not "Weapons shops". Only the
+    // label order changes — the scope is the same set of layers.
+    const kindLayer = kindTags
+      .map((tag) => SHOP_KIND_TAG_LAYER[tag])
+      .find((layerId): layerId is string => layerId !== undefined);
+    if (kindLayer && requestedLayerIds.includes(kindLayer)) {
+      requestedLayerIds = [
+        kindLayer,
+        ...requestedLayerIds.filter((id) => id !== kindLayer),
+      ];
+    }
+  }
   // Card narrowing (reported 2026-11-26): a question that asks for
   // CARDS takes trading cards only — the Loot Map collectibles bucket
   // holds meditations, magazines and watches too, and a "cards near
@@ -1153,6 +1336,18 @@ export function retrieveForAsk(input: AskRetrievalInput): AskRetrievalResult {
   for (let i = 0; i < scopeQuestions.length; i += 1) {
     const scopeQuestion = scopeQuestions[i]!;
     anchor = anchorForQuestion(scopeQuestion, places);
+    // A generic kind name is not a place anchor (v0.33.5): "Pool" in
+    // "where can I play pool?" is the kind, not the Starlet Motel
+    // swimming pool — the sort and the "near X" label must not
+    // measure from it. The kind scope above already stands for the
+    // same reason, so the answer is the kind's pins, unsorted by a
+    // place nobody asked about.
+    if (anchor) {
+      const short = normalizeAsk(
+        (anchor.title.split(' — ')[0] ?? anchor.title).split(',')[0] ?? '',
+      );
+      if (short.length > 0 && isGenericKindName(short, requestedLayerIds)) anchor = null;
+    }
     areaWord = areaWordForQuestion(scopeQuestion, places);
     namedCounty =
       countyIdFromText(scopeQuestion) ??

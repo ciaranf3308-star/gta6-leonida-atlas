@@ -19,7 +19,7 @@ import {
   GTADB_TILE_BOUNDS,
   gtadbTileUrl,
 } from './gtadb-tiles';
-import { buildSpatialIndex, clusterPlaces, NO_CLUSTER_MIN_ZOOM, querySpatialIndex, selectHeroPlaces, type PlaceCluster, type SpatialIndex } from './spatial';
+import { buildSpatialIndex, capRank, clusterPlaces, compareCapOrder, NO_CLUSTER_MIN_ZOOM, querySpatialIndex, selectHeroPlaces, type PlaceCluster, type SpatialIndex } from './spatial';
 import { startTilePrefetch } from './tile-prefetch';
 import { TILE_ERROR_DATA_URI } from './tile-error';
 import {
@@ -557,6 +557,29 @@ export default function MapView(props: MapViewProps) {
             protectedIds.add(p.id);
           }
         }
+        // v0.33.5: the 120-DOM cap's tiebreak is distance to the
+        // viewport centre (compareCapOrder, spatial.ts), not
+        // catalogue order — see the comment there for the island-cards
+        // regression. The centre is the live bounds centre; the group
+        // cache keys on 512u bound cells, so a small pan reuses the
+        // order — bounded staleness, same as the grouping itself.
+        const capCentre = {
+          x: (bounds.getWest() + bounds.getEast()) / 2,
+          y: (bounds.getSouth() + bounds.getNorth()) / 2,
+        };
+        // v0.33.5: the cap rank for one cluster group — the
+        // selected/highlighted pin first, then cards, then other
+        // kinded pins, then unkinded clusters (capRank, spatial.ts).
+        // A cluster holds only unkinded members (protected pins get
+        // their own bucket in clusterPlaces), so it ranks last.
+        const groupCapRank = (group: PlaceCluster): number => {
+          for (const member of group.places) {
+            if (member.id === props.selectedId || props.highlightIds?.has(member.id)) return -1;
+          }
+          const protectedMember = group.places.find((p) => protectedIds.has(p.id));
+          if (!protectedMember) return 2;
+          return capRank(protectedMember, kindForPlace(protectedMember), props.selectedId, props.highlightIds);
+        };
         const clusteringAllowed =
           props.preferences.clusterMarkers && currentZoom < NO_CLUSTER_MIN_ZOOM;
         groups = heroMode
@@ -589,14 +612,11 @@ export default function MapView(props: MapViewProps) {
                 protectedIds,
               })
                 // Protected singletons survive the DOM cap first —
-                // the cap must never eat a gameplay pin.
-                .sort((a, b) => {
-                  const aProtected =
-                    a.places.length === 1 && protectedIds.has(a.places[0]!.id) ? 0 : 1;
-                  const bProtected =
-                    b.places.length === 1 && protectedIds.has(b.places[0]!.id) ? 0 : 1;
-                  return aProtected - bProtected;
-                })
+                // the cap must never eat a gameplay pin. Within a
+                // rank the tiebreak is distance to the viewport
+                // centre (compareCapOrder) — the farthest pins are
+                // the ones dropped, not the easternmost.
+                .sort((a, b) => compareCapOrder(groupCapRank(a), groupCapRank(b), a.position, b.position, capCentre))
                 .slice(0, 120)
             : markerVisible
                 .map((place, order) => ({
@@ -605,10 +625,7 @@ export default function MapView(props: MapViewProps) {
                     position: place.position,
                     places: [place],
                   },
-                  // Kinded-first cap order: a gameplay pin survives
-                  // a truncation, then named places. (Plain
-                  // residential draws no marker since v0.33.2, so it
-                  // never reaches this sort.) v0.33.4: the selected
+                  // Cap order (capRank, spatial.ts): the selected
                   // pin and any highlighted pin rank FIRST — a place
                   // the player explicitly asked to see ("Show on map",
                   // an Ask answer) must never be the one the 120-DOM
@@ -618,17 +635,22 @@ export default function MapView(props: MapViewProps) {
                   // (late in catalogue order), and "Show on map"
                   // panned to an empty spot. clusterPlaces already
                   // protects the selected pin this way (spatial.ts);
-                  // this branch did not.
-                  rank:
-                    place.id === props.selectedId ||
-                    (props.highlightIds?.has(place.id) ?? false)
-                      ? -1
-                      : kindForPlace(place) !== null
-                        ? 0
-                        : 1,
+                  // this branch did not. Then cards (rank 0), then
+                  // other kinded pins (rank 1), then unkinded (2) —
+                  // cards are the completion backbone and rank first
+                  // at island zoom (v0.33.5 island-cards regression).
+                  rank: capRank(place, kindForPlace(place), props.selectedId, props.highlightIds),
                   order,
                 }))
-                .sort((a, b) => a.rank - b.rank || a.order - b.order)
+                // Cap order (capRank), then distance to the
+                // viewport centre (compareCapOrder) — the v0.33.4
+                // Lucky rule (selected/highlighted rank first) is
+                // unchanged; the tiers below it gained a cards tier,
+                // and the tiebreak inside a rank changed from
+                // catalogue order to centre distance.
+                .sort((a, b) =>
+                  compareCapOrder(a.rank, b.rank, a.group.position, b.group.position, capCentre, a.order, b.order),
+                )
                 .slice(0, 120)
                 .map(({ group }) => group);
         groupCache.current.set(groupKey, { index, groups });

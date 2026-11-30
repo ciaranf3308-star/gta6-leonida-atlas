@@ -369,6 +369,28 @@ export const VicewireIcons = {
       />
     </>
   )),
+  // v0.33.6 — the two shop kinds the v0.33.5 set had no literal for:
+  // comics (a closed book — distinct from the magazine's cover +
+  // picture box) and Pay 'n' Spray (a paint spray gun, nozzle right,
+  // fan out — distinct from the mural spray can, whose spray goes up).
+  book: makeIcon('book', () => (
+    <>
+      <rect x="5" y="4" width="14" height="16" rx="1.5" />
+      <path d="M9 4v16" />
+      <path d="M12.5 8.5h3.5M12.5 12h3.5" />
+    </>
+  )),
+  spraygun: makeIcon('spraygun', (c) => (
+    <>
+      <path
+        d="M4 7h9v5H9.5L8.5 19.5h-3L4.5 12Z"
+        fill={c}
+        stroke="none"
+      />
+      <path d="M13 9.5h2.5" />
+      <path d="M16.5 6.5 20.5 5M16.5 9.5H21M16.5 12.5 20.5 14" />
+    </>
+  )),
 
   // ---- places, transport, services ----
   anchor: makeIcon('anchor', () => (

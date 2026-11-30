@@ -189,6 +189,10 @@ describe('Ask tools — §7.4 regression cases (DESIGN §7.2, real data)', () =>
     expect(names.some((name) => name.includes('Vault'))).toBe(true);
     // Without the nightlife flag the same call is the nearest thirty
     // Food & Drink shops — the over-match the filter exists to stop.
+    // (v0.33.5: the shop import added 128 bars, so the nightlife set
+    // itself now fills the 30 cap — the lengths can no longer show
+    // the filter working. What proves it is the content: the
+    // unfiltered thirty contain plain shops the filtered set drops.)
     const unfiltered = unwrap(
       await executeTool(db, {
         name: 'find_nearby_opportunities',
@@ -198,8 +202,12 @@ describe('Ask tools — §7.4 regression cases (DESIGN §7.2, real data)', () =>
           radiusUnits: 16384,
         },
       }),
-    ) as { opportunities: { locationName: string | null }[] };
-    expect(unfiltered.opportunities.length).toBeGreaterThan(data.opportunities.length);
+    ) as { opportunities: { locationId: string; locationName: string | null }[] };
+    expect(
+      unfiltered.opportunities.some(
+        (row) => !isNightlifeLocation(db.locations.get(row.locationId)!),
+      ),
+    ).toBe(true);
   });
 
   // Case 3 follow-up (v0.32 step 7): the tools-side nightlife filter
@@ -269,10 +277,9 @@ describe('Ask tools — §7.4 regression cases (DESIGN §7.2, real data)', () =>
     expect(distinct.length).toBeGreaterThanOrEqual(2);
     const [tagged, aiBar] = distinct.slice(0, 2);
     const base = await nightlifeQuery(db);
-    const data = await nightlifeQuery(db, {
-      userTags: new Map([[tagged!.locationId, ['nightclub']]]),
-      aiCategories: { [aiBar!.locationId]: confidentBarRecord(aiBar!.locationId) },
-    });
+    const userTags = new Map([[tagged!.locationId, ['nightclub']]]);
+    const aiCategories = { [aiBar!.locationId]: confidentBarRecord(aiBar!.locationId) };
+    const data = await nightlifeQuery(db, { userTags, aiCategories });
     const ids = data.opportunities.map((row) => row.locationId);
     const names = data.opportunities.map((row) => row.locationName ?? '');
     // Source-tag clubs still there, plus exactly the two new
@@ -281,8 +288,30 @@ describe('Ask tools — §7.4 regression cases (DESIGN §7.2, real data)', () =>
     expect(names.some((name) => name.includes('Vault'))).toBe(true);
     expect(ids).toContain(tagged!.locationId);
     expect(ids).toContain(aiBar!.locationId);
-    expect(data.opportunities).toHaveLength(base.opportunities.length + 2);
-    expect(data.opportunities.length).toBeLessThan(30);
+    // (v0.33.5: the base nightlife set now fills the 30 cap, so +2
+    // cannot show as a length — what proves "nothing else leaked in"
+    // is the set: every row is either in the base set or one of the
+    // two new evidences, and every row is a nightlife venue by one of
+    // the three evidences.)
+    const baseIds = new Set(base.opportunities.map((row) => row.locationId));
+    for (const row of data.opportunities) {
+      expect(
+        baseIds.has(row.locationId) ||
+          row.locationId === tagged!.locationId ||
+          row.locationId === aiBar!.locationId,
+        row.locationId,
+      ).toBe(true);
+      expect(
+        isNightlifeLocation(
+          db.locations.get(row.locationId)!,
+          undefined,
+          userTags.get(row.locationId),
+          aiCategories[row.locationId],
+        ),
+        row.locationId,
+      ).toBe(true);
+    }
+    expect(data.opportunities.length).toBeLessThanOrEqual(30);
   });
 
   it('case 3c: a location with only a user tag ("nightclub" / "bar") answers a tools nightlife question', async () => {

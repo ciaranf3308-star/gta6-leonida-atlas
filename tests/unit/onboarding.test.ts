@@ -39,22 +39,26 @@ describe('onboarding audit — the places really are mapped', () => {
   const places = catalogueFromSnapshot(snapshot);
   const counts = new Map(layerCounts(places, DEFAULT_LAYERS).map((c) => [c.layerId, c]));
 
-  it('has 6,792 places in the catalogue', () => {
-    // 4,871 + 1,921 collectible pins (v0.33.3 fbrito import).
-    expect(places.length).toBe(6792);
-    expect(totalMappedPlaces(places)).toBe(6792);
+  it('has 7,598 places in the catalogue', () => {
+    // 4,871 + 1,921 collectible pins (v0.33.3 fbrito import) + 806 shop pins (v0.33.5 fbrito import).
+    expect(places.length).toBe(7598);
+    expect(totalMappedPlaces(places)).toBe(7598);
   });
 
   it('matches the counts the UI claims per layer', () => {
     expect(counts.get('interiors')).toMatchObject({ total: 83, positioned: 82, unpositioned: 1 });
     expect(counts.get('breakable')).toMatchObject({ total: 47, positioned: 42, unpositioned: 5 });
-    expect(counts.get('shops-food')).toMatchObject({ total: 30, positioned: 27, unpositioned: 3 });
-    expect(counts.get('shops-vehicles')).toMatchObject({ total: 9, positioned: 9, unpositioned: 0 });
-    expect(counts.get('shops-weapons')).toMatchObject({ total: 0, positioned: 0, unpositioned: 0 });
+    expect(counts.get('shops-food')).toMatchObject({ total: 548, positioned: 545, unpositioned: 3 });
+    expect(counts.get('shops-vehicles')).toMatchObject({ total: 93, positioned: 93, unpositioned: 0 });
+    // Weapons was 0 until v0.33.5: the 3 verified gun shops moved out
+    // of Lootable (#guns files first) + 20 fbrito Ammu-Nations.
+    expect(counts.get('shops-weapons')).toMatchObject({ total: 23, positioned: 23, unpositioned: 0 });
     // Style was 1 until v0.31.3 — six named clothes / hair / tattoo
     // shops moved out of lootable into shops-style (STYLE_SHOP_TAGS).
-    expect(counts.get('shops-style')).toMatchObject({ total: 7, positioned: 7, unpositioned: 0 });
-    expect(counts.get('lootable')).toMatchObject({ total: 47, positioned: 47, unpositioned: 0 });
+    expect(counts.get('shops-style')).toMatchObject({ total: 124, positioned: 124, unpositioned: 0 });
+    expect(counts.get('shops-pawn')).toMatchObject({ total: 17, positioned: 17, unpositioned: 0 });
+    expect(counts.get('activities-arcade')).toMatchObject({ total: 50, positioned: 50, unpositioned: 0 });
+    expect(counts.get('lootable')).toMatchObject({ total: 44, positioned: 44, unpositioned: 0 });
     expect(counts.get('loot-heists')).toMatchObject({ total: 29, positioned: 29, unpositioned: 0 });
     // 20 + 1,921 collectible pins (v0.33.3 fbrito import).
     expect(counts.get('loot-collectibles')).toMatchObject({ total: 1941, positioned: 1941, unpositioned: 0 });
@@ -85,6 +89,7 @@ describe('onboarding audit — the places really are mapped', () => {
       'interiors',
       'shops-food',
       'shops-vehicles',
+      'shops-pawn',
     ]);
   });
 });

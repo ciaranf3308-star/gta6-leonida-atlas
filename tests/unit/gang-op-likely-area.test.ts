@@ -112,12 +112,14 @@ describe('gang-op likely-area measurement (v0.32 lane 1)', () => {
     expect(region).not.toBeNull();
     // The guides name the ops "Port Gellhorn, Kelly County" and
     // the catalogue's Port Gellhorn is the TOWN area:port-gellhorn
-    // (412 member places, 410 positioned — 64 from the v0333-data
-    // import — parent county:kelly) — same place, county-qualified
-    // naming — so the gang-op resolution draws the town extent. The
-    // guides' words are untouched: the record region is still the
-    // qualified string, and the place still files under the qualified
-    // node; only this resolution changes.
+    // (439 member places, 437 positioned — 64 from the v0333-data
+    // import, 27 from the v0335 shop import, which also pushed the
+    // town's east edge from -5025 to -4960 and the west edge from
+    // -8254 to -8261 — parent county:kelly) — same place,
+    // county-qualified naming — so the gang-op resolution draws the
+    // town extent. The guides' words are untouched: the record region
+    // is still the qualified string, and the place still files under
+    // the qualified node; only this resolution changes.
     expect(place.region).toBe('Port Gellhorn, Kelly County');
     expect(db.locations.get('gang-op:brooks-boatworks')?.areaId).toBe(
       'area:port-gellhorn--kelly-county',
@@ -128,8 +130,8 @@ describe('gang-op likely-area measurement (v0.32 lane 1)', () => {
     expect(region?.areaName).toBe('Port Gellhorn');
     expect(region?.bounds).toEqual(db.areas.get('area:port-gellhorn')?.bounds);
     expect(region?.bounds).toEqual({
-      west: -8254.041286166252,
-      east: -5025.124147910759,
+      west: -8260.953286166252,
+      east: -4960.612147910759,
       south: 1829.856884400902,
       north: 5730.9954744969755,
     });

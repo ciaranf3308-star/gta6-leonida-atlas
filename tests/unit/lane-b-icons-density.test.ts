@@ -71,6 +71,39 @@ const D2_TABLE: Array<[KindId, string, IconKey]> = [
   ['gyms', '#ff8a5c', 'gym'],
   ['equipment', '#7ddb8a', 'kettlebell'],
   ['weapons', '#c9a9ef', 'pistol'],
+  // v0.33.6: the shop import pins 21 shop kinds, each with its own
+  // colour + bespoke glyph — the user's "distinct icon so the map
+  // reads at a glance" (2026-11-29). The shops lane's Lucide names
+  // were re-skinned at the merge onto vicewire-icons.tsx, keeping
+  // the colour + kind table: shoe is the bespoke shoe (not Lucide
+  // 'shoes'), restaurant is the cloche (`food`), bar the martini
+  // (`bar`), nightclub the disc, pawn the three-balls (`pawn`),
+  // arcade the joystick (`arcade`), pay-n-spray the spray gun
+  // (`spraygun`, drawn new — NOT the vehicles car), comics the book
+  // (`book`, drawn new). Comics has no pins yet — the kind is
+  // reserved for the day a comic-book shop (not a magazine rack) is
+  // sourced.
+  ['clothes', '#E11D48', 'shirt'],
+  ['hair-salon', '#C026D3', 'scissors'],
+  ['shoe-shop', '#EA580C', 'shoe'],
+  ['tattoo', '#1F2937', 'brush'],
+  ['restaurant', '#DC2626', 'food'],
+  ['street-food', '#F59E0B', 'pizza'],
+  ['bar', '#7E22CE', 'bar'],
+  ['nightclub', '#EC4899', 'nightclub'],
+  ['convenience-store', '#16A34A', 'store'],
+  ['liquor-store', '#991B1B', 'wine'],
+  ['electronics', '#2563EB', 'tv'],
+  ['comics', '#D97706', 'book'],
+  ['gas-station', '#059669', 'fuel'],
+  ['mod-shop', '#4B5563', 'wrench'],
+  ['pay-n-spray', '#F97316', 'spraygun'],
+  ['car-wash', '#38BDF8', 'sparkles'],
+  ['vehicle-rental', '#0EA5E9', 'key'],
+  ['pawn-shop', '#84CC16', 'pawn'],
+  ['arcade', '#EAB308', 'arcade'],
+  ['pool', '#14B8A6', 'target'],
+  ['mini-golf', '#22C55E', 'flag'],
 ];
 
 describe('v0.33 Lane B — D-2 icon taxonomy', () => {
@@ -100,10 +133,15 @@ describe('v0.33 Lane B — D-2 icon taxonomy', () => {
       const svg = placeIconSvg(icon, 17);
       expect(svg).toMatch(/^<svg /);
       expect(svg).toContain('stroke="#fff"');
-      expect(svg).toContain(`lucide-${icon === 'gym' ? 'dumbbell' : icon}`);
+      expect(svg).toContain(`lucide-${icon === 'gym' ? 'dumbbell' : icon === 'food' ? 'cloche' : icon}`);
     }
-    // The new keys the table needed (bespoke SVG, same stroke/weight).
-    for (const key of ['lootbox', 'camera', 'flamingo', 'watch', 'lotus', 'egg', 'bottle', 'target', 'car', 'hoop', 'pill'] as IconKey[]) {
+    // The new keys the table needed (bespoke SVG, same stroke/weight):
+    // the v0.33.5 literal set plus the v0.33.6 shop re-skin — shirt,
+    // scissors, shoe, food (cloche), pizza, bar, nightclub, store,
+    // wine, tv, fuel, wrench, key, pawn, arcade, flag, brush,
+    // sparkles, and the two glyphs drawn new for this release
+    // (book, spraygun).
+    for (const key of ['lootbox', 'camera', 'flamingo', 'watch', 'lotus', 'egg', 'bottle', 'target', 'car', 'hoop', 'pill', 'shirt', 'scissors', 'shoe', 'food', 'pizza', 'bar', 'nightclub', 'store', 'wine', 'tv', 'fuel', 'wrench', 'key', 'pawn', 'arcade', 'flag', 'brush', 'sparkles', 'book', 'spraygun'] as IconKey[]) {
       expect(ICON_COMPONENTS[key], key).toBeDefined();
     }
   });
@@ -145,11 +183,60 @@ describe('v0.33 Lane B — D-2 icon taxonomy', () => {
     expect(kindForPlace(fakePlace(['gym'], 'gyms'))).toBe('gyms');
     expect(kindForPlace(fakePlace([], 'equipment'))).toBe('equipment');
     expect(kindForPlace(fakePlace(['#guns'], 'shops-weapons'))).toBe('weapons');
+    // v0.33.5: the shop kinds resolve by their own singular kind tag
+    // first (the fbrito import pins every kind through its layer with
+    // its own tag), then by the GTADB shop tag — a GTADB clothes shop
+    // gets the same clothes icon as an fbrito one.
+    expect(kindForPlace(fakePlace(['clothes', 'fbrito-import'], 'shops-style'))).toBe('clothes');
+    expect(kindForPlace(fakePlace(['hair-salon', 'fbrito-import'], 'shops-style'))).toBe('hair-salon');
+    expect(kindForPlace(fakePlace(['shoe-shop', 'fbrito-import'], 'shops-style'))).toBe('shoe-shop');
+    expect(kindForPlace(fakePlace(['tattoo', 'fbrito-import'], 'shops-style'))).toBe('tattoo');
+    expect(kindForPlace(fakePlace(['restaurant', 'fbrito-import'], 'shops-food'))).toBe('restaurant');
+    expect(kindForPlace(fakePlace(['street-food', 'fbrito-import'], 'shops-food'))).toBe('street-food');
+    expect(kindForPlace(fakePlace(['bar', 'fbrito-import'], 'shops-food'))).toBe('bar');
+    expect(kindForPlace(fakePlace(['nightclub', 'fbrito-import'], 'shops-food'))).toBe('nightclub');
+    expect(kindForPlace(fakePlace(['convenience-store', 'fbrito-import'], 'shops-food'))).toBe('convenience-store');
+    expect(kindForPlace(fakePlace(['liquor-store', 'fbrito-import'], 'shops-food'))).toBe('liquor-store');
+    expect(kindForPlace(fakePlace(['electronics', 'fbrito-import'], 'shops-food'))).toBe('electronics');
+    expect(kindForPlace(fakePlace(['gas-station', 'fbrito-import'], 'shops-vehicles'))).toBe('gas-station');
+    expect(kindForPlace(fakePlace(['mod-shop', 'fbrito-import'], 'shops-vehicles'))).toBe('mod-shop');
+    expect(kindForPlace(fakePlace(['pay-n-spray', 'fbrito-import'], 'shops-vehicles'))).toBe('pay-n-spray');
+    expect(kindForPlace(fakePlace(['car-wash', 'fbrito-import'], 'shops-vehicles'))).toBe('car-wash');
+    expect(kindForPlace(fakePlace(['vehicle-rental', 'fbrito-import'], 'shops-vehicles'))).toBe('vehicle-rental');
+    expect(kindForPlace(fakePlace(['pawn-shop', 'fbrito-import'], 'shops-pawn'))).toBe('pawn-shop');
+    expect(kindForPlace(fakePlace(['arcade', 'fbrito-import'], 'activities-arcade'))).toBe('arcade');
+    expect(kindForPlace(fakePlace(['pool', 'fbrito-import'], 'activities-arcade'))).toBe('pool');
+    expect(kindForPlace(fakePlace(['mini-golf', 'fbrito-import'], 'activities-arcade'))).toBe('mini-golf');
+    // And the GTADB fallbacks: a GTADB gas station, clothes shop,
+    // barber, tattoo parlour, pawn shop (#fence) and street vendor
+    // resolve to the same kinds as the fbrito pins.
+    expect(kindForPlace(fakePlace(['#gas'], 'shops-vehicles'))).toBe('gas-station');
+    expect(kindForPlace(fakePlace(['#clothes'], 'shops-style'))).toBe('clothes');
+    expect(kindForPlace(fakePlace(['#hair'], 'shops-style'))).toBe('hair-salon');
+    expect(kindForPlace(fakePlace(['#tattoos'], 'shops-style'))).toBe('tattoo');
+    expect(kindForPlace(fakePlace(['#fence'], 'shops-pawn'))).toBe('pawn-shop');
+    expect(kindForPlace(fakePlace(['#vendor'], 'shops-food'))).toBe('street-food');
+    // Lootable is the enterable shops — the same GTADB shops, the same
+    // kinds (demo, 2026-11-30: all 44 wore the same lootable red
+    // before this, so a gas station and a restaurant read identically).
+    expect(kindForPlace(fakePlace(['#gas', 'enterable', 'retail'], 'lootable'))).toBe('gas-station');
+    expect(kindForPlace(fakePlace(['#supermarket', 'enterable'], 'lootable'))).toBe('convenience-store');
+    expect(kindForPlace(fakePlace(['#bar', 'enterable', 'leisure'], 'lootable'))).toBe('bar');
+    expect(kindForPlace(fakePlace(['#food', 'enterable', 'l1', 'restaurant'], 'lootable'))).toBe('restaurant');
+    expect(kindForPlace(fakePlace(['#liquor', 'enterable', 'l1'], 'lootable'))).toBe('liquor-store');
+    expect(kindForPlace(fakePlace(['#electronics', 'closed', 'enterable', 'retail'], 'lootable'))).toBe('electronics');
+    // A 'retail'-only lootable shop has no specific kind and keeps the
+    // layer red; the pharmacy has no shop kind either.
+    expect(kindForPlace(fakePlace(['enterable', 'retail'], 'lootable'))).toBeNull();
+    expect(kindForPlace(fakePlace(['#pharmacy', 'enterable', 'retail'], 'lootable'))).toBeNull();
   });
 
   it('kind resolution never claims personal markers or unkinded places', () => {
     expect(kindForPlace({ ...fakePlace([], 'my-markers'), kind: 'breakable' })).toBeNull();
-    expect(kindForPlace(fakePlace(['#gas'], 'shops-vehicles'))).toBeNull();
+    // A 'retail'-only shop has no specific kind and keeps the layer
+    // glyph — v0.33.5 moved the #gas case above (a GTADB gas station
+    // IS a gas station), so the unkinded case is 'retail' alone.
+    expect(kindForPlace(fakePlace(['retail'], 'shops-food'))).toBeNull();
     expect(kindForPlace(fakePlace(['residential']))).toBeNull();
     expect(kindForPlace(fakePlace(['collectible', 'loot-map'], 'loot-collectibles'))).toBeNull();
   });
@@ -201,7 +288,11 @@ describe('v0.33 Lane B — D-2 icon taxonomy', () => {
   it('unkinded places keep their layer colour and tag glyph', () => {
     const foodLayer = DEFAULT_LAYERS.find((l) => l.id === 'shops-food')!;
     expect(pinStyleForPlace(fakePlace(['#gas'], 'shops-vehicles'), undefined, null).icon).toBe('fuel');
-    expect(pinStyleForPlace(fakePlace(['#gas'], 'shops-vehicles'), foodLayer, null).color).toBe('#7ec8e3');
+    // #gas is a kind now (gas-station), so a #gas pin wears the KIND
+    // colour even with a layer passed — the layer colour is the
+    // fallback for places with no kind at all.
+    expect(pinStyleForPlace(fakePlace(['#gas'], 'shops-vehicles'), foodLayer, null).color).toBe('#059669');
+    expect(pinStyleForPlace(fakePlace(['retail'], 'shops-food'), foodLayer, null).color).toBe('#7ec8e3');
     // A personal marker keeps its own colour, never a kind colour.
     const mine = fakePlace(['color:#123456'], 'my-markers');
     expect(pinStyleForPlace(mine, undefined, 'star').color).toBe('#123456');
@@ -266,6 +357,29 @@ describe('v0.33 Lane B — D-2 residential dot rule + D-6 dot-shrinkage', () => 
     expect(pinFormForPlace(fakePlace(['gym'], 'gyms'), -5)).toBe('pin');
     expect(pinFormForPlace(fakePlace(['enterable'], 'interiors'), -5)).toBe('pin');
     expect(pinFormForPlace(fakePlace(['#gas'], 'shops-vehicles'), -5)).toBe('pin');
+  });
+
+  it('shop kinds never shrink to dots — a pawn shop or an arcade cabinet is a full pin at every zoom (v0.33.5)', () => {
+    // Shop kinds are NOT in COLLECTIBLE_KIND_IDS (pinned by the
+    // dot-eligibility test below): a shop is a place to go, not a
+    // collectible to pick up, so it keeps its full pin — and its
+    // distinct icon — at island zoom too.
+    const shopPlaces: [string[], string][] = [
+      [['pawn-shop', 'fbrito-import'], 'shops-pawn'],
+      [['arcade', 'fbrito-import'], 'activities-arcade'],
+      [['pool', 'fbrito-import'], 'activities-arcade'],
+      [['mini-golf', 'fbrito-import'], 'activities-arcade'],
+      [['clothes', 'fbrito-import'], 'shops-style'],
+      [['hair-salon', 'fbrito-import'], 'shops-style'],
+      [['gas-station', 'fbrito-import'], 'shops-vehicles'],
+      [['restaurant', 'fbrito-import'], 'shops-food'],
+      [['weapons', 'fbrito-import'], 'shops-weapons'],
+    ];
+    for (const [tags, layer] of shopPlaces) {
+      for (const zoom of [-5, -2.5, -1, 1]) {
+        expect(pinFormForPlace(fakePlace(tags, layer), zoom), `${layer} zoom ${zoom}`).toBe('pin');
+      }
+    }
   });
 
   it('every collectible kind in the table is dot-eligible', () => {

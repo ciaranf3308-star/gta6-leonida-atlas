@@ -184,4 +184,5 @@ export const QUICK_START_LAYERS: { layerId: string; label: string; hint: string 
   { layerId: 'interiors', label: 'Show interiors', hint: 'Enterable buildings' },
   { layerId: 'shops-food', label: 'Show food & drink shops', hint: 'Bars, restaurants, convenience stores' },
   { layerId: 'shops-vehicles', label: 'Show vehicle services', hint: 'Gas, mod shops, Pay ’n’ Spray' },
+  { layerId: 'shops-pawn', label: 'Show pawn shops', hint: 'Buy and sell — cards, jewellery, valuables' },
 ];

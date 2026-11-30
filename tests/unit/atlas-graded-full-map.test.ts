@@ -131,6 +131,12 @@ describe('Interiors / shops / lootable layer assignment', () => {
     expect(layerForGtadbLandmark(landmark(['enterable', 'retail']), false)).toBe('lootable');
     expect(layerForGtadbLandmark(landmark(['enterable', '#gas']), false)).toBe('lootable');
     expect(layerForGtadbLandmark(landmark(['enterable', '#guns']), false)).toBe('shops-weapons');
+    // v0.33.5: the actual bug was the generic 'retail' tag — the 3
+    // verified gun shops carry it (L298, L1074, L2413), and the
+    // lootable check ran before the #guns rule, so they filed to
+    // Lootable while the Weapons layer showed 0. With 'retail'
+    // present the #guns rule must still win.
+    expect(layerForGtadbLandmark(landmark(['enterable', 'retail', '#guns']), false)).toBe('shops-weapons');
     expect(layerForGtadbLandmark(landmark(['#hair']), false)).toBe('shops-style');
     expect(layerForGtadbLandmark(landmark(['enterable', 'hotel']), false)).toBe('interiors');
     expect(layerForGtadbLandmark(landmark(['hotel']), false)).toBe('community');

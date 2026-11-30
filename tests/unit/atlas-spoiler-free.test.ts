@@ -122,26 +122,23 @@ describe("Gyms and Workout equipment layers", () => {
     // shop is robbable. All eight named Style shops are shops-style
     // with category 'style' now; the sixteen still-unnamed Style
     // records stay 'uncertain' (or breakable for the Capri ones).
+    // v0.33.5: the shop import adds 117 fbrito Style pins (77 clothes,
+    // 15 hair salons, 17 shoe shops, 10 tattoo parlours, minus the
+    // GTADB duplicates) — the seven named GTADB shops below are still
+    // all here, and every Style place still has category 'style'.
     const places = catalogueFromSnapshot(snapshot);
     const style = places.filter((p) => p.layerId === "shops-style");
-    expect(style.map((p) => p.id).sort()).toEqual([
-      "L1482",
-      "L1488",
-      "L2361",
-      "L3396",
-      "L360",
-      "L370",
-      "L3786",
-    ]);
-    expect(style.map((p) => p.title).sort()).toEqual([
-      "A1 Fashions, El Joven Blvd, Southside, Vice City",
-      "Au Courant Unisex Hair Salon, Peacock Bay, Vice City",
-      "Electric Fang Tattoo, Stockyard, Vice City",
-      "Kurt's Barber Shop, Route 61, Hamlet",
-      "Sara's Unisex Salon, Hamlet",
-      "Stock 305, Stockyard, Vice City",
-      "The Old Mill Barber Shop, Millport",
-    ]);
+    expect(style).toHaveLength(124);
+    for (const id of ["L1482", "L1488", "L2361", "L3396", "L360", "L370", "L3786"]) {
+      expect(style.map((p) => p.id), id).toContain(id);
+    }
+    expect(style.map((p) => p.title).sort()).toContain("A1 Fashions, El Joven Blvd, Southside, Vice City");
+    expect(style.map((p) => p.title).sort()).toContain("Au Courant Unisex Hair Salon, Peacock Bay, Vice City");
+    expect(style.map((p) => p.title).sort()).toContain("Electric Fang Tattoo, Stockyard, Vice City");
+    expect(style.map((p) => p.title).sort()).toContain("Kurt's Barber Shop, Route 61, Hamlet");
+    expect(style.map((p) => p.title).sort()).toContain("Sara's Unisex Salon, Hamlet");
+    expect(style.map((p) => p.title).sort()).toContain("Stock 305, Stockyard, Vice City");
+    expect(style.map((p) => p.title).sort()).toContain("The Old Mill Barber Shop, Millport");
     expect(style.every((p) => p.category === "style")).toBe(true);
     // We Have Shoes is the eighth named Style shop, but it is tagged
     // 'demolished' — the uncertainty rule keeps it Unverified, and
@@ -150,7 +147,8 @@ describe("Gyms and Workout equipment layers", () => {
     expect(shoes?.title).toMatch(/We Have Shoes/);
     expect(shoes?.layerId).toBe("uncertain");
     // And the search path works too: "clothes" finds all nine
-    // #clothes records — the two named shops plus the seven "?" ones.
+    // #clothes records — the two named shops plus the seven "?" ones —
+    // plus the 75 fbrito clothes pins (30 Nov 2026 import).
     const found = filterPlaces(
       places,
       { ...DEFAULT_FILTERS, query: "clothes" },
@@ -158,45 +156,57 @@ describe("Gyms and Workout equipment layers", () => {
       [],
       [],
     );
-    expect(found.map((p) => p.id).sort()).toEqual([
-      "L1488",
-      "L1504",
-      "L1614",
-      "L2361",
-      "L2381",
-      "L2383",
-      "L3303",
-      "L335",
-      "L3747",
-    ]);
+    expect(found).toHaveLength(84);
+    expect(found.map((p) => p.id).sort()).toEqual(
+      expect.arrayContaining([
+        "L1488",
+        "L1504",
+        "L1614",
+        "L2361",
+        "L2381",
+        "L2383",
+        "L3303",
+        "L335",
+        "L3747",
+      ]),
+    );
+    expect(found.filter((p) => p.id.startsWith("shop:fbrito-clothing-"))).toHaveLength(75);
   });
 
   it("merges the gyms into the catalogue alongside the community records", () => {
     const places = catalogueFromSnapshot(snapshot);
-    expect(places).toHaveLength(6792); // 4,871 + 1,921 fbrito collectible pins (29 Nov 2026 import)
+    expect(places).toHaveLength(7598); // 4,871 + 1,921 fbrito collectible pins (29 Nov 2026 import) + 806 fbrito shop pins (30 Nov 2026 import)
     expect(places.filter((p) => p.position === null)).toHaveLength(139);
     expect(places.filter((p) => p.layerId === "gyms")).toHaveLength(8);
     expect(places.filter((p) => p.layerId === "equipment")).toHaveLength(3);
     expect(places.filter((p) => p.layerId === "interiors")).toHaveLength(83);
     expect(places.filter((p) => p.layerId === "breakable")).toHaveLength(47);
-    expect(places.filter((p) => p.layerId === "shops-food")).toHaveLength(30);
-    expect(places.filter((p) => p.layerId === "shops-vehicles")).toHaveLength(9);
-    expect(places.filter((p) => p.layerId === "shops-weapons")).toHaveLength(0);
+    expect(places.filter((p) => p.layerId === "shops-food")).toHaveLength(548); // 30 + 518 fbrito shop pins
+    expect(places.filter((p) => p.layerId === "shops-vehicles")).toHaveLength(93); // 9 + 84
+    // Weapons was 0 until v0.33.5: the 3 verified gun shops filed to
+    // Lootable (the generic 'retail' tag ran before the #guns rule —
+    // the v0.31.3 Style bug class). #guns now files to shops-weapons
+    // first, so the layer holds 3 GTADB + 20 fbrito Ammu-Nations.
+    expect(places.filter((p) => p.layerId === "shops-weapons")).toHaveLength(23);
     // Style was 1 until v0.31.3: six more named clothes / hair /
     // shoe / tattoo shops filed under Robberies because the lootable
     // check ran first and their generic 'retail' tag is robbable. A
     // Style tag now files to shops-style first (STYLE_SHOP_TAGS).
-    expect(places.filter((p) => p.layerId === "shops-style")).toHaveLength(7);
+    expect(places.filter((p) => p.layerId === "shops-style")).toHaveLength(124); // 7 + 117
+    // New in v0.33.5: pawn shops (12 fbrito + 5 gtatown-API) and the
+    // arcade layer (31 cabinets + 17 pool tables + 2 mini-golf).
+    expect(places.filter((p) => p.layerId === "shops-pawn")).toHaveLength(17);
+    expect(places.filter((p) => p.layerId === "activities-arcade")).toHaveLength(50);
     expect(
       places.filter((p) => p.layerId.startsWith("shops-")),
-    ).toHaveLength(46);
-    expect(places.filter((p) => p.layerId === "lootable")).toHaveLength(47);
+    ).toHaveLength(805); // 46 + 756 shop-tagged pins (arcade pins carry no shop tag)
+    expect(places.filter((p) => p.layerId === "lootable")).toHaveLength(44); // 47 − 3 gun shops moved to shops-weapons
     expect(
       places.filter((p) => p.layerId.startsWith("cards:")),
     ).toHaveLength(383); // 37 host + 346 fbrito candidate pins
     expect(places.filter((p) => p.layerId === "loot-heists")).toHaveLength(29);
     expect(places.filter((p) => p.layerId === "loot-collectibles")).toHaveLength(1941); // 20 + 1,921 fbrito collectible pins (29 Nov 2026 import)
-    expect(new Set(places.map((p) => p.id)).size).toBe(6792); // 4,871 + 1,921
+    expect(new Set(places.map((p) => p.id)).size).toBe(7598); // 4,871 + 1,921 + 806
   });
 });
 
@@ -245,19 +255,23 @@ describe("Map Index categories (v0.21.0) — the game's own filters, not the dat
     for (const dead of ['region', 'landmark', 'nature', 'transport', 'business']) {
       expect(counts.get(dead) ?? 0).toBe(0);
     }
-    expect(counts.get('activities')).toBe(12);
+    expect(counts.get('activities')).toBe(62); // 12 + 50 arcade pins (31 cabinets + 17 pool tables + 2 mini-golf, 30 Nov 2026 import)
     expect(counts.get('collectibles')).toBe(2324); // 37 host + 346 fbrito + 3 loot + 17 other + 1,921 fbrito collectible pins (29 Nov 2026 import)
     expect(counts.get('exploration')).toBe(737);
-    expect(counts.get('food-drink')).toBe(30);
+    expect(counts.get('food-drink')).toBe(565); // 30 + 518 fbrito food pins + 17 pawn pins (filed under Food & Drink in Find)
     // 123 + 37 gang operations (v0.32 Demo C import — all 37 area-known
     // places file under Robberies; the two host-matched sites did not
-    // change category).
-    expect(counts.get('robberies')).toBe(160);
+    // change category) − 3 gun shops, which moved to Weapons (v0.33.5).
+    expect(counts.get('robberies')).toBe(157);
     expect(counts.get('unverified')).toBe(3415);
-    expect(counts.get('vehicles')).toBe(107);
+    expect(counts.get('vehicles')).toBe(191); // 107 + 84 fbrito vehicle-service pins
+    // Weapons was not a category until v0.33.5: 20 fbrito Ammu-Nations
+    // + the 3 verified GTADB gun shops, which filed under Robberies
+    // until the #guns-before-lootable fix.
+    expect(counts.get('weapons')).toBe(23);
     // Style was 1 (Au Courant alone) until v0.31.3, when six named
     // clothes / hair / tattoo shops moved out of Robberies into Style.
-    expect(counts.get('style')).toBe(7);
+    expect(counts.get('style')).toBe(124); // 7 + 117 fbrito Style pins
     // Honest zeroes, not invented pins: no verified Personal places
     // (safehouse / garages / ATMs) and no mapped missions yet.
     expect(counts.get('personal') ?? 0).toBe(0);

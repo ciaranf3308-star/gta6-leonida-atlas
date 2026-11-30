@@ -486,9 +486,9 @@ export default function App() {
       id: 'activities',
       label: 'Activities',
       icon: Palmtree,
-      layers: ['interiors', 'breakable', 'gyms', 'equipment'],
+      layers: ['interiors', 'breakable', 'gyms', 'equipment', 'activities-arcade'],
     },
-    { id: 'stores', label: 'Stores', icon: ShoppingBag, layers: ['shops-food', 'shops-vehicles', 'shops-weapons', 'shops-style', 'lootable'] },
+    { id: 'stores', label: 'Stores', icon: ShoppingBag, layers: ['shops-food', 'shops-vehicles', 'shops-weapons', 'shops-style', 'shops-pawn', 'lootable'] },
     {
       id: 'collectibles',
       label: 'Collectibles',

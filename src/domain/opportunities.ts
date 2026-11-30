@@ -57,6 +57,11 @@ function hasAnyTag(location: GameLocation, tags: readonly string[]): boolean {
 
 /** Shop subtype label, in the game's own Map Index groups (§3.1). */
 function shopLabel(location: GameLocation): string {
+  // A pawn shop is a pawn shop, not a food & drink shop: the fbrito
+  // import tags pawn pins 'pawn-shop' + '#fence' (+ 'retail', which is
+  // what fires the opportunity) — without this the label defaulted to
+  // 'Food & drink shop' via shopMapIndex's generic-retail rule.
+  if (hasTag(location, 'pawn-shop') || hasTag(location, '#fence')) return 'Pawn shop';
   switch (shopMapIndex(location.tags)) {
     case 'weapons':
       return 'Weapons shop';
@@ -246,13 +251,14 @@ export function workoutEquipmentOpportunity(location: GameLocation): Opportunity
  * The 7 named pool (8-ball) opponent venues (COVERAGE §3, PowerPyx
  * via RetroBroker/gtaculture: Rusty Anchor, Skeeter's, Zotico's,
  * Kowaachobee Cafe & Bar, Delights, The Thirsty Wolf, Jacob's Tavern
- * Bar). Only the venues with a catalogue record yield an opportunity
- * — Skeeter's, Zotico's and Kowaachobee have no GTADB record, so they
- * yield nothing here rather than a guessed pin. Matching is by the
+ * Bar). Only the venues with a catalogue record yield an opportunity.
+ * Skeeter's, Zotico's and Kowaachobee have no GTADB record — the
+ * v0.33.5 shop import supplies them as fbrito bar/café pins, so all
+ * seven venues now yield an opportunity. Matching is by the
  * location's name (first address segment, leading "The " ignored).
  * The Loot Map leisure records (pool 3, fitness 3, golf 1, arcade 1)
- * were excluded from import, so this list is the only activity source
- * until a licensed activity dataset lands.
+ * were excluded from import; the fbrito pool tables (v0.33.5) feed
+ * this rule by name, not by a separate activity import.
  */
 export const POOL_OPPONENT_VENUES: readonly string[] = [
   'Delights',

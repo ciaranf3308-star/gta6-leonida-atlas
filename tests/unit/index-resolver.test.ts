@@ -390,7 +390,7 @@ describe("index resolver v2 — order and real-snapshot yields", () => {
     expect(resolvePlaceDeterministically(named, [named])).toBeNull();
   });
 
-  it("resolves 651 of 3,280 '?' from data alone on the real snapshot — 2,629 left for the LLM", { timeout: 60_000 }, () => { // 30s -> 60s: the resolver now runs over 6,792 places (4,871 + 1,921 v0333-data pins); ~28s in isolation, over 30s under suite contention.
+  it("resolves 771 of 3,280 '?' from data alone on the real snapshot — 2,509 left for the LLM", { timeout: 60_000 }, () => { // 30s -> 60s: the resolver now runs over 7,598 places (4,871 + 1,921 v0333-data pins + 806 v0335 shop pins); ~28s in isolation, over 30s under suite contention.
     const places = catalogueFromSnapshot(snapshot);
     const unnamed = places.filter(isUnnamedPlace);
     expect(unnamed).toHaveLength(3280);
@@ -401,12 +401,15 @@ describe("index resolver v2 — order and real-snapshot yields", () => {
       if (!resolved) unresolved += 1;
       else bySource[resolved.source] = (bySource[resolved.source] ?? 0) + 1;
     }
-    // Tags (extended rules) 580, same-spot coordinate 12, guide pin 2,
-    // analogue keywords 57 — measured, not estimated. The 29 Nov 2026
+    // Tags (extended rules) 580, same-spot coordinate 133, guide pin 2,
+    // analogue keywords 56 — measured, not estimated. The 29 Nov 2026
     // collectible-pin import moved one '?' from coordinate to guide:
     // a new pin put a guide pin near it, and guide fires first.
-    expect(bySource).toEqual({ tag: 580, coordinate: 12, guide: 2, analogue: 57 });
-    expect(unresolved).toBe(2629);
+    // The 30 Nov 2026 shop import resolved 121 more '?' by coordinate
+    // (new shop pins sit on the same spots) and moved one from analogue
+    // to coordinate.
+    expect(bySource).toEqual({ tag: 580, coordinate: 133, guide: 2, analogue: 56 });
+    expect(unresolved).toBe(2509);
     const tagCounts = tagResolutionCounts(places);
     expect(tagCounts.resolved).toBe(580);
     expect(tagCounts.remaining).toBe(2700);
