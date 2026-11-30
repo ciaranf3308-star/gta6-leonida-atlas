@@ -90,15 +90,16 @@ function aiRecord(
 }
 
 describe("AI categorisation — real counts (no invented figures)", () => {
-  it("counts the catalogue honestly: 6,792 places in-app, 4,380 GTADB records, 3,280 unnamed, 1,064 named", () => {
+  it("counts the catalogue honestly: 7,598 places in-app, 4,380 GTADB records, 3,280 unnamed, 1,064 named", () => {
     const places = catalogueFromSnapshot(snapshot);
-    expect(places).toHaveLength(6792);
+    expect(places).toHaveLength(7598);
     // 4,380 GTADB + 6 regions + 8 member gyms + 3 free outdoor + 5
     // breakable-home guide examples + 37 card pins + 346 fbrito
     // candidate card pins (28 Nov 2026 import) + 29 Loot Map bank
     // jobs + 1,941 Loot Map collectibles (20 + 1,921 fbrito
     // collectible pins, 29 Nov 2026 import) + 37 gang operations (v0.32
-    // Demo C import — area-known, no pins, all filed under Robberies).
+    // Demo C import — area-known, no pins, all filed under Robberies)
+    // + 806 fbrito shop pins (30 Nov 2026 import).
     expect(places.filter((p) => p.layerId === "gyms")).toHaveLength(8);
     expect(places.filter((p) => p.layerId === "equipment")).toHaveLength(3);
     expect(places.filter((p) => p.layerId === "regions")).toHaveLength(6);

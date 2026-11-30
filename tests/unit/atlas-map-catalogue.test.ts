@@ -7,7 +7,7 @@ const snapshot = JSON.parse(readFileSync(new URL('../../public/assets/street-leo
 describe('Atlas searchable catalogue', () => {
   it('retains all 4,380 community records, six regions, eight member gyms, three outdoor spots, five breakable-home examples, 383 cards, 1,970 Loot Map places and thirty-seven gang operations, including 139 unpositioned records', () => {
     const places = catalogueFromSnapshot(snapshot);
-    expect(places).toHaveLength(6792);
+    expect(places).toHaveLength(7598); // 6,792 + 806 fbrito shop pins (30 Nov 2026 import)
     expect(places.filter(p => p.position === null)).toHaveLength(139);
     expect(places.filter(p => p.layerId === 'regions')).toHaveLength(6);
     expect(places.filter(p => p.layerId === 'gyms')).toHaveLength(8);
@@ -17,7 +17,7 @@ describe('Atlas searchable catalogue', () => {
     expect(places.filter(p => p.layerId === 'loot-heists')).toHaveLength(29);
     expect(places.filter(p => p.layerId === 'loot-collectibles')).toHaveLength(1941); // 20 + 1,921 fbrito collectible pins (29 Nov 2026 import)
     expect(places.filter(p => p.id.startsWith('loot:')).every(p => p.evidence === 'uncertain')).toBe(true);
-    expect(new Set(places.map(p => p.id)).size).toBe(6792);
+    expect(new Set(places.map(p => p.id)).size).toBe(7598);
   });
   it('uses only source game coordinates and keeps approximate and uncertain evidence explicit', () => {
     const places = catalogueFromSnapshot(snapshot);

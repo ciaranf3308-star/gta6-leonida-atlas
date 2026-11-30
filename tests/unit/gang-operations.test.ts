@@ -95,7 +95,7 @@ describe('gang operations — §8.1 import (Demo C)', () => {
         (opp) => opp.kind,
       ),
     ).toContain('gang-op');
-    expect(db.opportunities.size).toBe(1043); // 980 + 63 easter-egg pins (v0333-data)
+    expect(db.opportunities.size).toBe(1802); // 980 + 63 easter-egg pins (v0333-data) + 756 shop opportunities + 3 pool-opponent venues (v0335-shops)
   });
 
   it('La Cascara Motel stays area-known: two GTADB records share the name, so no host is guessed', () => {
