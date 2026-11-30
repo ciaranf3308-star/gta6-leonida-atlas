@@ -124,6 +124,19 @@ honest gaps unless a further source turns up.
   UI). No crop, no stretch, no recolour, no "clean up" — the held-up
   figures are shown whole (`object-fit: contain`), never cropped to a
   card-shaped window that would misrepresent the shot.
+- The one exception, and only a presentation crop: the 30 wide (16:9)
+  photos (6 meowdb section figures + 7 GTADB + 17 Push Square) showed
+  the card small in a letterboxed frame, so each was cropped to the
+  card's own bounds (measured from the image, 3% margin, never
+  stretched or recoloured). The 239 meowdb 3:4 row shots were not
+  touched. The first pass measured 11 boxes from contact sheets and
+  got them wrong (card cut or missing); those 11 were re-measured
+  from the source images directly and re-cropped, and all 30 crops
+  were verified on contact sheets before shipping. The crop is
+  recorded on each affected record's note, and the bytes/sha256 in
+  the manifests are the cropped files'. Tool:
+  `hidden_files/v0337-cardart/tools/crop-wide.mjs` (idempotent:
+  skips files already portrait).
 - The art is lazy-loaded per album view and is NOT in the
   service-worker offline core (see `scripts/finalize-build.mjs` —
   the core list is explicit and card art is not in it).
