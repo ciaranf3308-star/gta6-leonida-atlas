@@ -78,11 +78,21 @@ describe('v0.12.0 mobile redesign', () => {
     // Re-homed, not deleted: Find keeps its filters, Collections
     // keeps the Add section.
     expect(sidebar).toContain('find-filters');
-    expect(sidebar).toContain('add-section');
+    const collections = await readFile(
+      new URL('../../src/features/collections/Collections.tsx', import.meta.url),
+      'utf8',
+    );
+    expect(collections).toContain('AddToMapSection');
+    const addSection = await readFile(
+      new URL('../../src/features/library/AddToMapSection.tsx', import.meta.url),
+      'utf8',
+    );
+    expect(addSection).toContain('add-section');
     // v0.32 step 5 (§6.5c): county cards, the completion panel and
     // the AI index reminder left the primary experience — county
-    // isolation is the area selector's job now, completion lives on
-    // the Progress tab, and the index panel is developer-side only.
+    // isolation is the area selector's job now, completion lives in
+    // Collections (v0.34.0: the Progress tab is gone), and the index
+    // panel is developer-side only.
     expect(sidebar).not.toContain('county-card');
     expect(sidebar).not.toContain('index-reminder');
     expect(sidebar).not.toContain('CompletionPanel');

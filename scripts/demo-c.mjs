@@ -77,16 +77,32 @@ async function restoreFile(page, path, shotName) {
 }
 
 async function progressGangOps(page) {
-  await clickTab(page, 'Progress');
-  await waitForText(page, /Gang Operations/);
-  const full = await bodyText(page);
-  const lines = full.split('\n').map((s) => s.trim()).filter(Boolean);
-  // The row renders "Gang Operations" then "N / 39" (required == total
-  // 39, so no "of 39 in the game" suffix) — the count is its own line.
-  const m = full.match(/Gang Operations[\s\S]{0,400}?(\d+) \/ 39/);
-  const gangCount = m ? Number(m[1]) : null;
-  const logLine = lines.find((l) => /records in the log/.test(l)) ?? '?';
-  return { full, gangCount, logLine };
+  // v0.34.0: the Progress dashboard is gone — the log IS the
+  // progress now. Read it from the app's own Dexie table, the same
+  // store the backup export reads: the log count, and the looted
+  // gang-op count (one looted gang-op = 1 toward the 39).
+  const { logCount, gangLooted } = await page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        const req = indexedDB.open('leonida-atlas');
+        req.onsuccess = () => {
+          const tx = req.result.transaction('completionRecords', 'readonly');
+          const all = tx.objectStore('completionRecords').getAll();
+          all.onsuccess = () => {
+            const records = all.result || [];
+            resolve({
+              logCount: records.length,
+              gangLooted: records.filter(
+                (r) => r.verb === 'looted' && /^opp:.*:gang-op:/.test(r.target?.id ?? ''),
+              ).length,
+            });
+          };
+          all.onerror = () => resolve({ logCount: -1, gangLooted: -1 });
+        };
+        req.onerror = () => resolve({ logCount: -1, gangLooted: -1 });
+      }),
+  );
+  return { gangCount: gangLooted, logLine: `${logCount} records in the log` };
 }
 
 // ================= A: imported Brooks Boatworks =================
@@ -107,13 +123,13 @@ check(
 );
 
 const p0 = await progressGangOps(page);
-console.log('Progress BEFORE loot: Gang Operations', p0.gangCount, '/ 39 |', p0.logLine);
+console.log('Log BEFORE loot: Gang Operations', p0.gangCount, '/ 39 |', p0.logLine);
 check(
   'C-A2 Progress before: Gang Operations 0, log 0 records',
   p0.gangCount === 0 && /0 records in the log/.test(p0.logLine),
   `Gang Operations ${p0.gangCount} / 39 | ${p0.logLine}`,
 );
-await shot(page, 'c13-progress-before');
+await shot(page, 'c13-log-before');
 
 // Mark the GANG-OP looted (the row whose detail is the gang name).
 await openPlace(page, 'gang-op:brooks-boatworks');
@@ -130,13 +146,13 @@ check(
 );
 
 const p1 = await progressGangOps(page);
-console.log('Progress AFTER loot: Gang Operations', p1.gangCount, '/ 39 |', p1.logLine);
+console.log('Log AFTER loot: Gang Operations', p1.gangCount, '/ 39 |', p1.logLine);
 check(
   'C-A4 Progress after: Gang Operations 0->1, log 1 record',
   p1.gangCount === 1 && /1 records in the log/.test(p1.logLine),
   `Gang Operations ${p1.gangCount} / 39 | ${p1.logLine}`,
 );
-await shot(page, 'c13-progress-after');
+await shot(page, 'c13-log-after');
 
 // Attach the safe-code note — no key anywhere in this flow.
 await openPlace(page, 'gang-op:brooks-boatworks');
@@ -221,11 +237,13 @@ await ctx.close();
 // ================= B: player-jotted vehicle-loot spot =================
 ({ ctx, page } = await launch('demo-c-jot', 'C-jot'));
 await shot(page, 'c20-jot-home');
-// AddToMapSection lives in the Collections panel (Sidebar.tsx:786),
-// not on the Map tab: tap the button there, then go to the Map and
-// tap to drop the pin.
+// Add to the map lives in Collections under the collapsed "Your
+// places" section (features/library/AddToMapSection): expand it,
+// tap the button there, then go to the Map and tap to drop the pin.
 await clickTab(page, 'Collections');
 await page.waitForTimeout(1500);
+await page.getByRole('button', { name: 'Your places', exact: true }).first().click();
+await page.waitForTimeout(700);
 const addBtn = page.getByRole('button', { name: /Add vehicle-loot spot/i }).first();
 const addCount = await addBtn.count();
 console.log('Add vehicle-loot spot button on Collections tab:', addCount);

@@ -149,6 +149,27 @@ describe('Lane D — collections + progress logic (v0.33; v0.34.0: the dashboard
     expect(overallProgress(db).found).toBe(1);
   });
 
+  it('a looted break-in feeds no category — Smash \'n\' Grabs stays 0 (Ruling 1, amended)', () => {
+    const base = buildFullDb();
+    const breakIn = [...base.opportunities.values()].find((opp) => opp.kind === 'break-in')!;
+    expect(breakIn).toBeDefined();
+    const looted: CompletionRecord = {
+      id: 'rec:test-breakin',
+      target: { type: 'opportunity', id: breakIn.id },
+      verb: 'looted',
+      count: 1,
+      at: '2026-11-28T00:00:00.000Z',
+      source: 'user',
+    };
+    const db = buildFullDb({ records: [looted] });
+    // The loot lands in the log (the card shows Looted ×1) but no
+    // §4.2 category counts it — Smash 'n' Grabs is for smash
+    // opportunities, not break-ins.
+    expect(categoryProgress(db, 'smash-grabs').displayed).toBe(0);
+    expect(overallProgress(db).found).toBe(0);
+    expect(completedSetCount(db)).toBe(0);
+  });
+
   it('collections reconciliation holds with the imported pins: 2535 = 480 + 62 + 55 + 1938', () => {
     const db = buildFullDb();
     const counts = collectionCounts(db);

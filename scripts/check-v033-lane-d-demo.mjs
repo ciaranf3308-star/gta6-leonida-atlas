@@ -9,8 +9,9 @@
 //     the list follows the active filter (Remaining only hides a
 //     collected row).
 // (b) Pin verify — "Not here" on the thinnest match (Emma Croydon
-//     silver) drops the pin to area-known, the report lands in the
-//     fix log, Undo restores the pin, Report again re-files it.
+//     silver) drops the pin to area-known; the report shows on the
+//     card itself ("Pin reported — tap to undo"), Undo restores the
+//     pin, Not here re-files it.
 // (d) Collections/progress logic — collect from the pin: set + map +
 //     progress move per card, Ask (Not found yet) drops the card,
 //     restart sticks, Remaining filter shows only what's left.
@@ -164,22 +165,39 @@ async function toggleNotFoundYet() {
 async function openEmmaSheet() {
   await navTab('Collections');
   await sleep(1500);
-  await page.locator('.journal-set summary', { hasText: 'Vice City Club De Fútbol' }).click();
+  await page.locator('.collections-set summary', { hasText: 'Vice City Club De Fútbol' }).click();
   await sleep(800);
-  const row = page.locator('.journal-row', {
+  const row = page.locator('.collections-row', {
     has: page.locator('input[aria-label="Mark Emma Croydon (silver) as collected"]'),
   }).first();
-  await row.locator('button:has-text("Show where to look")').click();
-  await sleep(600);
-  await row.locator('button:has-text("Show on map")').click();
+  // The row opens the card detail; the detail carries Show on map.
+  // The location reads on the row itself in plain text — no
+  // "Show where to look" tap any more.
+  await row.locator('.collections-row-main').click();
+  await sleep(800);
+  await page.getByRole('button', { name: 'Show on map', exact: true }).first().click();
   await page.waitForSelector('.place-sheet', { timeout: 10000 });
   await sleep(800);
 }
 
-async function progressText() {
-  await navTab('Progress');
+async function openEmmaCard() {
+  await navTab('Collections');
+  await sleep(1500);
+  await page.locator('.collections-set summary', { hasText: 'Vice City Club De Fútbol' }).click();
+  await sleep(800);
+  const row = page.locator('.collections-row', {
+    has: page.locator('input[aria-label^="Mark Emma Croydon (silver)"]'),
+  }).first();
+  await row.locator('.collections-row-main').click();
+  await sleep(800);
+}
+
+async function collectionsHeader() {
+  await navTab('Collections');
   await sleep(1200);
-  return page.evaluate(() => document.querySelector('.completion-panel')?.innerText ?? '');
+  const text = await page.evaluate(() => document.body.innerText);
+  const header = (text.match(/\d+ sets · \d+ cards · \d+ found/) ?? ['?'])[0];
+  return { header, full: text };
 }
 
 async function askCards(query) {
@@ -204,18 +222,16 @@ try {
   await sleep(2500);
 
   // ---- (d0) baseline: everything zero -------------------------------
-  const baseProgress = await progressText();
+  const baseHeader = await collectionsHeader();
   check(
-    'd0 progress baseline 0 of 1,790, card-sets 0 / 480',
-    baseProgress.includes('0 of 1,790') && baseProgress.includes('0 / 480'),
-    baseProgress.split('\n').slice(0, 3).join(' | '),
+    'd0 collections baseline 18 sets · 480 cards · 0 found',
+    baseHeader.header === '18 sets · 480 cards · 0 found',
+    baseHeader.header,
   );
-  await navTab('Collections');
-  await sleep(1500);
   const clubSummary = await page
-    .locator('.journal-set summary', { hasText: 'Vice City Club De Fútbol' })
+    .locator('.collections-set summary', { hasText: 'Vice City Club De Fútbol' })
     .innerText();
-  check('d0 Club De Fútbol 0 / 30 found in the journal', clubSummary.includes('0 / 30 found'), clubSummary);
+  check('d0 Club De Fútbol 0 / 30 found in Collections', clubSummary.includes('0 / 30 found'), clubSummary);
   await shot('00-baseline-collections');
 
   // ---- (a) area grab list: district tap on the map ------------------
@@ -321,49 +337,35 @@ try {
   const emmaGone = await markerState('Emma Croydon (silver)');
   check('b Not here closes the sheet and drops the pin', sheetGone && !emmaGone.present, `sheet gone=${sheetGone} marker present=${emmaGone.present}`);
   await shot('b-pin-dropped');
-  // Fix log.
-  await navTab('Collections');
-  await sleep(1500);
-  await page.locator('.journal-set summary, .layer-group summary', { hasText: 'Reported pins' }).first().click().catch(() => {});
-  await page.locator('details:has(> summary:text-is("Reported pins · 1"))').click().catch(() => {});
-  await sleep(800);
-  const fixLog = await page.evaluate(() => {
-    const el = [...document.querySelectorAll('details')].find((d) =>
-      (d.querySelector('summary')?.textContent ?? '').startsWith('Reported pins'),
-    );
-    if (!el) return null;
-    el.open = true;
-    return el.innerText;
-  });
+  // The report lives on the card now — no fix log anywhere.
+  await openEmmaCard();
+  const detailAfterReport = await page.locator('.collections-detail').innerText();
   check(
-    'b fix log shows the report: Emma Croydon (silver), Open, research queued',
-    !!fixLog && fixLog.includes('Emma Croydon') && fixLog.includes('(silver)') && fixLog.includes('Open — pin dropped, research queued') && fixLog.includes('card-vice-city-club-de-futbol-014'),
-    (fixLog ?? 'no fix log').replace(/\n/g, ' | ').slice(0, 220),
+    'b card detail shows the report: "Pin reported — tap to undo", no fix log',
+    detailAfterReport.includes('Pin reported — tap to undo') &&
+      !(await page.evaluate(() => document.body.innerText)).includes('Reported pins'),
+    detailAfterReport.replace(/\n/g, ' | ').slice(0, 220),
   );
-  await shot('b-fix-log');
-  // Undo → pin back, then Report again → open.
-  const undoBtn = page.locator('button:has-text("Undo — pin was right")').first();
-  await undoBtn.click();
+  await shot('b-card-reported');
+  // Undo → pin back, then Not here again → reported again.
+  await page.locator('.collections-detail button:has-text("Pin reported — tap to undo")').first().click();
   await sleep(1500);
-  const afterUndo = await page.evaluate(() => {
-    const el = [...document.querySelectorAll('details')].find((d) =>
-      (d.querySelector('summary')?.textContent ?? '').startsWith('Reported pins'),
-    );
-    return el?.innerText ?? '';
-  });
-  check('b Undo withdraws the report: Withdrawn — pin restored', afterUndo.includes('Withdrawn — pin restored'), afterUndo.replace(/\n/g, ' | ').slice(0, 160));
-  const reportAgainBtn = page.locator('button:has-text("Report again")').first();
-  await reportAgainBtn.click();
+  const detailAfterUndo = await page.locator('.collections-detail').innerText();
+  check(
+    'b Undo withdraws the report: the card offers "Not here" again',
+    detailAfterUndo.includes('Not here'),
+    detailAfterUndo.replace(/\n/g, ' | ').slice(0, 160),
+  );
+  await page.locator('.collections-detail button:has-text("Not here")').first().click();
   await sleep(1500);
-  const afterReReport = await page.evaluate(() => {
-    const el = [...document.querySelectorAll('details')].find((d) =>
-      (d.querySelector('summary')?.textContent ?? '').startsWith('Reported pins'),
-    );
-    return el?.innerText ?? '';
-  });
-  check('b Report again re-files it: Open again, still 1 queued request (no duplicate)', afterReReport.includes('Open — pin dropped, research queued'), afterReReport.replace(/\n/g, ' | ').slice(0, 160));
+  const detailAfterReReport = await page.locator('.collections-detail').innerText();
+  check(
+    'b Not here re-files it: "Pin reported — tap to undo" again, still one report',
+    detailAfterReReport.includes('Pin reported — tap to undo'),
+    detailAfterReReport.replace(/\n/g, ' | ').slice(0, 160),
+  );
   // Undo once more so the pin is back for the collect step.
-  await page.locator('button:has-text("Undo — pin was right")').first().click();
+  await page.locator('.collections-detail button:has-text("Pin reported — tap to undo")').first().click();
   await sleep(1500);
 
   // ---- (d1) collect Emma from the pin ("Got it") ---------------------
@@ -385,14 +387,12 @@ try {
   check('d map pin shows the found tick immediately', emmaFound.present && emmaFound.isFound, JSON.stringify(emmaFound));
   await toggleNotFoundYet();
   await shot('d-collected-pin');
-  const progress1 = await progressText();
-  check('d progress moves per card: 1 of 1,790, card-sets 1 / 480', progress1.includes('1 of 1,790') && progress1.includes('1 / 480'), progress1.split('\n').slice(0, 4).join(' | '));
-  await navTab('Collections');
-  await sleep(1500);
+  const progress1 = await collectionsHeader();
+  check('d header moves per card: 18 sets · 480 cards · 1 found', progress1.header === '18 sets · 480 cards · 1 found', progress1.header);
   const clubSummary1 = await page
-    .locator('.journal-set summary', { hasText: 'Vice City Club De Fútbol' })
+    .locator('.collections-set summary', { hasText: 'Vice City Club De Fútbol' })
     .innerText();
-  check('d journal set count moves: 1 / 30 found', clubSummary1.includes('1 / 30 found'), clubSummary1);
+  check('d collections set count moves: 1 / 30 found', clubSummary1.includes('1 / 30 found'), clubSummary1);
   // Collect Harley too (host sheet checkbox) → 2 of 1,790.
   await openAreaBySearch('Port Gellhorn');
   await page.locator('.grabbable-row', { hasText: 'Harley' }).first().locator('button[aria-label="Show Harley on the map"]').click();
@@ -400,8 +400,8 @@ try {
   await sleep(1000);
   await page.locator('input[aria-label="Mark Harley as collected"]').click();
   await sleep(1500);
-  const progress2 = await progressText();
-  check('d second card moves it again: 2 of 1,790', progress2.includes('2 of 1,790'), progress2.split('\n').slice(0, 2).join(' | '));
+  const progress2 = await collectionsHeader();
+  check('d second card moves it again: 18 sets · 480 cards · 2 found', progress2.header === '18 sets · 480 cards · 2 found', progress2.header);
 
   // ---- (d2) Ask after collecting: Emma gone, others still answer ----
   const cardsAfter = await askCards('Emma Croydon (silver)');

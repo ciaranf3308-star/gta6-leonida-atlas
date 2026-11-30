@@ -1,6 +1,6 @@
 // Demo A — one card collected (step-9 re-run).
-// Fresh profile -> restore seed v3 -> collect Vicki via the journal ->
-// journal/pin/Progress move, overall % UNCHANGED -> Ask (key-blocked,
+// Fresh profile -> restore seed v3 -> collect Vicki via Collections ->
+// set row + header move per card -> Ask (key-blocked,
 // honest-refusal behaviour recorded) -> restart -> export -> wipe ->
 // restore with original `at`.
 import { launch, shot, bodyText, clickTab, closeDialog, waitForText } from './harness.mjs';
@@ -43,17 +43,34 @@ async function restoreFile(page, path, shotName) {
   await closeDialog(page);
 }
 
+async function readLogCount(page) {
+  return page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        const req = indexedDB.open('leonida-atlas');
+        req.onsuccess = () => {
+          const tx = req.result.transaction('completionRecords', 'readonly');
+          const all = tx.objectStore('completionRecords').getAll();
+          all.onsuccess = () => resolve((all.result || []).length);
+          all.onerror = () => resolve(-1);
+        };
+        req.onerror = () => resolve(-1);
+      }),
+  );
+}
+
 async function progressSnapshot(page) {
-  await clickTab(page, 'Progress');
-  await waitForText(page, /100% completion/);
-  await page.waitForTimeout(1500);
+  // v0.34.0: the Progress dashboard is gone. The log count comes
+  // from the app's Dexie table; the per-set count from the
+  // Collections set row; the headline from the Collections header.
+  const logCount = await readLogCount(page);
+  await clickTab(page, 'Collections');
+  await waitForText(page, /18 sets · 480 cards/);
   const t = await bodyText(page);
-  const lines = t.split('\n').map((s) => s.trim());
   return {
-    header: lines.find((l) => l.startsWith('100% completion')) ?? '?',
-    log: lines.find((l) => /records in the log/.test(l)) ?? '?',
-    delights: t.match(/Delights Dancers[^0-9]*(\d+) \/ 18/)?.[0] ?? '?',
-    sets: t.match(/(\d+) \/ 15 of 18 in the game/)?.[0] ?? '?',
+    header: (t.match(/\d+ sets · \d+ cards · \d+ found/) ?? ['?'])[0],
+    log: `${logCount} records in the log`,
+    delights: t.match(/Delights Dancers[\s\S]{0,40}?(\d+) \/ 18/)?.[0] ?? '?',
     full: t,
   };
 }
@@ -85,19 +102,21 @@ await shot(page, 'a01-fresh-home');
 await restoreFile(page, SEED, 'a02-restore-seed');
 await clickTab(page, 'Collections');
 await waitForText(page, /Delights Dancers/);
-const journalBefore = await bodyText(page);
-console.log('journal row before:', journalBefore.match(/Delights Dancers · [^\n]*/)?.[0]);
-check('A1 restore seed -> Delights 0/18', /Delights Dancers · 0 \/ 18/.test(journalBefore), 'journal shows 0/18');
+const delightsRow = await page
+  .locator('.collections-set summary', { hasText: 'Delights Dancers' })
+  .innerText();
+console.log('Delights row before:', delightsRow.replace(/\n/g, ' | '));
+check('A1 restore seed -> Delights 0/18', /0 \/ 18 found/.test(delightsRow), 'set row shows 0/18');
 const p0 = await progressSnapshot(page);
-console.log('Progress BEFORE:', p0.header, '|', p0.log);
-check('A1 Progress 12 records, 4 of 1,325', /12 records in the log/.test(p0.log) && /4 of 1,325/.test(p0.header), `${p0.header} | ${p0.log}`);
-await shot(page, 'a03-progress-before');
+console.log('Log BEFORE:', p0.header, '|', p0.log);
+check('A1 log 12 records, header 0 found', /12 records in the log/.test(p0.log) && p0.header === '18 sets · 480 cards · 0 found', `${p0.header} | ${p0.log}`);
+await shot(page, 'a03-collections-before');
 
-// A2: collect Vicki via the journal checkbox (the set is a collapsed
+// A2: collect Vicki via the Collections checkbox (the set is a collapsed
 // <details> — expand it first, then the checkbox is visible).
 await clickTab(page, 'Collections');
 await waitForText(page, /Delights Dancers/);
-const delightsSet = page.locator('details.journal-set summary', { hasText: 'Delights Dancers' }).first();
+const delightsSet = page.locator('details.collections-set summary', { hasText: 'Delights Dancers' }).first();
 await delightsSet.click();
 await page.waitForTimeout(900);
 await shot(page, 'a04-delights-set');
@@ -106,11 +125,13 @@ console.log('Vicki checkbox count:', await vickiBox.count());
 await vickiBox.click();
 await page.waitForTimeout(1500);
 await shot(page, 'a05-vicki-collected');
-const journalAfter = await bodyText(page);
-console.log('journal row after:', journalAfter.match(/Delights Dancers · [^\n]*/)?.[0]);
-check('A2/A3 journal 1/18 after collecting Vicki', /Delights Dancers · 1 \/ 18/.test(journalAfter), 'journal shows 1/18');
+const delightsRowAfter = await page
+  .locator('.collections-set summary', { hasText: 'Delights Dancers' })
+  .innerText();
+console.log('Delights row after:', delightsRowAfter.replace(/\n/g, ' | '));
+check('A2/A3 Delights 1/18 after collecting Vicki', /1 \/ 18 found/.test(delightsRowAfter), 'set row shows 1/18');
 
-// A3: Starlet Motel pin/card shows Vicki collected; Progress moves, overall % unchanged.
+// A3: Starlet Motel pin/card shows Vicki collected; the set row and the header move together.
 await openPlace(page, 'L304', 'a08-starlet-card');
 const starlet = await bodyText(page);
 check(
@@ -119,9 +140,9 @@ check(
   'card shows "VickiCollected ✓" (name + badge adjacent, no space in innerText)',
 );
 const p1 = await progressSnapshot(page);
-console.log('Progress AFTER:', p1.header, '|', p1.log, '|', p1.delights, '|', p1.sets);
-check('A3 Progress Card Sets 1/18, overall % UNCHANGED', /Delights Dancers[\s\S]{0,20}?1 \/ 18/.test(p1.delights) && p0.header === p1.header, `before "${p0.header}" after "${p1.header}" | ${p1.delights.replace(/\n/g, ' ')}`);
-await shot(page, 'a06-progress-after');
+console.log('Log AFTER:', p1.header, '|', p1.log, '|', p1.delights);
+check('A3 Delights 1/18, header 1 found — set and header agree', /1 \/ 18/.test(p1.delights) && p1.header === '18 sets · 480 cards · 1 found', `header "${p1.header}" | ${p1.delights.replace(/\n/g, ' ')}`);
+await shot(page, 'a06-collections-after');
 
 // A4: Ask — key-blocked; record the no-key behaviour honestly.
 const askLeft = await askLast(page, "what's left in the Delights Dancers set?");
@@ -149,8 +170,10 @@ await ctx.close();
 await shot(page, 'a11-restart-home');
 await clickTab(page, 'Collections');
 await waitForText(page, /Delights Dancers/);
-const journalRestart = await bodyText(page);
-check('A5 restart — still 1/18', /Delights Dancers · 1 \/ 18/.test(journalRestart), 'journal still 1/18 after restart');
+const delightsRowRestart = await page
+  .locator('.collections-set summary', { hasText: 'Delights Dancers' })
+  .innerText();
+check('A5 restart — still 1/18', /1 \/ 18 found/.test(delightsRowRestart), 'set row still 1/18 after restart');
 
 // A6: export -> wipe -> restore, original `at` preserved.
 await openBackupDialog(page);
@@ -172,8 +195,10 @@ await shot(page, 'a13-wipe-home');
 await restoreFile(page, EXPORT_PATH, 'a14-restore-export');
 await clickTab(page, 'Collections');
 await waitForText(page, /Delights Dancers/);
-const journalRestored = await bodyText(page);
-check('A6 wipe+restore — still 1/18', /Delights Dancers · 1 \/ 18/.test(journalRestored), 'journal still 1/18 after wipe+restore');
+const delightsRowRestored = await page
+  .locator('.collections-set summary', { hasText: 'Delights Dancers' })
+  .innerText();
+check('A6 wipe+restore — still 1/18', /1 \/ 18 found/.test(delightsRowRestored), 'set row still 1/18 after wipe+restore');
 await openBackupDialog(page);
 const dl2 = page.waitForEvent('download', { timeout: 20000 });
 await page.getByRole('button', { name: /Export backup/i }).first().click();

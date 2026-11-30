@@ -174,7 +174,7 @@ function CardRow({
           checked={found}
           disabled={busy}
           onChange={() => onToggle(item)}
-          aria-label={`Mark ${item.name}${item.variant ? ` (${item.variant})` : ''} as collected`}
+          aria-label={`Mark ${item.name}${item.variant ? ` (${item.variant})` : ''} as ${found ? 'not collected' : 'collected'}`}
         />
         <span aria-hidden="true">{found ? '✓' : ''}</span>
       </label>

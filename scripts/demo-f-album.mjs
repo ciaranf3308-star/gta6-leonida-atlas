@@ -1,13 +1,14 @@
 /* global document */
-// Demo F probe (v0.32 step 9, Demo F lane): Album view + screenshot-match
-// UI at 390px / DPR 2, against the production build served from vite
-// preview on port 4338 with ATLAS_BASE_PATH=/gta6-leonida-atlas/.
+// Demo F probe (v0.32 step 9, Demo F lane; v0.34.0: one Collections
+// flow): Collections view + screenshot-match UI at 390px / DPR 2,
+// against the production build served from vite preview on port 4338
+// with ATLAS_BASE_PATH=/gta6-leonida-atlas/.
 //
-// Steps: Collections -> Album toggle -> Delights Dancers set -> collect
-// Vicki via the album checkbox (real write, same completion log) ->
-// flip/sold state -> "Add from screenshot" sheet -> no-key honest state
-// -> upload a real PNG -> preview + "Save photo only" (Match stays off
-// with no key; nothing is faked).
+// Steps: Collections -> Delights Dancers set -> collect Vicki via
+// the row checkbox (real write, same completion log) -> open her
+// card detail -> flip to the back -> "Add from screenshot" sheet ->
+// no-key honest state -> upload a real PNG -> preview + "Save photo
+// only" (Match stays off with no key; nothing is faked).
 // No OpenAI key exists in this sandbox, so the match itself is
 // key-blocked by design — the probe proves the honest no-key state,
 // not a match.
@@ -90,49 +91,59 @@ await page.goto(BASE, { waitUntil: 'domcontentloaded' });
 await page.waitForTimeout(3000);
 await shot(page, 'f10-home');
 
-// Collections tab -> Album toggle.
+// Collections tab — the sets ARE the view now (v0.34.0: no Album toggle).
 await page.getByRole('button', { name: 'Collections', exact: true }).first().click();
 await page.waitForTimeout(1200);
-const albumBtn = page.getByRole('button', { name: 'Album', exact: true }).first();
-console.log('Album toggle present:', await albumBtn.count());
-await albumBtn.click();
-await page.waitForTimeout(1000);
-await shot(page, 'f11-album');
-const albumText = await page.evaluate(() => document.body.innerText);
-console.log('Album header present:', albumText.includes('All 480 cards'));
-console.log('Album filters present:', ['All · 480', 'Found · 0', 'Sold · 0'].every((s) => albumText.includes(s)));
+await shot(page, 'f11-collections');
+const collectionsText = await page.evaluate(() => document.body.innerText);
+console.log('Collections header present:', collectionsText.includes('18 sets · 480 cards'));
+console.log('Collections filters present:', ['All · 2535', 'Found · 0', 'Remaining · 2535', 'Unpositioned · 211'].every((s) => collectionsText.includes(s)));
 
 // Open the Delights Dancers set.
-const delights = page.locator('details.album-set summary', { hasText: 'Delights Dancers' }).first();
+const delights = page.locator('details.collections-set summary', { hasText: 'Delights Dancers' }).first();
 console.log('Delights set present:', await delights.count());
 await delights.click();
 await page.waitForTimeout(800);
-await shot(page, 'f12-album-delights');
+await shot(page, 'f12-collections-delights');
 const delightsText = await page.evaluate(() => document.body.innerText);
 console.log('Delights cover 0/18:', delightsText.includes('0 / 18 found'));
 
-// Collect Vicki via the album checkbox (real write, same log as the journal).
+// Collect Vicki via the row checkbox (real write, same completion log).
+// The profile persists across runs, so she may already be collected —
+// the checkbox name says which way it goes; only click to collect.
 const vickiBox = page.getByRole('checkbox', { name: /Mark Vicki \(Standard\) as collected/i }).first();
-console.log('Vicki checkbox present:', await vickiBox.count());
-await vickiBox.click();
-await page.waitForTimeout(1500);
-await shot(page, 'f13-album-vicki-collected');
+const vickiUnmark = page.getByRole('checkbox', { name: /Mark Vicki \(Standard\) as not collected/i }).first();
+console.log('Vicki checkbox present:', await vickiBox.count(), 'already collected:', await vickiUnmark.count());
+if (await vickiBox.count()) {
+  await vickiBox.click();
+  await page.waitForTimeout(1500);
+}
+await shot(page, 'f13-collections-vicki-collected');
 const afterText = await page.evaluate(() => document.body.innerText);
-console.log('Album now 1 found:', afterText.includes('1 found'));
-console.log('Vicki Collected line:', afterText.includes('Collected ✓'));
-console.log('Flip card affordance:', afterText.includes('Flip card'));
-console.log('Honest empty art slot:', afterText.includes('No licensed artwork yet'));
+console.log('Collections now 1 found:', afterText.includes('1 found'));
+console.log('Vicki row tick:', afterText.includes('Vicki') && afterText.includes('✓'));
 
-// Flip Vicki to the back — sold controls live there.
-const flipBtn = page.getByRole('button', { name: 'Flip card' }).first();
+// Open Vicki's card detail — picture, plain-text location, flip to the back.
+await page.getByRole('button', { name: /Vicki.*open card/i }).first().click();
+await page.waitForTimeout(900);
+await shot(page, 'f14-vicki-detail');
+const detailText = await page.evaluate(() => document.body.innerText);
+console.log('Vicki Collected line:', detailText.includes('Collected ✓'));
+console.log('Vicki location in plain text:', detailText.includes('Starlet Motel, Historic Route 628'));
+console.log('Show back affordance:', detailText.includes('Show back of card'));
+const flipBtn = page.getByRole('button', { name: 'Show back of card' }).first();
 console.log('Flip button present:', await flipBtn.count());
 await flipBtn.click();
 await page.waitForTimeout(700);
-await shot(page, 'f14-album-vicki-flipped');
-const flippedText = await page.evaluate(() => document.body.innerText);
-console.log('Mark as sold present:', flippedText.includes('Mark as sold'));
+await shot(page, 'f14b-vicki-flipped');
+const flippedImg = await page.locator('.collections-detail-face img').first().getAttribute('src');
+console.log('Back image shown:', flippedImg);
+console.log('Back is the back file:', (flippedImg ?? '').includes('back.webp'));
 
-// Screenshot-match sheet: no-key honest state.
+// Screenshot-match sheet: no-key honest state. (Back to the list
+// first — the detail view has no header button.)
+await page.getByRole('button', { name: /Delights Dancers/ }).first().click();
+await page.waitForTimeout(700);
 const addShot = page.getByRole('button', { name: 'Add from screenshot' }).first();
 await addShot.click();
 await page.waitForTimeout(800);
