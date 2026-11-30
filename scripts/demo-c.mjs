@@ -242,7 +242,9 @@ await shot(page, 'c20-jot-home');
 // tap the button there, then go to the Map and tap to drop the pin.
 await clickTab(page, 'Collections');
 await page.waitForTimeout(1500);
-await page.getByRole('button', { name: 'Your places', exact: true }).first().click();
+// "Your places" is a <details> <summary>, not a button — click the
+// summary (getByRole('button') never matches it in this Playwright).
+await page.locator('.collections-your-places summary').first().click();
 await page.waitForTimeout(700);
 const addBtn = page.getByRole('button', { name: /Add vehicle-loot spot/i }).first();
 const addCount = await addBtn.count();
