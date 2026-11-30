@@ -438,7 +438,7 @@ try {
   await page.locator('.journal-filter', { hasText: 'Remaining' }).click();
   await sleep(1000);
   const remainingLabel = await page.locator('.journal-filter', { hasText: 'Remaining' }).innerText();
-  const remainingBody = await page.evaluate(() => document.querySelector('.journal')?.innerText ?? '');
+  const remainingBody = await page.evaluate(() => document.querySelector('.collections')?.innerText ?? '');
   check(
     'd Remaining filter shows only what is left (2533 rows, no Emma/Harley)',
     remainingLabel.includes('2533') && !remainingBody.includes('Emma Croydon (silver)') && !remainingBody.includes('Harley'), // 2535 items - 2 collected (Emma + Harley) = 2533
