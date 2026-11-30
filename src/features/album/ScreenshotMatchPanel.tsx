@@ -34,9 +34,9 @@ import {
   type ScreenshotMatchResult,
   type ScreenshotProposal,
 } from './screenshot-match';
-import type { AlbumScreenshotPreset } from './Album';
 
-export interface ScreenshotMatchPreset {
+/** The preset that opens the sheet on one set / one card. */
+export interface AlbumScreenshotPreset {
   setId?: string;
   itemId?: string;
   kind?: ScreenshotKind;
@@ -422,10 +422,9 @@ export function ScreenshotMatchPanel({
                         {set ? ` · ${set.name}` : ''}
                         <br />
                         <small>
-                          {Math.round(proposal.confidence * 100)}% sure —{' '}
                           {proposal.tier === 'confirm'
-                            ? 'ready to confirm'
-                            : 'possible match — check the name'}
+                            ? 'Ready to confirm'
+                            : 'Possible match — check the name'}
                         </small>
                         <br />
                         <small>{proposal.reason}</small>
@@ -465,7 +464,7 @@ export function ScreenshotMatchPanel({
             </button>
           )}
           <p className="screenshot-match-batch-note">
-            Batch confirm covers only the “ready to confirm” cards (≥ 80% sure). Possible
+            Batch confirm covers only the “ready to confirm” cards. Possible
             matches need their own Confirm tap, after you check the name.
           </p>
           {matchResult.dropped.length > 0 && (

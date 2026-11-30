@@ -1,0 +1,322 @@
+/* The one Collections flow (v0.34.0) — sets → cards → card detail.
+ * Plain by design: picture, name, location in plain text. No
+ * footnotes anywhere on these surfaces. */
+
+.collections-actions {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+/* Set rows — name + count + a thin bar. The bar is the whole
+ * "progress" surface now; the 19-category dashboard is gone. */
+.collections-set summary {
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 8px;
+  align-items: baseline;
+  font-size: 15px;
+}
+
+.collections-set-name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.collections-set-count {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.collections-set-bar {
+  grid-column: 1 / -1;
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.collections-set-bar::after {
+  content: '';
+  display: block;
+  height: 100%;
+  width: var(--collections-progress, 0%);
+  background: var(--coral);
+  border-radius: 3px;
+}
+
+.collections-set-drive {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 0 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.collections-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+/* Card rows — thumb, name + location, checkbox. The row tap opens
+ * the card; the checkbox is a separate tap target. */
+.collections-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--border-soft);
+}
+
+.collections-row.is-found {
+  border-left: 3px solid var(--orange);
+  padding-left: 8px;
+}
+
+.collections-row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.collections-thumb {
+  flex-shrink: 0;
+  width: 44px;
+  height: 62px;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-soft);
+}
+
+.collections-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.collections-thumb-silhouette {
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  background: repeating-linear-gradient(
+    135deg,
+    var(--surface-raised) 0 8px,
+    transparent 8px 16px
+  );
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.collections-thumb-kind {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.collections-row-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.collections-row-name {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.collections-row-name small {
+  color: var(--muted);
+}
+
+.collections-row-found {
+  color: var(--orange);
+}
+
+.collections-location {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.collections-location-spot {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.collections-row-check {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.collections-row-check input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.collections-row-check span {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 2px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: #fff;
+  background: var(--surface);
+}
+
+.collections-row-check input:checked + span {
+  background: var(--coral);
+  border-color: var(--coral);
+}
+
+.collections-row-check input:focus-visible + span {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+
+/* Card detail — the edit screen. Picture, name, location, the four
+ * actions, note, find-this-card. Nothing else on this screen. */
+.collections-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.collections-back {
+  align-self: flex-start;
+  padding: 4px 0;
+  min-height: 40px;
+}
+
+.collections-detail-face {
+  max-width: 260px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.collections-detail-face.is-found.rarity-gold .album-photo,
+.collections-detail-face.is-found.rarity-gold .album-silhouette {
+  box-shadow: 0 0 0 2px #d4af37;
+}
+
+.collections-detail-face.is-found.rarity-silver .album-photo,
+.collections-detail-face.is-found.rarity-silver .album-silhouette {
+  box-shadow: 0 0 0 2px #c0c0c0;
+}
+
+.collections-detail-face.is-found.rarity-bronze .album-photo,
+.collections-detail-face.is-found.rarity-bronze .album-silhouette {
+  box-shadow: 0 0 0 2px #cd7f32;
+}
+
+.collections-detail-name {
+  font-size: 18px;
+  margin: 0;
+  color: var(--text);
+}
+
+.collections-detail-name small {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.collections-detail-set {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.collections-detail-location {
+  font-size: 14px;
+  margin: 0;
+}
+
+.collections-detail-found {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.collections-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.collections-note {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.collections-note textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  min-height: 56px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+
+.collections-note-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.collections-your-places summary {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}

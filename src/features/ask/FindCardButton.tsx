@@ -199,26 +199,14 @@ export function FindCardButton({
       {state.kind === 'proposed' && (
         <span className="find-card-proposal" role="status">
           <span>
-            Found a lead ({Math.round(state.proposal.confidence * 100)}% sure): “
-            {state.proposal.direction}”
-          </span>
-          <span>
-            Sources:{' '}
-            {state.proposal.sources.map((source, index) => (
-              <span key={source.url}>
-                {index > 0 ? ', ' : ''}
-                <a href={source.url} target="_blank" rel="noreferrer">
-                  {source.title}
-                </a>
-              </span>
-            ))}
+            Found a lead: “{state.proposal.direction}”
           </span>
           {state.hostName && (
             <span>
               Matched to {state.hostName} —{' '}
               {state.inReview
-                ? 'in the matcher review list in Collections. Confirm it there, or it stays unplaced.'
-                : 'but the lead could not be saved for review. Nothing was placed.'}
+                ? 'it is in Card suggestions in Settings. Confirm it there, or it stays unplaced.'
+                : 'but the lead could not be saved. Nothing was placed.'}
             </span>
           )}
           {state.saveFailed && <span>Nothing was placed.</span>}

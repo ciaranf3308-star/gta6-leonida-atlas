@@ -1,10 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Car,
   ChevronRight,
-  Dumbbell,
-  Home,
-  MapPinPlus,
   Search,
   Settings,
   X,
@@ -14,7 +10,6 @@ import { displayTitleFor, isUnnamedPlace } from '../domain/types';
 import {
   useDomainStore,
   useMapStore,
-  usePersistenceStore,
   useUiStore,
   useUserStore,
 } from '../stores/atlas';
@@ -28,13 +23,7 @@ import {
   iconKeyForPlace,
   type IconKey,
 } from '../features/map/place-icons';
-import { SavedPlaces } from '../features/library/SavedPlaces';
-import { ProgressPanel } from '../features/completion/ProgressPanel';
-import { Journal } from '../features/completion/Journal';
-import { Album, type AlbumScreenshotPreset } from '../features/album/Album';
-import { ScreenshotMatchPanel } from '../features/album/ScreenshotMatchPanel';
-import { MatcherPanel } from '../features/ask/MatcherPanel';
-import { completedPlaceIds } from '../features/completion/place-ids';
+import { Collections } from '../features/collections/Collections';
 import { Status } from './Status';
 import { setAccountEntryTarget } from '../capabilities/extension-host';
 import { aiCategoryShortLabel, effectiveAiCategory } from '../features/categorise/categories';
@@ -70,9 +59,9 @@ import { NEAR_DISTANCE_UNITS } from '../features/ask/retrieval';
  *
  * Step 5 (§6.5c): the old Layers sheet is gone. Its filter-only
  * contents live in the contextual map-filter sheet
- * (features/map/MapFilterSheet); the completion panel lives in the
- * Progress tab; the library lives in the Collections tab; trading
- * cards and Add-to-map live in Collections too; the AI indexing panel
+ * (features/map/MapFilterSheet); the library and trading cards live
+ * in the Collections tab (v0.34.0: the Progress tab is gone, its
+ * counts live on the set rows in Collections); the AI indexing panel
  * left the primary experience entirely (developer-side enrichment —
  * the player's existing index is preserved, nothing gates on it);
  * county cards are gone (isolating a county is the area selector's
@@ -82,15 +71,6 @@ import { NEAR_DISTANCE_UNITS } from '../features/ask/retrieval';
 
 /** Layer colour per layer id — the search-result roundel wears the layer colour. */
 const LAYER_COLORS = new Map(DEFAULT_LAYERS.map((l) => [l.id, l.style.color]));
-
-export interface LayerProgress {
-  layerId: string;
-  name: string;
-  total: number;
-  found: number;
-  /** Explored (been there, checked it out) — separate from found. */
-  explored: number;
-}
 
 /**
  * Explicit POI search results (§6.5b): locations, opportunities and
@@ -612,58 +592,6 @@ function CategoryTiles() {
   );
 }
 
-/** Add to the map (step 5: re-homed from the old Layers sheet into
- * Collections). Your own marks only — nothing here invents a place. */
-function AddToMapSection() {
-  const ready = usePersistenceStore((s) => s.ready);
-  function beginAdd(preset: 'marker' | 'workout' | 'breakable' | 'vehicle-loot') {
-    useMapStore
-      .getState()
-      .setMarkerKindPreset(preset === 'marker' ? null : preset);
-    useMapStore.getState().setEditor('create');
-    useUiStore.getState().setNavTab('map');
-  }
-  return (
-    <section className="add-section" aria-label="Add to the map">
-      <h3>Add to the map</h3>
-      <p className="panel-intro">
-        Your own marks only — nothing here invents a place. Pick what you found, then tap
-        the map to place it, or use the map centre.
-      </p>
-      <div className="add-options">
-        <button type="button" className="button" disabled={!ready} onClick={() => beginAdd('marker')}>
-          <MapPinPlus size={18} />
-          <span>
-            Add marker
-            <small>A place or note of your own</small>
-          </span>
-        </button>
-        <button type="button" className="button" onClick={() => beginAdd('workout')}>
-          <Dumbbell size={18} />
-          <span>
-            Add workout spot
-            <small>Free equipment — a bench, a deck, a bar</small>
-          </span>
-        </button>
-        <button type="button" className="button" onClick={() => beginAdd('breakable')}>
-          <Home size={18} />
-          <span>
-            Add breakable home
-            <small>A house you can get into — dark blue on the map</small>
-          </span>
-        </button>
-        <button type="button" className="button" onClick={() => beginAdd('vehicle-loot')}>
-          <Car size={18} />
-          <span>
-            Add vehicle-loot spot
-            <small>A safe, garage or bunker with a vehicle or code</small>
-          </span>
-        </button>
-      </div>
-    </section>
-  );
-}
-
 /** Find overlay (Map tab) — exported so tests can render it without
  * driving the nav store. The search field, Find's filters, the
  * category tiles and the results. */
@@ -725,10 +653,12 @@ export function FindPanel({
 }
 
 /** Collections tab content — exported so tests can render it without
- * driving the nav store. Step 6: the per-set layer list
- * (TradingCardSets — "18 sets, only N have a verified pin") is gone;
- * the journal lists every set and every item, pinned or not (DESIGN
- * §3.5). SavedPlaces and Add to the map stay, as step 5 placed them. */
+ * driving the nav store. v0.34.0: ONE flow (sets → cards → card
+ * detail) over the same items and the same completion log. The old
+ * List/Album switch, the matcher block above the cards, SavedPlaces
+ * and Add to the map at the top are all gone from here — the matcher
+ * lives in Settings, the places sit collapsed at the bottom of the
+ * new Collections view. */
 export function CollectionsPanel({
   db,
   onSelect,
@@ -739,72 +669,9 @@ export function CollectionsPanel({
   /** v0.33 Lane C: Collections → a set → "Show on map" starts a set drive. */
   onShowSetOnMap?: (setId: string) => void;
 }) {
-  // Demo F: the album is the Collections view over the same items and
-  // the same completion log as the journal — List is the journal rows,
-  // Album is the 480-slot card album. The screenshot-match sheet is
-  // shared by both views (and by per-set / per-card buttons inside
-  // the album) via the preset.
-  const [view, setView] = useState<'list' | 'album'>('list');
-  const [matchOpen, setMatchOpen] = useState(false);
-  const [matchPreset, setMatchPreset] = useState<AlbumScreenshotPreset | null>(null);
-  const [photosRefresh, setPhotosRefresh] = useState(0);
-  function openScreenshotMatch(preset: AlbumScreenshotPreset) {
-    setMatchPreset(preset);
-    setMatchOpen(true);
-  }
   return (
     <div className="sidebar-content">
-      <SavedPlaces foundIds={db ? completedPlaceIds(db) : new Set<string>()} />
-      <MatcherPanel db={db ?? null} />
-      <div className="collections-view-switch" role="group" aria-label="Collections view">
-        <button
-          type="button"
-          className="button"
-          aria-pressed={view === 'list'}
-          onClick={() => setView('list')}
-        >
-          List
-        </button>
-        <button
-          type="button"
-          className="button"
-          aria-pressed={view === 'album'}
-          onClick={() => setView('album')}
-        >
-          Album
-        </button>
-        <button
-          type="button"
-          className="button"
-          onClick={() => openScreenshotMatch({ kind: 'card-front' })}
-        >
-          Add from screenshot
-        </button>
-      </div>
-      <ScreenshotMatchPanel
-        db={db ?? null}
-        open={matchOpen}
-        preset={matchPreset}
-        onClose={() => setMatchOpen(false)}
-        onApplied={() => setPhotosRefresh((current) => current + 1)}
-        onPhotoSaved={() => setPhotosRefresh((current) => current + 1)}
-      />
-      {view === 'album' ? (
-        <Album
-          db={db ?? null}
-          onSelectPlace={onSelect}
-          onAddFromScreenshot={openScreenshotMatch}
-          photosRefresh={photosRefresh}
-          onShowSetOnMap={onShowSetOnMap}
-        />
-      ) : (
-        <Journal
-          db={db ?? null}
-          onSelectPlace={onSelect}
-          onShowSetOnMap={onShowSetOnMap}
-        />
-      )}
-      <AddToMapSection />
+      <Collections db={db ?? null} onSelectPlace={onSelect} onShowSetOnMap={onShowSetOnMap} />
     </div>
   );
 }
@@ -813,7 +680,6 @@ export function Sidebar({
   places,
   allPlaces,
   db,
-  progress,
   anyPublicLayerVisible,
   showingCount,
   onSelect,
@@ -822,7 +688,6 @@ export function Sidebar({
   places: Place[];
   allPlaces: Place[];
   db: GameDatabase | null;
-  progress: LayerProgress[];
   anyPublicLayerVisible: boolean;
   showingCount: number;
   onSelect: (id: string) => void;
@@ -834,8 +699,12 @@ export function Sidebar({
   // it from Collections (a row tap) returns to Collections when it
   // closes. Otherwise the open tab decides.
   const showingFind = findOpen;
-  if (navTab !== 'collections' && navTab !== 'progress' && !showingFind) return null;
-  const title = showingFind ? 'Find a place' : navTab === 'collections' ? 'Collections' : 'Progress';
+  // v0.34.0: the Progress tab is gone — Collections is the one
+  // collections flow. A stored 'progress' navTab can never arrive
+  // here (the type no longer has it); the guard keeps the panel
+  // closed for anything but Collections or Find.
+  if (navTab !== 'collections' && !showingFind) return null;
+  const title = showingFind ? 'Find a place' : 'Collections';
   function closePanel() {
     if (showingFind) {
       useUiStore.getState().setFindOpen(false);
@@ -881,12 +750,8 @@ export function Sidebar({
           showingCount={showingCount}
           onSelect={onSelect}
         />
-      ) : navTab === 'collections' ? (
-        <CollectionsPanel db={db} onSelect={onSelect} onShowSetOnMap={onShowSetOnMap} />
       ) : (
-        <div className="sidebar-content">
-          <ProgressPanel progress={progress} db={db} />
-        </div>
+        <CollectionsPanel db={db} onSelect={onSelect} onShowSetOnMap={onShowSetOnMap} />
       )}
       <footer className="sidebar-footer">
         <div ref={setAccountEntryTarget} data-atlas-account-slot />

@@ -3,7 +3,9 @@ import { atlasRepository } from '../../db/repository';
 import { saveLocal, usePersistenceStore, useUserStore } from '../../stores/atlas';
 import { Modal } from '../../app/Modal';
 import type { Place } from '../../domain/types';
+import type { GameDatabase } from '../../domain/game-db';
 import IndexPanel from '../categorise/IndexPanel';
+import { MatcherPanel } from '../ask/MatcherPanel';
 import {
   DEFAULT_ASK_MODEL,
   getAskApiKey,
@@ -18,6 +20,7 @@ export default function SettingsDialog({
   onOpenAbout,
   places,
   offline,
+  db,
 }: {
   onClose: () => void;
   /** The panel footer used to carry these on every page — they live
@@ -28,6 +31,9 @@ export default function SettingsDialog({
   /** All catalogue places — the index panel counts the unnamed ones. */
   places: Place[];
   offline: boolean;
+  /** The gameplay database — the card-suggestions section reads it.
+   * Optional: without it the section renders its loading state. */
+  db?: GameDatabase | null;
 }) {
   const preferences = useUserStore((s) => s.preferences);
   const ready = usePersistenceStore((s) => s.ready);
@@ -174,6 +180,13 @@ export default function SettingsDialog({
           keyField?.focus();
         }}
       />
+      {/* v0.34.0: "Card suggestions" lives here now — the matcher
+        review list used to sit on top of Collections, a wall of
+        confirmations above the cards he came to browse. It is a quiet
+        section here: open it or ignore it, it never dominates a flow. */}
+      <section className="detail-section">
+        <MatcherPanel db={db ?? null} />
+      </section>
       {/* v0.33 D-4 (focus cut): the "County art" section lived here —
         one AI-painted dusk landscape per county, generated on the
         user's key. Pure decoration: it served no finding, collecting,

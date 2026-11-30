@@ -219,7 +219,7 @@ export const useMapStore = create<{
  * the filter sheet closes any place detail on a phone, and picking a
  * place closes the tab panel and Ask.
  */
-export type NavTab = 'map' | 'collections' | 'progress' | 'ask';
+export type NavTab = 'map' | 'collections' | 'ask';
 export const useUiStore = create<{
   filters: Filters;
   navTab: NavTab;

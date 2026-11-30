@@ -618,7 +618,7 @@ export default function App() {
       fitSetDriveBounds(setDrive.setId);
     }
   }, [selectedId, setDrive, fitSetDriveBounds]);
-  const goToTab = useCallback((tab: 'map' | 'collections' | 'progress' | 'ask') => {
+  const goToTab = useCallback((tab: 'map' | 'collections' | 'ask') => {
     if (tab === 'ask') {
       useMapStore.getState().select(null);
       useUiStore.getState().setAskOpen(true);
@@ -934,7 +934,6 @@ export default function App() {
         places={filtered}
         allPlaces={allPlaces}
         db={gameDb}
-        progress={progress}
         anyPublicLayerVisible={anyPublicLayerVisible}
         showingCount={showingCount}
         onSelect={select}
@@ -1263,6 +1262,7 @@ export default function App() {
             onOpenAbout={goAbout}
             places={allPlaces}
             offline={offline}
+            db={gameDb}
           />
         )}
       </Suspense>

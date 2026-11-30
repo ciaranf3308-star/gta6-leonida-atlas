@@ -677,6 +677,81 @@ export async function undoSale(
   return { ok: true, state };
 }
 
+export interface SaveItemNoteResult {
+  ok: boolean;
+  state?: PersonalItemState;
+  error?: string;
+  code?: 'validation' | 'storageError';
+}
+
+/**
+ * Save (or clear) a player's note on one card (v0.34.0 — the card
+ * detail's edit field). PersonalItemState only, like a sale: it does
+ * NOT write a CompletionRecord, so no count moves. An empty note
+ * clears the note; when the row then holds nothing (not sold, no
+ * note) the row itself is deleted. Persist-first, read-back verified,
+ * same shape as recordSale.
+ */
+export async function saveItemNote(
+  input: { itemId: string; note: string },
+  deps: CompletionDeps = {},
+): Promise<SaveItemNoteResult> {
+  const { repository, places, storage } = await resolveDeps(deps);
+  const trimmed = input.note.trim();
+  if (trimmed.length > 500) {
+    return { ok: false, code: 'validation', error: 'A note is 500 characters at most.' };
+  }
+  try {
+    await ensureMigrated(repository, places, storage);
+  } catch (error) {
+    return {
+      ok: false,
+      code: 'storageError',
+      error: `Could not save that note — the old completion data could not be migrated (${error instanceof Error ? error.message : 'unknown error'}). Nothing was changed.`,
+    };
+  }
+  let db: GameDatabase;
+  try {
+    db = (await loadDatabase(repository, places, deps.user)).db;
+  } catch (error) {
+    return {
+      ok: false,
+      code: 'storageError',
+      error: `Could not save that note — the completion data could not be read (${error instanceof Error ? error.message : 'unknown error'}).`,
+    };
+  }
+  const canonicalId = resolveItemId(db, input.itemId);
+  if (!canonicalId) {
+    return { ok: false, code: 'validation', error: `No item with id "${input.itemId}" — nothing was saved.` };
+  }
+  const current = await repository.getPersonalItemState(canonicalId);
+  const base: PersonalItemState = current ?? { itemId: canonicalId, soldAt: null };
+  try {
+    await repository.transaction('rw', repository.personalItemState, async () => {
+      if (trimmed === '' && base.soldAt === null) {
+        await repository.personalItemState.delete(canonicalId);
+      } else {
+        const next: PersonalItemState = { ...base };
+        if (trimmed === '') delete next.note;
+        else next.note = trimmed;
+        await repository.personalItemState.put(next);
+        const readBack = await repository.personalItemState.get(canonicalId);
+        if (!readBack || (readBack.note ?? '') !== trimmed) {
+          throw new Error('The note did not read back after writing.');
+        }
+      }
+    });
+  } catch (error) {
+    return {
+      ok: false,
+      code: 'storageError',
+      error: `Could not save that note — it is not lost, try again (${error instanceof Error ? error.message : 'unknown error'}).`,
+    };
+  }
+  const state = await repository.getPersonalItemState(canonicalId);
+  return { ok: true, state: state ?? undefined };
+}
+
 /**
  * Record one manual tally (v0.32 step 6, DESIGN §4.2): the number the
  * player typed from the in-game Progress screen, for one of the 19

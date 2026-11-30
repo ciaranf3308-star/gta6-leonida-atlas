@@ -45,6 +45,11 @@ export interface PersonalItemState {
   soldAt: string | null;
   /** Optional, player-typed. */
   soldPrice?: number;
+  /** Optional, player-typed note on the card (v0.34.0 — the card
+   * detail's edit field). Personal state, not a completion record:
+   * a note never moves a count. In the backup like the rest of the
+   * row (parsePersonalItemState whitelists it). */
+  note?: string;
 }
 
 /**

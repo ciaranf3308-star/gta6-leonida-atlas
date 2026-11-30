@@ -2,9 +2,10 @@ import { PlaceIcon, type IconKey } from '../features/map/place-icons';
 import { useUiStore, type NavTab } from '../stores/atlas';
 
 /**
- * Bottom navigation — the one way around the app. Four labelled tabs
- * for the four real jobs (v0.32 step 5): Map, Collections, Progress,
- * Ask. Every tab is a big labelled target (never icon-only) — the
+ * Bottom navigation — the one way around the app. Three labelled tabs
+ * for the three real jobs (v0.34.0: the Progress tab is gone —
+ * Collections is the one collections flow): Map, Collections, Ask.
+ * Every tab is a big labelled target (never icon-only) — the
  * buttons are at least 48px tall (see --nav-height in atlas.css) —
  * and the active tab is obvious. Find is a search overlay on the Map
  * tab and the map filter is a contextual sheet over the map; neither
@@ -16,7 +17,6 @@ import { useUiStore, type NavTab } from '../stores/atlas';
 export const NAV_TABS: { id: NavTab; label: string; icon: IconKey }[] = [
   { id: 'map', label: 'Map', icon: 'map' },
   { id: 'collections', label: 'Collections', icon: 'star' },
-  { id: 'progress', label: 'Progress', icon: 'trophy' },
   { id: 'ask', label: 'Ask', icon: 'sparkles' },
 ];
 
