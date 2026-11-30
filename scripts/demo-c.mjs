@@ -11,7 +11,7 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
-import { readFileSync } from 'node:fs';
+import { readFileSync, rmSync } from 'node:fs';
 import { shot, bodyText, clickTab, closeDialog, waitForText } from './harness.mjs';
 import { join } from 'node:path';
 import { probeOut, probeProfile } from './probe-out.mjs';
@@ -90,6 +90,14 @@ async function progressGangOps(page) {
 }
 
 // ================= A: imported Brooks Boatworks =================
+// Fresh profiles on every run: a crashed run leaves a looted gang-op
+// (and a jot) behind, and the C-A2 baseline needs Gang Operations 0 —
+// the ship lane's post-restart re-run failed 6/26 on exactly this.
+// The restart/wipe checks below re-open these profiles mid-run, so
+// the wipe here only ever clears stale state from a previous run.
+for (const p of ['demo-c', 'demo-c-wipe', 'demo-c-jot']) {
+  rmSync(probeProfile(p), { recursive: true, force: true });
+}
 let { ctx, page } = await launch('demo-c', 'C');
 await shot(page, 'c10-fresh-home');
 

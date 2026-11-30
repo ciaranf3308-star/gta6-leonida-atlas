@@ -14,13 +14,20 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 import { probeOut, probeProfile } from './probe-out.mjs';
 
 const BASE = 'http://127.0.0.1:4338/gta6-leonida-atlas/';
 const SHOTS = probeOut('v032-demos/shots');
 const PROFILE = probeProfile('demo-f-album');
+// Fresh profile on every run: a previous run leaves Vicki collected,
+// and the probe's click then UN-collects her — the ship lane's
+// post-restart re-run failed on exactly this (Delights already 1/18
+// before the click, '1 found' never appearing, demo-small F-persist
+// failing downstream). demo-small part 1 re-opens this profile AFTER
+// this probe runs, so the persistence check still works.
+rmSync(PROFILE, { recursive: true, force: true });
 mkdirSync(SHOTS, { recursive: true });
 mkdirSync(PROFILE, { recursive: true });
 
