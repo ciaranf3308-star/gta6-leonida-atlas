@@ -180,6 +180,48 @@
   line-height: 1.5;
 }
 
+.album-bundled {
+  margin: 0;
+}
+
+/* Bundled art is a gameplay photo, shown whole — never cropped to a
+ * card-shaped window. object-fit: contain on a dark backdrop, so a
+ * 16:9 held-up shot and a 3:4 card shot both show the full frame.
+ * The dark backdrop is deliberate in both themes (a photo mat, not a
+ * theme surface), so letterboxing reads as intentional. */
+.album-bundled-img {
+  object-fit: contain;
+  background: #0b1018;
+}
+
+.album-bundled-caption {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.album-back-badge {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 2px 7px;
+}
+
+/* Back of the card in the flipped panel: natural aspect, no fixed
+ * 5/7 box — the back shot keeps its own frame. */
+.album-back-img {
+  width: 100%;
+  border-radius: 10px;
+  display: block;
+  border: 1px solid var(--border-soft);
+}
+
 .album-card-found {
   display: flex;
   flex-direction: column;

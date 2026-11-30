@@ -39,6 +39,9 @@ const snapshot = JSON.parse(
 const places: Place[] = catalogueFromSnapshot(snapshot);
 
 const VICKI = 'card-checklist:delights-dancers:vicki:standard';
+// A slot with no published picture anywhere (Flamingos is 0/24): the
+// honest-empty case still lives here now that Vicki has bundled art.
+const FLAMINGO_NO_ART = 'card-checklist:vice-city-flamingos:angel-cienfuegos:light-blue';
 
 function dbWithCollected(...itemIds: string[]): GameDatabase {
   const records: CompletionRecord[] = itemIds.map((id, index) => ({
@@ -141,7 +144,42 @@ describe('Album artwork — the two hard lines (addendum §3.3)', () => {
       kind: 'photo',
       url: 'data:image/jpeg;base64,AAAA',
     });
-    expect(albumArtwork(vicki, true, null)).toEqual({ kind: 'empty' });
+    // A slot with no published picture anywhere still gets the honest
+    // empty slot — and no fake face is ever generated for it.
+    const angel = db.items.get(FLAMINGO_NO_ART)!;
+    expect(albumArtwork(angel, true, null)).toEqual({ kind: 'empty' });
+  });
+
+  it('a collected card with bundled art shows it (front + back, credited) — never uncollected', () => {
+    const db = buildGameDatabase({ places });
+    const vicki = db.items.get(VICKI)!;
+    // Uncollected stays silhouette even though the slot HAS bundled art.
+    expect(albumArtwork(vicki, false, null)).toEqual({ kind: 'silhouette' });
+    const art = albumArtwork(vicki, true, null);
+    expect(art.kind).toBe('bundled');
+    if (art.kind !== 'bundled') return;
+    expect(art.url).toContain('assets/cards/delights-dancers/');
+    expect(art.url).toContain('vicki--standard-front.webp');
+    expect(art.backUrl).toContain('vicki--standard-back.webp');
+    expect(art.backOnly).toBe(false);
+    expect(art.sourceTitle).toBe('GTADB');
+    expect(art.sourceUrl).toContain('gtadb.net');
+    // The player's own photo still wins over bundled art.
+    expect(albumArtwork(vicki, true, 'data:image/jpeg;base64,AAAA')).toEqual({
+      kind: 'photo',
+      url: 'data:image/jpeg;base64,AAAA',
+    });
+  });
+
+  it('a back-only slot shows the back, labelled as the back', () => {
+    const db = buildGameDatabase({ places });
+    const dravy = db.items.get('card-checklist:los-santos-pounders:dravy-mease:deep-red')!;
+    const art = albumArtwork(dravy, true, null);
+    expect(art.kind).toBe('bundled');
+    if (art.kind !== 'bundled') return;
+    expect(art.backOnly).toBe(true);
+    expect(art.url).toContain('dravy-mease--deep-red-back.webp');
+    expect(art.backUrl).toBeNull();
   });
 
   it('renders all 480 slots with uncollected concealed: silhouettes, no <img> anywhere', () => {
@@ -158,16 +196,27 @@ describe('Album artwork — the two hard lines (addendum §3.3)', () => {
     expect(html).not.toContain('No licensed artwork yet');
   });
 
-  it('a collected card renders found state, flip affordance and rarity frame — still no <img> without a photo', () => {
-    const db = dbWithCollected(VICKI);
+  it('a collected card with no art renders found state, flip affordance and rarity frame — still no <img>', () => {
+    const db = dbWithCollected(FLAMINGO_NO_ART);
     const html = renderToStaticMarkup(createElement(Album, { db }));
     expect(html).toContain('1 found');
     expect(html).toContain('Collected ✓');
     expect(html).toContain('Flip card');
-    expect(html).toContain('No licensed artwork yet');
+    expect(html).toContain('No published picture for this card yet');
     expect(html).not.toContain('<img');
-    const vicki = db.items.get(VICKI)!;
-    expect(html).toContain(rarityFrameClass(vicki));
+    const angel = db.items.get(FLAMINGO_NO_ART)!;
+    expect(html).toContain(rarityFrameClass(angel));
+  });
+
+  it('a collected card with bundled art renders the picture + credit, with a flip affordance for its back', () => {
+    const db = dbWithCollected(VICKI);
+    const html = renderToStaticMarkup(createElement(Album, { db }));
+    expect(html).toContain('1 found');
+    expect(html).toContain('<img');
+    expect(html).toContain('delights-dancers--vicki--standard-front.webp');
+    expect(html).toContain('Card photo:');
+    expect(html).toContain('GTADB');
+    expect(html).toContain('Flip card');
   });
 });
 

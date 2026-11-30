@@ -1,0 +1,40 @@
+v0.33 regression set — 2026-11-30T12:23:02.735Z
+
+PASS icons (82s): PASS no failed requests (tile aborts on camera moves excluded) —  |  | 29/29 checks passed
+FAIL lane-a (164s): FAIL index job: panel unreachable in the app (before) — mounted=true | PASS no page errors — none | PASS no failed requests — none (only fly-cancelled tile loads) |  | 5/8 checks passed (before mode) | FAILED: region card: "Discover Leonida" present (before) | Settings: "County art" present (before) | index job: panel unreachable in the app (before)
+FAIL lane-b (149s): PASS found Kandi pin: tick survives a reload — {"present":true,"isCluster":false,"isDot":false,"isFound":true,"badge":true,"color":"#6fb7e8","glyph":"lucide lucide-card"} | PASS no page errors — none | PASS no failed requests — none (only fly-cancelled tile loads) |  | 21/22 checks passed | FAILED: street Hamlet: markers readable (min separation >= 20px, coincident pairs excepted)
+PASS lane-c (127s): PASS no failed requests — none (only fly-cancelled tile loads) |  | 31/31 checks passed
+PASS lane-d-demo (90s): ERROR Error: page.waitForTimeout: Page crashed |  | 19/20 checks passed
+PASS lane-d-text (30s): area-page: 1729 words (188 prose), longest 12w — "The estimated extent comes from member locations — no official boundary published." |  | Wrote /home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v033-lane-d-text/text-run.json
+PASS ask-chat (40s): PASS  no console errors (other than the expected OpenAI abort) | PASS  no failed requests (tile aborts on camera moves excluded) | ASK CHAT: ALL PASS
+PASS ask-qa (28s): PASS  (b) 401: spinner stops | PASS  no console errors (other than the expected 401 resource log) | QA ASK: ALL PASS
+PASS ask-cards (20s): PASS  gang-op kind ask shows the ops (or the area-only advice) | PASS  no console errors | ASK CARDS PROBE: all checks passed
+PASS banner (51s): PASS L3-4a no-regions state reached again: banner present :: labels=0 rects=0 banner=true | PASS L3-4b "Show everything": layers on, places showing, banner gone :: banner=false markers=19 labels=19 rects=19 — NOTE (v0.32.1 Finding 4 fix): turnOnLayers now clears the narrow filter too; if this FAILS it is a real regression of that fix (see DEMOS-REGIONS.md), not a probe bug | PASS L3-5 all layers off again: banner absent, no regions (hint stays dismissed — persisted, by design) :: banner=false hint=false (dismissed for good once any layer was turned on — App.tsx first-open comment) labels=0 rects=0
+PASS regions (24s): PASS R8b3 the Port Gellhorn town rect is still drawn under the Kelly page :: Kingpin Bowling · June Warehouse · La Cascara Motel · Brooks Boatworks · Stash House · Backroom Weed Front · likely area | PASS R8c closing the sheet via X exits isolation (mask gone) :: closed=true masks=0 sheet=false | PASS R8d regions return once isolation exits :: labels=19 rects=19
+PASS demo-c (92s): PASS C-B3 jot card offers a vehicle-loot "Mark as looted" (no invented loot) :: vehicle-loot opportunity, detail "Vehicle or safe the player marked", no code line | PASS C-B4 jot id resolves for the restart deep link :: id=custom:47a153f0-3f4c-47c2-9b51-4f88791dc44a | PASS C-B5 restart: jot still Looted x1 with its note :: jotted spot survives restart with loot + note
+PASS small (70s): PASS S4 D3 refused honestly without a key (no proximity verdict, no cards) :: honest refusal; Redshaw answer on-device-owed | PASS S5 hero "Go to Leonida" crumb clickable with the area sheet open :: {"heroCrumb":"area-crumb -> hit: BUTTON.area-crumb (same=true)","standaloneCrumb":"MISSING","searchBtn":"area-search-button -> hit: SPAN. (same=true)","sheetOpen":true} | PASS S5 "Search for an area" button clickable with the area sheet open :: area-search-button -> hit: SPAN. (same=true)
+PASS killswitch (13s): PASS kill-switch (3/3): one tap returns to 0 markers — markers=0 |  | 3/3 checks passed
+PASS labels (157s): PASS no failed requests (tile aborts on camera moves excluded) —  |  | 65/65 checks passed
+PASS v0333 (46s): PASS no failed requests (tile aborts on camera moves excluded) —  |  | 37/37 checks passed
+PASS import-demo (192s): PASS  No failed requests / page errors during the demo — [] |  | 50 passed, 0 failed
+FAIL cardart (9s):                               ^ |  | Error: expected 4 Delights imgs, got 0 |     at file:///home/hatch/workspace/gta6-leonida-atlas-cardart/scripts/check-v0337-cardart.mjs:76:31 |  | Node.js v24.22.1
+
+done
+
+CORRECTION — re-runs after the batch (2026-11-30 ~12:55 GMT):
+- lane-a: the batch ran it WITHOUT --after, so it asserted the v0.32.1
+  BEFORE behaviour (Discover Leonida / County art present) against a
+  build that cut them by design. Re-ran WITH --after: 14/14 PASS.
+- cardart: the batch ran it against port 4330, which the parallel icons
+  ship lane had re-served from the main tree (icons build, no card art).
+  Re-ran against this worktree's own server on 4370 (CARDART_PORT=4370):
+  ALL PASS (Delights 4, Panic 2 + 1 back badge, Nine1Nine 2, Flamingos 0,
+  0 broken, 0 overflow, 0 console errors).
+- lane-d-demo: 19/20 with "Page crashed" at the Ask step after collecting
+  the 2nd card — reproduced IDENTICALLY on the main tree's icons build
+  (no card art, 19/20, same crash, same step). Pre-existing/environmental
+  renderer crash, NOT a card-art regression. Carried as a known issue.
+- lane-b: 21/22, Hamlet only — the known carried wart (12.6px overlap).
+Final corrected regression: 16/18 probes fully green; lane-b Hamlet (known
+wart) and lane-d-demo page crash (pre-existing, reproduced without card art)
+are the only non-green items, neither caused by this lane.

@@ -40,6 +40,7 @@
  *   so it returns 18 — the regression that matters (the loot Harley is
  *   not dropped) still holds, and is what the selector test asserts.
  */
+import { CARD_ART } from '../data/card-art.generated';
 import { CARD_CHECKLIST_ITEMS, type CardChecklistItem } from '../data/card-checklist.generated';
 import { COLLECTABLE_SETS, parseCardHostId } from '../data/collectables';
 import { COMPLETION_THRESHOLDS, completionThresholdById, overallCompletion } from '../data/completion';
@@ -679,7 +680,14 @@ function checklistSlotToItem(
     pickups,
     rarity: { ...slot.rarity },
     printedText: slot.printedText,
-    artwork: { front: slot.artwork.front, back: slot.artwork.back },
+    // Bundled card art (v0.33.7): the slot's own artwork is null
+    // throughout the generated checklist, so a bundled front/back fills
+    // it — never the other way round. A slot with no bundled picture
+    // keeps nulls and the album shows the honest empty silhouette.
+    artwork: {
+      front: slot.artwork.front ?? CARD_ART[slot.id]?.front ?? null,
+      back: slot.artwork.back ?? CARD_ART[slot.id]?.back ?? null,
+    },
   };
 }
 

@@ -1,0 +1,2153 @@
+[
+  {
+    "src": "/gta6/media/footage/c27-card-andre-stevenson.webp",
+    "alt": "The Andre Stevenson card from Vice City Narcos.",
+    "setId": "vice-city-narcos",
+    "person": "Andre Stevenson",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-antoine-bello.webp",
+    "alt": "The Antoine Bello card from Vice City Narcos.",
+    "setId": "vice-city-narcos",
+    "person": "Antoine Bello",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-beck-r-heffer-silver.webp",
+    "alt": "The Beck R. Heffer (Silver) card from Vice City Narcos.",
+    "setId": "vice-city-narcos",
+    "person": "Beck R. Heffer",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-beck-r-heffer-orange.webp",
+    "alt": "The Beck R. Heffer (Orange) card from Vice City Narcos.",
+    "setId": "vice-city-narcos",
+    "person": "Beck R. Heffer",
+    "tier": "Orange",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-beck-r-heffer-teal.webp",
+    "alt": "The Beck R. Heffer (Teal) card from Vice City Narcos.",
+    "setId": "vice-city-narcos",
+    "person": "Beck R. Heffer",
+    "tier": "Teal",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-branko-roncevic.webp",
+    "alt": "The Branko Roncevic card from Vice City Narcos.",
+    "setId": "vice-city-narcos",
+    "person": "Branko Roncevic",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-bryson-powers.webp",
+    "alt": "The Bryson Powers card from Vice City Narcos.",
+    "setId": "vice-city-narcos",
+    "person": "Bryson Powers",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-carl-kasey.webp",
+    "alt": "The Carl Kasey card from Vice City Narcos.",
+    "setId": "vice-city-narcos",
+    "person": "Carl Kasey",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-christoph-schulz.webp",
+    "alt": "The Christoph Schulz card from Vice City Narcos.",
+    "setId": "vice-city-narcos",
+    "person": "Christoph Schulz",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-dylan-ezequiel-mack-jr-bronze.webp",
+    "alt": "The Dylan Ezequiel Mack Jr. (Bronze) card from Vice City Narcos.",
+    "setId": "vice-city-narcos",
+    "person": "Dylan Ezequiel Mack Jr.",
+    "tier": "Bronze",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-dylan-ezequiel-mack-jr-silver.webp",
+    "alt": "The Dylan Ezequiel Mack Jr. (Silver) card from Vice City Narcos.",
+    "setId": "vice-city-narcos",
+    "person": "Dylan Ezequiel Mack Jr.",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-dylan-ezequiel-mack-jr-gold.webp",
+    "alt": "The Dylan Ezequiel Mack Jr. (Gold) card from Vice City Narcos, seen from the back.",
+    "setId": "vice-city-narcos",
+    "person": "Dylan Ezequiel Mack Jr.",
+    "tier": "Gold",
+    "tierSource": "alt",
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-kyle-lewicki-silver.webp",
+    "alt": "The Kyle Lewicki (Silver) card from Vice City Narcos.",
+    "setId": "vice-city-narcos",
+    "person": "Kyle Lewicki",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-kyle-lewicki-orange.webp",
+    "alt": "The Kyle Lewicki (Orange) card from Vice City Narcos.",
+    "setId": "vice-city-narcos",
+    "person": "Kyle Lewicki",
+    "tier": "Orange",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-kyle-lewicki-teal.webp",
+    "alt": "The Kyle Lewicki (Teal) card from Vice City Narcos.",
+    "setId": "vice-city-narcos",
+    "person": "Kyle Lewicki",
+    "tier": "Teal",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-leroy-rook-bronze.webp",
+    "alt": "The Leroy Rook (Bronze) card from Vice City Narcos.",
+    "setId": "vice-city-narcos",
+    "person": "Leroy Rook",
+    "tier": "Bronze",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-leroy-rook-silver.webp",
+    "alt": "The Leroy Rook (Silver) card from Vice City Narcos.",
+    "setId": "vice-city-narcos",
+    "person": "Leroy Rook",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-leroy-rook-gold.webp",
+    "alt": "The Leroy Rook (Gold) card from Vice City Narcos.",
+    "setId": "vice-city-narcos",
+    "person": "Leroy Rook",
+    "tier": "Gold",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-nicky-mcvee-bronze.webp",
+    "alt": "The Nicky McVee (Bronze) card from Vice City Narcos, seen from the back.",
+    "setId": "vice-city-narcos",
+    "person": "Nicky McVee",
+    "tier": "Bronze",
+    "tierSource": "alt",
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-nicky-mcvee-silver.webp",
+    "alt": "The Nicky McVee (Silver) card from Vice City Narcos, seen from the back.",
+    "setId": "vice-city-narcos",
+    "person": "Nicky McVee",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-nicky-mcvee-gold.webp",
+    "alt": "The Nicky McVee (Gold) card from Vice City Narcos.",
+    "setId": "vice-city-narcos",
+    "person": "Nicky McVee",
+    "tier": "Gold",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-otis-adams-silver.webp",
+    "alt": "The Otis Adams (Silver) card from Vice City Narcos, seen from the back.",
+    "setId": "vice-city-narcos",
+    "person": "Otis Adams",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-otis-adams-orange.webp",
+    "alt": "The Otis Adams (Orange) card from Vice City Narcos.",
+    "setId": "vice-city-narcos",
+    "person": "Otis Adams",
+    "tier": "Orange",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-otis-adams-teal.webp",
+    "alt": "The Otis Adams (Teal) card from Vice City Narcos.",
+    "setId": "vice-city-narcos",
+    "person": "Otis Adams",
+    "tier": "Teal",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27d-card-benjamin-quintana.webp",
+    "alt": "The Benjamin Quintana card from Los Santos Pounders, held up at pickup.",
+    "setId": "los-santos-pounders",
+    "person": "Benjamin Quintana",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c28r-card-bingo-johnson.webp",
+    "alt": "The Bingo Johnson card from the Los Santos Pounders, held up at pickup.",
+    "setId": "los-santos-pounders",
+    "person": "Bingo Johnson",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-dravy-mease-rot.webp",
+    "alt": "The Dravy Mease card from Los Santos Pounders, its back held up at pickup.",
+    "setId": "los-santos-pounders",
+    "person": "Dravy Mease",
+    "tier": "Red",
+    "tierSource": "filename",
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-dravy-mease-silber.webp",
+    "alt": "The Dravy Mease card from Los Santos Pounders, held up at pickup.",
+    "setId": "los-santos-pounders",
+    "person": "Dravy Mease",
+    "tier": "Silver",
+    "tierSource": "filename",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-dravy-mease-gelb.webp",
+    "alt": "The Dravy Mease card from Los Santos Pounders, held up at pickup.",
+    "setId": "los-santos-pounders",
+    "person": "Dravy Mease",
+    "tier": "Yellow",
+    "tierSource": "filename",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-granian-beach.webp",
+    "alt": "The Granian Beach card from Los Santos Pounders, its back held up at pickup.",
+    "setId": "los-santos-pounders",
+    "person": "Granian Beach",
+    "tier": null,
+    "tierSource": null,
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-laki-maivia-silber.webp",
+    "alt": "The Laki Maivia card from Los Santos Pounders, held up at pickup.",
+    "setId": "los-santos-pounders",
+    "person": "Laki Maivia",
+    "tier": "Silver",
+    "tierSource": "filename",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27d-card-laki-maivia-bronze.webp",
+    "alt": "The Laki Maivia (Bronze) card from Los Santos Pounders, held up at pickup.",
+    "setId": "los-santos-pounders",
+    "person": "Laki Maivia",
+    "tier": "Bronze",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27d-card-laki-maivia-gold.webp",
+    "alt": "The Laki Maivia (Gold) card from Los Santos Pounders, held up at pickup.",
+    "setId": "los-santos-pounders",
+    "person": "Laki Maivia",
+    "tier": "Gold",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27d-card-lionel-taber.webp",
+    "alt": "The Lionel Taber card from Los Santos Pounders, held up at pickup.",
+    "setId": "los-santos-pounders",
+    "person": "Lionel Taber",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27d-card-maximus-goldbart-gelb.webp",
+    "alt": "The Maximus Goldbart card from Los Santos Pounders, held up at pickup.",
+    "setId": "los-santos-pounders",
+    "person": "Maximus Goldbart",
+    "tier": "Yellow",
+    "tierSource": "filename",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27d-card-maximus-goldbart-rot.webp",
+    "alt": "The Maximus Goldbart card from Los Santos Pounders, held up at pickup.",
+    "setId": "los-santos-pounders",
+    "person": "Maximus Goldbart",
+    "tier": "Red",
+    "tierSource": "filename",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27d-card-maximus-goldbart-silber.webp",
+    "alt": "The Maximus Goldbart card from Los Santos Pounders, held up at pickup.",
+    "setId": "los-santos-pounders",
+    "person": "Maximus Goldbart",
+    "tier": "Silver",
+    "tierSource": "filename",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-randolph-topolski-silber.webp",
+    "alt": "The Randolph Topolski card from Los Santos Pounders, held up at pickup.",
+    "setId": "los-santos-pounders",
+    "person": "Randolph Topolski",
+    "tier": "Silver",
+    "tierSource": "filename",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27d-card-randolph-topolski-bronze.webp",
+    "alt": "The Randolph Topolski (Bronze) card from Los Santos Pounders, held up at pickup.",
+    "setId": "los-santos-pounders",
+    "person": "Randolph Topolski",
+    "tier": "Bronze",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-randolph-topolski-gold.webp",
+    "alt": "The Randolph Topolski card from Los Santos Pounders, held up at pickup.",
+    "setId": "los-santos-pounders",
+    "person": "Randolph Topolski",
+    "tier": "Gold",
+    "tierSource": "filename",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-rider-butler-silber.webp",
+    "alt": "The Rider Butler card from Los Santos Pounders, its back held up at pickup.",
+    "setId": "los-santos-pounders",
+    "person": "Rider Butler",
+    "tier": "Silver",
+    "tierSource": "filename",
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-rider-butler-bronze.webp",
+    "alt": "The Rider Butler card from Los Santos Pounders, held up at pickup.",
+    "setId": "los-santos-pounders",
+    "person": "Rider Butler",
+    "tier": "Bronze",
+    "tierSource": "filename",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27d-card-rider-butler-gold.webp",
+    "alt": "The Rider Butler (Gold) card from Los Santos Pounders, held up at pickup.",
+    "setId": "los-santos-pounders",
+    "person": "Rider Butler",
+    "tier": "Gold",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27d-card-sione-apa-gelb.webp",
+    "alt": "The Sione Apa card from Los Santos Pounders, held up at pickup.",
+    "setId": "los-santos-pounders",
+    "person": "Sione Apa",
+    "tier": "Yellow",
+    "tierSource": "filename",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-sione-apa-rot.webp",
+    "alt": "The Sione Apa card from Los Santos Pounders, its back held up at pickup.",
+    "setId": "los-santos-pounders",
+    "person": "Sione Apa",
+    "tier": "Red",
+    "tierSource": "filename",
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c27d-card-sione-apa-silber.webp",
+    "alt": "The Sione Apa card from Los Santos Pounders, held up at pickup.",
+    "setId": "los-santos-pounders",
+    "person": "Sione Apa",
+    "tier": "Silver",
+    "tierSource": "filename",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-tyson-brooks.webp",
+    "alt": "The Tyson Brooks card from Los Santos Pounders, held up at pickup.",
+    "setId": "los-santos-pounders",
+    "person": "Tyson Brooks",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29l-card-zander-paton.webp",
+    "alt": "The front of the Zander Paton card from Los Santos Pounders, in the Collections menu.",
+    "setId": "los-santos-pounders",
+    "person": "Zander Paton",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-captain-kreuks-blue.webp",
+    "alt": "The Captain Kreuks (Blue) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Captain Kreuks",
+    "tier": "Blue",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-captain-kreuks-maroon.webp",
+    "alt": "The Captain Kreuks (Maroon) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Captain Kreuks",
+    "tier": "Maroon",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-captain-kreuks-purple.webp",
+    "alt": "The Captain Kreuks (Purple) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Captain Kreuks",
+    "tier": "Purple",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-death-of-swallow-blue.webp",
+    "alt": "The Death of Swallow (Blue) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Death of Swallow",
+    "tier": "Blue",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-death-of-swallow-maroon.webp",
+    "alt": "The Death of Swallow (Maroon) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Death of Swallow",
+    "tier": "Maroon",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-death-of-swallow-purple.webp",
+    "alt": "The Death of Swallow (Purple) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Death of Swallow",
+    "tier": "Purple",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-diddler-maroon.webp",
+    "alt": "The Diddler (Maroon) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Diddler",
+    "tier": "Maroon",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-diddler-purple.webp",
+    "alt": "The Diddler (Purple) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Diddler",
+    "tier": "Purple",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-disastrous-duo-blue.webp",
+    "alt": "The Disastrous Duo (Blue) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Disastrous Duo",
+    "tier": "Blue",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-disastrous-duo-maroon.webp",
+    "alt": "The Disastrous Duo (Maroon) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Disastrous Duo",
+    "tier": "Maroon",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-disastrous-duo-purple.webp",
+    "alt": "The Disastrous Duo (Purple) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Disastrous Duo",
+    "tier": "Purple",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-ifred-purple.webp",
+    "alt": "The iFred (Purple) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "iFred",
+    "tier": "Purple",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-illuminaughty-blue.webp",
+    "alt": "The Illuminaughty (Blue) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Illuminaughty",
+    "tier": "Blue",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-illuminaughty-maroon.webp",
+    "alt": "The Illuminaughty (Maroon) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Illuminaughty",
+    "tier": "Maroon",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-illuminaughty-purple.webp",
+    "alt": "The Illuminaughty (Purple) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Illuminaughty",
+    "tier": "Purple",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-ratface-blue.webp",
+    "alt": "The Ratface (Blue) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Ratface",
+    "tier": "Blue",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-ratface-maroon.webp",
+    "alt": "The Ratface (Maroon) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Ratface",
+    "tier": "Maroon",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-ratface-purple.webp",
+    "alt": "The Ratface (Purple) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Ratface",
+    "tier": "Purple",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-silver-age-betrayal-blue.webp",
+    "alt": "The Silver Age Betrayal (Blue) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Silver Age Betrayal",
+    "tier": "Blue",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-silver-age-betrayal-maroon.webp",
+    "alt": "The Silver Age Betrayal (Maroon) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Silver Age Betrayal",
+    "tier": "Maroon",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-silver-age-betrayal-purple.webp",
+    "alt": "The Silver Age Betrayal (Purple) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Silver Age Betrayal",
+    "tier": "Purple",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-swallow-blue.webp",
+    "alt": "The Swallow (Blue) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Swallow",
+    "tier": "Blue",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-swallow-maroon.webp",
+    "alt": "The Swallow (Maroon) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Swallow",
+    "tier": "Maroon",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-swallow-purple.webp",
+    "alt": "The Swallow (Purple) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Swallow",
+    "tier": "Purple",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-the-ratster-blue.webp",
+    "alt": "The The Ratster (Blue) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "The Ratster",
+    "tier": "Blue",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-the-ratster-maroon.webp",
+    "alt": "The The Ratster (Maroon) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "The Ratster",
+    "tier": "Maroon",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-todd-blue.webp",
+    "alt": "The Todd (Blue) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Todd",
+    "tier": "Blue",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-todd-maroon.webp",
+    "alt": "The Todd (Maroon) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Todd",
+    "tier": "Maroon",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-todd-purple.webp",
+    "alt": "The Todd (Purple) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Todd",
+    "tier": "Purple",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-wokester-blue.webp",
+    "alt": "The Wokester (Blue) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Wokester",
+    "tier": "Blue",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-wokester-maroon.webp",
+    "alt": "The Wokester (Maroon) card from The Legends of Ratface.",
+    "setId": "the-legends-of-ratface",
+    "person": "Wokester",
+    "tier": "Maroon",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-anthony-herndon-bronze.webp",
+    "alt": "The Anthony Herndon (Bronze) card from Los Santos Corkers.",
+    "setId": "los-santos-corkers",
+    "person": "Anthony Herndon",
+    "tier": "Bronze",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-anthony-herndon-silver.webp",
+    "alt": "The Anthony Herndon (Silver) card from Los Santos Corkers.",
+    "setId": "los-santos-corkers",
+    "person": "Anthony Herndon",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-aoi-watanabe.webp",
+    "alt": "The Aoi Watanabe card from Los Santos Corkers.",
+    "setId": "los-santos-corkers",
+    "person": "Aoi Watanabe",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-carlos-larios-silver.webp",
+    "alt": "The Carlos Larios (Silver) card from Los Santos Corkers.",
+    "setId": "los-santos-corkers",
+    "person": "Carlos Larios",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-franklin-turner-silver.webp",
+    "alt": "The Franklin Turner (Silver) card from Los Santos Corkers, seen from the back.",
+    "setId": "los-santos-corkers",
+    "person": "Franklin Turner",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-franklin-turner-gold.webp",
+    "alt": "The Franklin Turner (Gold) card from Los Santos Corkers.",
+    "setId": "los-santos-corkers",
+    "person": "Franklin Turner",
+    "tier": "Gold",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-jesus-de-fuente.webp",
+    "alt": "The Jesus De Fuente card from Los Santos Corkers, seen from the back.",
+    "setId": "los-santos-corkers",
+    "person": "Jesus De Fuente",
+    "tier": null,
+    "tierSource": null,
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-jonah-clemmons-silver.webp",
+    "alt": "The Jonah Clemmons (Silver) card from Los Santos Corkers.",
+    "setId": "los-santos-corkers",
+    "person": "Jonah Clemmons",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-si-woo-choo.webp",
+    "alt": "The Si-Woo Choo card from Los Santos Corkers.",
+    "setId": "los-santos-corkers",
+    "person": "Si-Woo Choo",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-terrence-jackson-red.webp",
+    "alt": "The Terrence Jackson (Red) card from Los Santos Corkers.",
+    "setId": "los-santos-corkers",
+    "person": "Terrence Jackson",
+    "tier": "Red",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-ali-zeidan.webp",
+    "alt": "The Ali Zeidan card from Vice City Manatees.",
+    "setId": "vice-city-manatees",
+    "person": "Ali Zeidan",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-anthony-ross-silver.webp",
+    "alt": "The Anthony Ross (Silver) card from Vice City Manatees.",
+    "setId": "vice-city-manatees",
+    "person": "Anthony Ross",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-anthony-ross-green.webp",
+    "alt": "The Anthony Ross (Green) card from Vice City Manatees.",
+    "setId": "vice-city-manatees",
+    "person": "Anthony Ross",
+    "tier": "Green",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-anthony-ross-pink.webp",
+    "alt": "The Anthony Ross (Pink) card from Vice City Manatees.",
+    "setId": "vice-city-manatees",
+    "person": "Anthony Ross",
+    "tier": "Pink",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-delord-nathan-alford-standard.webp",
+    "alt": "The Delord Nathan Alford card from Vice City Manatees.",
+    "setId": "vice-city-manatees",
+    "person": "Delord Nathan Alford",
+    "tier": "Standard",
+    "tierSource": "filename",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-dominic-brizzolato-silver.webp",
+    "alt": "The Dominic Brizzolato (Silver) card from Vice City Manatees.",
+    "setId": "vice-city-manatees",
+    "person": "Dominic Brizzolato",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-dominic-brizzolato-gold.webp",
+    "alt": "The Dominic Brizzolato (Gold) card from Vice City Manatees.",
+    "setId": "vice-city-manatees",
+    "person": "Dominic Brizzolato",
+    "tier": "Gold",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-georgie-macklerath-silver.webp",
+    "alt": "The Georgie Macklerath (Silver) card from Vice City Manatees.",
+    "setId": "vice-city-manatees",
+    "person": "Georgie Macklerath",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-georgie-macklerath-gold.webp",
+    "alt": "The Georgie Macklerath (Gold) card from Vice City Manatees.",
+    "setId": "vice-city-manatees",
+    "person": "Georgie Macklerath",
+    "tier": "Gold",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-jacob-schneeman.webp",
+    "alt": "The Jacob Schneeman card from Vice City Manatees.",
+    "setId": "vice-city-manatees",
+    "person": "Jacob Schneeman",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-john-morgan-silver.webp",
+    "alt": "The John Morgan (Silver) card from Vice City Manatees.",
+    "setId": "vice-city-manatees",
+    "person": "John Morgan",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-john-morgan-green.webp",
+    "alt": "The John Morgan (Green) card from Vice City Manatees.",
+    "setId": "vice-city-manatees",
+    "person": "John Morgan",
+    "tier": "Green",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-john-morgan-pink.webp",
+    "alt": "The John Morgan (Pink) card from Vice City Manatees.",
+    "setId": "vice-city-manatees",
+    "person": "John Morgan",
+    "tier": "Pink",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-maleek-river-gold.webp",
+    "alt": "The Maleek River (Gold) card from Vice City Manatees.",
+    "setId": "vice-city-manatees",
+    "person": "Maleek River",
+    "tier": "Gold",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-maleek-rivers-bronze.webp",
+    "alt": "The Maleek Rivers (Bronze) card from Vice City Manatees.",
+    "setId": "vice-city-manatees",
+    "person": "Maleek Rivers",
+    "tier": "Bronze",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-maleek-rivers-silver.webp",
+    "alt": "The Maleek Rivers (Silver) card from Vice City Manatees.",
+    "setId": "vice-city-manatees",
+    "person": "Maleek Rivers",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-manniken-stills.webp",
+    "alt": "The Manniken Stills card from Vice City Manatees.",
+    "setId": "vice-city-manatees",
+    "person": "Manniken Stills",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-reggie-pierce.webp",
+    "alt": "The Reggie Pierce card from Vice City Manatees, seen from the back.",
+    "setId": "vice-city-manatees",
+    "person": "Reggie Pierce",
+    "tier": null,
+    "tierSource": null,
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-tusi-taufua-silver.webp",
+    "alt": "The Tusi Taufua (Silver) card from Vice City Manatees, seen from the back.",
+    "setId": "vice-city-manatees",
+    "person": "Tusi Taufua",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-tusi-taufua-green.webp",
+    "alt": "The Tusi Taufua (Green) card from Vice City Manatees.",
+    "setId": "vice-city-manatees",
+    "person": "Tusi Taufua",
+    "tier": "Green",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-tusi-taufua-pink.webp",
+    "alt": "The Tusi Taufua (Pink) card from Vice City Manatees.",
+    "setId": "vice-city-manatees",
+    "person": "Tusi Taufua",
+    "tier": "Pink",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-carl-camp.webp",
+    "alt": "The Carl Camp card from Los Santos Panic.",
+    "setId": "los-santos-panic",
+    "person": "Carl Camp",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-chibuike-bello-bronze.webp",
+    "alt": "The Chibuike Bello (Bronze) card from Los Santos Panic.",
+    "setId": "los-santos-panic",
+    "person": "Chibuike Bello",
+    "tier": "Bronze",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-chibuike-bello-silver.webp",
+    "alt": "The Chibuike Bello (Silver) card from Los Santos Panic.",
+    "setId": "los-santos-panic",
+    "person": "Chibuike Bello",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-chibuike-bello-gold.webp",
+    "alt": "The Chibuike Bello (Gold) card from Los Santos Panic.",
+    "setId": "los-santos-panic",
+    "person": "Chibuike Bello",
+    "tier": "Gold",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-damarion-carter-silver.webp",
+    "alt": "The Damarion Carter (Silver) card from Los Santos Panic, seen from the back.",
+    "setId": "los-santos-panic",
+    "person": "Damarion Carter",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-damarion-carter-purple.webp",
+    "alt": "The Damarion Carter (Purple) card from Los Santos Panic.",
+    "setId": "los-santos-panic",
+    "person": "Damarion Carter",
+    "tier": "Purple",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-damarion-carter-yellow.webp",
+    "alt": "The Damarion Carter (Yellow) card from Los Santos Panic.",
+    "setId": "los-santos-panic",
+    "person": "Damarion Carter",
+    "tier": "Yellow",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-jakob-markic-silver.webp",
+    "alt": "The Jakob Markic (Silver) card from Los Santos Panic.",
+    "setId": "los-santos-panic",
+    "person": "Jakob Markic",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-jakob-markic-purple.webp",
+    "alt": "The Jakob Markic (Purple) card from Los Santos Panic, seen from the back.",
+    "setId": "los-santos-panic",
+    "person": "Jakob Markic",
+    "tier": "Purple",
+    "tierSource": "alt",
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-jakob-markic-yellow.webp",
+    "alt": "The Jakob Markic (Yellow) card from Los Santos Panic.",
+    "setId": "los-santos-panic",
+    "person": "Jakob Markic",
+    "tier": "Yellow",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-lloyd-robinson.webp",
+    "alt": "The Lloyd Robinson card from Los Santos Panic, seen from the back.",
+    "setId": "los-santos-panic",
+    "person": "Lloyd Robinson",
+    "tier": null,
+    "tierSource": null,
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-marquise-bernard.webp",
+    "alt": "The Marquise Bernard card from Los Santos Panic, seen from the back.",
+    "setId": "los-santos-panic",
+    "person": "Marquise Bernard",
+    "tier": null,
+    "tierSource": null,
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-nikkander-orlov-silver.webp",
+    "alt": "The Nikkander Orlov (Silver) card from Los Santos Panic, seen from the back.",
+    "setId": "los-santos-panic",
+    "person": "Nikkander Orlov",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-nikkander-orlov-yellow.webp",
+    "alt": "The Nikkander Orlov (Yellow) card from Los Santos Panic, seen from the back.",
+    "setId": "los-santos-panic",
+    "person": "Nikkander Orlov",
+    "tier": "Yellow",
+    "tierSource": "alt",
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-oluwa-mohammed.webp",
+    "alt": "The Oluwa Mohammed card from Los Santos Panic.",
+    "setId": "los-santos-panic",
+    "person": "Oluwa Mohammed",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-quinton-allen-bronze.webp",
+    "alt": "The Quinton Allen (Bronze) card from Los Santos Panic.",
+    "setId": "los-santos-panic",
+    "person": "Quinton Allen",
+    "tier": "Bronze",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-quinton-allen-gold.webp",
+    "alt": "The Quinton Allen (Gold) card from Los Santos Panic.",
+    "setId": "los-santos-panic",
+    "person": "Quinton Allen",
+    "tier": "Gold",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-santiago-lopez.webp",
+    "alt": "The Santiago Lopez card from Los Santos Panic.",
+    "setId": "los-santos-panic",
+    "person": "Santiago Lopez",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-terrance-ericks-bronze.webp",
+    "alt": "The Terrance Ericks (Bronze) card from Los Santos Panic.",
+    "setId": "los-santos-panic",
+    "person": "Terrance Ericks",
+    "tier": "Bronze",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-terrance-ericks-silver.webp",
+    "alt": "The Terrance Ericks (Silver) card from Los Santos Panic.",
+    "setId": "los-santos-panic",
+    "person": "Terrance Ericks",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-flamer-red.webp",
+    "alt": "The Flamer (Red) card from Right Wing: America's Hero.",
+    "setId": "right-wing-americas-hero",
+    "person": "Flamer",
+    "tier": "Red",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-flamer-white.webp",
+    "alt": "The Flamer (White) card from Right Wing: America's Hero.",
+    "setId": "right-wing-americas-hero",
+    "person": "Flamer",
+    "tier": "White",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-flamer-right-wing-blue.webp",
+    "alt": "The Flamer & Right Wing (Blue) card from Right Wing: America's Hero.",
+    "setId": "right-wing-americas-hero",
+    "person": "Flamer & Right Wing",
+    "tier": "Blue",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-great-uncle-sam-blue.webp",
+    "alt": "The Great Uncle Sam (Blue) card from Right Wing: America's Hero.",
+    "setId": "right-wing-americas-hero",
+    "person": "Great Uncle Sam",
+    "tier": "Blue",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-great-uncle-sam-president-blunt-white.webp",
+    "alt": "The Great Uncle Sam & President Blunt (White) card from Right Wing: America's Hero.",
+    "setId": "right-wing-americas-hero",
+    "person": "Great Uncle Sam & President Blunt",
+    "tier": "White",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-immigrantasma-blue.webp",
+    "alt": "The Immigrantasma (Blue) card from Right Wing: America's Hero.",
+    "setId": "right-wing-americas-hero",
+    "person": "Immigrantasma",
+    "tier": "Blue",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-immigrantasma-white.webp",
+    "alt": "The Immigrantasma (White) card from Right Wing: America's Hero.",
+    "setId": "right-wing-americas-hero",
+    "person": "Immigrantasma",
+    "tier": "White",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-right-wing-vs-left-wing-red.webp",
+    "alt": "The Right Wing vs Left Wing (Red) card from Right Wing: America's Hero.",
+    "setId": "right-wing-americas-hero",
+    "person": "Right Wing vs Left Wing",
+    "tier": "Red",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-the-educated-woman-blue.webp",
+    "alt": "The The Educated Woman (Blue) card from Right Wing: America's Hero.",
+    "setId": "right-wing-americas-hero",
+    "person": "The Educated Woman",
+    "tier": "Blue",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-the-educated-woman-red.webp",
+    "alt": "The The Educated Woman (Red) card from Right Wing: America's Hero.",
+    "setId": "right-wing-americas-hero",
+    "person": "The Educated Woman",
+    "tier": "Red",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-they-white.webp",
+    "alt": "The They (White) card from Right Wing: America's Hero.",
+    "setId": "right-wing-americas-hero",
+    "person": "They",
+    "tier": "White",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-capsule-blue.webp",
+    "alt": "The Capsule (Blue) card from ED Comics Universe.",
+    "setId": "ed-comics-universe",
+    "person": "Capsule",
+    "tier": "Blue",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-diagnosis-orange.webp",
+    "alt": "The Diagnosis (Orange) card from ED Comics Universe.",
+    "setId": "ed-comics-universe",
+    "person": "Diagnosis",
+    "tier": "Orange",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-dr-placebo-orange.webp",
+    "alt": "The Dr. Placebo (Orange) card from ED Comics Universe.",
+    "setId": "ed-comics-universe",
+    "person": "Dr. Placebo",
+    "tier": "Orange",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-femi-nemesis-bronze.webp",
+    "alt": "The Femi-Nemesis (Bronze) card from ED Comics Universe.",
+    "setId": "ed-comics-universe",
+    "person": "Femi-Nemesis",
+    "tier": "Bronze",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-femi-nemesis-silver.webp",
+    "alt": "The Femi-Nemesis (Silver) card from ED Comics Universe.",
+    "setId": "ed-comics-universe",
+    "person": "Femi-Nemesis",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-femi-nemesis-gold.webp",
+    "alt": "The Femi-Nemesis (Gold) card from ED Comics Universe.",
+    "setId": "ed-comics-universe",
+    "person": "Femi-Nemesis",
+    "tier": "Gold",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-fornicator-orange.webp",
+    "alt": "The Fornicator (Orange) card from ED Comics Universe.",
+    "setId": "ed-comics-universe",
+    "person": "Fornicator",
+    "tier": "Orange",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-fornicator-pink.webp",
+    "alt": "The Fornicator (Pink) card from ED Comics Universe.",
+    "setId": "ed-comics-universe",
+    "person": "Fornicator",
+    "tier": "Pink",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-funny-bones-blue.webp",
+    "alt": "The Funny Bones (Blue) card from ED Comics Universe.",
+    "setId": "ed-comics-universe",
+    "person": "Funny Bones",
+    "tier": "Blue",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-general-surgeon-pink.webp",
+    "alt": "The General Surgeon (Pink) card from ED Comics Universe.",
+    "setId": "ed-comics-universe",
+    "person": "General Surgeon",
+    "tier": "Pink",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-mr-i-orange.webp",
+    "alt": "The MR.I (Orange) card from ED Comics Universe.",
+    "setId": "ed-comics-universe",
+    "person": "MR.I",
+    "tier": "Orange",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-mr-i-pink.webp",
+    "alt": "The MR.I (Pink) card from ED Comics Universe.",
+    "setId": "ed-comics-universe",
+    "person": "MR.I",
+    "tier": "Pink",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-ratface-silver.webp",
+    "alt": "The Ratface (Silver) card from ED Comics Universe.",
+    "setId": "ed-comics-universe",
+    "person": "Ratface",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-right-wing-gold.webp",
+    "alt": "The Right Wing (Gold) card from ED Comics Universe.",
+    "setId": "ed-comics-universe",
+    "person": "Right Wing",
+    "tier": "Gold",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-side-effect-orange.webp",
+    "alt": "The Side Effect (Orange) card from ED Comics Universe.",
+    "setId": "ed-comics-universe",
+    "person": "Side Effect",
+    "tier": "Orange",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-side-effect-pink.webp",
+    "alt": "The Side Effect (Pink) card from ED Comics Universe.",
+    "setId": "ed-comics-universe",
+    "person": "Side Effect",
+    "tier": "Pink",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-vaccerine-pink.webp",
+    "alt": "The Vaccerine (Pink) card from ED Comics Universe.",
+    "setId": "ed-comics-universe",
+    "person": "Vaccerine",
+    "tier": "Pink",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c25c-card-axel-hughes-266.webp",
+    "alt": "Axel Hughes's Backyard Wrestling card.",
+    "setId": "backyard-wrestling",
+    "person": "Axel Hughes",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c25c-card-blood-smith-331.webp",
+    "alt": "Blood Smith's Backyard Wrestling card.",
+    "setId": "backyard-wrestling",
+    "person": "Blood Smith",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c25c-card-cherry-o-glade-148.webp",
+    "alt": "Cherry O' Glade's Backyard Wrestling card.",
+    "setId": "backyard-wrestling",
+    "person": "Cherry O' Glade",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c25c-card-chico-bonez-80.webp",
+    "alt": "Chico Bonez's Backyard Wrestling card.",
+    "setId": "backyard-wrestling",
+    "person": "Chico Bonez",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c25c-card-chrissy-deangelo-286.webp",
+    "alt": "Chrissy Deangelo's Backyard Wrestling card.",
+    "setId": "backyard-wrestling",
+    "person": "Chrissy Deangelo",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c25c-card-danny-mclean-100.webp",
+    "alt": "Danny McLean's Backyard Wrestling card.",
+    "setId": "backyard-wrestling",
+    "person": "Danny McLean",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c25c-card-j-d-wild-57.webp",
+    "alt": "J.D. Wild's Backyard Wrestling card.",
+    "setId": "backyard-wrestling",
+    "person": "J.D. Wild",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c25c-card-judas-sterling-196.webp",
+    "alt": "Judas Sterling's Backyard Wrestling card.",
+    "setId": "backyard-wrestling",
+    "person": "Judas Sterling",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c25c-card-katie-k-244.webp",
+    "alt": "Katie K's Backyard Wrestling card.",
+    "setId": "backyard-wrestling",
+    "person": "Katie K",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c25c-card-l-heavy-127.webp",
+    "alt": "L.Heavy's Backyard Wrestling card.",
+    "setId": "backyard-wrestling",
+    "person": "L.Heavy",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c25c-card-luke-x-306.webp",
+    "alt": "Luke X's Backyard Wrestling card.",
+    "setId": "backyard-wrestling",
+    "person": "Luke X",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c25c-card-shovel-352.webp",
+    "alt": "Shovel's Backyard Wrestling card.",
+    "setId": "backyard-wrestling",
+    "person": "Shovel",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c28q-card-anne-florence-silver.webp",
+    "alt": "The Anne Florence (Silver) card from Vice City Club de Fútbol, held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Anne Florence",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-anne-florence-pink.webp",
+    "alt": "The Anne Florence (Pink) card from Vice City Club de Fútbol, held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Anne Florence",
+    "tier": "Pink",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-anne-florence-teal.webp",
+    "alt": "The Anne Florence (Teal) card from Vice City Club de Fútbol, held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Anne Florence",
+    "tier": "Teal",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-ayokunumi-kasimu.webp",
+    "alt": "The Ayokunumi Kasimu card from Vice City Club de Fútbol, held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Ayokunumi Kasimu",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-badge-bronze.webp",
+    "alt": "The Badge (Bronze) card from Vice City Club de Fútbol, held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Badge",
+    "tier": "Bronze",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-badge-silver.webp",
+    "alt": "The Badge (Silver) card from Vice City Club de Fútbol, held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Badge",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c30l-card-badge-gold.webp",
+    "alt": "The Badge (Gold) card from Vice City Club de Fútbol, held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Badge",
+    "tier": "Gold",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-badge-pink.webp",
+    "alt": "The Badge (Pink) card from Vice City Club de Fútbol, its back held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Badge",
+    "tier": "Pink",
+    "tierSource": "alt",
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-badge-teal.webp",
+    "alt": "The Badge (Teal) card from Vice City Club de Fútbol, held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Badge",
+    "tier": "Teal",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-ellie-burke-silver.webp",
+    "alt": "The Ellie Burke (Silver) card from Vice City Club de Fútbol, its back held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Ellie Burke",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-ellie-burke-pink.webp",
+    "alt": "The Ellie Burke (Pink) card from Vice City Club de Fútbol, held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Ellie Burke",
+    "tier": "Pink",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-emma-croydon-silver.webp",
+    "alt": "The Emma Croydon (Silver) card from Vice City Club de Fútbol, held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Emma Croydon",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-emma-croydon-gold.webp",
+    "alt": "The Emma Croydon (Gold) card from Vice City Club de Fútbol, its back held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Emma Croydon",
+    "tier": "Gold",
+    "tierSource": "alt",
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-emma-croydon-pink.webp",
+    "alt": "The Emma Croydon (Pink) card from Vice City Club de Fútbol, its back held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Emma Croydon",
+    "tier": "Pink",
+    "tierSource": "alt",
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-gerry-northgate.webp",
+    "alt": "The Gerry Northgate card from Vice City Club de Fútbol, held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Gerry Northgate",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-ian-harris-gold.webp",
+    "alt": "The Ian Harris (Gold) card from Vice City Club de Fútbol, its back held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Ian Harris",
+    "tier": "Gold",
+    "tierSource": "alt",
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-ian-harris-pink.webp",
+    "alt": "The Ian Harris (Pink) card from Vice City Club de Fútbol, held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Ian Harris",
+    "tier": "Pink",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-leon-correo-silver.webp",
+    "alt": "The Leon Correo (Silver) card from Vice City Club de Fútbol, held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Leon Correo",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-leon-correo-gold.webp",
+    "alt": "The Leon Correo (Gold) card from Vice City Club de Fútbol, held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Leon Correo",
+    "tier": "Gold",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-leon-correo-pink.webp",
+    "alt": "The Leon Correo (Pink) card from Vice City Club de Fútbol, held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Leon Correo",
+    "tier": "Pink",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-oskar-wolff-silver.webp",
+    "alt": "The Oskar Wolff (Silver) card from Vice City Club de Fútbol, its back held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Oskar Wolff",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-oskar-wolff-pink.webp",
+    "alt": "The Oskar Wolff (Pink) card from Vice City Club de Fútbol, its back held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Oskar Wolff",
+    "tier": "Pink",
+    "tierSource": "alt",
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-oskar-wolff-teal.webp",
+    "alt": "The Oskar Wolff (Teal) card from Vice City Club de Fútbol, held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Oskar Wolff",
+    "tier": "Teal",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-renata-vasquez-silver.webp",
+    "alt": "The Renata Vasquez (Silver) card from Vice City Club de Fútbol, its back held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Renata Vasquez",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-renata-vasquez-pink.webp",
+    "alt": "The Renata Vasquez (Pink) card from Vice City Club de Fútbol, held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Renata Vasquez",
+    "tier": "Pink",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-renata-vasquez-teal.webp",
+    "alt": "The Renata Vasquez (Teal) card from Vice City Club de Fútbol, its back held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Renata Vasquez",
+    "tier": "Teal",
+    "tierSource": "alt",
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-sue-prettyman.webp",
+    "alt": "The Sue Prettyman card from Vice City Club de Fútbol, held up at pickup.",
+    "setId": "vice-city-club-de-futbol",
+    "person": "Sue Prettyman",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-alvin-orlowski.webp",
+    "alt": "The Alvin Orlowski card from Liberty City Wrath.",
+    "setId": "liberty-city-wrath",
+    "person": "Alvin Orlowski",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-anthony-poke-ii-silber.webp",
+    "alt": "The Anthony Poke II card from Liberty City Wrath.",
+    "setId": "liberty-city-wrath",
+    "person": "Anthony Poke II",
+    "tier": "Silver",
+    "tierSource": "filename",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-anthony-poke-ii-blau.webp",
+    "alt": "The Anthony Poke II card from Liberty City Wrath.",
+    "setId": "liberty-city-wrath",
+    "person": "Anthony Poke II",
+    "tier": "Blue",
+    "tierSource": "filename",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-anthony-poke-ii-rot.webp",
+    "alt": "The Anthony Poke II card from Liberty City Wrath.",
+    "setId": "liberty-city-wrath",
+    "person": "Anthony Poke II",
+    "tier": "Red",
+    "tierSource": "filename",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-atonga-alaalatoa.webp",
+    "alt": "The Atonga Alaalatoa card from Liberty City Wrath.",
+    "setId": "liberty-city-wrath",
+    "person": "Atonga Alaalatoa",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-b-ryan-barnett-bronze.webp",
+    "alt": "The B'ryan Barnett (Bronze) card from Liberty City Wrath.",
+    "setId": "liberty-city-wrath",
+    "person": "B'ryan Barnett",
+    "tier": "Bronze",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-b-ryan-barnett-silber.webp",
+    "alt": "The B'ryan Barnett (Silver) card from Liberty City Wrath.",
+    "setId": "liberty-city-wrath",
+    "person": "B'ryan Barnett",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-b-ryan-barnett-gold.webp",
+    "alt": "The B'ryan Barnett (Gold) card from Liberty City Wrath.",
+    "setId": "liberty-city-wrath",
+    "person": "B'ryan Barnett",
+    "tier": "Gold",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-bruce-goosen.webp",
+    "alt": "The Bruce Goosen card from Liberty City Wrath.",
+    "setId": "liberty-city-wrath",
+    "person": "Bruce Goosen",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-christian-yee-silber.webp",
+    "alt": "The Christian Yee card from Liberty City Wrath.",
+    "setId": "liberty-city-wrath",
+    "person": "Christian Yee",
+    "tier": "Silver",
+    "tierSource": "filename",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-christian-yee-blau.webp",
+    "alt": "The Christian Yee card from Liberty City Wrath.",
+    "setId": "liberty-city-wrath",
+    "person": "Christian Yee",
+    "tier": "Blue",
+    "tierSource": "filename",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-christian-yee-rot.webp",
+    "alt": "The Christian Yee card from Liberty City Wrath.",
+    "setId": "liberty-city-wrath",
+    "person": "Christian Yee",
+    "tier": "Red",
+    "tierSource": "filename",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-dartanyon-pearson.webp",
+    "alt": "The Dartanyon Pearson card from Liberty City Wrath.",
+    "setId": "liberty-city-wrath",
+    "person": "Dartanyon Pearson",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c29r-card-james-bowery-silver.webp",
+    "alt": "The James Bowery (Silver) card from Liberty City Wrath, held up at pickup.",
+    "setId": "liberty-city-wrath",
+    "person": "James Bowery",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-james-bowery-rot.webp",
+    "alt": "The James Bowery card from Liberty City Wrath.",
+    "setId": "liberty-city-wrath",
+    "person": "James Bowery",
+    "tier": "Red",
+    "tierSource": "filename",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-robbie-stine-bronze.webp",
+    "alt": "The Robbie Stine (Bronze) card from Liberty City Wrath.",
+    "setId": "liberty-city-wrath",
+    "person": "Robbie Stine",
+    "tier": "Bronze",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-robbie-stine-silber.webp",
+    "alt": "The Robbie Stine card from Liberty City Wrath.",
+    "setId": "liberty-city-wrath",
+    "person": "Robbie Stine",
+    "tier": "Silver",
+    "tierSource": "filename",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-tayson-briggs.webp",
+    "alt": "The Tayson Briggs card from Liberty City Wrath.",
+    "setId": "liberty-city-wrath",
+    "person": "Tayson Briggs",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-thien-trinh-bronze.webp",
+    "alt": "The Thien Trinh (Bronze) card from Liberty City Wrath.",
+    "setId": "liberty-city-wrath",
+    "person": "Thien Trinh",
+    "tier": "Bronze",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-thien-trinh-silber.webp",
+    "alt": "The Thien Trinh card from Liberty City Wrath.",
+    "setId": "liberty-city-wrath",
+    "person": "Thien Trinh",
+    "tier": "Silver",
+    "tierSource": "filename",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-thien-trinh-gold.webp",
+    "alt": "The Thien Trinh (Gold) card from Liberty City Wrath.",
+    "setId": "liberty-city-wrath",
+    "person": "Thien Trinh",
+    "tier": "Gold",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-blake-balls-bronze.webp",
+    "alt": "The Blake Balls (Bronze) card from Liberty City Swingers.",
+    "setId": "liberty-city-swingers",
+    "person": "Blake Balls",
+    "tier": "Bronze",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-blake-balls-silver.webp",
+    "alt": "The Blake Balls (Silver) card from Liberty City Swingers.",
+    "setId": "liberty-city-swingers",
+    "person": "Blake Balls",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-blake-balls-gold.webp",
+    "alt": "The Blake Balls (Gold) card from Liberty City Swingers.",
+    "setId": "liberty-city-swingers",
+    "person": "Blake Balls",
+    "tier": "Gold",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-christian-delgado.webp",
+    "alt": "The Christian Delgado card from Liberty City Swingers.",
+    "setId": "liberty-city-swingers",
+    "person": "Christian Delgado",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-christian-freeman-silver.webp",
+    "alt": "The Christian Freeman (Silver) card from Liberty City Swingers.",
+    "setId": "liberty-city-swingers",
+    "person": "Christian Freeman",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-christian-freeman-blue.webp",
+    "alt": "The Christian Freeman (Blue) card from Liberty City Swingers.",
+    "setId": "liberty-city-swingers",
+    "person": "Christian Freeman",
+    "tier": "Blue",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-christian-freeman-red.webp",
+    "alt": "The Christian Freeman (Red) card from Liberty City Swingers.",
+    "setId": "liberty-city-swingers",
+    "person": "Christian Freeman",
+    "tier": "Red",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-duke-king-silver.webp",
+    "alt": "The Duke King (Silver) card from Liberty City Swingers.",
+    "setId": "liberty-city-swingers",
+    "person": "Duke King",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-duke-king-red.webp",
+    "alt": "The Duke King (Red) card from Liberty City Swingers.",
+    "setId": "liberty-city-swingers",
+    "person": "Duke King",
+    "tier": "Red",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-garth-buxton.webp",
+    "alt": "The Garth Buxton card from Liberty City Swingers.",
+    "setId": "liberty-city-swingers",
+    "person": "Garth Buxton",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-ichiro-yamada-bronze.webp",
+    "alt": "The Ichiro Yamada (Bronze) card from Liberty City Swingers.",
+    "setId": "liberty-city-swingers",
+    "person": "Ichiro Yamada",
+    "tier": "Bronze",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-juan-carlos-garcia.webp",
+    "alt": "The Juan Carlos Garcia card from Liberty City Swingers, seen from the back.",
+    "setId": "liberty-city-swingers",
+    "person": "Juan Carlos Garcia",
+    "tier": null,
+    "tierSource": null,
+    "back": true
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-lalo-velasco-bronze.webp",
+    "alt": "The Lalo Velasco (Bronze) card from Liberty City Swingers.",
+    "setId": "liberty-city-swingers",
+    "person": "Lalo Velasco",
+    "tier": "Bronze",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-lalo-velasco-silver.webp",
+    "alt": "The Lalo Velasco (Silver) card from Liberty City Swingers.",
+    "setId": "liberty-city-swingers",
+    "person": "Lalo Velasco",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-lalo-velasco-gold.webp",
+    "alt": "The Lalo Velasco (Gold) card from Liberty City Swingers.",
+    "setId": "liberty-city-swingers",
+    "person": "Lalo Velasco",
+    "tier": "Gold",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-mario-rugama-silver.webp",
+    "alt": "The Mario Rugama (Silver) card from Liberty City Swingers.",
+    "setId": "liberty-city-swingers",
+    "person": "Mario Rugama",
+    "tier": "Silver",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-mario-rugama-blue.webp",
+    "alt": "The Mario Rugama (Blue) card from Liberty City Swingers.",
+    "setId": "liberty-city-swingers",
+    "person": "Mario Rugama",
+    "tier": "Blue",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-mario-rugama-red.webp",
+    "alt": "The Mario Rugama (Red) card from Liberty City Swingers.",
+    "setId": "liberty-city-swingers",
+    "person": "Mario Rugama",
+    "tier": "Red",
+    "tierSource": "alt",
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-ricardo-zamudio.webp",
+    "alt": "The Ricardo Zamudio card from Liberty City Swingers.",
+    "setId": "liberty-city-swingers",
+    "person": "Ricardo Zamudio",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-seo-jun-kim.webp",
+    "alt": "The Seo-Jun Kim card from Liberty City Swingers.",
+    "setId": "liberty-city-swingers",
+    "person": "Seo-Jun Kim",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  },
+  {
+    "src": "/gta6/media/footage/c27-card-steven-kendricks.webp",
+    "alt": "The Steven Kendricks card from Liberty City Swingers.",
+    "setId": "liberty-city-swingers",
+    "person": "Steven Kendricks",
+    "tier": null,
+    "tierSource": null,
+    "back": false
+  }
+]
