@@ -41,11 +41,15 @@ async function turnCollectiblesOn(pg) {
   const rows = pg.locator('section[aria-label="Collectibles"] .kind-row');
   for (let i = 0; i < (await rows.count()); i++) {
     await rows.nth(i).click();
-    await pg.waitForTimeout(300);
+    // v0.33.9 ship: 300ms starved the renderer — each row click re-renders
+    // ~1900 pins, and on the post-restore page the re-render outruns the
+    // gap, so the page died mid-loop (twice, same step, quiet box).
+    // 900ms lets each re-render settle. Same clicks, same assertions.
+    await pg.waitForTimeout(900);
   }
   await pg.locator('.map-filter-drawer [aria-label="Close map filters"]').click();
   await pg.waitForTimeout(400);
-  await pg.waitForTimeout(1500);
+  await pg.waitForTimeout(2500);
 }
 
 async function markerLabels() {
