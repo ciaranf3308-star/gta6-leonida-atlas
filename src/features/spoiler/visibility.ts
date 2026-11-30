@@ -1,4 +1,5 @@
 import type { LayerDefinition, Place } from '../../domain/types';
+import { isKindManagedLayer, kindForPlace, type KindId } from '../map/kinds';
 
 /**
  * Spoiler visibility — the single deterministic source of truth for
@@ -55,10 +56,29 @@ export function isPlaceVisible(
   place: Place,
   layers: readonly LayerDefinition[],
   revealIds: RevealIds = new Set(),
+  /**
+   * v0.33.9 — the drawer's per-kind filter. Null = no restriction
+   * (today's behaviour: layer visibility alone rules). Non-null =
+   * only the listed kinds show, and only inside kind-managed layers
+   * (loot-collectibles, cards:*, the shops layers, lootable,
+   * breakable, gyms, equipment, weapons). A place with no kind in a
+   * kind-managed layer is hidden while the filter is active — it
+   * cannot be said to be one of the requested kinds. Places in every
+   * other layer (regions, community, interiors, bank jobs, gang ops,
+   * unverified) follow layer visibility alone, so turning on
+   * Interiors while hoops are filtered still shows the interiors.
+   * My markers and reveals bypass the filter, as they bypass layers.
+   */
+  enabledKinds: ReadonlySet<KindId> | null = null,
 ): boolean {
   if (place.layerId === 'my-markers') return true;
   if (revealIds.has(place.id)) return true;
-  return layers.some((layer) => layer.id === place.layerId && layer.visible);
+  const layer = layers.find((candidate) => candidate.id === place.layerId);
+  if (!layer?.visible) return false;
+  if (enabledKinds === null) return true;
+  if (!isKindManagedLayer(place.layerId)) return true;
+  const kind = kindForPlace(place);
+  return kind !== null && enabledKinds.has(kind);
 }
 
 /** The places the map and the Find list may show right now. */
@@ -66,14 +86,9 @@ export function visiblePlaces(
   places: readonly Place[],
   layers: readonly LayerDefinition[],
   revealIds: RevealIds = new Set(),
+  enabledKinds: ReadonlySet<KindId> | null = null,
 ): Place[] {
-  const visible = visibleLayerIds(layers);
-  return places.filter(
-    (place) =>
-      place.layerId === 'my-markers' ||
-      revealIds.has(place.id) ||
-      visible.has(place.layerId),
-  );
+  return places.filter((place) => isPlaceVisible(place, layers, revealIds, enabledKinds));
 }
 
 /**

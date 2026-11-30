@@ -444,74 +444,40 @@ h3 {
 .map-hero-titles {
   bottom: 6px;
 }
-/* Quick-filter chips (v0.16.0): the reference row. One group on, the
- * rest off — tapping a chip is the way into the map. */
-.map-chips {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding-bottom: 2px;
-  /* v0.17.0: the last chip (Collectibles) read as cut off at the
-   * right edge — a scroll row with no hint that it scrolls. A fade
-   * on the right edge says "there is more", and the row can scroll
-   * the last chip fully into view. */
-  mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 28px), transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 28px), transparent 100%);
-}
-.map-chips::-webkit-scrollbar {
-  display: none;
-}
-/* Review (v0.22 baseline): the 5th chip (Collectibles) was cut off
- * at the right edge in every shot — the fade mask only said "there
- * is more". On phones the chips wrap to two rows and ALL FIVE fit;
- * the mask and the scroll go away with them. Desktop keeps one row. */
-@media (max-width: 599px) {
-  .map-chips {
-    flex-wrap: wrap;
-    overflow: visible;
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-  .map-chip {
-    min-height: 36px;
-    padding: 0 12px;
-    font-size: 12px;
-  }
-}
-.map-chip {
-  flex-shrink: 0;
+/* ---- Filters trigger (v0.33.9): the pills are gone — one button
+ * opens the left slide-out filter drawer. Same slot the chips row
+ * held (below the search pill), so the eye finds it where the
+ * filters always lived. The count badge reads the active filters. */
+.map-filters-button {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  min-height: 40px;
-  padding: 0 16px;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px;
   border: 1px solid #f6f0e529;
   border-radius: 999px;
   background: #0b1018cc;
   backdrop-filter: blur(12px);
   color: var(--text);
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
-/* Reference chips wear their icon; the active one glows pink —
- * border, icon and a soft halo — so the current filter reads at a
- * glance on the map, not just in the Layers list. */
-.map-chip svg {
+.map-filters-button svg {
   color: #9aa7b8;
 }
-.map-chip.is-active {
-  border-color: var(--coral);
-  background: linear-gradient(135deg, #ff527f33, #ffb56b33);
+.map-filters-count {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--coral);
   color: #fff;
-  box-shadow:
-    0 0 0 1px #ff527f55,
-    0 0 16px #ff527f40;
-}
-.map-chip.is-active svg {
-  color: var(--pink-soft);
+  font-size: 12px;
+  font-weight: 700;
 }
 /* ---- Set-drive bar (v0.33 Lane C, D-3 + D-5): the drive header
  * + pill below the hero while a set is being driven. Same chrome
@@ -657,7 +623,7 @@ h3 {
  * pill) is hidden during a drive — accepted per the lead's ruling;
  * the drive banner is the way out ("Show all" exits). */
 .map-workspace.has-drive .map-search-pill,
-.map-workspace.has-drive .map-chips,
+.map-workspace.has-drive .map-filters-button,
 .map-workspace.has-drive .area-selector {
   display: none;
 }
@@ -1141,26 +1107,163 @@ h3 {
 .first-open-hint .icon-button {
   flex-shrink: 0;
 }
-/* ---- Map-filter sheet (step 5): the old Layers sheet, filters
- * only. A bottom sheet over the map workspace on every width —
- * never a full screen, never the left column — so the island stays
- * visible above it. ---- */
-.map-filter-sheet {
+/* ---- Map-filter drawer (v0.33.9): the step-5 bottom sheet became
+ * a left slide-out menu — the user asked for the filters to come out
+ * from the left. Full height, ~320px wide, a sliver of map still
+ * visible on the right; the scrim closes it on tap. Same z-index
+ * the sheet had (620), same smoked-glass surface. Slides in on a
+ * 220ms transform; reduced motion kills it (map.css). ---- */
+.map-filter-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 610;
+  background: #00000073;
+}
+.map-filter-drawer {
   position: absolute;
   left: 0;
-  right: 0;
+  top: 0;
   bottom: 0;
   z-index: 620;
   display: flex;
   flex-direction: column;
-  max-height: 78dvh;
+  width: min(320px, 86vw);
   background: #101823f2;
   backdrop-filter: blur(16px);
-  border: 1px solid var(--border);
-  border-bottom: 0;
-  border-radius: 24px 24px 0 0;
-  box-shadow: 0 -12px 48px #000b;
+  border-right: 1px solid var(--border);
+  box-shadow: 12px 0 48px #000b;
   overflow: hidden;
+  transform: translateX(-105%);
+  transition: transform 220ms ease-out;
+}
+.map-filter-drawer.is-open {
+  transform: translateX(0);
+}
+.map-filter-active-count {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--coral);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  vertical-align: middle;
+}
+/* Drawer search: find a kind fast ("shoe" -> shoe shops). */
+.filter-drawer-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 12px 8px;
+  padding: 0 10px;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-raised);
+  color: #9aa7b8;
+  flex-shrink: 0;
+}
+.filter-drawer-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+.filter-drawer-search input::placeholder {
+  color: #9aa7b8;
+}
+/* Bulk actions: All on / All off for the kinds, then the kill switch. */
+.filter-drawer-actions {
+  display: flex;
+  gap: 8px;
+  padding: 0 12px 10px;
+  flex-shrink: 0;
+}
+.filter-drawer-actions > button {
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 6px 12px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font-family: var(--condensed);
+  font-size: 13px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.filter-drawer-actions > button.button {
+  flex: 1 1 auto;
+}
+.filter-drawer-actions > button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.filter-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* One kind toggle row: bespoke icon in the kind colour, name, pin
+ * count, check. 48px minimum, thumb-first — the same row shape the
+ * layer rows already used, so the drawer reads as one list. */
+.kind-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 8px;
+  border: 0;
+  border-bottom: 1px solid #f6f0e514;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.kind-row:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.kind-row.is-on {
+  background: #ff527f14;
+}
+.kind-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: #fff;
+}
+.kind-row-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kind-row-count {
+  flex-shrink: 0;
+  color: #9aa7b8;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.kind-row-check {
+  flex-shrink: 0;
+  width: 20px;
+  color: var(--coral);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
 }
 .map-filter-head {
   display: flex;

@@ -1,5 +1,6 @@
 import type { Filters, LayerDefinition } from '../../domain/types';
 import { migrateLegacyCategory } from '../../domain/types';
+import { isKindId } from './kinds';
 
 /**
  * Map-view persistence (v0.16.0: clean launch).
@@ -23,6 +24,12 @@ export const MAP_VIEW_STORAGE_KEY = 'leonida-map-view-v1';
 
 export interface SavedMapView {
   visibleLayerIds: string[];
+  /** v0.33.9 — the drawer's kind filter, recorded like the layers.
+   * Written on change, validated on read, NOT re-applied on launch:
+   * the clean-launch rule opens every public layer off, so the
+   * filter is null at mount. Null = no filter was active. Optional:
+   * saved views written before v0.33.9 have no such field. */
+  visibleKindIds?: string[] | null;
   countyId: string | null;
   area: string | null;
   hideFound: boolean;
@@ -77,6 +84,9 @@ export function loadSavedMapView(
               ? 'shops-food'
               : id,
       ),
+      visibleKindIds: isStringArray(value.visibleKindIds)
+        ? value.visibleKindIds.filter((id) => isKindId(id))
+        : null,
       countyId: typeof value.countyId === 'string' ? value.countyId : null,
       area: typeof value.area === 'string' ? value.area : null,
       hideFound: value.hideFound === true,
@@ -123,9 +133,11 @@ export function saveMapView(
 export function mapViewFromState(
   visibleLayerIds: string[],
   filters: Filters,
+  visibleKindIds: string[] | null = null,
 ): SavedMapView {
   return {
     visibleLayerIds,
+    visibleKindIds,
     countyId: filters.countyId,
     area: filters.area,
     hideFound: filters.hideFound,

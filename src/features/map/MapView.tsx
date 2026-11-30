@@ -56,6 +56,7 @@ import {
 } from './place-icons';
 import type { AiCategoryRecord } from '../categorise/categories';
 import type { Isolation } from './isolation';
+import type { KindId } from './kinds';
 import { isPlaceVisible } from '../spoiler/visibility';
 import { loadSavedCamera, shouldResumeCamera } from './camera-persistence';
 import { tapOverlapCandidates } from './tap-overlap';
@@ -76,6 +77,14 @@ export interface MapViewProps {
    * `places`. */
   likelyAreaPlaces?: readonly Place[];
   layers: LayerDefinition[];
+  /**
+   * v0.33.9 — the drawer's per-kind filter (kinds.ts). Null = no
+   * restriction (layer visibility alone rules). Passed to
+   * isPlaceVisible alongside the layers, and into the group cache
+   * key so a kind toggle at a stationary camera never reuses stale
+   * groups.
+   */
+  visibleKinds?: readonly KindId[] | null;
   selectedId: string | null;
   focus: { position: Position; requestId: number } | null;
   /** Fit the map to these bounds (county picker). `pinBounds` — the
@@ -431,6 +440,12 @@ export default function MapView(props: MapViewProps) {
       markerGroup.clearLayers();
       const bounds = map.getBounds();
       const currentZoom = map.getZoom();
+      // v0.33.9: the drawer's kind filter, as a set (null = no
+      // restriction) — built once per render, not per place.
+      const visibleKindSet =
+        props.visibleKinds === null || props.visibleKinds === undefined
+          ? null
+          : new Set(props.visibleKinds);
       const visible = querySpatialIndex(index, {
         west: bounds.getWest(),
         east: bounds.getEast(),
@@ -450,7 +465,7 @@ export default function MapView(props: MapViewProps) {
         // (usable index-job category) pins with its type glyph; a
         // named place pins as before.
         return (
-          isPlaceVisible(place, props.layers, props.highlightIds) &&
+          isPlaceVisible(place, props.layers, props.highlightIds, visibleKindSet) &&
           isPlacePinnable(place, props.aiCategories) &&
           (layer?.minZoom === undefined || currentZoom >= layer.minZoom) &&
           (layer?.maxZoom === undefined || currentZoom <= layer.maxZoom)
@@ -509,6 +524,7 @@ export default function MapView(props: MapViewProps) {
           .sort()
           .join(','),
         [...(props.highlightIds ?? [])].sort().join(','),
+        [...(props.visibleKinds ?? [])].sort().join(','),
         [...(props.setDriveMemberIds ?? [])].sort().join(','),
         props.selectedId ?? '',
         props.preferences.clusterMarkers ? '1' : '0',
@@ -965,6 +981,7 @@ export default function MapView(props: MapViewProps) {
     props.foundIds,
     props.exploredIds,
     props.highlightIds,
+    props.visibleKinds,
     props.setDriveActive,
     props.setDriveMemberIds,
     props.aiCategories,
