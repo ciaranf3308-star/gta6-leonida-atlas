@@ -7,6 +7,7 @@ import { GANG_OP_PLACES } from "../../src/data/gang-operations";
 import { GYM_PLACES, EQUIPMENT_PLACES } from "../../src/data/gyms";
 import { LOOT_MAP_PLACES } from "../../src/data/loot-map";
 import { GENERATED_FBRITO_COLLECTIBLE_PLACES } from "../../src/data/collectibles-fbrito-pins.generated";
+import { GENERATED_FBRITO_SHOP_PLACES } from "../../src/data/shops-fbrito-pins.generated";
 import { filterPlaces } from "../../src/domain/filter";
 
 const snapshot = JSON.parse(
@@ -40,6 +41,9 @@ describe("regional research data still feeds place descriptions", () => {
         // 1,921 fbrito collectible pins (29 Nov 2026 import — the
         // generated catalogue source; 4,871 + 1,921 = 6,792).
         GENERATED_FBRITO_COLLECTIBLE_PLACES.length +
+        // 806 fbrito shop pins (30 Nov 2026 import — the generated
+        // catalogue source; 6,792 + 806 = 7,598).
+        GENERATED_FBRITO_SHOP_PLACES.length +
         // 37 gang operations (v0.32 Demo C import — area-known, no pins;
         // 2 host-matched onto existing records, so +37 not +39).
         GANG_OP_PLACES.length,

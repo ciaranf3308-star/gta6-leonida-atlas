@@ -166,10 +166,15 @@ describe('search — §6.5b explicit POI search (database, not the visible subse
     // typo matches: "Afternoon Delight" (delight, distance 1),
     // "Bayfront Heights" (heights, distance 2), and 6 "Lights, Camera,
     // Affirmative Action" magazine pins (lights, distance 2) — the ≤2
-    // rule working. totalMatching counts all 27; results lists the
-    // first 25 (POI_RESULT_LIMIT), so the magazine items for -079 and
-    // -108 are counted but not shown.
-    expect(outcome.totalMatching).toBe(27);
+    // rule working — plus 3 from the 30 Nov 2026 shop import: the
+    // "Opponent Pool - Delights" table, the "Monezza Heights Deck Bar"
+    // (heights, distance 2), and that bar's shop opportunity.
+    // totalMatching counts all 30; results lists the first 25
+    // (POI_RESULT_LIMIT), so the second magazine-061, the Afternoon
+    // Delight bank-job opportunity, the Monezza bar's shop opportunity
+    // and two more "Lights, Camera" magazine pins are counted but not
+    // shown.
+    expect(outcome.totalMatching).toBe(30);
     expect(outcome.results.map((r) => r.id)).toEqual([
       'card:fbrito-collectible-card-036',
       'card:fbrito-collectible-card-078',
@@ -183,6 +188,7 @@ describe('search — §6.5b explicit POI search (database, not the visible subse
       'card:fbrito-collectible-card-074',
       'card:fbrito-collectible-card-001',
       'card:fbrito-collectible-card-080',
+      'shop:fbrito-pool-005',
       'card:fbrito-collectible-card-085',
       'card:fbrito-collectible-card-063',
       'opp:L629:activity:1',
@@ -194,8 +200,7 @@ describe('search — §6.5b explicit POI search (database, not the visible subse
       'collectible:fbrito-magazine-061',
       'collectible:fbrito-magazine-079',
       'collectible:fbrito-magazine-108',
-      'opp:loot:guide-afternoon-delight:bank-job:1',
-      'collectible:fbrito-magazine-061',
+      'shop:fbrito-bar-134',
     ]);
     // The first result is now a fbrito candidate pin (its title
     // contains "Delights Dancers"); L629 follows at index 6, still

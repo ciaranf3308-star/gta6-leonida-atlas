@@ -83,7 +83,7 @@ describe('card matcher — deterministic yield on the real data', () => {
     expect(byPass.get('D3') ?? 0).toBe(0);
   });
 
-  it('counts the LLM-eligible pool: 0 proposed, 1 ambiguous, 0 more with candidates, 93 with none', () => {
+  it('counts the LLM-eligible pool: 0 proposed, 1 ambiguous, 1 more with candidates, 92 with none', () => {
     let proposed = 0;
     let ambiguous = 0;
     let noneWith = 0;
@@ -97,9 +97,28 @@ describe('card matcher — deterministic yield on the real data', () => {
     }
     expect(proposed).toBe(0);
     expect(ambiguous).toBe(1);
-    expect(noneWith).toBe(0);
-    expect(noneWithout).toBe(93);
+    expect(noneWith).toBe(1);
+    expect(noneWithout).toBe(92);
     expect(proposed + ambiguous + noneWith + noneWithout).toBe(94);
+    // Two slots have candidates: Armando Ibarra Jr is the ambiguous
+    // one (its candidates disagree); Great Uncle Sam is the only 'none'
+    // slot with a candidate — its area lead names "Anakala Sam's" in
+    // Ambrosia, and the shop import pinned a bar of exactly that name
+    // (shop:fbrito-bar-117), a D1 named-host candidate at 0.95, still
+    // a proposal for the player to confirm, never an auto-placed pin.
+    const withCandidates = unmatched.filter(
+      (slot) => resolveSlotDeterministically(fullDb, slot).candidates.length > 0,
+    );
+    expect(withCandidates.map((slot) => slot.id).sort()).toEqual([
+      'card-checklist:liberty-city-wrath:armando-ibarra-jr:standard',
+      'card-checklist:right-wing-americas-hero:great-uncle-sam:white',
+    ]);
+    const noneWithCandidates = withCandidates.filter(
+      (slot) => resolveSlotDeterministically(fullDb, slot).status === 'none',
+    );
+    expect(noneWithCandidates.map((slot) => slot.id)).toEqual([
+      'card-checklist:right-wing-americas-hero:great-uncle-sam:white',
+    ]);
     // The one ambiguous slot is Armando Ibarra Jr (two lifeguard
     // towers in his area — the LLM's call, never a coin flip).
     const ambiguousSlots = unmatched.filter(

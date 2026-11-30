@@ -47,26 +47,26 @@ function findItem(db: GameDatabase, name: string, variant = 'standard') {
 }
 
 describe('game-db — §3.2 derivation from the real catalogue (26 Nov 2026)', () => {
-  it('derives the database at the measured counts: 6,747 locations, 1,043 opportunities, 2,535 items, 18 sets, 240 areas', () => {
+  it('derives the database at the measured counts: 7,553 locations, 1,802 opportunities, 2,535 items, 18 sets, 241 areas', () => {
     const db = buildFullDb();
-    expect(db.locations.size).toBe(6747); // 4,480 + 346 fbrito candidate pins + 1,921 fbrito collectible pins (29 Nov 2026 import)
-    expect(db.opportunities.size).toBe(1043); // 980 + 63 easter-egg pins (29 Nov 2026 import)
-    expect(db.items.size).toBe(2535); // 614 + 1,921 fbrito collectible pins (29 Nov 2026 import)
+    expect(db.locations.size).toBe(7553); // 4,480 + 346 fbrito candidate pins + 1,921 fbrito collectible pins (29 Nov 2026 import) + 806 fbrito shop pins (30 Nov 2026 import)
+    expect(db.opportunities.size).toBe(1802); // 980 + 63 easter-egg pins (29 Nov 2026 import) + 756 shop opportunities + 3 pool-opponent venues the shop import supplies
+    expect(db.items.size).toBe(2535); // 614 + 1,921 fbrito collectible pins (29 Nov 2026 import) — shop pins add no items
     expect(db.sets.size).toBe(18);
-    expect(db.areas.size).toBe(240); // 133 + 65 new area nodes from fbrito pin regions + 42 from the 29 Nov 2026 collectible-pin regions
+    expect(db.areas.size).toBe(241); // 133 + 65 new area nodes from fbrito pin regions + 42 from the 29 Nov 2026 collectible-pin regions + 1 new town (East Belville, 30 Nov 2026 shop import)
     expect(db.missionsEnabled).toBe(false);
     const byKind = new Map<string, number>();
     for (const opp of db.opportunities.values()) {
       byKind.set(opp.kind, (byKind.get(opp.kind) ?? 0) + 1);
     }
-    expect(byKind.get('shop')).toBe(250);
+    expect(byKind.get('shop')).toBe(1006); // 250 + 756 shop-tagged pins (30 Nov 2026 import; the 50 arcade/pool/mini-golf pins carry no shop tag)
     expect(byKind.get('robbery-shop')).toBe(119);
     expect(byKind.get('bank-job')).toBe(29);
     expect(byKind.get('break-in')).toBe(47);
     expect(byKind.get('interior')).toBe(391);
     expect(byKind.get('gym')).toBe(9);
     expect(byKind.get('workout-equipment')).toBe(3);
-    expect(byKind.get('activity')).toBe(4);
+    expect(byKind.get('activity')).toBe(7); // 4 + Skeeter's, Zotico's, Kowaachobee — the shop import supplies the three pool-opponent venues with no GTADB record
     expect(byKind.get('discovery')).toBe(73);
     expect(byKind.get('gang-op') ?? 0).toBe(39);
     expect(byKind.get('mission') ?? 0).toBe(0);
@@ -377,7 +377,7 @@ describe('game-db — §3.2 derivation from the real catalogue (26 Nov 2026)', (
     for (const id of db.locations.keys()) {
       expect(id.startsWith('region:')).toBe(false);
     }
-    expect(db.areas.size).toBe(240); // 133 + 65 new area nodes from fbrito pin regions + 42 from the 29 Nov 2026 collectible-pin regions
+    expect(db.areas.size).toBe(241); // 133 + 65 new area nodes from fbrito pin regions + 42 from the 29 Nov 2026 collectible-pin regions + 1 new town (East Belville, 30 Nov 2026 shop import)
     const portGellhorn = db.areas.get('area:port-gellhorn')!;
     expect(portGellhorn.name).toBe('Port Gellhorn');
     expect(portGellhorn.level).toBe('town');
@@ -666,11 +666,13 @@ describe('game-db — §3.4 selectors', () => {
     // Nothing enabled and nothing revealed: only personal records show.
     expect(all).toEqual([]);
     const shops = visibleOpportunities(db, { enabledKinds: ['shop'] });
-    // 92, not 250: the other 158 shop opportunities sit on unnamed "?"
-    // or uncorroborated-uncertain locations, which render no pin (A§9).
-    // They still exist in the db and are searchable; only pinned
-    // locations draw a pin.
-    expect(shops).toHaveLength(92);
+    // 848 of the 1,006 shop opportunities (250 + 756 new) are visible:
+    // the 756 shop-tagged import pins are all pinned/named, so they
+    // all draw pins; the other 158 shop opportunities sit on unnamed
+    // "?" or uncorroborated-uncertain locations, which render no pin
+    // (A§9). They still exist in the db and are searchable; only
+    // pinned locations draw a pin.
+    expect(shops).toHaveLength(848);
     expect(shops.every((opp) => opp.kind === 'shop')).toBe(true);
     const bankJob = [...db.opportunities.values()].find((opp) => opp.kind === 'bank-job')!;
     const revealed = visibleOpportunities(db, {
