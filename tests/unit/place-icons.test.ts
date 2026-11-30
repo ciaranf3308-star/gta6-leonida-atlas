@@ -39,9 +39,21 @@ function fakePlace(tags: string[], layerId = 'community'): Place {
 }
 
 describe('place icons — one designed set, no coloured dots', () => {
-  it('every icon key resolves to a real Lucide component', () => {
+  it('every icon key resolves to a real ViceWire component', () => {
     for (const key of Object.keys(ICON_COMPONENTS) as IconKey[]) {
       expect(ICON_COMPONENTS[key], key).toBeDefined();
+    }
+  });
+
+  it('every icon key renders valid SVG with its own lucide-<glyph> class', () => {
+    // The glyph class is what the Playwright probes read off the pin
+    // markup; it must match the key (except gym, whose glyph is the
+    // dumbbell drawing, and food, whose glyph is the cloche drawing).
+    for (const key of Object.keys(ICON_COMPONENTS) as IconKey[]) {
+      const svg = placeIconSvg(key, 24);
+      expect(svg, key).toMatch(/^<svg /);
+      const glyph = key === 'gym' ? 'dumbbell' : key === 'food' ? 'cloche' : key;
+      expect(svg, key).toContain(`lucide-${glyph}`);
     }
   });
 
@@ -66,7 +78,7 @@ describe('place icons — one designed set, no coloured dots', () => {
     for (const layer of DEFAULT_LAYERS) {
       expect(ICON_COMPONENTS[iconKeyForLayer(layer.id)], layer.id).toBeDefined();
     }
-    expect(iconKeyForLayer('cards:unknown-set')).toBe('gem');
+    expect(iconKeyForLayer('cards:unknown-set')).toBe('card');
     // Lootable reads as money at a glance — a $ in a circle, never a
     // banknote rectangle that can read as a "no" sign at pin size.
     expect(iconKeyForLayer('lootable')).toBe('dollarsign');
@@ -77,8 +89,12 @@ describe('place icons — one designed set, no coloured dots', () => {
     for (const category of AI_CATEGORIES) {
       expect(ICON_COMPONENTS[iconKeyForAiCategory(category)], category).toBeDefined();
     }
-    expect(iconKeyForAiCategory('shop', 'supermarket')).toBe('shopping');
+    expect(iconKeyForAiCategory('shop', 'supermarket')).toBe('cart');
     expect(iconKeyForAiCategory('shop', 'petrol')).toBe('fuel');
+    expect(iconKeyForAiCategory('shop', 'bank')).toBe('bank');
+    expect(iconKeyForAiCategory('shop', 'pawn')).toBe('pawn');
+    expect(iconKeyForAiCategory('shop', 'arcade')).toBe('arcade');
+    expect(iconKeyForAiCategory('shop', 'shoes')).toBe('shoe');
     expect(iconKeyForAiCategory('gym')).toBe('gym');
     expect(iconKeyForAiCategory('house')).toBe('home');
   });
@@ -101,7 +117,7 @@ describe('place icons — one designed set, no coloured dots', () => {
 
   it('specific tags win over generic ones; enterable alone is a door', () => {
     expect(iconKeyForPlace(fakePlace(['#gas', 'retail']))).toBe('fuel');
-    expect(iconKeyForPlace(fakePlace(['#guns', 'enterable']))).toBe('crosshair');
+    expect(iconKeyForPlace(fakePlace(['#guns', 'enterable']))).toBe('pistol');
     expect(iconKeyForPlace(fakePlace(['enterable']))).toBe('door');
     expect(iconKeyForPlace(fakePlace([], 'uncertain'))).toBe('question');
     expect(iconKeyForPlace(fakePlace([]))).toBe('pin');

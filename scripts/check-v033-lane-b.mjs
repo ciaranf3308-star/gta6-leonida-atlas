@@ -240,10 +240,10 @@ try {
   // ~226 x 335 units: the Starlet grounds hold ~3 pins and Downtown
   // gave 4 combos. Hamlet (Route 6) is the densest window measured
   // headlessly in that effective window — 11 markers, 9 combos.
-  // The D-2 kinds are sparse by design (a gem card only ever stands
+  // The D-2 kinds are sparse by design (a card only ever stands
   // alone in a collectibles view) — they are shown by the
   // Collectibles island shot (02), the (c2) watch single below and
-  // the (e) gem single.
+  // the (e) card single.
   // No drag: a deep link centres EXACTLY on the place (verified
   // against the saved camera: centre == place position; the
   // getFocusCenter offset does not apply on the deep-link path).
@@ -296,7 +296,7 @@ try {
   );
   // The coincident pair is the host-pinned Alexander Avain card on
   // LTD Gas Station, Hamlet — identical coordinates, so the card
-  // gem sits exactly on top of the gas-station pin. Tapping the
+  // card sits exactly on top of the gas-station pin. Tapping the
   // stack must open the chooser with BOTH records (the lower pin is
   // otherwise unreachable), and picking the card must open its sheet.
   const avainCentre = await page.evaluate(() => {
@@ -325,7 +325,7 @@ try {
 
   // ---- (c2) Gellhorn at zoom 0 — the new watch kind, single, in the wild
   // Zoom 0 sits between district and street; the Kingpin luxury watch
-  // (grey #B9BDC4, watch glyph) sits 354 units south of Delights, so
+  // (grey #8A919E, watch glyph) sits 354 units south of Delights, so
   // the camera is centred on Pawn & Gun (L298), the midpoint, not on
   // Delights itself.
   await page.goto(`${base}?place=L298`, { waitUntil: 'networkidle' });
@@ -341,7 +341,7 @@ try {
   const gCombos = await combosOf();
   check(
     'Gellhorn zoom 0: >= 5 kinds side by side, incl. the new watch kind',
-    gCombos.length >= 5 && gCombos.includes('lucide-watch@#b9bdc4'),
+    gCombos.length >= 5 && gCombos.includes('lucide-watch@#8a919e'),
     `${gCombos.length} combos: ${gCombos.join(', ')}`,
   );
   console.log(`  gellhorn counts: ${JSON.stringify(gellhorn)} zoom=0`);
@@ -495,7 +495,7 @@ try {
     foundDot.present === true && foundDot.isDot === true && foundDot.isFound === true && foundDot.badge === true && foundDot.color === '#6fb7e8',
     JSON.stringify(foundDot),
   );
-  // Street zoom: the found card is a full light-blue gem pin with a tick.
+  // Street zoom: the found card is a full light-blue card pin with a tick.
   // Kandi's host is Farmacia, so the camera moves there to mark her;
   // the deep link centres exactly on Farmacia, which is Kandi's spot.
   await markCollectedOnHost('L3078', 'Kandi');
@@ -507,8 +507,8 @@ try {
   const foundPin = await cardPin('Kandi');
   await shot('08-found-kandi-street');
   check(
-    'found Kandi pin (street): keeps light-blue card colour + gem + tick badge',
-    foundPin.present === true && foundPin.isCluster === false && foundPin.isFound === true && foundPin.badge === true && foundPin.color === '#6fb7e8' && /lucide-gem/.test(foundPin.glyph ?? ''),
+    'found Kandi pin (street): keeps light-blue card colour + card glyph + tick badge',
+    foundPin.present === true && foundPin.isCluster === false && foundPin.isFound === true && foundPin.badge === true && foundPin.color === '#6fb7e8' && /lucide-card/.test(foundPin.glyph ?? ''),
     JSON.stringify(foundPin),
   );
   // Persistence across a reload (completion log in IndexedDB).

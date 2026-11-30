@@ -42,7 +42,7 @@ describe('Lane D — area grab list (v0.33, step 6, fixed step 9)', () => {
     expect(harley.typeLabel).toBe('Delights Dancers');
     expect(harley.tier).toBe('standard');
     expect(harley.kind).toBe('card');
-    expect(harley.icon).toBe('gem');
+    expect(harley.icon).toBe('card');
     expect(harley.color).toBe('#6FB7E8');
     expect(harley.found).toBe(false);
     // Likely-area rows carry no pin and a hint, never a centre target.

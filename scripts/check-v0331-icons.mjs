@@ -15,7 +15,7 @@
 //      fresh profile shows 4). Every gameplay pin individual with
 //      its own icon on its spot: zero house-glyph clusters, zero
 //      count badges, zero number-only circles. The 2 in-band cards
-//      are individual light-blue gems; the seeded breakable house
+//      are individual light-blue cards; the seeded breakable house
 //      is the only home glyph; seeded houses render NOTHING at all
 //      (v0.33.2: plain-residential dots are removed — a named house
 //      shows its name as canvas text at street zoom, an unnamed one
@@ -25,15 +25,15 @@
 //      against the measured geometry, not a missing pin: they are
 //      proven individually at (a2) / (a3) / (b).
 //  (a2) Island zoom (-2), All on, seeded: the 6 in-band island
-//      cards are individual gems even at island zoom (protected
-//      singletons), and no cluster wears a gem or a home glyph.
-//      (iFred is the 7th gem in frame — a mainland card north of
+//      cards are individual cards even at island zoom (protected
+//      singletons), and no cluster wears a card or a home glyph.
+//      (iFred is the 7th card in frame — a mainland card north of
 //      the island, outside the bbox; Nicky is clamped at the right
 //      edge here and proven at (a3).)
 //  (a3) Nicky McVee, the 7th island card, deep-linked at zoom -1:
-//      individual gem, never a cluster.
+//      individual card, never a cluster.
 //  (b) Street zoom (0.5): the 3 Vespucci cards (Anthony Ross, Noah
-//      Marcus, Jesenia) as individual light-blue gems on their
+//      Marcus, Jesenia) as individual light-blue cards on their
 //      buildings — deep-linked one by one, screen position checked
 //      against the projection from the saved camera + the live map
 //      rect (the map is 390x771 — the 73px bottom nav sits below
@@ -99,7 +99,7 @@ function check(name, pass, evidence) {
 // L2626 is the Anthony Ross host house, 8.6 game units (~6px at
 // zoom -0.5) from its card; L640/L641 sit ~13–22px from the Noah
 // Marcus card; L139 ~11px from Jesenia; L712 ~7px from Angel;
-// L1214 ~17px from John Morgan. The gems next to them must stay
+// L1214 ~17px from John Morgan. The cards next to them must stay
 // individual and unobscured. L150 is the island's one breakable
 // house: unnamed, so it draws no pin until typed — seeded here as
 // the index job would type it, so the home glyph is proven too.
@@ -302,7 +302,7 @@ const projA = await getProjection();
 const markersA = await readMarkers();
 const clustersA = markersA.filter((m) => m.isCluster);
 const badgesA = markersA.filter((m) => m.hasCountBadge);
-const gemsA = markersA.filter((m) => m.color === '#6fb7e8');
+const cardsA = markersA.filter((m) => m.color === '#6fb7e8');
 // The breakable home pin: icon key 'home' renders lucide's Home
 // component, whose SVG class is `lucide-house` (lucide renamed
 // Home → House, keeping Home as an alias) — match both.
@@ -326,11 +326,11 @@ check('(a) markers render', markersA.length > 0, `total=${markersA.length}`);
 check('(a) ZERO clusters at the user zoom', clustersA.length === 0, `clusters=${clustersA.length}`);
 check('(a) ZERO count badges at the user zoom', badgesA.length === 0, `badges=${badgesA.length}`);
 check(
-  '(a) the 2 in-band cards are individual light-blue gems',
-  gemsA.length === 2 && gemsA.every((g) => !g.isCluster && g.glyph === 'gem') &&
-    gemsA.some((g) => g.label.startsWith('Anthony Ross')) &&
-    gemsA.some((g) => g.label.startsWith('Noah Marcus')),
-  JSON.stringify(gemsA.map((g) => g.label)),
+  '(a) the 2 in-band cards are individual light-blue cards',
+  cardsA.length === 2 && cardsA.every((g) => !g.isCluster && g.glyph === 'card') &&
+    cardsA.some((g) => g.label.startsWith('Anthony Ross')) &&
+    cardsA.some((g) => g.label.startsWith('Noah Marcus')),
+  JSON.stringify(cardsA.map((g) => g.label)),
 );
 check(
   '(a) exactly ONE home glyph — the seeded breakable house, never a cluster',
@@ -349,17 +349,17 @@ await shot('a-user-zoom');
 const zoomA2 = await setZoom(-2);
 await page.waitForTimeout(2000);
 const markersA2 = await readMarkers();
-const gemsA2 = markersA2.filter((m) => m.color === '#6fb7e8');
+const cardsA2 = markersA2.filter((m) => m.color === '#6fb7e8');
 const clusterFacesA2 = markersA2.filter((m) => m.isCluster);
 const expectedA2 = ['Angel', 'Jesenia', 'Anthony Ross', 'John Morgan', 'Noah Marcus', 'iFred'];
 check('(a2) island zoom reached', zoomA2 !== null && Math.abs(zoomA2 - -2) < 0.01, `zoom=${zoomA2}`);
 check(
-  '(a2) the 6 in-band island cards + iFred are individual gems at island zoom',
-  gemsA2.length === 7 && gemsA2.every((g) => !g.isCluster && g.glyph === 'gem') &&
-    expectedA2.every((t) => gemsA2.some((g) => g.label.startsWith(t))),
-  JSON.stringify(gemsA2.map((g) => g.label)),
+  '(a2) the 6 in-band island cards + iFred are individual cards at island zoom',
+  cardsA2.length === 7 && cardsA2.every((g) => !g.isCluster && g.glyph === 'card') &&
+    expectedA2.every((t) => cardsA2.some((g) => g.label.startsWith(t))),
+  JSON.stringify(cardsA2.map((g) => g.label)),
 );
-check('(a2) no cluster wears a gem glyph', clusterFacesA2.every((c) => c.glyph !== 'gem'), `clusters=${clusterFacesA2.length} glyphs=${[...new Set(clusterFacesA2.map((c) => c.glyph))].join(',')}`);
+check('(a2) no cluster wears a card glyph', clusterFacesA2.every((c) => c.glyph !== 'card'), `clusters=${clusterFacesA2.length} glyphs=${[...new Set(clusterFacesA2.map((c) => c.glyph))].join(',')}`);
 check('(a2) no cluster wears a home glyph', clusterFacesA2.every((c) => c.glyph !== 'home' && c.glyph !== 'house'), `clusters=${clusterFacesA2.length} glyphs=${[...new Set(clusterFacesA2.map((c) => c.glyph))].join(',')}`);
 check('(a2) every cluster still shows WHAT is in it (a glyph, never a bare number)', clusterFacesA2.every((c) => c.glyph !== 'dot' && c.glyph !== 'none'), `clusters=${clusterFacesA2.length}`);
 await shot('a2-island-zoom');
@@ -376,7 +376,7 @@ await page.waitForTimeout(2000);
 const markersA3 = await readMarkers();
 const nicky = markersA3.find((m) => m.label.startsWith('Nicky McVee') && m.color === '#6fb7e8');
 check('(a3) Nicky zoom reached', zA3 !== null && Math.abs(zA3 - -1) < 0.01, `zoom=${zA3}`);
-check('(a3) Nicky McVee is an individual light-blue gem', !!nicky && !nicky.isCluster && nicky.glyph === 'gem', nicky ? nicky.label : 'no Nicky gem found');
+check('(a3) Nicky McVee is an individual light-blue card', !!nicky && !nicky.isCluster && nicky.glyph === 'card', nicky ? nicky.label : 'no Nicky card found');
 await shot('a3-nicky');
 
 // ---- (b) street zoom (0.5): the 3 Vespucci cards on their buildings -----
@@ -399,8 +399,8 @@ for (const card of VESPUCCI_CARDS) {
   }
   const slug = card.title.toLowerCase().replace(/ /g, '-');
   check(`(b) ${card.title}: street zoom reached`, z !== null && Math.abs(z - 0.5) < 0.01, `zoom=${z}`);
-  check(`(b) ${card.title}: individual light-blue gem`, !!gem && !gem.isCluster && gem.glyph === 'gem', gem ? gem.label : 'no gem marker found');
-  check(`(b) ${card.title}: gem sits on its building (<=30px from its projected spot)`, distPx !== null && distPx <= 30, `distPx=${distPx}`);
+  check(`(b) ${card.title}: individual light-blue card`, !!gem && !gem.isCluster && gem.glyph === 'card', gem ? gem.label : 'no card marker found');
+  check(`(b) ${card.title}: card sits on its building (<=30px from its projected spot)`, distPx !== null && distPx <= 30, `distPx=${distPx}`);
   await shot(`b-${slug}`);
 }
 

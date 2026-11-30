@@ -1,77 +1,12 @@
 import type { ComponentType } from 'react';
-import {
-  Anchor,
-  Banknote,
-  BedDouble,
-  Bike,
-  Bird,
-  BookOpen,
-  Building2,
-  Bus,
-  Camera,
-  Car,
-  CircleDollarSign,
-  CircleQuestionMark,
-  Clapperboard,
-  Cross,
-  Crosshair,
-  Disc3,
-  DoorOpen,
-  Dumbbell,
-  Egg,
-  Factory,
-  FerrisWheel,
-  Flag,
-  Footprints,
-  Fuel,
-  Gem,
-  HardHat,
-  Home,
-  Landmark,
-  Layers,
-  LifeBuoy,
-  Lock,
-  Mail,
-  MapPin,
-  Map as MapIcon,
-  Martini,
-  Moon,
-  Music,
-  Navigation,
-  Package,
-  Palmtree,
-  Pill,
-  Pizza,
-  Plane,
-  Scissors,
-  Search,
-  Shield,
-  Shirt,
-  ShoppingBag,
-  Sparkles,
-  Star,
-  Store,
-  Target,
-  Train,
-  TreePine,
-  Trophy,
-  Tv,
-  Users,
-  UtensilsCrossed,
-  Volleyball,
-  Watch,
-  Waves,
-  Weight,
-  Wine,
-  Wrench,
-  Zap,
-  Brush,
-  KeyRound,
-  type LucideIcon,
-} from 'lucide-react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Place } from '../../domain/types';
 import { effectiveAiCategory, type AiCategoryId, type AiCategoryRecord } from '../categorise/categories';
+import {
+  VicewireIcons,
+  type VicewireIconComponent,
+  type VicewireIconKey,
+} from './vicewire-icons';
 
 /**
  * The icon system — one designed set for the whole atlas.
@@ -85,15 +20,22 @@ import { effectiveAiCategory, type AiCategoryId, type AiCategoryRecord } from '.
  *   pictogram for a place comes from its GTADB tags (the game's own
  *   category vocabulary — #gas, #guns, #supermarket, residential …),
  *   and the roundel colour is the layer colour the app already used.
- * - The pictograms themselves are one consistent hand-drawn set:
- *   Lucide (ISC licence, 24×24 grid, 2px stroke, round caps/joins),
- *   already a dependency of the app. Same stroke, same weight,
- *   everywhere — map pins, chips, layer rows, detail sheets, search
- *   results, Ask answers and AI-suggested types.
+ * - The pictograms themselves are one consistent hand-drawn set
+ *   (src/features/map/vicewire-icons.tsx, v0.33.6): bespoke SVG,
+ *   24×24 grid, 2px stroke, round caps/joins, literal to each kind —
+ *   a real car silhouette for vehicles, a backboard + rim + ball for
+ *   hoops, a flamingo for flamingos, an open loot box for loot
+ *   boxes, a pill for drug stashes, a trading card for cards. The
+ *   old set was Lucide glyphs (LifeBuoy standing in for a car,
+ *   Volleyball for a hoop, a plain gem for cards) and read generic.
+ *   Same stroke, same weight, everywhere — map pins, chips, layer
+ *   rows, detail sheets, search results, Ask answers and AI-suggested
+ *   types. The svg root keeps the `lucide lucide-<glyph>` class so
+ *   probes keep reading glyph names off the markup.
  * - Named in-game brands (Ammu-Nation, Pay 'n' Spray …) have NO logo
  *   drawn for them: no brand mark is invented. The brand reads from
  *   the place's own name, and the pin carries the category glyph
- *   (Crosshair for a gun shop, Car for Pay 'n' Spray). If Rockstar /
+ *   (Pistol for a gun shop, Car for Pay 'n' Spray). If Rockstar /
  *   GTADB ever ship real brand blips, they slot into `iconKeyForPlace`
  *   without touching the callers.
  * - A place with no recognisable tag never falls back to a coloured
@@ -101,172 +43,47 @@ import { effectiveAiCategory, type AiCategoryId, type AiCategoryRecord } from '.
  *   CircleQuestionMark for an unverified place, MapPin otherwise).
  */
 
-export type IconKey =
-  | 'anchor'
-  | 'banknote'
-  | 'bed'
-  | 'bike'
-  | 'building'
-  | 'bus'
-  | 'car'
-  | 'question'
-  | 'cinema'
-  | 'cross'
-  | 'crosshair'
-  | 'dollarsign'
-  | 'nightclub'
-  | 'door'
-  | 'gym'
-  | 'factory'
-  | 'ferris'
-  | 'flag'
-  | 'shoes'
-  | 'fuel'
-  | 'gem'
-  | 'hardhat'
-  | 'home'
-  | 'landmark'
-  | 'layers'
-  | 'lock'
-  | 'pin'
-  | 'bar'
-  | 'music'
-  | 'navigation'
-  | 'palmtree'
-  | 'pill'
-  | 'pizza'
-  | 'plane'
-  | 'scissors'
-  | 'shield'
-  | 'shirt'
-  | 'shopping'
-  | 'sparkles'
-  | 'star'
-  | 'store'
-  | 'train'
-  | 'tree'
-  | 'trophy'
-  | 'tv'
-  | 'users'
-  | 'food'
-  | 'waves'
-  | 'wine'
-  | 'weight'
-  | 'wrench'
-  | 'zap'
-  | 'brush'
-  | 'key'
-  | 'search'
-  | 'map'
-  | 'book'
-  | 'package'
-  | 'camera'
-  | 'bird'
-  | 'watch'
-  | 'moon'
-  | 'egg'
-  | 'mail'
-  | 'target'
-  | 'lifebuoy'
-  | 'volleyball';
+/** One key per glyph in the bespoke set (vicewire-icons.tsx). */
+export type IconKey = VicewireIconKey;
 
-export const ICON_COMPONENTS: Record<IconKey, LucideIcon> = {
-  anchor: Anchor,
-  banknote: Banknote,
-  bed: BedDouble,
-  bike: Bike,
-  bird: Bird,
-  book: BookOpen,
-  building: Building2,
-  bus: Bus,
-  camera: Camera,
-  car: Car,
-  question: CircleQuestionMark,
-  cinema: Clapperboard,
-  cross: Cross,
-  crosshair: Crosshair,
-  dollarsign: CircleDollarSign,
-  nightclub: Disc3,
-  door: DoorOpen,
-  egg: Egg,
-  gym: Dumbbell,
-  factory: Factory,
-  ferris: FerrisWheel,
-  flag: Flag,
-  shoes: Footprints,
-  fuel: Fuel,
-  gem: Gem,
-  hardhat: HardHat,
-  home: Home,
-  landmark: Landmark,
-  layers: Layers,
-  lock: Lock,
-  mail: Mail,
-  moon: Moon,
-  pin: MapPin,
-  bar: Martini,
-  music: Music,
-  navigation: Navigation,
-  package: Package,
-  palmtree: Palmtree,
-  pill: Pill,
-  pizza: Pizza,
-  plane: Plane,
-  scissors: Scissors,
-  shield: Shield,
-  shirt: Shirt,
-  shopping: ShoppingBag,
-  sparkles: Sparkles,
-  star: Star,
-  store: Store,
-  target: Target,
-  train: Train,
-  tree: TreePine,
-  trophy: Trophy,
-  tv: Tv,
-  users: Users,
-  food: UtensilsCrossed,
-  watch: Watch,
-  waves: Waves,
-  wine: Wine,
-  weight: Weight,
-  wrench: Wrench,
-  zap: Zap,
-  brush: Brush,
-  key: KeyRound,
-  search: Search,
-  map: MapIcon,
-  lifebuoy: LifeBuoy,
-  volleyball: Volleyball,
-};
+export const ICON_COMPONENTS: Record<IconKey, VicewireIconComponent> =
+  VicewireIcons;
 
 /**
  * v0.33 D-2 — one distinct icon per kind: colour + glyph, gtatown-style.
  * Colour codes by KIND (type), never by set or tier — all 18 card sets
  * share one light-blue card pin; tier is text in the name only (no tier
- * filter). No two kinds share a glyph AND a colour (enforced by test):
- * loot boxes and SCOOP share the `package` glyph in different colours,
- * murals and flamingos share pink in different glyphs — colour is the
- * first read. The KIND colour wins over the layer colour for the kinds
+ * filter). No two kinds share a glyph AND a colour (enforced by test);
+ * v0.33.6: no two kinds share a glyph at all, and no two share a
+ * colour either — loot boxes (yellow open box) and SCOOP containers
+ * (teal container) no longer share a glyph, and murals (purple spray
+ * can) and flamingos (pink flamingo) no longer share a colour.
+ * Colour is the first read, glyph the second; the pair is unique
+ * per kind. The KIND colour wins over the layer colour for the kinds
  * below (see pinStyleForPlace); existing shop / gym / interior layer
  * colours stay, and the weapons / gyms / interiors / breakable rows
  * below repeat those layer colours so the table is the single source
  * of truth.
- * v0.33.3 (data lane): the six kinds the user named get their own
- * unmistakable read — cards keep the light-blue gem; cars are a RED
- * steering wheel (`lifebuoy` — Lucide's steering-wheel lookalike,
- * the ring with spokes, as gtatown draws it; red is the one warm hue
- * no other kind uses, so a car never reads as a basketball); hoops
- * are an orange ball (`volleyball` — Lucide 1.61 has no basketball
- * glyph; the volleyball reads as a ball at pin size, and the D-2
- * "no basketball glyph" note is retired); yellow boxes keep the
- * yellow package; flamingos keep the pink bird; drug stashes are
- * their own kind — a violet pill, distinct glyph AND colour from the
- * yellow box. Drug stashes are NOT the same thing as loot boxes:
- * the sources split them by name (stash/drug/weed/cocaine/cannabis/
- * acid in the name = a stash; a named item = a loot box). See
- * hidden_files/v0333-data/JOIN-REPORT.md for the split.
- * Glyphs are all Lucide (ISC, same stroke/weight as the rest of the
+ * v0.33.6: the glyphs are the bespoke literal set (vicewire-icons.tsx)
+ * — cards keep the light-blue CARD (no more gem); cars are a RED car
+ * silhouette (`car`, no more LifeBuoy steering wheel); hoops are an
+ * orange backboard + rim + ball (`hoop`, no more volleyball); loot
+ * boxes are a yellow open box (`lootbox`) and SCOOP containers their
+ * own teal container (`container`) — the two no longer share a glyph;
+ * flamingos are a pink flamingo (`flamingo`); drug stashes keep the
+ * violet pill; meteorites are a slate rock (`meteorite`); murals are
+ * a purple spray can (`spraycan`); watches are steel grey (`watch`,
+ * darkened so the white glyph reads); meditations are a green lotus
+ * (`lotus`, no more moon); magazines are a blue magazine (`magazine`);
+ * treasure is a gold chest (`chest`, no more star); bottles are a
+ * cyan bottle (`bottle`, no more mail); underwater is a deep-blue
+ * fish (`fish`, no more waves); equipment is a green kettlebell
+ * (`kettlebell`, no more weight); weapons are a lavender pistol
+ * (`pistol`, no more crosshair). Drug stashes are NOT the same thing
+ * as loot boxes: the sources split them by name (stash/drug/weed/
+ * cocaine/cannabis/acid in the name = a stash; a named item = a loot
+ * box). See hidden_files/v0333-data/JOIN-REPORT.md for the split.
+ * Glyphs are all bespoke SVG (same stroke/weight as the rest of the
  * set).
  */
 export type CollectibleKindId =
@@ -296,27 +113,27 @@ export type KindId =
   | 'weapons';
 
 export const KIND_STYLES: Record<KindId, { color: string; icon: IconKey }> = {
-  cards: { color: '#6FB7E8', icon: 'gem' },
-  'loot-box': { color: '#F2C230', icon: 'package' },
+  cards: { color: '#6FB7E8', icon: 'card' },
+  'loot-box': { color: '#F2C230', icon: 'lootbox' },
   'drug-stash': { color: '#7C3AED', icon: 'pill' },
   waink: { color: '#A9805B', icon: 'camera' },
-  scoop: { color: '#2EC4B6', icon: 'package' },
-  meteorite: { color: '#9B7EDE', icon: 'sparkles' },
-  hoops: { color: '#F28C28', icon: 'volleyball' },
-  murals: { color: '#F27FB0', icon: 'brush' },
-  flamingos: { color: '#F27FB0', icon: 'bird' },
-  watches: { color: '#B9BDC4', icon: 'watch' },
-  meditations: { color: '#58B368', icon: 'moon' },
-  magazines: { color: '#5B8DEF', icon: 'book' },
-  treasure: { color: '#E8B64C', icon: 'star' },
+  scoop: { color: '#2EC4B6', icon: 'container' },
+  meteorite: { color: '#5A6470', icon: 'meteorite' },
+  hoops: { color: '#F28C28', icon: 'hoop' },
+  murals: { color: '#A06CD5', icon: 'spraycan' },
+  flamingos: { color: '#F27FB0', icon: 'flamingo' },
+  watches: { color: '#8A919E', icon: 'watch' },
+  meditations: { color: '#58B368', icon: 'lotus' },
+  magazines: { color: '#5B8DEF', icon: 'magazine' },
+  treasure: { color: '#E8B64C', icon: 'chest' },
   'easter-eggs': { color: '#A8D94A', icon: 'egg' },
-  bottles: { color: '#4AD0D8', icon: 'mail' },
-  underwater: { color: '#2E6FB0', icon: 'waves' },
-  vehicles: { color: '#E5484D', icon: 'lifebuoy' },
+  bottles: { color: '#4AD0D8', icon: 'bottle' },
+  underwater: { color: '#2E6FB0', icon: 'fish' },
+  vehicles: { color: '#E5484D', icon: 'car' },
   breakable: { color: '#E07A5F', icon: 'home' },
   gyms: { color: '#ff8a5c', icon: 'gym' },
-  equipment: { color: '#7ddb8a', icon: 'weight' },
-  weapons: { color: '#c9a9ef', icon: 'crosshair' },
+  equipment: { color: '#7ddb8a', icon: 'kettlebell' },
+  weapons: { color: '#c9a9ef', icon: 'pistol' },
 };
 
 /** The kinds that shrink to coloured dots at island zoom (D-6). */
@@ -530,11 +347,11 @@ export function placeIconSvg(icon: IconKey, size = 17): string {
  */
 const TAG_ICONS: Record<string, IconKey> = {
   '#gas': 'fuel',
-  '#supermarket': 'shopping',
+  '#supermarket': 'cart',
   '#clothes': 'shirt',
-  '#shoes': 'shoes',
+  '#shoes': 'shoe',
   '#hair': 'scissors',
-  '#guns': 'crosshair',
+  '#guns': 'pistol',
   '#food': 'food',
   '#fastfood': 'pizza',
   '#vendor': 'store',
@@ -567,8 +384,8 @@ const TAG_ICONS: Record<string, IconKey> = {
   '#jail': 'lock',
   gym: 'gym',
   fitness: 'gym',
-  workout: 'weight',
-  equipment: 'weight',
+  workout: 'kettlebell',
+  equipment: 'kettlebell',
   strength: 'gym',
   breakable: 'home',
   residential: 'home',
@@ -591,7 +408,10 @@ const TAG_ICONS: Record<string, IconKey> = {
   'point-of-interest': 'pin',
   closed: 'lock',
   safehouse: 'key',
-  supermarket: 'shopping',
+  supermarket: 'cart',
+  bank: 'bank',
+  pawn: 'pawn',
+  arcade: 'arcade',
 };
 
 /** AI-suggested type → glyph (same set, so a categorised "?" reads true). */
@@ -601,7 +421,7 @@ export function iconKeyForAiCategory(
 ): IconKey {
   if (category === 'shop' && shopType) {
     const byShopType: Record<string, IconKey> = {
-      supermarket: 'shopping',
+      supermarket: 'cart',
       gas: 'fuel',
       petrol: 'fuel',
       food: 'food',
@@ -610,9 +430,12 @@ export function iconKeyForAiCategory(
       liquor: 'wine',
       pharmacy: 'pill',
       clothes: 'shirt',
-      shoes: 'shoes',
+      shoes: 'shoe',
       electronics: 'tv',
       hair: 'scissors',
+      bank: 'bank',
+      pawn: 'pawn',
+      arcade: 'arcade',
     };
     const hit = byShopType[shopType.trim().toLowerCase()];
     if (hit) return hit;
@@ -636,15 +459,16 @@ export function iconKeyForAiCategory(
 
 /** Layer → glyph, for layer rows and overlay chips. */
 export function iconKeyForLayer(layerId: string): IconKey {
-  if (layerId.startsWith('cards:')) return 'gem';
+  if (layerId.startsWith('cards:')) return 'card';
   const map: Record<string, IconKey> = {
     regions: 'pin',
     community: 'pin',
     interiors: 'door',
-    'shops-weapons': 'crosshair',
+    'shops-weapons': 'pistol',
     'shops-style': 'shirt',
     'shops-food': 'food',
     'shops-vehicles': 'car',
+    'gang-op': 'crown',
     lootable: 'dollarsign',
     'loot-heists': 'banknote',
     // v0.33 D-2: loot-collectibles is the one MULTI-kind layer
@@ -655,7 +479,7 @@ export function iconKeyForLayer(layerId: string): IconKey {
     // sheet is the legend for those.
     'loot-collectibles': 'sparkles',
     gyms: 'gym',
-    equipment: 'weight',
+    equipment: 'kettlebell',
     uncertain: 'question',
     'my-markers': 'star',
   };
@@ -687,9 +511,9 @@ export function iconKeyForPlace(
   }
   // v0.33 D-2: a kinded place wears its kind glyph everywhere — map
   // pins, chips, layer rows, detail sheets, search results, Ask
-  // answers — so a meditation reads as a moon in every surface, not
+  // answers — so a meditation reads as a lotus in every surface, not
   // just on the map. Kind beats tags: a gyms-layer place tagged
-  // 'workout' is a member gym (gym), not equipment (weight); a
+  // 'workout' is a member gym (gym), not equipment (kettlebell); a
   // breakable house keeps `home` in its breakable colour.
   const kind = kindForPlace(place);
   if (kind) return KIND_STYLES[kind].icon;
