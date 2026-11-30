@@ -10,6 +10,12 @@
 // PASS when regions are present, not a PASS-as-defect when they are
 // gone. P3 is likewise a PASS. Counts are 17 rects (lanes 4/4b),
 // not the 13 this script asserted at the gang-op baseline.
+// UPDATE NOTE (v0.33.6 ship, 2026-11-30): the count moved 17 -> 19 —
+// the v0.33.4 collectibles import positioned gang-op members on
+// Waxman Island, so Chatfield Storage & Logistics draws its own
+// grouped region (R6c), and one more region landed since lanes 4/4b.
+// The behaviour assertions are unchanged; only the count moved, the
+// same update the v0.33.4 ship made to the regions count (18 -> 19).
 import { createRequire } from 'node:module';
 import { rmSync, mkdirSync } from 'node:fs';
 const require = createRequire('/home/hatch/workspace/gta6-leonida-atlas/package.json');
@@ -76,7 +82,7 @@ if (!(await box.isChecked())) { await box.click(); await page.waitForTimeout(120
 await page.getByRole('button', { name: 'Close map filters' }).first().click();
 await page.waitForTimeout(1200);
 let m = await measure(page);
-check('P0 island baseline: 17 labels + 17 rects', m.labelCount === 17 && m.regionRectCount === 17, `labels=${m.labelCount} rects=${m.regionRectCount}`);
+check('P0 island baseline: 19 labels + 19 rects', m.labelCount === 19 && m.regionRectCount === 19, `labels=${m.labelCount} rects=${m.regionRectCount}`);
 
 // Open Kelly County, then Ambrosia from its area list.
 await page.getByRole('button', { name: 'Area', exact: false }).first().click();
@@ -90,7 +96,7 @@ await ambRow.click();
 await page.waitForTimeout(3000);
 m = await measure(page);
 console.log('Ambrosia sheet OPEN:', JSON.stringify({ labels: m.labelCount, rects: m.regionRectCount, masks: m.maskCount, sheet: m.areaSheetOpen }));
-check('P1 Ambrosia sheet open: regions KEPT (lane 2 fix — was 0/0 as the defect)', m.labelCount === 17 && m.regionRectCount === 17 && m.labels.some((t) => t.includes('Hog Stars Garage')), `labels=${m.labelCount} rects=${m.regionRectCount}`);
+check('P1 Ambrosia sheet open: regions KEPT (lane 2 fix — was 0/0 as the defect)', m.labelCount === 19 && m.regionRectCount === 19 && m.labels.some((t) => t.includes('Hog Stars Garage')), `labels=${m.labelCount} rects=${m.regionRectCount}`);
 
 // Picking a PLACE closes the area page but KEEPS the isolation (App.tsx
 // select(): "The area itself (and its isolation) stay put; only the page
@@ -135,7 +141,7 @@ if (await pillX.count()) { await pillX.click(); await page.waitForTimeout(1800);
 await shot(page, 'g22-isolation-exited');
 m = await measure(page);
 console.log('Isolation exited:', JSON.stringify({ labels: m.labelCount, rects: m.regionRectCount, masks: m.maskCount, pill: m.isolationPill }));
-check('P6 exiting isolation restores all 17 regions', m.labelCount === 17 && m.regionRectCount === 17 && m.maskCount === 0, `labels=${m.labelCount} rects=${m.regionRectCount} masks=${m.maskCount}`);
+check('P6 exiting isolation restores all 19 regions', m.labelCount === 19 && m.regionRectCount === 19 && m.maskCount === 0, `labels=${m.labelCount} rects=${m.regionRectCount} masks=${m.maskCount}`);
 
 await ctx.close();
 console.log('\n=== PILL-STATE SUMMARY ===');
