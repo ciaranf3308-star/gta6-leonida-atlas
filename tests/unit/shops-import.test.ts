@@ -211,22 +211,39 @@ describe('fbrito shops import — manifest', () => {
   });
 
   it('measures Rialto Islands the way the user framed it', () => {
-    expect(manifest.stats.rialtoPins).toBe(40);
-    expect(manifest.stats.rialtoByKind).toEqual({
-      'convenience-store': 2,
-      'pawn-shop': 3,
-      tattoo: 1,
-      weapons: 1,
-      clothes: 8,
-      'shoe-shop': 1,
+    // The islands themselves have NO shops in fbrito's data — they
+    // are residential (Vespucci Mansion and houses), and the 40-pin
+    // count an earlier version of this test asserted was a bug: the
+    // join measured a hardcoded northern box (Key Lento/Hamlet) and
+    // called it Rialto. The honest numbers: 0 pins on the islands,
+    // 31 mainland shops within 1000u of his framing centre (510,1147)
+    // — Bayside, Ocean Beach, Waxman Island — which is what his
+    // Rialto framing actually shows around the islands.
+    expect(manifest.stats.rialtoBbox).toEqual({
+      minX: -106.5,
+      maxX: 1225.8,
+      minY: 1020.7,
+      maxY: 1470.5,
+    });
+    expect(manifest.stats.rialtoPins).toBe(0);
+    expect(manifest.stats.rialtoByKind).toEqual({});
+    expect(manifest.stats.nearRialtoCentre).toEqual({ x: 510, y: 1147 });
+    expect(manifest.stats.nearRialtoRadiusU).toBe(1000);
+    expect(manifest.stats.nearRialtoPins).toBe(31);
+    expect(manifest.stats.nearRialtoByKind).toEqual({
+      'gas-station': 1,
+      'convenience-store': 1,
+      'car-wash': 1,
+      electronics: 2,
+      'shoe-shop': 2,
       'liquor-store': 1,
       'pay-n-spray': 1,
       bar: 7,
-      restaurant: 4,
-      'gas-station': 1,
+      restaurant: 6,
       'street-food': 5,
-      pool: 3,
       arcade: 2,
+      pool: 1,
+      'vehicle-rental': 1,
     });
   });
 

@@ -881,14 +881,28 @@ for (const h of held) {
                     : 'other';
   heldByReason[bucket] = (heldByReason[bucket] ?? 0) + 1;
 }
-// Rialto Islands bbox (from the v0.33.4 manifest's rialtoBbox).
-const RIALTO = { minX: -3500, maxX: 3500, minY: -6500, maxY: -3500 };
+// Rialto Islands bbox — the GTADB member bbox from the v0.33.4
+// manifest (rialtoBbox: x0 -106.5, x1 1225.8, y0 1020.7, y1 1470.5).
+// A 2026-11-30 bug hardcoded a northern box (x -3500..3500,
+// y -6500..-3500) instead and called its 40 Key Lento/Hamlet pins
+// "Rialto" — the true count on the islands is 0, and the manifest
+// now says so. Near-Rialto counts the mainland shops within 1000u
+// of the user's framing centre (510, 1147) — Bayside, Ocean Beach,
+// Waxman Island — which is what his Rialto framing actually shows
+// around the islands.
+const RIALTO = { minX: -106.5, maxX: 1225.8, minY: 1020.7, maxY: 1470.5 };
 const rialtoPins = resolved.filter(
   (p) => p.position.x >= RIALTO.minX && p.position.x <= RIALTO.maxX &&
     p.position.y >= RIALTO.minY && p.position.y <= RIALTO.maxY,
 );
 const rialtoByKind = {};
 for (const p of rialtoPins) rialtoByKind[p.kind] = (rialtoByKind[p.kind] ?? 0) + 1;
+const RIALTO_CENTRE = { x: 510, y: 1147 };
+const nearRialtoPins = resolved.filter(
+  (p) => Math.hypot(p.position.x - RIALTO_CENTRE.x, p.position.y - RIALTO_CENTRE.y) <= 1000,
+);
+const nearRialtoByKind = {};
+for (const p of nearRialtoPins) nearRialtoByKind[p.kind] = (nearRialtoByKind[p.kind] ?? 0) + 1;
 
 const manifest = {
   source: {
@@ -964,14 +978,18 @@ const manifest = {
     rialtoBbox: RIALTO,
     rialtoPins: rialtoPins.length,
     rialtoByKind,
+    nearRialtoCentre: RIALTO_CENTRE,
+    nearRialtoRadiusU: 1000,
+    nearRialtoPins: nearRialtoPins.length,
+    nearRialtoByKind,
   },
 };
 
 writeFileSync(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`);
 console.log(`resolved ${resolved.length} (fbrito ${byMethod.fbrito ?? 0}, gtatown-api ${byMethod['gtatown-api'] ?? 0})`);
 console.log(`held ${held.length}`);
+console.log(`rialto pins: ${rialtoPins.length} on the islands, ${nearRialtoPins.length} within 1000u of the framing centre`);
 console.log('by kind:', JSON.stringify(byKind));
 console.log('by layer:', JSON.stringify(byLayer));
 console.log('gt agreement:', JSON.stringify(gtAgreement));
 console.log('gt-only:', gtOnly.length, gtOnly.map((g) => g.title).join(' | '));
-console.log('rialto pins:', rialtoPins.length, JSON.stringify(rialtoByKind));
