@@ -1,3 +1,4 @@
+/* global indexedDB */
 // Demo B — a building: break-in + loot (step-9 re-run).
 // Ruling 1 (amended): break-in looted records feed NO §4.2 category —
 // Smash 'n' Grabs correctly stays 0; verify the amended expectation

@@ -429,8 +429,8 @@ try {
   await page.reload({ waitUntil: 'networkidle' });
   await page.waitForSelector('.atlas-map-canvas', { timeout: 15000 });
   await sleep(2500);
-  const progress3 = await progressText();
-  check('d restart: progress still 2 of 1,790', progress3.includes('2 of 1,790'), progress3.split('\n').slice(0, 2).join(' | '));
+  const progress3 = await collectionsHeader();
+  check('d restart: header still 18 sets · 480 cards · 2 found', progress3.header === '18 sets · 480 cards · 2 found', progress3.header);
 
   // ---- (d4) Remaining filter -----------------------------------------
   await navTab('Collections');

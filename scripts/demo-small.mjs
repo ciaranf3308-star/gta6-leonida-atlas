@@ -1,3 +1,4 @@
+/* global indexedDB */
 /* global document, MouseEvent */
 // Step-9 small items, part 1 (runs on :4330 unless noted):
 //  F-persistence re-check (demo-f-album profile, :4338): the card

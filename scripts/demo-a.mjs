@@ -1,3 +1,4 @@
+/* global indexedDB */
 // Demo A — one card collected (step-9 re-run).
 // Fresh profile -> restore seed v3 -> collect Vicki via Collections ->
 // set row + header move per card -> Ask (key-blocked,

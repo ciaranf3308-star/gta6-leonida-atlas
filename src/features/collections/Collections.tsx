@@ -21,7 +21,7 @@
  * again. Undo for a mark lives on the card (uncheck); undo for a
  * "Not here" report lives on the card it concerns.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import './collections.css';
 import '../album/album.css';
@@ -416,6 +416,11 @@ export function Collections({
   initialFilter = 'all',
   initialOpenSetId,
   initialSelectedItemId,
+  /** Bump when the Collections tab is tapped while already active:
+   * back to the set list from a card detail (the tab is the way
+   * home — a re-tap that does nothing strands the player in the
+   * detail with no list in reach). */
+  resetSignal = 0,
 }: {
   db: GameDatabase | null;
   onSelectPlace?: (locationId: string) => void;
@@ -429,10 +434,21 @@ export function Collections({
   /** Test hook (and future deep-link target): open the card detail for
    * this item on first render. */
   initialSelectedItemId?: string;
+  resetSignal?: number;
 }) {
   const [filter, setFilter] = useState<CollectionFilter>(initialFilter);
   const [openSetId, setOpenSetId] = useState<string | null>(initialOpenSetId ?? null);
   const [selectedId, setSelectedId] = useState<string | null>(initialSelectedItemId ?? null);
+  // A re-tap of the Collections tab drops back to the list. The ref
+  // guard keeps the first render (and the test hook above) intact —
+  // only a *change* in the signal clears the detail. The open set and
+  // filter stay: the player returns to the list where they were.
+  const resetSignalRef = useRef(resetSignal);
+  useEffect(() => {
+    if (resetSignalRef.current === resetSignal) return;
+    resetSignalRef.current = resetSignal;
+    setSelectedId(null);
+  }, [resetSignal]);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [photos, setPhotos] = useState<ReadonlyMap<string, string>>(new Map());

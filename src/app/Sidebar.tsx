@@ -663,15 +663,18 @@ export function CollectionsPanel({
   db,
   onSelect,
   onShowSetOnMap,
+  resetSignal = 0,
 }: {
   db?: GameDatabase | null;
   onSelect?: (id: string) => void;
   /** v0.33 Lane C: Collections → a set → "Show on map" starts a set drive. */
   onShowSetOnMap?: (setId: string) => void;
+  /** Bump on a re-tap of the Collections tab — back to the list. */
+  resetSignal?: number;
 }) {
   return (
     <div className="sidebar-content">
-      <Collections db={db ?? null} onSelectPlace={onSelect} onShowSetOnMap={onShowSetOnMap} />
+      <Collections db={db ?? null} onSelectPlace={onSelect} onShowSetOnMap={onShowSetOnMap} resetSignal={resetSignal} />
     </div>
   );
 }
@@ -684,6 +687,7 @@ export function Sidebar({
   showingCount,
   onSelect,
   onShowSetOnMap,
+  collectionsReset = 0,
 }: {
   places: Place[];
   allPlaces: Place[];
@@ -692,6 +696,8 @@ export function Sidebar({
   showingCount: number;
   onSelect: (id: string) => void;
   onShowSetOnMap?: (setId: string) => void;
+  /** Bump on a re-tap of the Collections tab — back to the list. */
+  collectionsReset?: number;
 }) {
   const navTab = useUiStore((s) => s.navTab);
   const findOpen = useUiStore((s) => s.findOpen);
@@ -751,7 +757,7 @@ export function Sidebar({
           onSelect={onSelect}
         />
       ) : (
-        <CollectionsPanel db={db} onSelect={onSelect} onShowSetOnMap={onShowSetOnMap} />
+        <CollectionsPanel db={db} onSelect={onSelect} onShowSetOnMap={onShowSetOnMap} resetSignal={collectionsReset} />
       )}
       <footer className="sidebar-footer">
         <div ref={setAccountEntryTarget} data-atlas-account-slot />

@@ -1,3 +1,4 @@
+/* global indexedDB */
 // Demo D — a discovery (DESIGN §9).
 // Fresh profile -> restore seed v3 -> Map to Mount Kalaga -> explore the
 // nearest explorable location (L1676 Redshaw's Gas & General Store,

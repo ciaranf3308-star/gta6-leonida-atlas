@@ -1,3 +1,4 @@
+/* global document, getComputedStyle */
 // Measure the card-detail hero box: is it the 5:7 portrait the CSS intends?
 import { launch } from './harness.mjs';
 
