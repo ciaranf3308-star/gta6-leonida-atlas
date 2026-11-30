@@ -98,8 +98,10 @@ async function measure(page) {
 async function ensureGangOpOn(page) {
   await page.getByRole('button', { name: 'Open map filters' }).first().click();
   await page.waitForTimeout(1000);
-  const box = page.locator('.map-filter-sheet label', { hasText: 'Gang operations' }).first().locator('input[type="checkbox"]').first();
-  if (!(await box.isChecked())) { await box.click(); await page.waitForTimeout(1200); }
+  // v0.33.9: the filter sheet is gone — the gang-op toggle is a kind-row
+  // button in the left slide-out drawer (aria-pressed, no checkbox).
+  const row = page.locator('.map-filter-drawer .kind-row', { hasText: 'Gang operations' }).first();
+  if ((await row.getAttribute('aria-pressed')) !== 'true') { await row.click(); await page.waitForTimeout(1200); }
   await page.getByRole('button', { name: 'Close map filters' }).first().click();
   await page.waitForTimeout(1200);
 }
@@ -257,15 +259,18 @@ check(
 // ---------- L3-5. All layers off again: banner absent, no regions ----------
 await page.getByRole('button', { name: 'Open map filters' }).first().click();
 await page.waitForTimeout(1000);
-const turnOff = page.locator('.map-filter-sheet button', { hasText: /Turn everything off/i }).first();
+const turnOff = page.locator('.map-filter-drawer button', { hasText: /Turn everything off/i }).first();
 if (await turnOff.count()) {
   await turnOff.click();
   await page.waitForTimeout(1200);
 } else {
-  // Fallback: uncheck every checked layer box in the sheet.
-  const boxes = page.locator('.map-filter-sheet input[type="checkbox"]');
-  for (let i = 0; i < (await boxes.count()); i++) {
-    if (await boxes.nth(i).isChecked()) { await boxes.nth(i).click(); await page.waitForTimeout(300); }
+  // Fallback: tap every on kind-row in the drawer until none is left
+  // (v0.33.9: the sheet's checkboxes are kind-row buttons now).
+  for (let i = 0; i < 60; i++) {
+    const on = page.locator('.map-filter-drawer .kind-row.is-on').first();
+    if (!(await on.count())) break;
+    await on.click();
+    await page.waitForTimeout(300);
   }
   await page.waitForTimeout(1200);
 }

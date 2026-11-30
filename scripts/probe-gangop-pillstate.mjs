@@ -77,8 +77,10 @@ await page.waitForTimeout(3000);
 // Turn the gang-op layer on.
 await page.getByRole('button', { name: 'Open map filters' }).first().click();
 await page.waitForTimeout(1000);
-const box = page.locator('.map-filter-sheet label', { hasText: 'Gang operations' }).first().locator('input[type="checkbox"]').first();
-if (!(await box.isChecked())) { await box.click(); await page.waitForTimeout(1200); }
+// v0.33.9: the filter sheet is gone — the gang-op toggle is a kind-row
+// button in the left slide-out drawer (aria-pressed, no checkbox).
+const row = page.locator('.map-filter-drawer .kind-row', { hasText: 'Gang operations' }).first();
+if ((await row.getAttribute('aria-pressed')) !== 'true') { await row.click(); await page.waitForTimeout(1200); }
 await page.getByRole('button', { name: 'Close map filters' }).first().click();
 await page.waitForTimeout(1200);
 let m = await measure(page);

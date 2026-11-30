@@ -113,9 +113,8 @@ await page.waitForTimeout(3000);
 // ---------- Baseline: layer on draws 13 grouped regions ----------
 await page.getByRole('button', { name: 'Open map filters' }).first().click();
 await page.waitForTimeout(1000);
-const gangRow = page.locator('.map-filter-sheet label', { hasText: 'Gang operations' }).first();
-const box = gangRow.locator('input[type="checkbox"]').first();
-if (!(await box.isChecked())) { await box.click(); await page.waitForTimeout(1200); }
+const gangRow = page.locator('.map-filter-drawer .kind-row', { hasText: 'Gang operations' }).first();
+if ((await gangRow.getAttribute('aria-pressed')) !== 'true') { await gangRow.click(); await page.waitForTimeout(1200); }
 await page.getByRole('button', { name: 'Close map filters' }).first().click();
 await page.waitForTimeout(1500);
 const m1 = await measure(page);
@@ -137,10 +136,10 @@ check(
 // The layer toggle is still ON while the sheet is open — read it back.
 await page.getByRole('button', { name: 'Open map filters' }).first().click();
 await page.waitForTimeout(1000);
-const gangStillOn = await page.locator('.map-filter-sheet label', { hasText: 'Gang operations' }).first().locator('input[type="checkbox"]').first().isChecked().catch(() => null);
+const gangStillOn = await page.locator('.map-filter-drawer .kind-row', { hasText: 'Gang operations' }).first().getAttribute('aria-pressed').then((v) => v === 'true').catch(() => null);
 await page.getByRole('button', { name: 'Close map filters' }).first().click();
 await page.waitForTimeout(900);
-console.log('gang-op checkbox with Kelly sheet open:', gangStillOn);
+console.log('gang-op drawer row with Kelly sheet open:', gangStillOn);
 check(
   'R8b regions survive opening the Kelly area page (layer on, sheet open)',
   m2.labelCount === 19 && m2.dashedRectCount === 19,

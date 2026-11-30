@@ -2,7 +2,7 @@
 // Demo lane 5 — gang-op likely-area regions (v0.32 regions-fix, lane 5 re-run).
 // 390px, DPR 2, Playwright Chromium, fresh profile `demo-gangop` (wiped).
 // Served from `vite preview` on $PORT (default 4330; final build, ATLAS_BASE_PATH set).
-//   - Gang operations row exists in the Layers sheet; turning it on draws
+//   - Gang operations row exists in the filter drawer; turning it on draws
 //     the regions (dashed rects + permanent labels, 19 grouped rects for
 //     35 regions: split 28 own / 7 county / 2 no-extent, lanes 4/4b + v0.33 import).
 //   - Kelly rect carries Walker Farm ALONE (county-estimate label);
@@ -161,8 +161,10 @@ async function ensureGangOpOn(page) {
   // deep-link navigation switches gang-op off again. Re-enable it.
   await page.getByRole('button', { name: 'Open map filters' }).first().click();
   await page.waitForTimeout(1000);
-  const box = page.locator('.map-filter-sheet label', { hasText: 'Gang operations' }).first().locator('input[type="checkbox"]').first();
-  if (!(await box.isChecked())) { await box.click(); await page.waitForTimeout(1200); }
+  // v0.33.9: the filter sheet is gone — the gang-op toggle is a kind-row
+  // button in the left slide-out drawer (aria-pressed, no checkbox).
+  const row = page.locator('.map-filter-drawer .kind-row', { hasText: 'Gang operations' }).first();
+  if ((await row.getAttribute('aria-pressed')) !== 'true') { await row.click(); await page.waitForTimeout(1200); }
   await page.getByRole('button', { name: 'Close map filters' }).first().click();
   await page.waitForTimeout(1200);
 }
@@ -208,13 +210,12 @@ await shot(page, 'g00-layer-off-default');
 // ---------- 2. Turn the gang-op layer on via the Layers sheet ----------
 await page.getByRole('button', { name: 'Open map filters' }).first().click();
 await page.waitForTimeout(1000);
-const gangRow = page.locator('.map-filter-sheet label', { hasText: 'Gang operations' }).first();
+const gangRow = page.locator('.map-filter-drawer .kind-row', { hasText: 'Gang operations' }).first();
 const gangRowCount = await gangRow.count();
-console.log('Gang operations row in Layers sheet:', gangRowCount);
-check('R1 Layers sheet lists a "Gang operations" row', gangRowCount > 0, gangRowCount ? (await gangRow.innerText()).replace(/\s+/g, ' ').slice(0, 160) : 'missing');
+console.log('Gang operations row in the filter drawer:', gangRowCount);
+check('R1 filter drawer lists a "Gang operations" row', gangRowCount > 0, gangRowCount ? (await gangRow.innerText()).replace(/\s+/g, ' ').slice(0, 160) : 'missing');
 if (gangRowCount) {
-  const box = gangRow.locator('input[type="checkbox"]').first();
-  if (!(await box.isChecked())) { await box.click(); await page.waitForTimeout(1200); }
+  if ((await gangRow.getAttribute('aria-pressed')) !== 'true') { await gangRow.click(); await page.waitForTimeout(1200); }
 }
 await page.getByRole('button', { name: 'Close map filters' }).first().click();
 await page.waitForTimeout(1500);
@@ -320,10 +321,10 @@ check(
 // The layer toggle is still ON while the sheet is open — read it back.
 await page.getByRole('button', { name: 'Open map filters' }).first().click();
 await page.waitForTimeout(1000);
-const gangStillOn = await page.locator('.map-filter-sheet label', { hasText: 'Gang operations' }).first().locator('input[type="checkbox"]').first().isChecked().catch(() => null);
+const gangStillOn = await page.locator('.map-filter-drawer .kind-row', { hasText: 'Gang operations' }).first().getAttribute('aria-pressed').then((v) => v === 'true').catch(() => null);
 await page.getByRole('button', { name: 'Close map filters' }).first().click();
 await page.waitForTimeout(900);
-console.log('gang-op checkbox with Kelly sheet open:', gangStillOn);
+console.log('gang-op drawer row with Kelly sheet open:', gangStillOn);
 check(
   'R8b regions survive opening the Kelly area page (layer on, sheet open)',
   m2.labelCount === 19 && m2.dashedRectCount === 19,
@@ -398,8 +399,8 @@ await page.goto(BASE, { waitUntil: 'domcontentloaded' });
 await page.waitForTimeout(2500);
 await page.getByRole('button', { name: 'Open map filters' }).first().click();
 await page.waitForTimeout(1000);
-const gangBox2 = page.locator('.map-filter-sheet label', { hasText: 'Gang operations' }).first().locator('input[type="checkbox"]').first();
-if (await gangBox2.isChecked()) { await gangBox2.click(); await page.waitForTimeout(1200); }
+const gangRow2 = page.locator('.map-filter-drawer .kind-row', { hasText: 'Gang operations' }).first();
+if ((await gangRow2.getAttribute('aria-pressed')) === 'true') { await gangRow2.click(); await page.waitForTimeout(1200); }
 await page.getByRole('button', { name: 'Close map filters' }).first().click();
 await page.waitForTimeout(1200);
 await shot(page, 'g06-layer-off-again');
