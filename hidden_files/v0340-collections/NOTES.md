@@ -140,9 +140,10 @@ the backup parser so notes survive restore). Nothing else on that screen.
 
 - tsc clean, full-repo lint 0 errors / 4 pre-existing warnings (untouched
   scripts only).
-- Vitest 1604/1604 over 142 files, one clean run (2026-11-30, 475s) on
-  the pre-slotsFound source; final full run in progress after the
-  slotsFound + 1 new test (expect 1605).
+- Vitest **1605/1605 over 142 files**, one clean run (2026-11-30, ~263s)
+  on the final source (1604 + 1 new slotsFound test). An earlier full
+  run was killed by a runtime restart mid-run (no log written);
+  re-run clean after recovery.
 - Production build 4 (current): `index-Cyob2N51.js`, SW cache
   `atlas-b40404d5-605ec0620980`, offline core 42. (Build 2 was
   `index-CkSOZV6D.js` / `atlas-b40404d5-6e261f014078`; build 3
