@@ -1,0 +1,2157 @@
+{
+  "manifest": [
+    {
+      "slotId": "card-checklist:vice-city-narcos:beck-r-heffer:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-narcos/vice-city-narcos--beck-r-heffer--silver-front.webp",
+      "bytes": 8450,
+      "sha256": "20ddea9073eeb2cba5a4287640a238d801e31d993009f2d7e2461e2eb7728c99",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-narcos:beck-r-heffer:orange",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-narcos/vice-city-narcos--beck-r-heffer--orange-front.webp",
+      "bytes": 15266,
+      "sha256": "97dff5676d1120c3dc89a4a2930832f3b2841422e177b49d0f1025290c3822fa",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-narcos:beck-r-heffer:teal",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-narcos/vice-city-narcos--beck-r-heffer--teal-front.webp",
+      "bytes": 12518,
+      "sha256": "152b5fc4ffc385618daca3486aa7af8b736110a73e0be86fcf45c858ded95972",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-narcos:dylan-ezequiel-mack-jr:bronze",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-narcos/vice-city-narcos--dylan-ezequiel-mack-jr--bronze-front.webp",
+      "bytes": 16032,
+      "sha256": "2a32db76137bc86d3e9bbc04c06c6486c0f7691ab38fafa14a08e97813c25f96",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-narcos:dylan-ezequiel-mack-jr:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-narcos/vice-city-narcos--dylan-ezequiel-mack-jr--silver-front.webp",
+      "bytes": 9008,
+      "sha256": "94268d11fc89cf4b9541b915b21911d55797c0d59cd9754bce5aae12054e4f7d",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-narcos:dylan-ezequiel-mack-jr:gold",
+      "view": "back",
+      "localFile": "public/assets/cards/vice-city-narcos/vice-city-narcos--dylan-ezequiel-mack-jr--gold-back.webp",
+      "bytes": 10608,
+      "sha256": "1aa90e87ab073a59e0096b4ef6ba61b59c61a255f478cb0f1da8ebd3b52a5a9a",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-narcos:kyle-lewicki:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-narcos/vice-city-narcos--kyle-lewicki--silver-front.webp",
+      "bytes": 5018,
+      "sha256": "54aa07c2e1d9cb3642ca3c501ee07bf9dc9eaa8e0c3ac97e423f236c9bd55a88",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-narcos:kyle-lewicki:orange",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-narcos/vice-city-narcos--kyle-lewicki--orange-front.webp",
+      "bytes": 9178,
+      "sha256": "c20f2705655c870f8b04e2e540f0ca76187f007104d011960de81039373a6a41",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-narcos:kyle-lewicki:teal",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-narcos/vice-city-narcos--kyle-lewicki--teal-front.webp",
+      "bytes": 6138,
+      "sha256": "58bf55aef4d2756e80c937dcf502d0f799a026c69221e84ca0eb2d2603f228e5",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-narcos:leroy-rook:bronze",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-narcos/vice-city-narcos--leroy-rook--bronze-front.webp",
+      "bytes": 6486,
+      "sha256": "6ad380a7136acbd86bbbe12be8f0069adef02170a88ac029c0583ebd9cffec07",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-narcos:leroy-rook:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-narcos/vice-city-narcos--leroy-rook--silver-front.webp",
+      "bytes": 14436,
+      "sha256": "6330af1c0b0f60ded2dcb19ca68d11ddcd9e68f030c10ab5d7fa9c1a7f06e745",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-narcos:leroy-rook:gold",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-narcos/vice-city-narcos--leroy-rook--gold-front.webp",
+      "bytes": 16998,
+      "sha256": "fb0cbb782d36b9481d7185c6b7335b96a46413f62b1ef443a48f2a5a324940f0",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-narcos:nicky-mcvee:bronze",
+      "view": "back",
+      "localFile": "public/assets/cards/vice-city-narcos/vice-city-narcos--nicky-mcvee--bronze-back.webp",
+      "bytes": 17330,
+      "sha256": "400e1a0ad7cf1a3ecd7dab873ae314d13445769c4bf8682e3bac5c215f0b7074",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-narcos:nicky-mcvee:silver",
+      "view": "back",
+      "localFile": "public/assets/cards/vice-city-narcos/vice-city-narcos--nicky-mcvee--silver-back.webp",
+      "bytes": 13078,
+      "sha256": "766c6e09ac5ad4c6aeac0e44afb20657bfc71bfff61258e3fa11e866d22fe455",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-narcos:nicky-mcvee:gold",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-narcos/vice-city-narcos--nicky-mcvee--gold-front.webp",
+      "bytes": 4978,
+      "sha256": "b9dff480c6605e5b4d3b89c7b486606141dbed8287cbbf896e191e8fc1f2c74a",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-narcos:otis-adams:silver",
+      "view": "back",
+      "localFile": "public/assets/cards/vice-city-narcos/vice-city-narcos--otis-adams--silver-back.webp",
+      "bytes": 10642,
+      "sha256": "343c13d8ac796e92349a8ec4546594d43ea21ef1303e2ffacb8451d1b2311760",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-narcos:otis-adams:orange",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-narcos/vice-city-narcos--otis-adams--orange-front.webp",
+      "bytes": 15706,
+      "sha256": "bfb5caea5a1826bf6a014eb859ac0a47e78522a4830289ffdda176d0ce107c73",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-narcos:otis-adams:teal",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-narcos/vice-city-narcos--otis-adams--teal-front.webp",
+      "bytes": 11584,
+      "sha256": "2d54f91b2ac70d7c2ef2fe0af961a5fc6b3582d058e8577dea536fc8317456cd",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-pounders:dravy-mease:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-pounders/los-santos-pounders--dravy-mease--silver-front.webp",
+      "bytes": 13868,
+      "sha256": "26e14377b43d4d314f6611ef8dca7f7336277970763115819f00046c04155e91",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-pounders:dravy-mease:yellow",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-pounders/los-santos-pounders--dravy-mease--yellow-front.webp",
+      "bytes": 14270,
+      "sha256": "ed580b37476d73c5b52e270c6d8034009da58ae2fac498cb1ee7ddf009972581",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-pounders:laki-maivia:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-pounders/los-santos-pounders--laki-maivia--silver-front.webp",
+      "bytes": 15422,
+      "sha256": "f361ac17b3e56aa11d1809250e5b4b5de19508da3993a9d13eaa2b3e357e4232",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-pounders:laki-maivia:bronze",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-pounders/los-santos-pounders--laki-maivia--bronze-front.webp",
+      "bytes": 10920,
+      "sha256": "f439169761d1c61e4ddaff54571b1fc4a64db48ae8a7847f2aeea100adcc8933",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-pounders:laki-maivia:gold",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-pounders/los-santos-pounders--laki-maivia--gold-front.webp",
+      "bytes": 8848,
+      "sha256": "e11b7a6f868f6d95fb8b05d64cdd047f4d933fafd587032f693e763aee587993",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-pounders:maximus-goldbart:yellow",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-pounders/los-santos-pounders--maximus-goldbart--yellow-front.webp",
+      "bytes": 11116,
+      "sha256": "64454aff03b576795cfc9dc9cc512621a5a383fc4a2797b84db41285aae5c15e",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-pounders:maximus-goldbart:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-pounders/los-santos-pounders--maximus-goldbart--silver-front.webp",
+      "bytes": 5840,
+      "sha256": "f1821c47378320decd893ed1a6205e2bdc5faaff585893d08fd4fb9d4f7b08b9",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-pounders:randolph-topolski:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-pounders/los-santos-pounders--randolph-topolski--silver-front.webp",
+      "bytes": 7782,
+      "sha256": "43bd888c1e8a87f252c98011a98b2b4c2dfddcc57347eb26db2bca0e28e63c39",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-pounders:randolph-topolski:bronze",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-pounders/los-santos-pounders--randolph-topolski--bronze-front.webp",
+      "bytes": 4384,
+      "sha256": "92b7c7bbffb16c61513a911da5c1860a218ee888d55909d9731d39433f9b1cdb",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-pounders:randolph-topolski:gold",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-pounders/los-santos-pounders--randolph-topolski--gold-front.webp",
+      "bytes": 4992,
+      "sha256": "3d8d0b6b0b3ad4c394ae60cabf7f8abda27ec9b87c0163a0820ce36715f52f96",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-pounders:rider-butler:silver",
+      "view": "back",
+      "localFile": "public/assets/cards/los-santos-pounders/los-santos-pounders--rider-butler--silver-back.webp",
+      "bytes": 14628,
+      "sha256": "f6b5c865fb6662903937fbdcfaa6bccd60df4b3fb2d8bc4c214d23a3266bd15f",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-pounders:rider-butler:bronze",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-pounders/los-santos-pounders--rider-butler--bronze-front.webp",
+      "bytes": 5924,
+      "sha256": "68f097a7fa1062cd8f623180be0c812992a1fedf4ec282807937042a12614ac4",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-pounders:rider-butler:gold",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-pounders/los-santos-pounders--rider-butler--gold-front.webp",
+      "bytes": 9656,
+      "sha256": "e559b1e79f265b3a156a961962834bc5fb523406c33863e1fcb8a9d681c33a7f",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-pounders:sione-apa:yellow",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-pounders/los-santos-pounders--sione-apa--yellow-front.webp",
+      "bytes": 11112,
+      "sha256": "328b1b880cf668cfd0c9626efed0058cdcc29efb7e7d761c0f2f7543d0d6e042",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-pounders:sione-apa:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-pounders/los-santos-pounders--sione-apa--silver-front.webp",
+      "bytes": 8846,
+      "sha256": "503f92ada15492044f1651086352a598c699ab3a8ea6b94a8299f06f72cf30c6",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:captain-kreuks:blue",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--captain-kreuks--blue-front.webp",
+      "bytes": 5484,
+      "sha256": "2e4f9b6583b9ac9165b697a5fc63eb9df4ad805cbe6b17b81c1e751724129790",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:captain-kreuks:maroon",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--captain-kreuks--maroon-front.webp",
+      "bytes": 16020,
+      "sha256": "338f46f5dbc3bf43b46634071276013ad94408eee02f443cd4390afec08dc0c8",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:captain-kreuks:purple",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--captain-kreuks--purple-front.webp",
+      "bytes": 13432,
+      "sha256": "0688a2c24a56ccb7f86a5a4411efd28f7424e7109e2821845cf58ee8eabb07c4",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:death-of-swallow:blue",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--death-of-swallow--blue-front.webp",
+      "bytes": 15146,
+      "sha256": "5bc6c317930ceb6e02225f3d58667373563db108d560be8c243088cafe0a525a",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:death-of-swallow:maroon",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--death-of-swallow--maroon-front.webp",
+      "bytes": 13338,
+      "sha256": "692ab3e6712cde9d6b87612789a26606a1dc2e75505fa9f7fddf41d5c3241c6b",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:death-of-swallow:purple",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--death-of-swallow--purple-front.webp",
+      "bytes": 12370,
+      "sha256": "23a6c5d643aab73030a4f20cf28154bae7e32bd6e44cbb1c768c85b281ae699b",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:diddler:maroon",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--diddler--maroon-front.webp",
+      "bytes": 5756,
+      "sha256": "a299427a3806aab02e4831a062c1c992e7285e8012c51a766d83882db75c50d7",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:diddler:purple",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--diddler--purple-front.webp",
+      "bytes": 8662,
+      "sha256": "70e4f0183864673a3df8775c0c780aeec74bb661c2489c17b470fcbe8223bb52",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:disastrous-duo:blue",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--disastrous-duo--blue-front.webp",
+      "bytes": 4710,
+      "sha256": "5d3dacdfe90eb665ea3260f35197a89b757e74f75c6bee6d28420978854bd27c",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:disastrous-duo:maroon",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--disastrous-duo--maroon-front.webp",
+      "bytes": 5694,
+      "sha256": "028db27e891e5a3c8307e7a6193689c5f31cd7c2c8b986a0f8e16cc5f46b6700",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:disastrous-duo:purple",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--disastrous-duo--purple-front.webp",
+      "bytes": 13944,
+      "sha256": "330c89e969216b2eee393d624cc8007c9a98a81e922aada15281a2101e851146",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:ifred:purple",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--ifred--purple-front.webp",
+      "bytes": 16390,
+      "sha256": "be5e2e398295dbbf522371b66b7ff8d66364befe99f03bf2fc396a53d1ba9030",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:illuminaughty:blue",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--illuminaughty--blue-front.webp",
+      "bytes": 16046,
+      "sha256": "72087918a112120721dad6fb12fcdf7dec7e4ab2768470d18caa4110723a774a",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:illuminaughty:maroon",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--illuminaughty--maroon-front.webp",
+      "bytes": 18178,
+      "sha256": "0bca79d9e0e1780cf478f26eed67486fe584722979041efcde3a6786c97e30de",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:illuminaughty:purple",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--illuminaughty--purple-front.webp",
+      "bytes": 11284,
+      "sha256": "87348ddd311adc9bd593abf2869d5e7cd62d917470a5ae69aeb3aa5388c61bf1",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:ratface:blue",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--ratface--blue-front.webp",
+      "bytes": 5300,
+      "sha256": "3435fb40dd84fbe67bd72d1930b3f6c7e8cdeaf662c906a9b6b9400b9d2b837a",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:ratface:maroon",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--ratface--maroon-front.webp",
+      "bytes": 4510,
+      "sha256": "1e357fb4d9560f99d6012f063067f83462b22a44b6e09ebff238e394e0b9e8fb",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:ratface:purple",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--ratface--purple-front.webp",
+      "bytes": 5878,
+      "sha256": "8011627f2b4eeb4926e0829274cd793436101b14a946ed32dc057c5b3a11de7c",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:silver-age-betrayal:blue",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--silver-age-betrayal--blue-front.webp",
+      "bytes": 18602,
+      "sha256": "5d46c869a86a526a43e19d60c6552fb26443ab34c88140d73494c3ee924c9764",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:silver-age-betrayal:maroon",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--silver-age-betrayal--maroon-front.webp",
+      "bytes": 16406,
+      "sha256": "cd8b94fa4b301d7f04cef9336c44ea3ded37ef4f4ee8f36aa93bc1251b3bcaea",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:silver-age-betrayal:purple",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--silver-age-betrayal--purple-front.webp",
+      "bytes": 17146,
+      "sha256": "e23c2218c4501b75fd77b897e1abb740452bbda07e32d4f0d3c31f7e1517b59c",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:swallow:blue",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--swallow--blue-front.webp",
+      "bytes": 6924,
+      "sha256": "9745dded18d18315d2519cac5cf2675f5b989a80752ab565675e8820fd040c39",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:swallow:maroon",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--swallow--maroon-front.webp",
+      "bytes": 8564,
+      "sha256": "c6cb2da75928e0f822296b47ae8e1c2a06f9a71deb9feb952da8bb53cc434e18",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:swallow:purple",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--swallow--purple-front.webp",
+      "bytes": 8096,
+      "sha256": "c5591f483e1e9816d93e615d41dc86e775416e1f4f44c9f143db49ed91a415c6",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:the-ratster:blue",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--the-ratster--blue-front.webp",
+      "bytes": 12020,
+      "sha256": "b2ae97c7b1673c40faf6129b7c939a2fe341ed6e087164083d146fbc94781719",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:the-ratster:maroon",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--the-ratster--maroon-front.webp",
+      "bytes": 12484,
+      "sha256": "28b23c429a249a8276aa883f5b94a5bcb596c6321c08e6d5e5fea667c5a73c0a",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:todd:blue",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--todd--blue-front.webp",
+      "bytes": 13148,
+      "sha256": "9e57f3b4e3ad7479e1dc5123ff97107bdd9c0d85dffa157ee21cbce5e89c0abb",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:todd:maroon",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--todd--maroon-front.webp",
+      "bytes": 16110,
+      "sha256": "1a54c788e0665b194821c904901283d17e7ff04b1205ce5271adc4147f90292a",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:todd:purple",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--todd--purple-front.webp",
+      "bytes": 16112,
+      "sha256": "c0d22886395c8599a72d60de41f68c447e1a73e117b5ba9bb4a63f68d7b09db8",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:wokester:blue",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--wokester--blue-front.webp",
+      "bytes": 8428,
+      "sha256": "37bdc34f686784b63d1011824c5c9489e4f31a5c9dfcf96abce827bf8e907339",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:the-legends-of-ratface:wokester:maroon",
+      "view": "front",
+      "localFile": "public/assets/cards/the-legends-of-ratface/the-legends-of-ratface--wokester--maroon-front.webp",
+      "bytes": 18234,
+      "sha256": "68bda525f98848543f3ea2819d329485300022f8a50993e0044d44ae8ed5fb77",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-corkers:anthony-herndon:bronze",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-corkers/los-santos-corkers--anthony-herndon--bronze-front.webp",
+      "bytes": 3858,
+      "sha256": "b82953092cef352ab00c54b7b220a8f07b22401077f276dee670d8f3469eb75c",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-corkers:anthony-herndon:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-corkers/los-santos-corkers--anthony-herndon--silver-front.webp",
+      "bytes": 9212,
+      "sha256": "ed56cdae0c256a2b9315c5161e3a2cd588ff1d2642ef1c329ac91e1182b29f46",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-corkers:carlos-larios:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-corkers/los-santos-corkers--carlos-larios--silver-front.webp",
+      "bytes": 14192,
+      "sha256": "76208dff8911b341bd2afd05658a47f5f74fd514b2204d5d99e44b5b39f12925",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-corkers:franklin-turner:silver",
+      "view": "back",
+      "localFile": "public/assets/cards/los-santos-corkers/los-santos-corkers--franklin-turner--silver-back.webp",
+      "bytes": 16308,
+      "sha256": "6e8fbd0c72122c80a6499d081c93fbcfe7a6e36e87fcb05a6e2885c6940a9a57",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-corkers:franklin-turner:gold",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-corkers/los-santos-corkers--franklin-turner--gold-front.webp",
+      "bytes": 9982,
+      "sha256": "7d767043849f36f62c149e483ad56ef63829bd2fdfb4d438257e4789a84d3684",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-corkers:jonah-clemmons:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-corkers/los-santos-corkers--jonah-clemmons--silver-front.webp",
+      "bytes": 6372,
+      "sha256": "c040d96f757129bb123a7e2cd4c77f697f4ad3f96085accab6886600b6d22aa8",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-manatees:anthony-ross:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-manatees/vice-city-manatees--anthony-ross--silver-front.webp",
+      "bytes": 11132,
+      "sha256": "ef92ea7683d1cbca8db7f694187d0ceca597cc49c10cbe34ea9aa8e469510d35",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-manatees:anthony-ross:green",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-manatees/vice-city-manatees--anthony-ross--green-front.webp",
+      "bytes": 13452,
+      "sha256": "ad83961d7a27a0ee0e2ca3b39939ccb9435affb75c8042894117870f4837dbfa",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-manatees:delord-nathan-alford:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-manatees/vice-city-manatees--delord-nathan-alford--standard-front.webp",
+      "bytes": 9014,
+      "sha256": "e94f7ad24c92ef499fb742efda2579b446eeb5e4a6b50ca84abe57f2a7c65934",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-manatees:dominic-brizzolato:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-manatees/vice-city-manatees--dominic-brizzolato--silver-front.webp",
+      "bytes": 9966,
+      "sha256": "3e0a4965ebfe1105b6a1b143d3ac9bf29f376abeb60480fac3ce738234801a03",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-manatees:dominic-brizzolato:gold",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-manatees/vice-city-manatees--dominic-brizzolato--gold-front.webp",
+      "bytes": 7080,
+      "sha256": "c92c101deaf0fc83922e5f4195974c6f549ba0729e02f9890eead97e4b6d238d",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-manatees:georgie-macklerath:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-manatees/vice-city-manatees--georgie-macklerath--silver-front.webp",
+      "bytes": 4740,
+      "sha256": "fb56282e1314585c907dbf339156a369626a0aa2a37db7b301d56901614a8d4a",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-manatees:georgie-macklerath:gold",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-manatees/vice-city-manatees--georgie-macklerath--gold-front.webp",
+      "bytes": 12848,
+      "sha256": "990391729c8bcc5573696b9b37e6b39399ed68ead31a500e9b977a6b87b2e1a9",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-manatees:john-morgan:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-manatees/vice-city-manatees--john-morgan--silver-front.webp",
+      "bytes": 7774,
+      "sha256": "44349f7c1cb79d921698afa7ce41acb394951a210e96cc35834fcb4932f25428",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-manatees:john-morgan:green",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-manatees/vice-city-manatees--john-morgan--green-front.webp",
+      "bytes": 8556,
+      "sha256": "469548addabee8e308a63f242444e9fac31be46e7ce835d1f0f2bf403831560f",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-manatees:maleek-rivers:gold",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-manatees/vice-city-manatees--maleek-rivers--gold-front.webp",
+      "bytes": 14254,
+      "sha256": "c65ecd4d151c8a7b92a9f8450e028e0783c08a05fa3a10ea92d2b94c95a3c9fd",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-manatees:maleek-rivers:bronze",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-manatees/vice-city-manatees--maleek-rivers--bronze-front.webp",
+      "bytes": 10278,
+      "sha256": "86289bed7efc3e87902387a6d7cf1c751f1d32ffbd2dc112a1592f619543be59",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-manatees:maleek-rivers:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-manatees/vice-city-manatees--maleek-rivers--silver-front.webp",
+      "bytes": 5542,
+      "sha256": "404ad33764aa208ef667eecda302dc911e228e52dcba7f97c4f35a84d87bb7df",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-manatees:tusi-taufua:silver",
+      "view": "back",
+      "localFile": "public/assets/cards/vice-city-manatees/vice-city-manatees--tusi-taufua--silver-back.webp",
+      "bytes": 8902,
+      "sha256": "5a09efcf4c132f1002bce6540b4d70e481be7f6cfc9379d01f0b7b7b0552335b",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-manatees:tusi-taufua:green",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-manatees/vice-city-manatees--tusi-taufua--green-front.webp",
+      "bytes": 12038,
+      "sha256": "92342e899d3f04a4a67819aa948ab40f8d09228faa629d5d7710891403298095",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-panic:chibuike-bello:bronze",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-panic/los-santos-panic--chibuike-bello--bronze-front.webp",
+      "bytes": 7714,
+      "sha256": "4721f290d1ad45eaf23ab1aec2fc1e559329fb7e1e0e69456500f1ed62cb7c05",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-panic:chibuike-bello:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-panic/los-santos-panic--chibuike-bello--silver-front.webp",
+      "bytes": 18336,
+      "sha256": "4d64f9d590433b620151ae4c47d31f3efe30268bc71aa8ce8d402e0b9a0114e3",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-panic:chibuike-bello:gold",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-panic/los-santos-panic--chibuike-bello--gold-front.webp",
+      "bytes": 12360,
+      "sha256": "2ef3bf3a508f57a4040c83f0bfa3095fbdd022508482a50532798015653d778a",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-panic:damarion-carter:silver",
+      "view": "back",
+      "localFile": "public/assets/cards/los-santos-panic/los-santos-panic--damarion-carter--silver-back.webp",
+      "bytes": 8526,
+      "sha256": "3a9dacad2957d81e6a7ff703d6aeed937cb967a10627fd27953f8659af7d676d",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-panic:damarion-carter:purple",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-panic/los-santos-panic--damarion-carter--purple-front.webp",
+      "bytes": 20506,
+      "sha256": "0e7c250ca2b95eaf51471664eac68a4179509527062bbeeeefdc9d51ffe12bf2",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-panic:damarion-carter:yellow",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-panic/los-santos-panic--damarion-carter--yellow-front.webp",
+      "bytes": 19188,
+      "sha256": "01bc1435cb843bb05b07c6659530e8a27ff98edc254c377e66051b7e69be2da0",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-panic:jakob-markic:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-panic/los-santos-panic--jakob-markic--silver-front.webp",
+      "bytes": 13802,
+      "sha256": "f9cd744c94ba07f40c58ee4cd60a8d8bce20c95a2a9b8908db8bc0d5cdb6aff0",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-panic:jakob-markic:purple",
+      "view": "back",
+      "localFile": "public/assets/cards/los-santos-panic/los-santos-panic--jakob-markic--purple-back.webp",
+      "bytes": 17332,
+      "sha256": "c9e06305183143eae6fdf59dc1691fc984b5361afd89d256bc30a5537afb6229",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-panic:jakob-markic:yellow",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-panic/los-santos-panic--jakob-markic--yellow-front.webp",
+      "bytes": 9934,
+      "sha256": "4409832515217294e9925d5c5dfe0880b95fdef2b84be9c91675e6a1cab81e44",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-panic:nikkander-orlov:silver",
+      "view": "back",
+      "localFile": "public/assets/cards/los-santos-panic/los-santos-panic--nikkander-orlov--silver-back.webp",
+      "bytes": 10716,
+      "sha256": "7841da83351da8a17acb366628efde60b05bf2464a300932dab5a92e669f3755",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-panic:nikkander-orlov:yellow",
+      "view": "back",
+      "localFile": "public/assets/cards/los-santos-panic/los-santos-panic--nikkander-orlov--yellow-back.webp",
+      "bytes": 11630,
+      "sha256": "491994d0749efd037af6d1e12fc98b6ad35e0d9a6860343b3258016ac3c4bc22",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-panic:quinton-allen:bronze",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-panic/los-santos-panic--quinton-allen--bronze-front.webp",
+      "bytes": 9220,
+      "sha256": "e2fd57f7b89bb9e328bede0ac48053535b7d745131d6ec6c8891a0414046c025",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-panic:quinton-allen:gold",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-panic/los-santos-panic--quinton-allen--gold-front.webp",
+      "bytes": 5976,
+      "sha256": "c47cf66660e24b1606133ef621608ae77cb5cece4637f85a0676c49c0ca258e3",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-panic:terrance-ericks:bronze",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-panic/los-santos-panic--terrance-ericks--bronze-front.webp",
+      "bytes": 13112,
+      "sha256": "ab2d0282aba334a56a29335c8fe34885a812dbcbc34b87390fc0d3d9c224e01f",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-panic:terrance-ericks:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-panic/los-santos-panic--terrance-ericks--silver-front.webp",
+      "bytes": 8680,
+      "sha256": "02ae8ec0b70971c4e54de0359a59f59420a20e07f50d0d459704877e706eb980",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:right-wing-americas-hero:flamer:red",
+      "view": "front",
+      "localFile": "public/assets/cards/right-wing-americas-hero/right-wing-americas-hero--flamer--red-front.webp",
+      "bytes": 5870,
+      "sha256": "e343e321b8723707d7e2a0cdf1767de492174c178a55d31ab8adbeadf8a58bda",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:right-wing-americas-hero:flamer:white",
+      "view": "front",
+      "localFile": "public/assets/cards/right-wing-americas-hero/right-wing-americas-hero--flamer--white-front.webp",
+      "bytes": 7510,
+      "sha256": "409cf68cf5a124477822bca318dd0e7a11dac1db5020a05c99a2f50393ec7f06",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:right-wing-americas-hero:flamer-right-wing:blue",
+      "view": "front",
+      "localFile": "public/assets/cards/right-wing-americas-hero/right-wing-americas-hero--flamer-right-wing--blue-front.webp",
+      "bytes": 10802,
+      "sha256": "4486f6af64b5237cd872730200b29f4fdcb1c12c0e5c04e20013402f934c317c",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:right-wing-americas-hero:great-uncle-sam:blue",
+      "view": "front",
+      "localFile": "public/assets/cards/right-wing-americas-hero/right-wing-americas-hero--great-uncle-sam--blue-front.webp",
+      "bytes": 12378,
+      "sha256": "a0c433156281041d99fb2466cfe6dc30d6057b42e30f42cb12e80a74c780ff27",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:right-wing-americas-hero:great-uncle-sam-president-blunt:white",
+      "view": "front",
+      "localFile": "public/assets/cards/right-wing-americas-hero/right-wing-americas-hero--great-uncle-sam-president-blunt--white-front.webp",
+      "bytes": 8562,
+      "sha256": "e44afa92cfe61801b38ed33c500c5fb56d6ff25434d1ed40eac1498490ee1f2e",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:right-wing-americas-hero:immigrantasma:blue",
+      "view": "front",
+      "localFile": "public/assets/cards/right-wing-americas-hero/right-wing-americas-hero--immigrantasma--blue-front.webp",
+      "bytes": 5228,
+      "sha256": "3ef4c4bf29ab09170469cc63128dd56b11808841bef10f82626879cf29cdd221",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:right-wing-americas-hero:immigrantasma:white",
+      "view": "front",
+      "localFile": "public/assets/cards/right-wing-americas-hero/right-wing-americas-hero--immigrantasma--white-front.webp",
+      "bytes": 11160,
+      "sha256": "6ed774a937f94c25a9777ef5733b6e8158a8f7a03d09158bdbe30577ece41f5c",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:right-wing-americas-hero:right-wing-vs-left-wing:red",
+      "view": "front",
+      "localFile": "public/assets/cards/right-wing-americas-hero/right-wing-americas-hero--right-wing-vs-left-wing--red-front.webp",
+      "bytes": 9150,
+      "sha256": "968fcd7be5fdecbe5ec5b8974b99f19fd7d409b754910924c1f98fc95252c17c",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:right-wing-americas-hero:the-educated-woman:blue",
+      "view": "front",
+      "localFile": "public/assets/cards/right-wing-americas-hero/right-wing-americas-hero--the-educated-woman--blue-front.webp",
+      "bytes": 12786,
+      "sha256": "4cef1f900f147af97551e3bca42e36b05ee19f71c7d35c2a485bf06fc600e506",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:right-wing-americas-hero:the-educated-woman:red",
+      "view": "front",
+      "localFile": "public/assets/cards/right-wing-americas-hero/right-wing-americas-hero--the-educated-woman--red-front.webp",
+      "bytes": 15080,
+      "sha256": "5270f1b6a1b7278885a2e9cb1404c5a42661e5392a77d717a1ebeec4d52de51d",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:right-wing-americas-hero:they:white",
+      "view": "front",
+      "localFile": "public/assets/cards/right-wing-americas-hero/right-wing-americas-hero--they--white-front.webp",
+      "bytes": 8094,
+      "sha256": "32a936f0de7aadeae0e0ceddc95103f6ba2224566d70b81a70f703f28a5ae43e",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:ed-comics-universe:diagnosis:orange",
+      "view": "front",
+      "localFile": "public/assets/cards/ed-comics-universe/ed-comics-universe--diagnosis--orange-front.webp",
+      "bytes": 5852,
+      "sha256": "ffe331472d971b0edef2da826ccc978f2a7aece946149074d4df4c69e44230b1",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:ed-comics-universe:dr-placebo:orange",
+      "view": "front",
+      "localFile": "public/assets/cards/ed-comics-universe/ed-comics-universe--dr-placebo--orange-front.webp",
+      "bytes": 4550,
+      "sha256": "2f7f0b4824f44800f55d22a2662b78d0ccc5acdc1b724995a11eed3a09569e91",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:ed-comics-universe:femi-nemesis:bronze",
+      "view": "front",
+      "localFile": "public/assets/cards/ed-comics-universe/ed-comics-universe--femi-nemesis--bronze-front.webp",
+      "bytes": 4746,
+      "sha256": "ed6425a4a45ab2776c4b94f740d8c4766f4b4cfd5199e101ccb549ce8079dba4",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:ed-comics-universe:femi-nemesis:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/ed-comics-universe/ed-comics-universe--femi-nemesis--silver-front.webp",
+      "bytes": 10088,
+      "sha256": "dc013ced9818b2211b47e6cb39baa2ca51261f9d7a7df9a03d915ec667a0ab07",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:ed-comics-universe:femi-nemesis:gold",
+      "view": "front",
+      "localFile": "public/assets/cards/ed-comics-universe/ed-comics-universe--femi-nemesis--gold-front.webp",
+      "bytes": 4418,
+      "sha256": "85f5ee0273b9f2d6ecf7df4c4fc6cffe245b709493af2e993f806328d4c3244b",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:ed-comics-universe:fornicator:orange",
+      "view": "front",
+      "localFile": "public/assets/cards/ed-comics-universe/ed-comics-universe--fornicator--orange-front.webp",
+      "bytes": 8202,
+      "sha256": "fbc9a0dc28cffa14d0067fd37990e0e71b116472530e640abc49c60a43bdb810",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:ed-comics-universe:fornicator:pink",
+      "view": "front",
+      "localFile": "public/assets/cards/ed-comics-universe/ed-comics-universe--fornicator--pink-front.webp",
+      "bytes": 17718,
+      "sha256": "ad4966ca1f510225e927b01bb6df3998dee2d70e5ac7255363300fd4aa09b1f5",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:ed-comics-universe:general-surgeon:pink",
+      "view": "front",
+      "localFile": "public/assets/cards/ed-comics-universe/ed-comics-universe--general-surgeon--pink-front.webp",
+      "bytes": 13958,
+      "sha256": "544e351603bc07062b7ed3948315cd74841af0cab74fd489598a6add6d166276",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:ed-comics-universe:mr-i:orange",
+      "view": "front",
+      "localFile": "public/assets/cards/ed-comics-universe/ed-comics-universe--mr-i--orange-front.webp",
+      "bytes": 22770,
+      "sha256": "5d1443766cfd09ab35f08d0d1f43b9361fe344d4bbb886e7b1bf9dcd938a309b",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:ed-comics-universe:mr-i:pink",
+      "view": "front",
+      "localFile": "public/assets/cards/ed-comics-universe/ed-comics-universe--mr-i--pink-front.webp",
+      "bytes": 13210,
+      "sha256": "5c757921f410bca6c49882732b2bd7d320d051279853b00a1a7ea7d4d7c5150d",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:ed-comics-universe:ratface:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/ed-comics-universe/ed-comics-universe--ratface--silver-front.webp",
+      "bytes": 10952,
+      "sha256": "cf3e7140cff6050c2bbd98bfb5c8ec10cb4f42247581c5bfd4818c1c3a58e0a4",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:ed-comics-universe:right-wing:gold",
+      "view": "front",
+      "localFile": "public/assets/cards/ed-comics-universe/ed-comics-universe--right-wing--gold-front.webp",
+      "bytes": 12780,
+      "sha256": "2da35253353c5e37090af5c26cb60aa7591297d7f809f21289dc388844f66929",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:ed-comics-universe:side-effect:orange",
+      "view": "front",
+      "localFile": "public/assets/cards/ed-comics-universe/ed-comics-universe--side-effect--orange-front.webp",
+      "bytes": 16360,
+      "sha256": "19c63477d3e0d2d79f8c2eb712da0fb5a24442fc9b85fffd7f79f4bf9e9257af",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:ed-comics-universe:side-effect:pink",
+      "view": "front",
+      "localFile": "public/assets/cards/ed-comics-universe/ed-comics-universe--side-effect--pink-front.webp",
+      "bytes": 24108,
+      "sha256": "f709905a2841c6ab52c04a38043d86623127118d63f581903fb2fff6e29e7e79",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:ed-comics-universe:vaccerine:pink",
+      "view": "front",
+      "localFile": "public/assets/cards/ed-comics-universe/ed-comics-universe--vaccerine--pink-front.webp",
+      "bytes": 5764,
+      "sha256": "b57889be4112d18a3217ff0025a2c6d2e043d514debcb2eab3c03c0fda810c3c",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:anne-florence:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--anne-florence--silver-front.webp",
+      "bytes": 17912,
+      "sha256": "2f44883c222c859d6ad347fe0a68a74baf1f473c69e53e26f631d379213d5a20",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:anne-florence:teal",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--anne-florence--teal-front.webp",
+      "bytes": 10212,
+      "sha256": "ef49004d49281a50fa8bc129b06d0d73faeaaa3d53e85c7b4ad763e7d4ab6c55",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:badge:bronze",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--badge--bronze-front.webp",
+      "bytes": 7286,
+      "sha256": "88f614d95a43a8926831b22c03fe7e688dfeee3de3e1551aa057b97727574539",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:badge:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--badge--silver-front.webp",
+      "bytes": 10630,
+      "sha256": "0415d02b840bbd5128fec8291b10233fc184c4c0faf1eecae93a8cb5429143f6",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:badge:gold",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--badge--gold-front.webp",
+      "bytes": 16922,
+      "sha256": "55deb4ba6a58cacfb721554521d9b078644a58f8a1892610df1ba968861573f2",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:badge:teal",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--badge--teal-front.webp",
+      "bytes": 8898,
+      "sha256": "e91ca66086ceb53a1170fa345bf60f4b6cbac094bf704193eaf81c7d1f6e8c80",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:ellie-burke:silver",
+      "view": "back",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--ellie-burke--silver-back.webp",
+      "bytes": 12800,
+      "sha256": "cea8ca71e712e003add918137aafb370e2075fdeffaec028922120d255b5d883",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:emma-croydon:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--emma-croydon--silver-front.webp",
+      "bytes": 11856,
+      "sha256": "b2eb6d17b2e7225bd95a4e770be10f8c2cf86542873bfc264b88d18b98648d5b",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:emma-croydon:gold",
+      "view": "back",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--emma-croydon--gold-back.webp",
+      "bytes": 3676,
+      "sha256": "4561f5f7fdf4f2044634651854ea9630ae252dde0ea9fff7a73f9e0c638a1cfc",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:ian-harris:gold",
+      "view": "back",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--ian-harris--gold-back.webp",
+      "bytes": 14498,
+      "sha256": "6e1876c9665815f16752ebe1439b55b6e5384d20aeb83a27b496dc45c9790154",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:leon-correo:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--leon-correo--silver-front.webp",
+      "bytes": 7030,
+      "sha256": "874d6d65e6ae3633f20a96e51f302cf63d38ec92766d8229eeb434fce3c178a8",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:leon-correo:gold",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--leon-correo--gold-front.webp",
+      "bytes": 18268,
+      "sha256": "5c352329b7c8c6e3102c08a3b7d77845b770a43b4c49f575725b92ad00e4b964",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:oskar-wolff:silver",
+      "view": "back",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--oskar-wolff--silver-back.webp",
+      "bytes": 13952,
+      "sha256": "6537e2e772663da13ac6940f98bc8c7f57108451ecb77083f32be2203c686e79",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:oskar-wolff:teal",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--oskar-wolff--teal-front.webp",
+      "bytes": 14132,
+      "sha256": "260db8d3b42844fcb5fcabb3651e7cd4ca0f0cf92fec44437b6afa8e42eac259",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:renata-vasquez:silver",
+      "view": "back",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--renata-vasquez--silver-back.webp",
+      "bytes": 6434,
+      "sha256": "e233e09028559fcdea5ca9da72866a8ab8ee581c6e4e97336364fa90e8ef792c",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:renata-vasquez:teal",
+      "view": "back",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--renata-vasquez--teal-back.webp",
+      "bytes": 13418,
+      "sha256": "3e8557f60f9352be75a6966920f0dd04ecd6b227f888a36034aa41e33779eaba",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-wrath:anthony-poke-ii:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-wrath/liberty-city-wrath--anthony-poke-ii--silver-front.webp",
+      "bytes": 2620,
+      "sha256": "05936401cc832076ced5fb63f0820547a803fdbf10d7c4cdaf588216c9105ac1",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-wrath:bryan-barnett:bronze",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-wrath/liberty-city-wrath--bryan-barnett--bronze-front.webp",
+      "bytes": 11802,
+      "sha256": "df6bb3cf39967bb44901937a8b2cfa3871fcc9bf2cbb9514907a4306d6d5b81c",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-wrath:bryan-barnett:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-wrath/liberty-city-wrath--bryan-barnett--silver-front.webp",
+      "bytes": 8156,
+      "sha256": "b5e0e97193c4d984233a8752ed7aa116f6f189713161ff686da2e54459ceda85",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-wrath:bryan-barnett:gold",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-wrath/liberty-city-wrath--bryan-barnett--gold-front.webp",
+      "bytes": 5290,
+      "sha256": "646025891e47d64c5a5dbee99c35dfea0e5cf4ae82b94c52cc8125838047bb27",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-wrath:christian-yee:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-wrath/liberty-city-wrath--christian-yee--silver-front.webp",
+      "bytes": 3874,
+      "sha256": "9da76be36ece018b59662af31090fa24ef5f8b799481023aae84b0ca95474139",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-wrath:james-bowery:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-wrath/liberty-city-wrath--james-bowery--silver-front.webp",
+      "bytes": 12314,
+      "sha256": "94104593b3f2c556cd5994aa9e7c0dd3531eea38435977c0e047246f08a27744",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-wrath:robbie-stine:bronze",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-wrath/liberty-city-wrath--robbie-stine--bronze-front.webp",
+      "bytes": 12678,
+      "sha256": "2bec39b5e104f35d85b7b94b4f8edab3eed304e7b755d892343ece255566479a",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-wrath:robbie-stine:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-wrath/liberty-city-wrath--robbie-stine--silver-front.webp",
+      "bytes": 4784,
+      "sha256": "602d999c48b0425cbcda6fd4a0f7f2cb345487d5410834fe6142ddaffe86dc4b",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-wrath:thien-trinh:bronze",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-wrath/liberty-city-wrath--thien-trinh--bronze-front.webp",
+      "bytes": 3136,
+      "sha256": "ec6ed3bae87dabdc58ede95862184f41dd5d864bd571663ca7bb36449c882e47",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-wrath:thien-trinh:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-wrath/liberty-city-wrath--thien-trinh--silver-front.webp",
+      "bytes": 10588,
+      "sha256": "fd803db31c699aea144e1312e13091069c4bd8950334f9874646843892fee940",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-wrath:thien-trinh:gold",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-wrath/liberty-city-wrath--thien-trinh--gold-front.webp",
+      "bytes": 14268,
+      "sha256": "cb75130eb0e7192d1c31c6740ad7f68e7a42e5a839deb854513a95f865cdd0cf",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-swingers:blake-balls:bronze",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-swingers/liberty-city-swingers--blake-balls--bronze-front.webp",
+      "bytes": 6314,
+      "sha256": "fe64b31ee5ed8865edd7615a8577ce63d0c05c0255c6c7bc779ec03999b3ac44",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-swingers:blake-balls:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-swingers/liberty-city-swingers--blake-balls--silver-front.webp",
+      "bytes": 10340,
+      "sha256": "004f0f4a8e2c257a6abe333d60555c39946570c2b52caa67d593550daef645fa",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-swingers:blake-balls:gold",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-swingers/liberty-city-swingers--blake-balls--gold-front.webp",
+      "bytes": 6140,
+      "sha256": "b2577ca44bd929064be7667f3882a57af999f0ca640931529b836bbe3fcb3848",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-swingers:christian-freeman:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-swingers/liberty-city-swingers--christian-freeman--silver-front.webp",
+      "bytes": 4202,
+      "sha256": "86faa29880710517f104496060590122cbd652575e5e6a50266c27b6f6f823ab",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-swingers:duke-king:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-swingers/liberty-city-swingers--duke-king--silver-front.webp",
+      "bytes": 10782,
+      "sha256": "dbf12de0348fb6c9e24039a47c0dacada464e30368494e480239841965d182d2",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-swingers:ichiro-yamada:bronze",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-swingers/liberty-city-swingers--ichiro-yamada--bronze-front.webp",
+      "bytes": 15962,
+      "sha256": "6edbda23c23e612d188c2d0746815875f96d68bf2fe0b38c7babe558c85479c5",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-swingers:lalo-velasco:bronze",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-swingers/liberty-city-swingers--lalo-velasco--bronze-front.webp",
+      "bytes": 5940,
+      "sha256": "fdd055cc1bf430c583003bd833ed3e808791340f90ae3538ff4c56b130945870",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-swingers:lalo-velasco:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-swingers/liberty-city-swingers--lalo-velasco--silver-front.webp",
+      "bytes": 15692,
+      "sha256": "2eab02f7b32961c8ab59d48c24b9f3712bdf180514dc45ce6009adeb3de21fd3",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-swingers:lalo-velasco:gold",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-swingers/liberty-city-swingers--lalo-velasco--gold-front.webp",
+      "bytes": 11216,
+      "sha256": "4378085a9de2bd838726628163f5c62dd0eed708d6c7dfa7d586f8d6cc054ccd",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-swingers:mario-rugama:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-swingers/liberty-city-swingers--mario-rugama--silver-front.webp",
+      "bytes": 4946,
+      "sha256": "55eb045491dbe5ffcee5391f8c2617dc94dbb27e1d22c44dc8ac7b98ceae178d",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-narcos:andre-stevenson:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-narcos/vice-city-narcos--andre-stevenson--standard-front.webp",
+      "bytes": 11432,
+      "sha256": "4cedd1a7283dbc4ec92ef3e04e0476a94dd22564e7179e5c3f66650932766cc2",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-narcos:antoine-bello:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-narcos/vice-city-narcos--antoine-bello--standard-front.webp",
+      "bytes": 11494,
+      "sha256": "78db924a23d4b3cbf94b8bfeae3b957b1fa914a944797541ec8f9b70c068aee0",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-narcos:branko-roncevic:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-narcos/vice-city-narcos--branko-roncevic--standard-front.webp",
+      "bytes": 4878,
+      "sha256": "c420b5589d713fc4a509b3d4cc9205b95f88822a0463205906ee6f1ed0e490a5",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-narcos:bryson-powers:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-narcos/vice-city-narcos--bryson-powers--standard-front.webp",
+      "bytes": 4512,
+      "sha256": "07f02498502d228273008baa6aea048731907741258c797bfe9cf51718fa75b3",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-narcos:carl-kasey:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-narcos/vice-city-narcos--carl-kasey--standard-front.webp",
+      "bytes": 14298,
+      "sha256": "d883e8c393736853a16ee0bce58865412f7daa55a9bcd27c9d5ea0a6e5a76fb4",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-narcos:christoph-schulz:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-narcos/vice-city-narcos--christoph-schulz--standard-front.webp",
+      "bytes": 13648,
+      "sha256": "84b23906b56e0f0f81b2ba2b605a288504b412551824fc07c4163f5ab1b00be4",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-pounders:benjamin-quintana:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-pounders/los-santos-pounders--benjamin-quintana--standard-front.webp",
+      "bytes": 9896,
+      "sha256": "07a6156370a42d1713c550aca0f8aa1fc4212eab83d021e9bf72bef29288ed45",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-pounders:bingo-johnson:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-pounders/los-santos-pounders--bingo-johnson--standard-front.webp",
+      "bytes": 11194,
+      "sha256": "c61a19fc9751fff38c9b52d2314917fe327285cbd4a62486b61e3046d7558ebb",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-pounders:granian-beach:standard",
+      "view": "back",
+      "localFile": "public/assets/cards/los-santos-pounders/los-santos-pounders--granian-beach--standard-back.webp",
+      "bytes": 7188,
+      "sha256": "ec836080408c9ddc5f029afcc94eff66f2aab47dbd77fac2880b68930f052527",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-pounders:lionel-taber:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-pounders/los-santos-pounders--lionel-taber--standard-front.webp",
+      "bytes": 9024,
+      "sha256": "fc94328f003eb95e1f86f11b23080a0ab36ac80069762a4c24e963ca27c53a0a",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-pounders:tyson-brooks:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-pounders/los-santos-pounders--tyson-brooks--standard-front.webp",
+      "bytes": 11854,
+      "sha256": "c0b181bf26f30b11dac56be5451ad47c3c0cfbb7d3256ad6f399f1b5e4f01935",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-pounders:zander-paton:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-pounders/los-santos-pounders--zander-paton--standard-front.webp",
+      "bytes": 17466,
+      "sha256": "e2c861c1dc47e2c1775cf73d2f8c11d3e0d9773dbb5540505c96e880539c2da9",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-corkers:aoi-watanabe:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-corkers/los-santos-corkers--aoi-watanabe--standard-front.webp",
+      "bytes": 7808,
+      "sha256": "799b42062db6b49ffd485e437fae062f3d22f57e8cfac8d4fa5d44efb68cb1d1",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-corkers:jesus-de-fuente:standard",
+      "view": "back",
+      "localFile": "public/assets/cards/los-santos-corkers/los-santos-corkers--jesus-de-fuente--standard-back.webp",
+      "bytes": 7606,
+      "sha256": "9b37dd21ddb6773038fea96ea5512bf41d856352c3160baffbab990b301f9b9e",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-corkers:si-woo-choo:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-corkers/los-santos-corkers--si-woo-choo--standard-front.webp",
+      "bytes": 13486,
+      "sha256": "c0303049af7d6c96e168511613f81ea41ac9188230a43a4522d4652ea03c03e7",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-manatees:ali-zeidan:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-manatees/vice-city-manatees--ali-zeidan--standard-front.webp",
+      "bytes": 4956,
+      "sha256": "d2a67c02cc2802d90556ae5797127eabb93f301e9533ccefdef20fde35e21012",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-manatees:jacob-schneeman:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-manatees/vice-city-manatees--jacob-schneeman--standard-front.webp",
+      "bytes": 15358,
+      "sha256": "195f15b610e819cc75284b266467e3f8ed0da1943dd24c6ff0ae5cc89d2d6a9f",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-manatees:manniken-stills:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-manatees/vice-city-manatees--manniken-stills--standard-front.webp",
+      "bytes": 8056,
+      "sha256": "6360c475a1bc4847f9ba684213aaf6ddd713df379d36bf8d0b97c9102e0dfc2c",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-manatees:reggie-pierce:standard",
+      "view": "back",
+      "localFile": "public/assets/cards/vice-city-manatees/vice-city-manatees--reggie-pierce--standard-back.webp",
+      "bytes": 8042,
+      "sha256": "9f7edb3e646a92ebe45eb4e087982999ea46cb796f48e74c529e3e1984651292",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-panic:carl-camp:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-panic/los-santos-panic--carl-camp--standard-front.webp",
+      "bytes": 10482,
+      "sha256": "55dcb603adf6c904ea3fe8a31c8c97181bb81c50c2b72f77443b9937f5a599a9",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-panic:lloyd-robinson:standard",
+      "view": "back",
+      "localFile": "public/assets/cards/los-santos-panic/los-santos-panic--lloyd-robinson--standard-back.webp",
+      "bytes": 16742,
+      "sha256": "73e69a13501d6edc9f0d73e45dc907ca8bdcd3cdd7986ed69b4c2530f518d7d3",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-panic:marquise-bernard:standard",
+      "view": "back",
+      "localFile": "public/assets/cards/los-santos-panic/los-santos-panic--marquise-bernard--standard-back.webp",
+      "bytes": 12098,
+      "sha256": "4f2cc57a7bc7b35316e3ca8e96aab8d972349cc4b5e1bec06320e0ef51ec5b31",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-panic:oluwa-mohammed:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-panic/los-santos-panic--oluwa-mohammed--standard-front.webp",
+      "bytes": 11894,
+      "sha256": "1c6720ef73f595e4e96e96f0c7ab38d675638662a7af48c5544c45cd6fccb587",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-panic:santiago-lopez:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-panic/los-santos-panic--santiago-lopez--standard-front.webp",
+      "bytes": 7118,
+      "sha256": "f2c46ea2bdd3f4a3169d3261a1516abf1aa4e1a3555d42015dbc966b76c6c7a8",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:backyard-wrestling:axel-hughes:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/backyard-wrestling/backyard-wrestling--axel-hughes--standard-front.webp",
+      "bytes": 24506,
+      "sha256": "9af7abf6f48ff13973fccb00739d8a5f390e02f44dc3b425336b1e9f3f3e0b19",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:backyard-wrestling:blood-smith:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/backyard-wrestling/backyard-wrestling--blood-smith--standard-front.webp",
+      "bytes": 24354,
+      "sha256": "d828d4c71da7598066a0040a0a96bf4ed36b641ae86a92baff1c0d697b98427c",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:backyard-wrestling:cherry-o-glade:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/backyard-wrestling/backyard-wrestling--cherry-o-glade--standard-front.webp",
+      "bytes": 19798,
+      "sha256": "fa9756cc26afcd2daf3981327e6096c5571693135cc05e70f793ac4311f22941",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:backyard-wrestling:chico-bonez:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/backyard-wrestling/backyard-wrestling--chico-bonez--standard-front.webp",
+      "bytes": 35276,
+      "sha256": "fe2902e2ae3127e9b8e71b922ff458df329705a4463311472c98969f19a0cacc",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:backyard-wrestling:chrissy-deangelo:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/backyard-wrestling/backyard-wrestling--chrissy-deangelo--standard-front.webp",
+      "bytes": 28786,
+      "sha256": "a6e71626ed5a80a3d8124dc3dfea54cfb92073586db24b381dd1a7d8927bdb65",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:backyard-wrestling:danny-mclean:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/backyard-wrestling/backyard-wrestling--danny-mclean--standard-front.webp",
+      "bytes": 22000,
+      "sha256": "4f5794359cebc197c1ccd6af46f710f9cf4d961cf14a35d3a1aa2d597e8ebeb6",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:backyard-wrestling:j-d-wild:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/backyard-wrestling/backyard-wrestling--j-d-wild--standard-front.webp",
+      "bytes": 20462,
+      "sha256": "bdb172fa970840b8ae8e0902e964422b0c88d1e95a57dc95b3bd7fe3fda61040",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:backyard-wrestling:judas-sterling:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/backyard-wrestling/backyard-wrestling--judas-sterling--standard-front.webp",
+      "bytes": 22824,
+      "sha256": "8986349923eb223d640a19f66bd2ba68227759ceb3b2b6e5d7b74c9a01e5582f",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:backyard-wrestling:katie-k:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/backyard-wrestling/backyard-wrestling--katie-k--standard-front.webp",
+      "bytes": 26560,
+      "sha256": "123d0b85ddb3b06c09691b8f3f15234d24547515e80c87e0c749d9426b1e8e72",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:backyard-wrestling:l-heavy:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/backyard-wrestling/backyard-wrestling--l-heavy--standard-front.webp",
+      "bytes": 28108,
+      "sha256": "3823d78e4bcacbf9576120ffe2a24f2f8f440d871de93fb37b9fc958444bb2c6",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:backyard-wrestling:luke-x:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/backyard-wrestling/backyard-wrestling--luke-x--standard-front.webp",
+      "bytes": 20358,
+      "sha256": "ef8524757b1785805a051f9bce861d33ae92595f1a138851910ec5de6cf0efef",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:backyard-wrestling:shovel:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/backyard-wrestling/backyard-wrestling--shovel--standard-front.webp",
+      "bytes": 12348,
+      "sha256": "77068953c1799ed4e0c1d4c88b2bbfee53f3b0b9c41c3fbd33764831385a48f0",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:ayokunumi-kasimu:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--ayokunumi-kasimu--standard-front.webp",
+      "bytes": 4128,
+      "sha256": "9855908d3eeb28267598f47ea2645726c893c27715cd6bcef54dfe61c43aab0c",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:gerry-northgate:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--gerry-northgate--standard-front.webp",
+      "bytes": 11850,
+      "sha256": "802b022e4b952f66c4d9c3e7b042bfff072ce1ad0b75c7fddd748bdc89244f17",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:sue-prettyman:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--sue-prettyman--standard-front.webp",
+      "bytes": 9726,
+      "sha256": "7ad4bf126d7b8959075ea42c36bc4e4b35bcb0d60b3b7a98f697ca98c1c7c5c7",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-wrath:alvin-orlowski:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-wrath/liberty-city-wrath--alvin-orlowski--standard-front.webp",
+      "bytes": 8952,
+      "sha256": "e1a6df6e0434609dab47566b623a83d9a290aac622223c8de60b6685665c89fc",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-wrath:atonga-alaalatoa:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-wrath/liberty-city-wrath--atonga-alaalatoa--standard-front.webp",
+      "bytes": 6962,
+      "sha256": "56e1c886c58a2660540c752703789beea5675d4d1c577b65c0626dc637325074",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-wrath:bruce-goosen:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-wrath/liberty-city-wrath--bruce-goosen--standard-front.webp",
+      "bytes": 7080,
+      "sha256": "1acc0794bef55994ad3d614b2f0c93462e0ef7fcc7e4976ceee6023dd71c5e4d",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-wrath:dartanyon-pearson:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-wrath/liberty-city-wrath--dartanyon-pearson--standard-front.webp",
+      "bytes": 9122,
+      "sha256": "f1bd51496a3d1713b891f90fea7c5ed924977fdcc1f6e2288d8ac33b0fade405",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-wrath:tayson-briggs:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-wrath/liberty-city-wrath--tayson-briggs--standard-front.webp",
+      "bytes": 7548,
+      "sha256": "e8b1c9f6333294d09215fb4e101fe89fc0b4707f0225104478e6e009f7660d4f",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-swingers:christian-delgado:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-swingers/liberty-city-swingers--christian-delgado--standard-front.webp",
+      "bytes": 11762,
+      "sha256": "26ad2e7052a344e0de5fcd85987dcacd7a2369aad4cb400a3c23831879342413",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-swingers:garth-buxton:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-swingers/liberty-city-swingers--garth-buxton--standard-front.webp",
+      "bytes": 14914,
+      "sha256": "abdfc16b3e86d44a2794b7d2fcd41edc500eebfdc3e39d91ff8f97e280edaabd",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-swingers:juan-carlos-garcia:standard",
+      "view": "back",
+      "localFile": "public/assets/cards/liberty-city-swingers/liberty-city-swingers--juan-carlos-garcia--standard-back.webp",
+      "bytes": 17318,
+      "sha256": "218187a597d7478872fe5a19d0673e4a78875d2fbc7a3d2eaff66c54d318ff71",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-swingers:ricardo-zamudio:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-swingers/liberty-city-swingers--ricardo-zamudio--standard-front.webp",
+      "bytes": 7326,
+      "sha256": "b0861d72476be89acc80dd8745215a06cee84a88bbfad4a3ab833f70655baeb9",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-swingers:seo-jun-kim:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-swingers/liberty-city-swingers--seo-jun-kim--standard-front.webp",
+      "bytes": 14182,
+      "sha256": "b3d86dbaf9d1bfd7fea7560d29afbfd362cd07b87a0751e966949221851bb1b4",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-swingers:steven-kendricks:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-swingers/liberty-city-swingers--steven-kendricks--standard-front.webp",
+      "bytes": 15614,
+      "sha256": "a7e72483fa5c4572e2c219b694a0b8c82b0ec01da8a9480b05112c7e5a0f196a",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-pounders:dravy-mease:deep-red",
+      "view": "back",
+      "localFile": "public/assets/cards/los-santos-pounders/los-santos-pounders--dravy-mease--deep-red-back.webp",
+      "bytes": 5582,
+      "sha256": "6bcaeaf512827173be7b9c40a4ac9bc887395bcad4a40b87a0420cb6a673375c",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-pounders:maximus-goldbart:deep-red",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-pounders/los-santos-pounders--maximus-goldbart--deep-red-front.webp",
+      "bytes": 5592,
+      "sha256": "9062e9c3fe6065e998b85b46033e7a855f8ca640abb662395328d1d086cfffba",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-pounders:sione-apa:deep-red",
+      "view": "back",
+      "localFile": "public/assets/cards/los-santos-pounders/los-santos-pounders--sione-apa--deep-red-back.webp",
+      "bytes": 8890,
+      "sha256": "0770acbcd66cb016e1504f67528ab06ebf726c2d0a893949a58cea14edf31856",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-corkers:terrence-jackson:deep-red",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-corkers/los-santos-corkers--terrence-jackson--deep-red-front.webp",
+      "bytes": 16266,
+      "sha256": "bba2bced05d0339025c2343e0345e125d1485a73a870d751b993776b4ff0edc1",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-wrath:anthony-poke-ii:deep-red",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-wrath/liberty-city-wrath--anthony-poke-ii--deep-red-front.webp",
+      "bytes": 7678,
+      "sha256": "0292af5b968b3990476d78c12311fdb36069339bcbf75c108cc3bbda9f3370b8",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-wrath:christian-yee:deep-red",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-wrath/liberty-city-wrath--christian-yee--deep-red-front.webp",
+      "bytes": 6752,
+      "sha256": "0e08590fc29be70b68348a4618b5a573c143b098b443d6fca03b156713b440ab",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-wrath:james-bowery:deep-red",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-wrath/liberty-city-wrath--james-bowery--deep-red-front.webp",
+      "bytes": 5944,
+      "sha256": "12ec626b48ea6a57868b621c3e5804182a9726380c5b6f863f4f4dfd79af9b0d",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-swingers:christian-freeman:deep-red",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-swingers/liberty-city-swingers--christian-freeman--deep-red-front.webp",
+      "bytes": 12152,
+      "sha256": "9c7658ebd6f207613e22146e35173f924d0eacdb3f84e2907c8dceda7aa2dafb",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-swingers:duke-king:deep-red",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-swingers/liberty-city-swingers--duke-king--deep-red-front.webp",
+      "bytes": 7844,
+      "sha256": "ef4e123075e973a2d7a2f9888a113b8ccc79d31d89cf2713455edd1f21fb5518",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-swingers:mario-rugama:deep-red",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-swingers/liberty-city-swingers--mario-rugama--deep-red-front.webp",
+      "bytes": 15222,
+      "sha256": "fde358e8aec5bad88d3ba6649f04638d90a0d51478f03ed12e19801d20e48196",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-manatees:anthony-ross:dusty-pink",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-manatees/vice-city-manatees--anthony-ross--dusty-pink-front.webp",
+      "bytes": 9596,
+      "sha256": "7b161a8faa119a7d1939801c448cb40ce5695ed27091af8c48932207d30cb321",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-manatees:john-morgan:dusty-pink",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-manatees/vice-city-manatees--john-morgan--dusty-pink-front.webp",
+      "bytes": 9124,
+      "sha256": "aa5c73861431e8a17e4e84b13948a8f9cf7f00bc0a7decafb06202e070caf171",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-manatees:tusi-taufua:dusty-pink",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-manatees/vice-city-manatees--tusi-taufua--dusty-pink-front.webp",
+      "bytes": 9430,
+      "sha256": "80bc0e97ab8485cd1992711304bb7de93dc35e0ca6ccf2fd7683285c28c68e03",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:ed-comics-universe:capsule:light-blue",
+      "view": "front",
+      "localFile": "public/assets/cards/ed-comics-universe/ed-comics-universe--capsule--light-blue-front.webp",
+      "bytes": 25444,
+      "sha256": "29681b8fdb93e39eff4811dbe8dd57468a8003eabec61dbe19ebc1fec4e4305c",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:ed-comics-universe:funny-bones:light-blue",
+      "view": "front",
+      "localFile": "public/assets/cards/ed-comics-universe/ed-comics-universe--funny-bones--light-blue-front.webp",
+      "bytes": 12796,
+      "sha256": "2f68041fa93c4e4f797f62e8722cee2b238ec71a060724814c031c5ccf6e80fc",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:anne-florence:dusty-pink",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--anne-florence--dusty-pink-front.webp",
+      "bytes": 6786,
+      "sha256": "206929f05759383fbdaeb6364bf1e94a795504aa89f2c7b070497fb6b0a9f498",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:badge:dusty-pink",
+      "view": "back",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--badge--dusty-pink-back.webp",
+      "bytes": 7390,
+      "sha256": "a45ae492527bf9c7ecc38f9ce21e6c9d4d4d89245fd8b1959de70e1c553dd379",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:ellie-burke:dusty-pink",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--ellie-burke--dusty-pink-front.webp",
+      "bytes": 12874,
+      "sha256": "6ec8c04ec4eff626ecb86fd19ed8a24599a4be90edee7b4ccc742874a950915f",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:emma-croydon:dusty-pink",
+      "view": "back",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--emma-croydon--dusty-pink-back.webp",
+      "bytes": 13100,
+      "sha256": "06977fb57d3734f71333f211ea620240c47c2511e133d41dd330e48d3fdcfed1",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:ian-harris:dusty-pink",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--ian-harris--dusty-pink-front.webp",
+      "bytes": 9164,
+      "sha256": "daa9b18147bcfc0e8e2e73d76060c6e548d02fbe6e7441e444a948977902cdf8",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:leon-correo:dusty-pink",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--leon-correo--dusty-pink-front.webp",
+      "bytes": 12770,
+      "sha256": "e85d2f83d1ec319d8d21bf44b6c111564dbf2977bfe753d001b203fc403f208e",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:oskar-wolff:dusty-pink",
+      "view": "back",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--oskar-wolff--dusty-pink-back.webp",
+      "bytes": 14026,
+      "sha256": "d0b395ef8bb76cbac05666184c2a5437bbfab4aba73c2f1730974555898f2e9d",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:renata-vasquez:dusty-pink",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--renata-vasquez--dusty-pink-front.webp",
+      "bytes": 16612,
+      "sha256": "3cfdd1baba135c172f657938ad81480ddd540f150cfd9ea553ec737f350984ca",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-wrath:anthony-poke-ii:navy-blue",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-wrath/liberty-city-wrath--anthony-poke-ii--navy-blue-front.webp",
+      "bytes": 2906,
+      "sha256": "276e0334e110f63eb3d425f2a980e36aaace8c1bc8218c2febb432728755e9e5",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-wrath:christian-yee:navy-blue",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-wrath/liberty-city-wrath--christian-yee--navy-blue-front.webp",
+      "bytes": 7978,
+      "sha256": "d79332b189849ba30b642aa874e10c82a1778e3b372a7f78f127b7de0d2697fe",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-swingers:christian-freeman:navy-blue",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-swingers/liberty-city-swingers--christian-freeman--navy-blue-front.webp",
+      "bytes": 10730,
+      "sha256": "e04608b17cfec6cbbe04182dc891072555e35e6e05ceb8894dbae5134f04d927",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-swingers:mario-rugama:navy-blue",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-swingers/liberty-city-swingers--mario-rugama--navy-blue-front.webp",
+      "bytes": 12182,
+      "sha256": "65e401cfb5ee639aee34f364b4db2c3cfb4da7f361aef4cd383347aa355f3ed4",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-corkers:miguel-ayala:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-corkers/los-santos-corkers--miguel-ayala--standard-front.webp",
+      "bytes": 36558,
+      "sha256": "6d2cb75c4e5942ed075c5afa46f6fd0dc9d3e774a17cbb032790dca1321ac6f3",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-manatees:tusi-taufua:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-manatees/vice-city-manatees--tusi-taufua--silver-front.webp",
+      "bytes": 40058,
+      "sha256": "bd335262aab1d13dbc9e5734dde6970d4badb7b978400f849fcd1296cfc85eeb",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:right-wing-americas-hero:the-educated-woman:white",
+      "view": "front",
+      "localFile": "public/assets/cards/right-wing-americas-hero/right-wing-americas-hero--the-educated-woman--white-front.webp",
+      "bytes": 53886,
+      "sha256": "f58da18e821fac9c0e0483452798cb1a949225ca8f340f3e394222d2c0e51324",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:vice-city-club-de-futbol:lupin-juarez:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--lupin-juarez--standard-front.webp",
+      "bytes": 28296,
+      "sha256": "b278d17d243083bf047ec432fe120096bd35486a7c69f40ccdeafe409835bbc1",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-panic:marquise-bernard:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-panic/los-santos-panic--marquise-bernard--standard-front.webp",
+      "bytes": 31626,
+      "sha256": "56d561ad9c3c73ec087497421e38ec6271a53b6366ef2e6e9b26b9c03be2dea0",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-penetrators:demario-richardson:gold",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-penetrators/liberty-city-penetrators--demario-richardson--gold-front.webp",
+      "bytes": 35140,
+      "sha256": "de3a85578cf1653ff346f8770d180b77907727d5605681e5a6c07a7a3d5efc88",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:liberty-city-penetrators:noah-marcus:gold",
+      "view": "front",
+      "localFile": "public/assets/cards/liberty-city-penetrators/liberty-city-penetrators--noah-marcus--gold-front.webp",
+      "bytes": 13396,
+      "sha256": "2d31a5581cfa148af2cbf0bd57d56b3ba3cff71d189a1b5416b532edd7391e33",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:nine1nine-dancers:jesenia:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/nine1nine-dancers/nine1nine-dancers--jesenia--silver-front.webp",
+      "bytes": 14988,
+      "sha256": "7691c74ba2d8f5eae8210109dde2552c6bbe62948926054ecdc8756b624d422b",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:delights-dancers:vicki:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/delights-dancers/delights-dancers--vicki--standard-front.webp",
+      "bytes": 19666,
+      "sha256": "3e04ade6aec5c0cd4979b07f27872e0921fdc6c5889684508f0d496215ad6e12",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:delights-dancers:vicki:standard",
+      "view": "back",
+      "localFile": "public/assets/cards/delights-dancers/delights-dancers--vicki--standard-back.webp",
+      "bytes": 14086,
+      "sha256": "e2876f40e27033654f6d0ccaa4d2104c7efce7681c38d2185d02215bc3aa66f9",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-corkers:victor-maravilla:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/los-santos-corkers/los-santos-corkers--victor-maravilla--standard-front.webp",
+      "bytes": 20820,
+      "sha256": "3d14987bed8ea12a0b1c5ea5e437ec2945eab893c6fb8560a8473d2e57ab77f0",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:los-santos-corkers:victor-maravilla:standard",
+      "view": "back",
+      "localFile": "public/assets/cards/los-santos-corkers/los-santos-corkers--victor-maravilla--standard-back.webp",
+      "bytes": 26578,
+      "sha256": "6a620acf1c598e0f7ac6d72efcf3e2e040fb127beab53bfac657c7bff7f48a5b",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:ed-comics-universe:general-surgeon:pink",
+      "view": "back",
+      "localFile": "public/assets/cards/ed-comics-universe/ed-comics-universe--general-surgeon--pink-back.webp",
+      "bytes": 19750,
+      "sha256": "036b5a7dfe897883b1ec1e5a23f2bbf1730850207299fea0fac394e4efe87980",
+      "format": "webp"
+    },
+    {
+      "slotId": "card-checklist:nine1nine-dancers:aimie:pink",
+      "view": "front",
+      "localFile": "public/assets/cards/nine1nine-dancers/nine1nine-dancers--aimie--pink-front.jpg",
+      "bytes": 19973,
+      "sha256": "ef517ff414da352f1e5e2c2d7e20f53af413088ef34c45132365765b1625ab54",
+      "format": "jpeg"
+    },
+    {
+      "slotId": "card-checklist:nine1nine-dancers:braelynn:deep-red",
+      "view": "front",
+      "localFile": "public/assets/cards/nine1nine-dancers/nine1nine-dancers--braelynn--deep-red-front.jpg",
+      "bytes": 31150,
+      "sha256": "9e4876bc9d93d4218b1231ff3dab33d79f1906c4a434aad9589d26fbaabf041d",
+      "format": "jpeg"
+    },
+    {
+      "slotId": "card-checklist:nine1nine-dancers:chrissie:pink",
+      "view": "front",
+      "localFile": "public/assets/cards/nine1nine-dancers/nine1nine-dancers--chrissie--pink-front.jpg",
+      "bytes": 30343,
+      "sha256": "11f3b50575d5681d663d820f32da2ed0d5e149670945d086f834c21e2ae447d6",
+      "format": "jpeg"
+    },
+    {
+      "slotId": "card-checklist:nine1nine-dancers:georgia:purple",
+      "view": "front",
+      "localFile": "public/assets/cards/nine1nine-dancers/nine1nine-dancers--georgia--purple-front.jpg",
+      "bytes": 31379,
+      "sha256": "9aefdd35340ecf3f729c5713fc760c94aa785c8281bc89c08b4ca3a48559bc3d",
+      "format": "jpeg"
+    },
+    {
+      "slotId": "card-checklist:nine1nine-dancers:serena:gold",
+      "view": "front",
+      "localFile": "public/assets/cards/nine1nine-dancers/nine1nine-dancers--serena--gold-front.jpg",
+      "bytes": 32649,
+      "sha256": "72fbf691fc657901faff3edb104348583dcf052388debe50ea11f36a78bcb1d0",
+      "format": "jpeg"
+    },
+    {
+      "slotId": "card-checklist:nine1nine-dancers:julia:bronze",
+      "view": "front",
+      "localFile": "public/assets/cards/nine1nine-dancers/nine1nine-dancers--julia--bronze-front.jpg",
+      "bytes": 28415,
+      "sha256": "8026878e37e1921e1773b06c324094f2b03913dfe9508f9d1936a95093741518",
+      "format": "jpeg"
+    },
+    {
+      "slotId": "card-checklist:jack-of-hearts-dancers:kelly:deep-red",
+      "view": "front",
+      "localFile": "public/assets/cards/jack-of-hearts-dancers/jack-of-hearts-dancers--kelly--deep-red-front.jpg",
+      "bytes": 32561,
+      "sha256": "ac0bdc10e64d3f44cef12430f362531025262a1d0822be3668b51436cae1e511",
+      "format": "jpeg"
+    },
+    {
+      "slotId": "card-checklist:jack-of-hearts-dancers:brianna-blue:deep-red",
+      "view": "front",
+      "localFile": "public/assets/cards/jack-of-hearts-dancers/jack-of-hearts-dancers--brianna-blue--deep-red-front.jpg",
+      "bytes": 15736,
+      "sha256": "af8f6d405fe4d0eebae16e38bd8660d46bf281c4f95dada8a4df4b19b5dbde7a",
+      "format": "jpeg"
+    },
+    {
+      "slotId": "card-checklist:jack-of-hearts-dancers:malena:pink",
+      "view": "front",
+      "localFile": "public/assets/cards/jack-of-hearts-dancers/jack-of-hearts-dancers--malena--pink-front.jpg",
+      "bytes": 38591,
+      "sha256": "af608af24591e39e0a5a13aedfbb7932c32e80d0a15c280046e5ab450fc5171e",
+      "format": "jpeg"
+    },
+    {
+      "slotId": "card-checklist:jack-of-hearts-dancers:zaria-ri-ri-luckett:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/jack-of-hearts-dancers/jack-of-hearts-dancers--zaria-ri-ri-luckett--silver-front.jpg",
+      "bytes": 35449,
+      "sha256": "1ed8a2820b292f1cb7a98b7e9f60039075d96b8e61f91ed90ef5cbb3c30cb0c9",
+      "format": "jpeg"
+    },
+    {
+      "slotId": "card-checklist:jack-of-hearts-dancers:monali-a:gold",
+      "view": "front",
+      "localFile": "public/assets/cards/jack-of-hearts-dancers/jack-of-hearts-dancers--monali-a--gold-front.jpg",
+      "bytes": 57407,
+      "sha256": "10e86a2acbdeb574e4afb8c2d509f181891d46e63cb87ae42b1822488075393b",
+      "format": "jpeg"
+    },
+    {
+      "slotId": "card-checklist:jack-of-hearts-dancers:lexi-campbell:gold",
+      "view": "front",
+      "localFile": "public/assets/cards/jack-of-hearts-dancers/jack-of-hearts-dancers--lexi-campbell--gold-front.jpg",
+      "bytes": 22759,
+      "sha256": "95295ccf45d2201562ffcad4363e6b17954c4e30c928343284d4cbdaab556595",
+      "format": "jpeg"
+    },
+    {
+      "slotId": "card-checklist:jack-of-hearts-dancers:pricilla-pace:silver",
+      "view": "front",
+      "localFile": "public/assets/cards/jack-of-hearts-dancers/jack-of-hearts-dancers--pricilla-pace--silver-front.jpg",
+      "bytes": 54302,
+      "sha256": "54e009b276e4122218302d34ee597748d63ce63783714f5db4120e79c4b72dfb",
+      "format": "jpeg"
+    },
+    {
+      "slotId": "card-checklist:jack-of-hearts-dancers:jada-watts:bronze",
+      "view": "front",
+      "localFile": "public/assets/cards/jack-of-hearts-dancers/jack-of-hearts-dancers--jada-watts--bronze-front.jpg",
+      "bytes": 21763,
+      "sha256": "48a7a3a048fa14610a8472c37bdc9418ac2ac9d2b213b515aeae059cbb0813ef",
+      "format": "jpeg"
+    },
+    {
+      "slotId": "card-checklist:delights-dancers:harley:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/delights-dancers/delights-dancers--harley--standard-front.jpg",
+      "bytes": 21285,
+      "sha256": "7c2fe31bd3be2ba96116e285c3b9c2ee2e9b3c4e87a07d117d1159103ea56235",
+      "format": "jpeg"
+    },
+    {
+      "slotId": "card-checklist:delights-dancers:thelma:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/delights-dancers/delights-dancers--thelma--standard-front.jpg",
+      "bytes": 32391,
+      "sha256": "7ba887925c8ac1a8dd634be5c99148001c404056321935501178ea57ad624efa",
+      "format": "jpeg"
+    },
+    {
+      "slotId": "card-checklist:delights-dancers:tracy:standard",
+      "view": "front",
+      "localFile": "public/assets/cards/delights-dancers/delights-dancers--tracy--standard-front.jpg",
+      "bytes": 30907,
+      "sha256": "39cd13c4ecc87cbc94f37c8f9723954246a0d1f8a9dacc47daf42adf1725f8ab",
+      "format": "jpeg"
+    }
+  ],
+  "failed": []
+}
