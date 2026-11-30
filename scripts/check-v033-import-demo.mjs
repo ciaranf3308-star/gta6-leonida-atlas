@@ -178,13 +178,10 @@ await page.waitForTimeout(800);
 // ---------- C: per-set coverage in Collections ----------
 // v0.34.0: the matcher pool no longer sits on Collections — it lives
 // in Settings ("Card suggestions"). The counts below are the same
-// numbers, read where they live now.
-await page.locator('.sidebar-settings-link').click();
-await page.waitForTimeout(1200);
-const matcherText = await page.locator('.matcher-panel').first().innerText().catch(() => '');
-check('C matcher pool is 94 unmatched', matcherText.includes('94 still unmatched'), matcherText.slice(0, 120));
-await page.keyboard.press('Escape');
-await page.waitForTimeout(600);
+// numbers, read where they live now. (The settings link lives in the
+// sidebar footer, so the sidebar must be open — Collections first.
+// The old script read the matcher from Collections; this section now
+// reads the counts first and opens Settings last.)
 await nav('Collections').click();
 await page.waitForTimeout(1500);
 const collText = await page.locator('body').innerText();
@@ -199,6 +196,13 @@ await openCardFromRow(judeRow);
 await page.waitForTimeout(900);
 check('C Jude Flores has NO Show on map (unmapped, stays unmapped)', (await page.locator('.collections-detail-actions').getByRole('button', { name: 'Show on map' }).count()) === 0, '');
 await page.screenshot({ path: `${OUT}/c-jude-flores-gap.png` });
+// Matcher pool, quiet in Settings.
+await page.locator('.sidebar-settings-link').click();
+await page.waitForTimeout(1200);
+const matcherText = await page.locator('.matcher-panel').first().innerText().catch(() => '');
+check('C matcher pool is 94 unmatched', matcherText.includes('94 still unmatched'), matcherText.slice(0, 120));
+await page.keyboard.press('Escape');
+await page.waitForTimeout(600);
 
 // ---------- D: backup / restore ----------
 // D1: mark Amber collected via her pin sheet ("Mark as discovered"),
