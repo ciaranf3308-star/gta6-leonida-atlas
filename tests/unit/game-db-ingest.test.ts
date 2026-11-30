@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { catalogueFromSnapshot } from '../../src/data/catalogue';
+import { CARD_ART } from '../../src/data/card-art.generated';
 import { COLLECTABLE_SETS } from '../../src/data/collectables';
 import {
   buildGameDatabase,
@@ -208,11 +209,33 @@ describe('game-db ingest — the 480-slot checklist becomes 597 items (26 Nov 20
     expect(vanessa.locationId).toBe('card:fbrito-collectible-card-042');
   });
 
-  it('bundles no printed text and no artwork anywhere', () => {
+  it('bundles no printed text, and artwork only as bundled art under the owner override', () => {
+    // Was "no artwork anywhere" (open decision A9). The owner overrode
+    // A9 on 2026-11-30 ("Yes, scrape and bundle them anyway") for
+    // Rockstar-owned gameplay screenshots in this personal app — so the
+    // guard now pins WHAT the art may be, not that it is absent: only
+    // kind 'bundled', only the slots CARD_ART names, every license line
+    // honest (Rockstar-owned, not licensed, not verified). No 'official'
+    // art, no AI illustration and no invented face may ever appear here.
     const db = buildFullDb();
     for (const item of db.items.values()) {
       expect(item.printedText).toBeNull();
-      expect(item.artwork).toEqual({ front: null, back: null });
+      for (const ref of [item.artwork.front, item.artwork.back]) {
+        if (ref === null) continue;
+        expect(ref.kind).toBe('bundled');
+        expect(ref.license).toContain('Rockstar-owned');
+        expect(ref.license).toContain('not licensed');
+        expect(ref.license).toContain('not verified');
+      }
+    }
+    const withArt = [...db.items.values()].filter(
+      (item) => item.artwork.front !== null || item.artwork.back !== null,
+    );
+    expect(withArt).toHaveLength(264);
+    for (const item of withArt) {
+      expect(CARD_ART[item.id]).toBeDefined();
+      expect(item.artwork.front?.url ?? null).toBe(CARD_ART[item.id].front?.url ?? null);
+      expect(item.artwork.back?.url ?? null).toBe(CARD_ART[item.id].back?.url ?? null);
     }
   });
 
