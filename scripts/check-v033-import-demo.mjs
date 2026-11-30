@@ -242,6 +242,18 @@ check('D1 exported backup contains Amber\'s slot record', exported.includes('car
 check('D1 exported backup is a v4 file', JSON.parse(exported).version === 4, '');
 console.log(`D1 export bytes: ${exported.length}`);
 
+// Free the first page before D2/D3: it ran A1/A2/B/C/D1 (the 17-toggle
+// loop + all 18 Delights pin renders) and its work is done — the backup
+// is exported to a file. Leaving it alive meant two full map pages sat
+// in one renderer while page2/page3 ran their own toggle loops, and the
+// renderer died there: runs 6 + 8 both crashed at the D3-tail loop,
+// run 7 at the D2-tail loop, 0 check failures in all 8 attempts.
+// Same checks, same assertions — just closing finished work. (The final
+// no-failed-requests check reads the script-level failedReqs array,
+// which closing the page does not clear; page2/page3 traffic was never
+// tracked by those listeners anyway.)
+await page.context().close();
+
 // D2: fresh profile — import the new backup, Amber must come back found.
 const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
 const page2 = await ctx2.newPage();
