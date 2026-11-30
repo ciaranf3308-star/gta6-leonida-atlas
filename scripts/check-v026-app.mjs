@@ -257,14 +257,16 @@ await page.goto(BASE, { waitUntil: 'networkidle' });
 await page.waitForSelector('.leaflet-tile-loaded[src*="tiles/"]', { timeout: 20000 });
 await page.waitForTimeout(1200);
 
-// (e) Place card: recenter hides while the sheet is open.
+// (e) Place card: recenter hides while the sheet is open. The anchor
+// is a real Ambrosia place row — POI search lists places, never the
+// region record itself, so there is no 'Ambrosia Place' row to click.
 await openFind();
 await page.locator('#atlas-search').fill('Ambrosia');
 await page.waitForTimeout(1000);
-await page.locator('.place-results').getByRole('button', { name: 'Ambrosia Place', exact: true }).click();
+await page.locator('.place-results').getByRole('button', { name: 'Ambrosia Liquors Place', exact: true }).click();
 await page.waitForSelector('.place-sheet', { timeout: 10000 });
 await page.waitForTimeout(1500);
-const cardTitle = 'Ambrosia';
+const cardTitle = 'Ambrosia Liquors';
 const sheet = page.locator('.place-sheet');
 check(
   'edge stack hidden while a place sheet is open (no half-button)',

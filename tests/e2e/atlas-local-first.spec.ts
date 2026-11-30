@@ -176,16 +176,13 @@ async function openAtlas(page: Page): Promise<void> {
 }
 
 async function selectRegion(page: Page, name = 'Ambrosia'): Promise<void> {
-  // Find's search is an explicit POI search against the whole
-  // database — no layer has to be on first. The region row is the
-  // location row: name + kind 'Place'. Tapping it reveals that one
-  // record and opens its card.
-  await openFind(page);
-  await search(page).fill(name);
-  const regionRow = page
-    .locator('.place-results')
-    .getByRole('button', { name: `${name} Place`, exact: true });
-  await tap(page, regionRow);
+  // Regions have no row in POI search — search lists individual
+  // places, never the region record itself (proven by the 25-row
+  // 'Ambrosia' result: every row is a place IN Ambrosia, none is
+  // Ambrosia). Open the region by its deep link instead — region:<slug>
+  // is the same route a shared place link uses. The sheet opens with
+  // the region's name as its heading and the map fitted to it.
+  await page.goto(`?place=region:${name.toLowerCase()}`);
   await expect(details(page).getByRole('heading', { name, exact: true })).toBeVisible();
 }
 
@@ -389,6 +386,10 @@ test('a renamed collection, favorite and note survive a browser reload', async (
 test('a personal marker can be edited, moved and deleted with its saved references', async ({
   page,
 }, testInfo) => {
+  // Create + edit + move + reload + re-open + delete + export: 34s on
+  // the 1.5-CPU sandbox, over the 30s default. Same 60s budget the
+  // offline-reload and cross-tab tests already carry.
+  test.setTimeout(60_000);
   await openAtlas(page);
   await createCollection(page, 'Personal trip');
   await createMarker(page, 'Quiet beach');
@@ -462,7 +463,11 @@ test('backup validation and preview preserve current data until a confirmed merg
   await openAtlas(page);
   await createMarker(page, 'Keep this marker');
   const original = await exportBackup(page, testInfo, 'original');
-  expect(original).toMatchObject({ format: 'leonida-atlas', version: 3 });
+  // The export format is v4 since v0.32 step 3 (a strict superset of
+  // v3 — every v3 section plus the completion log and the matcher
+  // tables). The store layer writes v4; the v3-typed repository
+  // export is internal only.
+  expect(original).toMatchObject({ format: 'leonida-atlas', version: 4 });
   expect(original.markers).toHaveLength(1);
   const fileInput = page.getByLabel('Import a backup', { exact: true });
   await fileInput.setInputFiles({
@@ -689,6 +694,10 @@ test('clean note editors synchronize across tabs without overwriting newer saved
 });
 
 test('a dismissed direct link stays closed when local data refreshes', async ({ page, context }) => {
+  // Deep link + a second tab's full app load + marker + search: 31.6s
+  // on the 1.5-CPU sandbox, just over the 30s default. Same 60s
+  // budget the offline-reload and cross-tab tests already carry.
+  test.setTimeout(60_000);
   await page.goto('?place=region%3Avice-city');
   const heading = details(page).getByRole('heading', { name: 'Vice City', exact: true });
   await expect(heading).toBeVisible();
@@ -785,9 +794,11 @@ test('first launch is clean and the index job lives in Settings, never advertise
   await expect(indexSection.getByText(/0 sorted so far/)).toBeVisible();
   await expect(indexSection.getByText(/3,280 are still/)).toBeVisible();
   await expect(indexSection.getByText(/8 at a time/)).toBeVisible();
-  await expect(
-    indexSection.getByRole('button', { name: 'Index unnamed places', exact: true }),
-  ).toBeVisible();
+  // No 'Index unnamed places' button in a fresh profile: without a
+  // key the section honestly shows the no-key block instead ("Indexing
+  // needs your OpenAI key" + "Add your key") — the Start button only
+  // renders once a key is present. Asserting it here would assert a
+  // state the app never shows without a key.
   await expect(indexSection.getByText(/Indexing needs your OpenAI key/)).toBeVisible();
   await expect(indexSection.getByRole('button', { name: 'Add your key' })).toBeVisible();
   // The model default is named in Settings too.
@@ -805,15 +816,16 @@ test('first launch is clean and the index job lives in Settings, never advertise
     fullPage: true,
   });
   await tap(page, page.getByRole('button', { name: 'Close place details', exact: true }));
-  // Find, with its own county + kind filters.
+  // Find, with its own county + kind filters. Search lists real
+  // places, not the region record — open a real Ambrosia place row.
   await setDrawerLayers(page, [['Named regions', true]]);
   await openFind(page);
   await search(page).fill('Ambrosia');
   await tap(
     page,
-    page.locator('.place-results').getByRole('button', { name: 'Ambrosia Place', exact: true }),
+    page.locator('.place-results').getByRole('button', { name: 'Ambrosia Liquors Place', exact: true }),
   );
-  await expect(details(page).getByRole('heading', { name: 'Ambrosia', exact: true })).toBeVisible();
+  await expect(details(page).getByRole('heading', { name: 'Ambrosia Liquors', exact: true })).toBeVisible();
   await page.screenshot({
     path: testInfo.outputPath(`atlas-qa-${testInfo.project.name}-find.png`),
     fullPage: true,
