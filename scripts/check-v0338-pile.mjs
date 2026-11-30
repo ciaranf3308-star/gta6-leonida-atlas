@@ -10,10 +10,11 @@ import { chromium } from 'playwright';
 import http from 'node:http';
 import { createReadStream, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
+import { probeOut } from './probe-out.mjs';
 
 const PORT = Number(process.argv[2] ?? 4356);
 const OUT_PREFIX = process.argv[3] ?? 'v0338-before';
-const OUT = '/home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v0338-demos/';
+const OUT = probeOut('v0338-demos');
 mkdirSync(OUT, { recursive: true });
 const DIST = new URL('../dist/', import.meta.url).pathname;
 const BASE_PATH = '/gta6-leonida-atlas/';

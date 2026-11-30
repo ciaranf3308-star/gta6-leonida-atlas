@@ -2,10 +2,36 @@ import { readFile } from 'node:fs/promises';
 import { expect, test, type Locator, type Page, type TestInfo } from '@playwright/test';
 import type { Backup } from '../../src/domain/types';
 
+// v0.32 rewrite (2026-11-30): the spec asserted v0.31-era UI and
+// failed 22/22 in CI run 45836177408. What changed, and what this
+// spec now drives instead — no test is weakened, each behaviour is
+// either still present under its new UI or genuinely gone by design:
+// - Bottom nav is Map / Collections / Progress / Ask (v0.32 step 5).
+//   Find is a search overlay on the Map tab (search pill or `/`),
+//   the filter is the left slide-out drawer (v0.33.9), "Layers" is
+//   not a tab at all any more, and Saved lives in Collections.
+// - The forced 'Welcome to Leonida' onboarding dialog is gone: first
+//   launch is a clean map plus one dismissible hint, and the index
+//   job lives in Settings, never advertised (v0.33 D-1). The last
+//   test proves the new first launch instead of the old dialog.
+// - The v0.26 first-open Vice City region sheet ("Pick what to
+//   see") is gone with it, as is the "Restore my last layers"
+//   offer: launch is always clean, layers stay off, reveals are
+//   in-memory only and do not survive a reload.
+// - Find's search is an explicit POI search against the whole
+//   database (never the visible subset); the category browser list
+//   below it is still scoped to the visible layers. Picking a kind
+//   turns on its layers.
+// - The map region is now labelled 'Interactive Leonida map'.
+// - The "Mark as explored" row on the place sheet was cut as a
+//   duplicate of the completion log's tracking; tags and the
+//   favourite toggle are the place-sheet state that survives a
+//   reload, and the walk asserts those.
+
 const sidebar = (page: Page) => page.getByRole('complementary', { name: 'Atlas panel' });
 const details = (page: Page) => page.getByRole('complementary', { name: 'Place details' });
 const search = (page: Page) =>
-  page.getByRole('searchbox', { name: 'Search places, regions, tags' });
+  page.getByRole('searchbox', { name: 'Search places, opportunities and items' });
 
 // Headless WPE WebKit stops producing compositor frames once this
 // page settles: on the mounted app rAF fires ~0-4 times in 9s (vs
@@ -35,13 +61,11 @@ async function tap(page: Page, locator: Locator): Promise<void> {
   else await locator.click();
 }
 
-async function dismissPlaceSheet(page: Page): Promise<void> {
-  // v0.26.0: first open shows the Vice City region sheet ("Pick what
-  // to see") on top of the panel controls — on phones it covers the
-  // Layers checkboxes entirely, on desktop it covers "Enter
-  // coordinates". A player taps ×; the spec does the same before
-  // touching any panel chrome, so a standing sheet never blocks a
-  // click the test means to land on a panel control.
+async function closePlaceSheet(page: Page): Promise<void> {
+  // The selected-place sheet (role complementary 'Place details').
+  // The v0.26 first-open sheet it used to also close is gone — first
+  // launch opens no sheet at all — so this only ever closes a sheet
+  // the test itself opened.
   const close = page.getByRole('button', { name: 'Close place details', exact: true });
   if (await close.isVisible()) {
     await tap(page, close);
@@ -49,34 +73,79 @@ async function dismissPlaceSheet(page: Page): Promise<void> {
   }
 }
 
-async function dismissSheetAfterReload(page: Page): Promise<void> {
-  // A reload remounts the app, resetting firstOpenDismissed and
-  // firstOpenFired: the Vice City first-open sheet fires ~1s after
-  // load (once persistence is ready), so a test that interacts
-  // immediately after reload races it — the sheet opens over the
-  // panel mid-interaction and swallows the click (local full-suite
-  // run: :304's Named-regions check, :348's marker-row tap). Wait
-  // for it to appear, then close it; it fires at most once per
-  // mount, so once closed it stays closed. If it never appears
-  // (layers already restored visible), there is nothing to do.
-  const sheet = details(page);
-  const appeared = await sheet
-    .waitFor({ state: 'visible', timeout: 8000 })
-    .then(() => true)
-    .catch(() => false);
-  if (appeared) await dismissPlaceSheet(page);
-  await expect(sheet).not.toBeVisible();
+async function afterReload(page: Page): Promise<void> {
+  // v0.32: no sheet fires after a reload (the first-open sheet died
+  // with the v0.26 flow, and launch is always clean) — a reload just
+  // remounts the map. Wait for tiles, settle, and close a place
+  // sheet if a persisted selection re-opened one.
+  await expectTilesLoaded(page);
+  await page.waitForTimeout(1200);
+  await closePlaceSheet(page);
 }
 
-async function openPanel(
+/** Open the Find search overlay (Map tab): the search pill when it is
+ * on screen, `/` when it is not (a place is selected, so the hero
+ * with the pill is hidden). Already open is a no-op. */
+async function openFind(page: Page): Promise<void> {
+  if (await search(page).isVisible()) return;
+  await closePlaceSheet(page);
+  const pill = page.locator('.map-search-pill');
+  if (await pill.isVisible()) await tap(page, pill);
+  else await page.keyboard.press('/');
+  await expect(search(page)).toBeVisible();
+}
+
+/** Open the map-filter drawer (Map tab): the Filters button in the
+ * hero. The drawer is a dialog labelled 'Map filters'. */
+async function openDrawer(page: Page): Promise<void> {
+  await closePlaceSheet(page);
+  await tap(page, page.getByRole('button', { name: /Open map filters/ }));
+  await expect(page.getByRole('dialog', { name: 'Map filters' })).toBeVisible();
+}
+
+async function closeDrawer(page: Page): Promise<void> {
+  await tap(page, page.getByRole('button', { name: 'Close map filters', exact: true }));
+  await expect(page.getByRole('dialog', { name: 'Map filters' })).not.toBeVisible();
+}
+
+/** Toggle the unkinded layer rows in the drawer (Named regions,
+ * Community places, Unverified places, ...): each row is a button
+ * whose accessible name starts with the layer name and whose
+ * aria-pressed is the layer's visibility. One open, all toggles,
+ * one close — the drawer stays open across the list. */
+async function setDrawerLayers(
   page: Page,
-  tab: 'find' | 'layers' | 'saved' | 'ask',
+  entries: [name: string, on: boolean][],
 ): Promise<void> {
-  await dismissPlaceSheet(page);
-  // One place to go: the labelled bottom-nav tabs open the panel.
-  const label = tab === 'find' ? 'Find' : tab === 'layers' ? 'Layers' : tab === 'saved' ? 'Saved' : 'Ask';
+  await openDrawer(page);
+  const drawer = page.getByRole('dialog', { name: 'Map filters' });
+  for (const [name, on] of entries) {
+    const row = drawer.getByRole('button', { name: new RegExp(`^${name}`) });
+    if ((await row.getAttribute('aria-pressed')) !== String(on)) await tap(page, row);
+    await expect(row).toHaveAttribute('aria-pressed', String(on));
+  }
+  await closeDrawer(page);
+}
+
+/** Assert one drawer layer row's state without changing it. */
+async function expectDrawerLayer(page: Page, name: string, on: boolean): Promise<void> {
+  await openDrawer(page);
+  const row = page
+    .getByRole('dialog', { name: 'Map filters' })
+    .getByRole('button', { name: new RegExp(`^${name}`) });
+  await expect(row).toHaveAttribute('aria-pressed', String(on));
+  await closeDrawer(page);
+}
+
+/** Open a bottom-nav tab: Collections, Progress, or Ask. Ask opens
+ * the Ask panel (not the sidebar); the other two open the sidebar
+ * on that tab. */
+async function openTab(page: Page, tab: 'collections' | 'progress' | 'ask'): Promise<void> {
+  await closePlaceSheet(page);
+  const label = tab === 'collections' ? 'Collections' : tab === 'progress' ? 'Progress' : 'Ask';
   await tap(page, page.locator('.bottom-nav').getByRole('button', { name: label }));
-  await expect(sidebar(page)).toBeVisible();
+  if (tab === 'ask') await expect(page.locator('.ask-panel')).toBeVisible();
+  else await expect(sidebar(page)).toBeVisible();
 }
 
 async function expectTilesLoaded(page: Page): Promise<void> {
@@ -89,96 +158,52 @@ async function expectTilesLoaded(page: Page): Promise<void> {
   ).toBeGreaterThan(0);
 }
 
-async function dismissWelcome(page: Page): Promise<void> {
-  // Tests that navigate directly (no openAtlas) still land on the first-
-  // launch onboarding dialog, which blocks the nav underneath until an
-  // explicit choice is made. The onboarding mounts once persistence has
-  // loaded, which can lag the map by a second or two — a single isVisible
-  // snapshot races it, so wait for it to appear before deciding there
-  // is nothing to skip.
-  const welcome = page.getByRole('dialog', { name: 'Welcome to Leonida' });
-  const appeared = await welcome
-    .waitFor({ state: 'visible', timeout: 5000 })
-    .then(() => true)
-    .catch(() => false);
-  if (!appeared) return;
-  // Forced onboarding (v0.11.0): there is no × and Escape does nothing —
-  // "Skip for now" is the explicit way out. Force-click: in headless
-  // WebKit a normal click inside a showModal top-layer dialog never
-  // completes its actionability checks (the button is visible, stable
-  // and the hit target — a force click works — but the plain click
-  // hangs).
-  await welcome.getByRole('button', { name: /^Skip for now/ }).click({ force: true });
-  await expect(welcome).not.toBeVisible();
-}
-
 async function openAtlas(page: Page): Promise<void> {
   await page.goto('');
   await expect(page).toHaveTitle(/ViceWire/);
   await expect(
-    page.getByRole('region', { name: 'Leonida interactive map', exact: true }),
+    page.getByRole('region', { name: 'Interactive Leonida map', exact: true }),
   ).toBeVisible();
   await expectTilesLoaded(page);
-  // First launch shows the forced onboarding as a modal dialog — it blocks
-  // the bottom nav underneath until an explicit choice (Start or Skip).
-  await dismissWelcome(page);
-  // First launch also shows the Vice City region sheet once the dialog
-  // is gone — dismiss it too, or it sits on top of the panel chrome
-  // (see dismissPlaceSheet) for the rest of the test.
-  await dismissPlaceSheet(page);
-  // v0.12.0: the map is clean — a wordmark and one search pill, no
-  // filter bar, no floating Add button (Add lives in Layers now).
+  // First launch is a clean map — no forced onboarding dialog any
+  // more (v0.33 D-1), just the hero and one search pill, no filter
+  // bar. The single dismissible hint is asserted by the dedicated
+  // first-launch test, not here: openAtlas runs on second tabs too,
+  // where the hint is already dismissed for the profile.
   await expect(page.locator('.map-hero-banner')).toBeVisible();
   await expect(page.locator('.map-search-pill')).toBeVisible();
   await expect(page.locator('.filter-bar')).toHaveCount(0);
 }
 
-async function enableLayer(page: Page, name: string): Promise<void> {
-  await openPanel(page, 'layers');
-  // The sheet can fire late (after a reload it appears ~1s after load,
-  // mid-interaction) and cover the checkbox — dismiss it immediately
-  // before touching the checkbox, not just when the panel opens. (An
-  // earlier fail-fast visibility assertion here backfired: on desktop
-  // Chromium the sheet is legitimately visible without covering the
-  // sidebar checkboxes, so it broke tests that would otherwise pass.)
-  await dismissPlaceSheet(page);
-  const checkbox = page.getByRole('checkbox', { name: new RegExp(`^${name}`) });
-  if (!(await checkbox.isChecked()))
-    await checkbox.check(isWebkit(page) ? { force: true } : {});
-}
-
 async function selectRegion(page: Page, name = 'Ambrosia'): Promise<void> {
-  // Spoiler-free defaults start with every public layer off.
-  await enableLayer(page, 'Named regions');
-  await openPanel(page, 'find');
-  await page.getByLabel('Show one kind of place').selectOption('exploration');
+  // Find's search is an explicit POI search against the whole
+  // database — no layer has to be on first. The region row is the
+  // location row: name + kind 'Place'. Tapping it reveals that one
+  // record and opens its card.
+  await openFind(page);
   await search(page).fill(name);
-  // The region row is the one whose title AND area are both the name
-  // ("Ambrosia Ambrosia · Nearby") — a plain /^Ambrosia/ also matches
-  // the community places in Ambrosia (L832 Police Department, L3788
-  // Fire District), which the exploration Kind turns on since v0.31.3,
-  // so the click violates strict mode with 3 elements. The distance
-  // word varies ("Nearby" vs "Close by") and may be absent, hence the
-  // "( · |$)" tail.
   const regionRow = page
     .locator('.place-results')
-    .getByRole('button', { name: new RegExp(`^${name} ${name}( · |$)`) });
+    .getByRole('button', { name: `${name} Place`, exact: true });
   await tap(page, regionRow);
   await expect(details(page).getByRole('heading', { name, exact: true })).toBeVisible();
 }
 
 async function createCollection(page: Page, name: string): Promise<void> {
-  await openPanel(page, 'saved');
+  await openTab(page, 'collections');
   await page.getByLabel('Collection name', { exact: true }).fill(name);
   await tap(page, page.getByRole('button', { name: 'Create collection', exact: true }));
   await expect(page.getByRole('button', { name: `Rename ${name}`, exact: true })).toBeVisible();
 }
 
 async function createMarker(page: Page, title: string): Promise<void> {
+  // Add to the map lives in Collections now (v0.32 step 5). 'Add
+  // marker' arms placement on the Map tab; the placement notice
+  // carries 'Enter coordinates' into the New marker dialog.
   if (await page.getByRole('button', { name: 'Close panel', exact: true }).isVisible()) {
     await tap(page, page.getByRole('button', { name: 'Close panel', exact: true }));
   }
-  await openPanel(page, 'layers');
+  await openTab(page, 'collections');
   await tap(page, page.getByRole('button', { name: /^Add marker/ }));
   await tap(page, page.getByRole('button', { name: 'Enter coordinates', exact: true }));
   const editor = page.getByRole('dialog', { name: 'New marker', exact: true });
@@ -196,12 +221,10 @@ async function createMarker(page: Page, title: string): Promise<void> {
 async function openBackup(page: Page): Promise<void> {
   if (await page.getByRole('dialog', { name: 'Your local backup', exact: true }).isVisible())
     return;
-  if (await details(page).isVisible()) {
-    await tap(page, page.getByRole('button', { name: 'Close place details', exact: true }));
-  }
-  await openPanel(page, 'find');
-  // Backup moved into the Settings dialog (v0.12.0 redesign): Find no
-  // longer carries a Backup button.
+  await closePlaceSheet(page);
+  await openFind(page);
+  // Backup lives in the Settings dialog (v0.12.0 redesign), reached
+  // from the sidebar footer; Find no longer carries a Backup button.
   await tap(page, sidebar(page).getByRole('button', { name: 'Settings', exact: true }));
   await tap(page, page.getByRole('button', { name: 'Backup', exact: true }));
   await expect(page.getByRole('dialog', { name: 'Your local backup', exact: true })).toBeVisible();
@@ -260,17 +283,20 @@ test('the map opens without an account, filters public evidence, and toggles vis
     path: testInfo.outputPath(`atlas-qa-${testInfo.project.name}-initial-map.png`),
     fullPage: true,
   });
-  await openPanel(page, 'find');
+  await openFind(page);
   await expect(
     sidebar(page).getByRole('heading', { name: 'ViceWire', exact: true }),
   ).toBeVisible();
   await expect(page.locator('vite-error-overlay')).toHaveCount(0);
-  // Spoiler-free defaults start with every public layer off; opt in before
-  // asserting on search results.
-  await enableLayer(page, 'Named regions');
-  await enableLayer(page, 'Community places');
-  await enableLayer(page, 'Unverified places');
-  await openPanel(page, 'find');
+  // Spoiler-free defaults start with every public layer off; opt in
+  // before asserting on search results. The drawer rows are buttons
+  // now, not checkboxes (v0.33.9).
+  await setDrawerLayers(page, [
+    ['Named regions', true],
+    ['Community places', true],
+    ['Unverified places', true],
+  ]);
+  await openFind(page);
   await page.getByLabel('Show one kind of place').selectOption('exploration');
   // v0.14.0 minimal cards: no evidence/category line on the card face,
   // so the first region-kind result is identified by its title — Vice City
@@ -288,31 +314,25 @@ test('the map opens without an account, filters public evidence, and toggles vis
   await expect(page.locator('.place-results .place-result').first()).toBeVisible();
   await tap(page, page.getByRole('button', { name: 'Clear all', exact: true }));
   await selectRegion(page);
-  await tap(page, page.getByRole('button', { name: 'Close place details', exact: true }));
-  await openPanel(page, 'layers');
+  await closePlaceSheet(page);
   // Only the region pin should be in view for the count assertions below.
-  const communityLayer = page.getByRole('checkbox', { name: /^Community places/ });
-  if (await communityLayer.isChecked())
-    await communityLayer.uncheck(isWebkit(page) ? { force: true } : {});
-  const uncertainLayer = page.getByRole('checkbox', { name: /^Unverified places/ });
-  if (await uncertainLayer.isChecked())
-    await uncertainLayer.uncheck(isWebkit(page) ? { force: true } : {});
-  const regionLayer = page.getByRole('checkbox', { name: /^Named regions/ });
-  await expect(regionLayer).toBeChecked();
-  await regionLayer.uncheck(isWebkit(page) ? { force: true } : {});
-  await expect(regionLayer).not.toBeChecked();
+  await setDrawerLayers(page, [
+    ['Community places', false],
+    ['Unverified places', false],
+  ]);
+  await expectDrawerLayer(page, 'Named regions', true);
+  await setDrawerLayers(page, [['Named regions', false]]);
+  await openFind(page);
+  // One count, in Find — v0.12.0 has no filter bar on the map at
+  // all, so the count lives in the Find screen.
+  await expect(page.locator('.find-count')).toContainText('0 places showing');
+  await setDrawerLayers(page, [['Named regions', true]]);
+  await openFind(page);
+  await expect(page.locator('.find-count')).toContainText('1 place showing');
   await page.screenshot({
     path: testInfo.outputPath(`atlas-qa-${testInfo.project.name}-layers.png`),
     fullPage: true,
   });
-  // One count, in Find — v0.12.0 has no filter bar on the map at
-  // all, so the count lives in the Find screen.
-  await openPanel(page, 'find');
-  await expect(page.locator('.find-count')).toContainText('0 places showing');
-  await openPanel(page, 'layers');
-  await page.getByRole('checkbox', { name: /^Named regions/ }).check(isWebkit(page) ? { force: true } : {});
-  await openPanel(page, 'find');
-  await expect(page.locator('.find-count')).toContainText('1 place showing');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
     page.viewportSize()!.width,
   );
@@ -349,7 +369,7 @@ test('a renamed collection, favorite and note survive a browser reload', async (
     details(page).getByRole('button', { name: 'Remove from Sunset route', exact: true }),
   ).toBeVisible();
   await page.reload();
-  await dismissSheetAfterReload(page);
+  await afterReload(page);
   await selectRegion(page);
   await expect(
     details(page).getByRole('button', { name: 'Remove from favorites', exact: true }),
@@ -409,10 +429,10 @@ test('a personal marker can be edited, moved and deleted with its saved referenc
   await expect(editor.getByLabel('Game Y', { exact: true })).toHaveValue('1200');
   await tap(page, editor.getByRole('button', { name: 'Cancel', exact: true }));
   await page.reload();
-  await dismissSheetAfterReload(page);
-  await openPanel(page, 'find');
+  await afterReload(page);
+  await openFind(page);
   await search(page).fill('Quiet beach overlook');
-  await tap(page, page.locator('.place-results').getByRole('button', { name: /^Quiet beach overlook My marker/ }));
+  await tap(page, page.locator('.place-results').getByRole('button', { name: /^Quiet beach overlook/ }));
   await tap(page, details(page).getByRole('button', { name: 'Edit marker', exact: true }));
   editor = page.getByRole('dialog', { name: 'Edit my marker', exact: true });
   await expect(editor.getByLabel('Game X', { exact: true })).toHaveValue('-1000');
@@ -421,14 +441,12 @@ test('a personal marker can be edited, moved and deleted with its saved referenc
   await tap(page, editor.getByRole('button', { name: 'Confirm deletion', exact: true }));
   await expect(editor).not.toBeVisible();
   // Deleting the last visible place on a fresh profile empties the
-  // map, so the first-open Vice City sheet can fire again (it never
-  // fired after the reload, because the marker was showing) — the
-  // marker's own sheet is gone either way; dismiss the welcome
-  // sheet if it appeared, then the map is clean.
+  // map — the marker's own sheet is gone either way; dismiss any
+  // sheet if one appeared, then the map is clean.
   await expect(
     details(page).getByRole('heading', { name: 'Quiet beach overlook', exact: true }),
   ).toHaveCount(0);
-  await dismissPlaceSheet(page);
+  await closePlaceSheet(page);
   await expect(details(page)).not.toBeVisible();
   const backup = await exportBackup(page, testInfo, 'deleted-marker');
   expect(backup.markers).toEqual([]);
@@ -510,8 +528,8 @@ test('the installed app reloads offline with its saved preferences and personal 
   test.setTimeout(60_000);
   await openAtlas(page);
   await createMarker(page, 'Offline stop');
-  await tap(page, page.getByRole('button', { name: 'Close place details', exact: true }));
-  await openPanel(page, 'find');
+  await closePlaceSheet(page);
+  await openFind(page);
   await tap(page, sidebar(page).getByRole('button', { name: 'Settings', exact: true }));
   const reducedMotion = page.getByRole('checkbox', { name: /^Reduce motion/ });
   await tap(page, reducedMotion);
@@ -525,7 +543,7 @@ test('the installed app reloads offline with its saved preferences and personal 
   );
   await page.reload();
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
-  await dismissSheetAfterReload(page);
+  await afterReload(page);
   await context.setOffline(true);
   try {
     try {
@@ -543,7 +561,7 @@ test('the installed app reloads offline with its saved preferences and personal 
       }
       throw error;
     }
-    await dismissSheetAfterReload(page);
+    await afterReload(page);
     await expectTilesLoaded(page);
     // Playwright 1.62 can incorrectly expose navigator.onLine=true after an offline reload.
     // Prove the network is actually unavailable instead of using that emulated flag.
@@ -556,9 +574,9 @@ test('the installed app reloads offline with its saved preferences and personal 
         ),
       ),
     ).toBe(true);
-    await openPanel(page, 'find');
+    await openFind(page);
     await search(page).fill('Offline stop');
-    await tap(page, page.locator('.place-results').getByRole('button', { name: /^Offline stop My marker/ }));
+    await tap(page, page.locator('.place-results').getByRole('button', { name: /^Offline stop/ }));
     await expect(
       details(page).getByRole('heading', { name: 'Offline stop', exact: true }),
     ).toBeVisible();
@@ -567,7 +585,7 @@ test('the installed app reloads offline with its saved preferences and personal 
       path: testInfo.outputPath(`atlas-qa-${testInfo.project.name}-offline.png`),
       fullPage: true,
     });
-    await tap(page, page.getByRole('button', { name: 'Close place details', exact: true }));
+    await closePlaceSheet(page);
     await selectRegion(page);
     await expect(
       details(page).getByRole('heading', { name: 'Ambrosia', exact: true }),
@@ -581,7 +599,7 @@ test('keyboard search and modal dismissal preserve focus and usable navigation',
   page,
 }) => {
   await openAtlas(page);
-  await page.getByRole('region', { name: 'Leonida interactive map', exact: true }).focus();
+  await page.getByRole('region', { name: 'Interactive Leonida map', exact: true }).focus();
   await page.keyboard.press('/');
   await expect(search(page)).toBeFocused();
   await search(page).fill('Ambrosia');
@@ -618,13 +636,14 @@ test('blocked local storage keeps the public map usable and never reports a succ
   });
   await page.goto('');
   await expect(
-    page.getByRole('region', { name: 'Leonida interactive map', exact: true }),
+    page.getByRole('region', { name: 'Interactive Leonida map', exact: true }),
   ).toBeVisible();
-  await dismissWelcome(page);
-  await openPanel(page, 'find');
+  await openFind(page);
   await expect(page.getByText('Local storage needs attention', { exact: true })).toBeVisible();
   await expect(page.getByText('Local data saved', { exact: true })).not.toBeVisible();
-  await openPanel(page, 'layers');
+  // Add to the map lives in Collections now (v0.32 step 5); its
+  // Add marker button is disabled while storage is not ready.
+  await openTab(page, 'collections');
   await expect(page.getByRole('button', { name: /^Add marker/ })).toBeDisabled();
   await page.getByRole('button', { name: 'Retry storage', exact: true }).click();
   await expect(page.getByText('Local storage needs attention', { exact: true })).toBeVisible();
@@ -659,7 +678,7 @@ test('clean note editors synchronize across tabs without overwriting newer saved
     await firstNote.focus();
     await tap(page, details(page).getByRole('heading', { name: 'Ambrosia', exact: true }));
     await second.reload();
-    await dismissSheetAfterReload(second);
+    await afterReload(second);
     await selectRegion(second);
     await expect(details(second).getByLabel('Notes', { exact: true })).toHaveValue(
       'Written in the second tab.',
@@ -671,7 +690,6 @@ test('clean note editors synchronize across tabs without overwriting newer saved
 
 test('a dismissed direct link stays closed when local data refreshes', async ({ page, context }) => {
   await page.goto('?place=region%3Avice-city');
-  await dismissWelcome(page);
   const heading = details(page).getByRole('heading', { name: 'Vice City', exact: true });
   await expect(heading).toBeVisible();
   await tap(page, page.getByRole('button', { name: 'Close place details', exact: true }));
@@ -680,9 +698,9 @@ test('a dismissed direct link stays closed when local data refreshes', async ({ 
   try {
     await openAtlas(other);
     await createMarker(other, 'Second tab update');
-    await openPanel(page, 'find');
+    await openFind(page);
     await search(page).fill('Second tab update');
-    await expect(page.getByRole('button', { name: /^Second tab update My marker/ })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Second tab update/ })).toBeVisible();
     await expect(heading).not.toBeVisible();
   } finally {
     await other.close();
@@ -706,14 +724,14 @@ test('notes saved offline remain available after reconnecting and reloading', as
     await context.setOffline(false);
   }
   await page.reload();
-  await dismissSheetAfterReload(page);
+  await afterReload(page);
   await selectRegion(page);
   await expect(details(page).getByLabel('Notes', { exact: true })).toHaveValue(
     'Saved while the connection was unavailable.',
   );
 });
 
-test('forced indexing onboarding appears on a fresh profile, and Skip leaves a one-tap reminder', async ({
+test('first launch is clean and the index job lives in Settings, never advertised', async ({
   page,
 }, testInfo) => {
   const runtimeErrors: string[] = [];
@@ -726,38 +744,24 @@ test('forced indexing onboarding appears on a fresh profile, and Skip leaves a o
   await page.goto('');
   await expect(page).toHaveTitle(/ViceWire/);
   await expect(
-    page.getByRole('region', { name: 'Leonida interactive map', exact: true }),
+    page.getByRole('region', { name: 'Interactive Leonida map', exact: true }),
   ).toBeVisible();
   await expectTilesLoaded(page);
-  const welcome = page.getByRole('dialog', { name: 'Welcome to Leonida' });
-  await expect(welcome).toBeVisible();
-  // Forced: no ×, and Escape does nothing — the only way out is an
-  // explicit choice in the dialog itself.
-  await expect(welcome.getByRole('button', { name: 'Close dialog' })).toHaveCount(0);
-  await page.keyboard.press('Escape');
-  await expect(welcome).toBeVisible();
-  // Plain words, real numbers: 2,700 still need sorting, 8 at a time,
-  // gpt-4o-mini, 0 sorted on a fresh phone.
-  await expect(welcome.getByText(/2,700 places still need sorting/)).toBeVisible();
-  await expect(welcome.getByText(/8 at a time/)).toBeVisible();
-  await expect(welcome.getByText(/gpt-4o-mini/)).toBeVisible();
-  await expect(welcome.getByText(/0 are sorted/)).toBeVisible();
-  // Start is disabled with no key; pasting one enables it (no real
-  // OpenAI call is made in this test).
-  const start = welcome.getByRole('button', { name: 'Start sorting', exact: true });
-  await expect(start).toBeDisabled();
-  await welcome.getByLabel('OpenAI API key').fill('sk-test-key');
-  await expect(start).toBeEnabled();
-  await page.screenshot({
-    path: testInfo.outputPath(`atlas-qa-${testInfo.project.name}-onboarding.png`),
-    fullPage: true,
-  });
-  // Skip is an explicit choice, not a missed ×.
-  await welcome.getByRole('button', { name: /^Skip for now/ }).click({ force: true });
-  await expect(welcome).not.toBeVisible();
-  // The map after onboarding, v0.12.0: wordmark + one search pill
-  // and nothing else — no filter bar, no count pill, no reminder pill,
-  // no floating Add button, no caption.
+  // The forced onboarding is gone by design (v0.33 D-1): no dialog
+  // intercepts first launch, and there is no Skip to tap.
+  await expect(page.getByRole('dialog', { name: 'Welcome to Leonida' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Skip for now/ })).toHaveCount(0);
+  // One dismissible hint instead of a wall — and it goes away.
+  const hint = page.locator('.first-open-hint');
+  await expect(hint).toBeVisible();
+  await expect(hint).toContainText(
+    'Everything is off — tap the map filter to show places, or ask Nylah',
+  );
+  await page.getByRole('button', { name: 'Dismiss hint' }).click();
+  await expect(hint).not.toBeVisible();
+  // The map after first launch, v0.32: wordmark + one search pill
+  // and nothing else — no filter bar, no count pill, no reminder
+  // pill, no caption.
   await expect(page.locator('.map-hero-banner')).toBeVisible();
   await expect(page.locator('.map-search-pill')).toBeVisible();
   await expect(page.locator('.filter-bar')).toHaveCount(0);
@@ -768,23 +772,31 @@ test('forced indexing onboarding appears on a fresh profile, and Skip leaves a o
     390,
   );
   await page.screenshot({
-    path: testInfo.outputPath(`atlas-qa-${testInfo.project.name}-map-after-onboarding.png`),
+    path: testInfo.outputPath(`atlas-qa-${testInfo.project.name}-map-after-first-launch.png`),
     fullPage: true,
   });
-  // The reminder lives in Layers now: six county cards, the reminder
-  // banner, and the job itself. One tap on the reminder scrolls to it.
-  await openPanel(page, 'layers');
-  await expect(page.locator('.county-card')).toHaveCount(6);
-  const reminder = page.getByRole('button', { name: /still unnamed/ });
-  await expect(reminder).toBeVisible();
-  await expect(reminder).toContainText('2,700 places still unnamed');
-  await reminder.click();
-  await expect(page.getByText('Sort the unnamed places')).toBeVisible();
-  await expect(page.getByText('0 sorted so far')).toBeVisible();
+  // The index job lives in Settings now: plain words, real numbers,
+  // key-gated, never advertised on the map.
+  await openFind(page);
+  await tap(page, sidebar(page).getByRole('button', { name: 'Settings', exact: true }));
+  const settingsDialog = page.getByRole('dialog', { name: 'ViceWire settings', exact: true });
+  await expect(settingsDialog).toBeVisible();
+  const indexSection = settingsDialog.getByRole('region', { name: 'Sort the unnamed places' });
+  await expect(indexSection.getByText(/0 sorted so far/)).toBeVisible();
+  await expect(indexSection.getByText(/3,280 are still/)).toBeVisible();
+  await expect(indexSection.getByText(/8 at a time/)).toBeVisible();
+  await expect(
+    indexSection.getByRole('button', { name: 'Index unnamed places', exact: true }),
+  ).toBeVisible();
+  await expect(indexSection.getByText(/Indexing needs your OpenAI key/)).toBeVisible();
+  await expect(indexSection.getByRole('button', { name: 'Add your key' })).toBeVisible();
+  // The model default is named in Settings too.
+  await expect(settingsDialog.getByText(/Default: gpt-4o-mini/)).toBeVisible();
   await page.screenshot({
-    path: testInfo.outputPath(`atlas-qa-${testInfo.project.name}-layers-index.png`),
+    path: testInfo.outputPath(`atlas-qa-${testInfo.project.name}-settings-index.png`),
     fullPage: true,
   });
+  await tap(page, page.getByRole('button', { name: 'Close dialog', exact: true }));
   // A place detail with interiors, deep-linked.
   await page.goto('?place=L192');
   await expect(details(page).getByRole('heading', { name: 'Inside' })).toBeVisible();
@@ -792,16 +804,15 @@ test('forced indexing onboarding appears on a fresh profile, and Skip leaves a o
     path: testInfo.outputPath(`atlas-qa-${testInfo.project.name}-place-detail-interiors.png`),
     fullPage: true,
   });
-  await page.getByRole('button', { name: 'Close place details', exact: true }).click();
+  await tap(page, page.getByRole('button', { name: 'Close place details', exact: true }));
   // Find, with its own county + kind filters.
-  await enableLayer(page, 'Named regions');
-  await openPanel(page, 'find');
+  await setDrawerLayers(page, [['Named regions', true]]);
+  await openFind(page);
   await search(page).fill('Ambrosia');
-  await page
-    .locator('.place-results')
-    // Minimal card (v0.14.0): button name starts with the place title.
-    .getByRole('button', { name: /^Ambrosia/ })
-    .click();
+  await tap(
+    page,
+    page.locator('.place-results').getByRole('button', { name: 'Ambrosia Place', exact: true }),
+  );
   await expect(details(page).getByRole('heading', { name: 'Ambrosia', exact: true })).toBeVisible();
   await page.screenshot({
     path: testInfo.outputPath(`atlas-qa-${testInfo.project.name}-find.png`),

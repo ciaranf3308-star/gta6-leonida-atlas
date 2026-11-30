@@ -4,16 +4,16 @@
    mixed front/back/missing, a dancer set, Progress, and the
    uncollected silhouette still holding. Also asserts: no horizontal
    overflow, no console errors, every shown card photo actually loads.
-   Run with: ./node_modules/.bin/tsx scripts/check-v0337-cardart.mjs
-   (serves dist/ with the base-stripping preview server on 4330 first:
-   node scripts/serve-v0336-preview.mjs)
-   Screenshots land in hidden_files/v0337-cardart/demos/. */
+   Run with: node scripts/check-v0337-cardart.mjs
+   (serves dist/ with the base-stripping server on 4330 first:
+   node scripts/serve-dist.mjs 4330)
+   Screenshots land in <probe-out>/v0337-cardart/demos/. */
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import { probeOut } from './probe-out.mjs';
 
-const laneDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'hidden_files', 'v0337-cardart');
+const laneDir = probeOut('v0337-cardart');
 const demoDir = join(laneDir, 'demos');
 mkdirSync(demoDir, { recursive: true });
 
@@ -35,7 +35,7 @@ const overflow = () =>
 const shot = (name) => page.screenshot({ path: join(demoDir, name) });
 
 await page.goto(base, { waitUntil: 'networkidle' });
-// First launch shows the welcome sheet; take the quick start to get in.
+// First launch is a clean map now (the welcome sheet is gone in v0.32); the guard below is a no-op safety.
 const welcome = page.getByText('Welcome to Leonida');
 if (await welcome.isVisible().catch(() => false)) {
   await page

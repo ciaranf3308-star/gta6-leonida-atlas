@@ -25,10 +25,11 @@ import { chromium } from 'playwright';
 import http from 'node:http';
 import { createReadStream, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
+import { probeOut } from './probe-out.mjs';
 
 const AFTER = process.argv.includes('--after');
 const PREFIX = AFTER ? 'after' : 'before';
-const OUT = '/home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v033-demos/';
+const OUT = probeOut('v033-demos');
 mkdirSync(OUT, { recursive: true });
 const DIST = new URL('../dist/', import.meta.url).pathname;
 const PORT = 4345;

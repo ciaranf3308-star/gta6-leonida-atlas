@@ -1,7 +1,7 @@
 /* global document */
 // Demo F probe (v0.32 step 9, Demo F lane): Album view + screenshot-match
-// UI at 390px / DPR 2, against the production build served from vite
-// preview on port 4338 with ATLAS_BASE_PATH=/gta6-leonida-atlas/.
+// UI at 390px / DPR 2, against the production build served from
+// serve-dist.mjs on port 4338 with ATLAS_BASE_PATH=/gta6-leonida-atlas/.
 //
 // Steps: Collections -> Album toggle -> Delights Dancers set -> collect
 // Vicki via the album checkbox (real write, same completion log) ->
@@ -12,15 +12,15 @@
 // key-blocked by design — the probe proves the honest no-key state,
 // not a match.
 import { createRequire } from 'node:module';
-const require = createRequire('/home/hatch/workspace/gta6-leonida-atlas/package.json');
+const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
+import { probeOut, probeProfile } from './probe-out.mjs';
 
 const BASE = 'http://127.0.0.1:4338/gta6-leonida-atlas/';
-const SHOTS =
-  '/home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v032-demos/shots';
-const PROFILE = '/home/hatch/.v032-profiles/demo-f-album';
+const SHOTS = probeOut('v032-demos/shots');
+const PROFILE = probeProfile('demo-f-album');
 mkdirSync(SHOTS, { recursive: true });
 mkdirSync(PROFILE, { recursive: true });
 
@@ -129,7 +129,7 @@ const afterText = await page.evaluate(() => document.body.innerText);
 console.log('Album now 1 found:', afterText.includes('1 found'));
 console.log('Vicki Collected line:', afterText.includes('Collected ✓'));
 console.log('Flip card affordance:', afterText.includes('Flip card'));
-console.log('Honest empty art slot:', afterText.includes('No licensed artwork yet'));
+console.log('Vicki card carries bundled art:', (await page.locator('article.album-card', { hasText: 'Vicki' }).locator('img.album-bundled-img').count()) > 0);
 
 // Flip Vicki to the back — sold controls live there.
 const flipBtn = page.getByRole('button', { name: 'Flip card' }).first();

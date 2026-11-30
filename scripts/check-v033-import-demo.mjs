@@ -6,9 +6,10 @@
 // Exits 1 on any failed check. No OpenAI key is used anywhere.
 import { chromium } from 'playwright';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { probeOut } from './probe-out.mjs';
 
 const BASE = `http://127.0.0.1:${process.env.IMPORT_DEMO_PORT || 4330}/gta6-leonida-atlas/`;
-const OUT = '/tmp/v033-import-demo';
+const OUT = probeOut('v033-import-demo');
 mkdirSync(OUT, { recursive: true });
 
 const failures = [];

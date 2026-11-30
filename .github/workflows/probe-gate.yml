@@ -1,0 +1,99 @@
+# Probe gate — the full ViceWire acceptance gate on every push.
+#
+# Runs the scripts/*.mjs probe suite (walks, lane checks, version
+# checks, Ask, shops, card art, filters, import demo, onboarding,
+# banner/regions, demo-c/f-album/small) against the production build,
+# served by the base-stripping static server — NOT vite preview
+# (vite preview serves dist/ at root and base-path asset requests
+# get the SPA fallback or 404, which false-fails probes).
+#
+# The Playwright spec (tests/e2e) stays in ci.yml, which serves it
+# via vite preview; typecheck/lint/unit stay there too. This job is
+# the probe suite only. It takes a while (28 probes, serial — the
+# gate-serialisation rule: never two browser probes at once), so the
+# timeout is generous; the runner itself caps each probe at 10 min.
+#
+# Every probe's assertions are intact. Outputs land in
+# probe-gate-out/ and are uploaded as an artifact on every run.
+name: Probe gate
+
+on:
+  push:
+    branches:
+      - spoiler-free-pwa
+      - v0342-ci-probes
+  pull_request:
+    branches:
+      - spoiler-free-pwa
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: probe-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  probe-gate:
+    name: Probe gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      VITE_ANALYTICS_ID: ""
+      # The base the app actually ships under — the build must bake
+      # the same base into its asset URLs (see ci.yml).
+      ATLAS_BASE_PATH: "/gta6-leonida-atlas/"
+      # Probe outputs (screenshots, logs, gate-summary.json) land
+      # here; every gate probe reads this instead of /home/hatch.
+      VICEWIRE_PROBE_OUT: ${{ github.workspace }}/probe-gate-out
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Activate pnpm
+        # Pinned to the version in package.json `packageManager`.
+        run: corepack enable && corepack prepare pnpm@12.18.0 --activate
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install tile grade dependencies
+        run: python3 -m pip install --user numpy pillow
+      # The graded tile pyramid is generated, not tracked
+      # (public/assets/gta6-leonida-atlas/tiles/graded/ is gitignored,
+      # ~197 MB of derived JPEGs), so a fresh checkout has NO tiles.
+      # Render the full pyramid here, before the build (Vite copies
+      # public/ into dist/), so the gate tests the real artifact.
+      # Same commands as scripts/build-from-clean.sh, --workers 4 on
+      # the 4-vCPU runner. No elevation grid in CI (licence-grey,
+      # never vendored), so this grades without hill-shading.
+      - name: Render graded tile pyramid
+        run: |
+          env -u PYTHONNOUSERSITE python3 scripts/grade-tiles.py --full --workers 4
+          env -u PYTHONNOUSERSITE python3 scripts/grade-tiles.py --fill-ocean
+          env -u PYTHONNOUSERSITE python3 scripts/grade-tiles.py --check
+      # One command, never split: `pnpm build` chains tsc + vite +
+      # finalize-build (splitting the steps broke the service worker
+      # in v0.13). Verify dist/sw.js in the same command.
+      - name: Build
+        run: |
+          ATLAS_BASE_PATH=/gta6-leonida-atlas/ pnpm build
+          test -s dist/sw.js && grep -q 'atlas-' dist/sw.js
+          echo "sw.js OK: $(grep -o 'atlas-[a-f0-9-]*' dist/sw.js | head -1)"
+      # The probes drive Chromium only (the spec's mobile-safari
+      # project stays in ci.yml).
+      - name: Install browser test engine
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Run probe gate
+        run: node scripts/run-probe-gate.mjs
+      - name: Upload probe outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: probe-gate-out
+          path: probe-gate-out
+          retention-days: 14

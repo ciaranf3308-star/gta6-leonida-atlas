@@ -9,9 +9,15 @@
 //  Hero breadcrumb + "Search for an area" clickable with the area
 //    sheet open (elementFromPoint).
 import { launch, shot, bodyText, clickTab, closeDialog, waitForText } from './harness.mjs';
+import { fileURLToPath } from 'node:url';
+import { probeProfile } from './probe-out.mjs';
 
+// Demo seed backup, committed as a fixture (synthetic v0.32 demo
+// data — no keys, no personal data). VICEWIRE_SEED_PATH overrides
+// it for a local seed.
 const SEED =
-  '/home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v032-demos/seed-v3-backup.json';
+  process.env.VICEWIRE_SEED_PATH ??
+  fileURLToPath(new URL('./fixtures/seed-v3-backup.json', import.meta.url));
 const results = [];
 function check(step, ok, detail) {
   results.push({ step, ok, detail });
@@ -63,10 +69,10 @@ async function openPlace(page, id, shotName) {
 // ---------- Part 1: F persistence (demo-f-album profile, port 4338) ----------
 {
   const { chromium } = await import('node:module').then(async (m) => {
-    const require = m.createRequire('/home/hatch/workspace/gta6-leonida-atlas/package.json');
+    const require = m.createRequire(import.meta.url);
     return require('playwright');
   });
-  const ctx = await chromium.launchPersistentContext('/home/hatch/.v032-profiles/demo-f-album', {
+  const ctx = await chromium.launchPersistentContext(probeProfile('demo-f-album'), {
     headless: true,
     viewport: { width: 390, height: 780 },
     deviceScaleFactor: 2,

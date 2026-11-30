@@ -9,9 +9,14 @@
 // F: album screenshot-match — establish whether the album uploads any
 // photo at all vs the missing match_screenshot proposal UI.
 import { launch, shot, bodyText, clickTab, closeDialog, waitForText, dumpButtons } from './harness.mjs';
+import { fileURLToPath } from 'node:url';
 
+// Demo seed backup, committed as a fixture (synthetic v0.32 demo
+// data — no keys, no personal data). VICEWIRE_SEED_PATH overrides
+// it for a local seed.
 const SEED =
-  '/home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v032-demos/seed-v3-backup.json';
+  process.env.VICEWIRE_SEED_PATH ??
+  fileURLToPath(new URL('./fixtures/seed-v3-backup.json', import.meta.url));
 
 async function openBackupDialog(page) {
   await clickTab(page, 'Collections');
