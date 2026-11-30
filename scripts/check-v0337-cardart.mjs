@@ -1,3 +1,4 @@
+/* global document */
 /* Card-art acceptance demos (v0.33.7): the album at 390px DPR 2 with
    bundled art on collected cards — a set with front art, a set with
    mixed front/back/missing, a dancer set, Progress, and the

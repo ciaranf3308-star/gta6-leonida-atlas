@@ -91,8 +91,8 @@ for (const m of html.matchAll(imgRe)) {
   const isRow = width === '360' || (width === '500' && /'s Backyard Wrestling card\./.test(alt));
   if (!isRow) continue;
   const back = /seen from the back|back held up/i.test(alt);
-  let setId = null;
-  let person = null;
+  let setId;
+  let person;
   let tier = null;
   let tierSource = null;
   const backyard = alt.match(/^(.+?)'s Backyard Wrestling card\./);
