@@ -343,6 +343,51 @@
     0 0 0 3px #ffd166,
     0 0 0 6px #ffd16640;
 }
+/* v0.33.8 declutter — the compact band (MapView adds
+ * .is-compact-zoom for -2.5 < zoom < 0.5, i.e. above island zoom
+ * and below street zoom). The pin face becomes a roundel, not the
+ * full teardrop: the teardrop's rotated box is ~45px on a 32px
+ * face, and that is what piles up at his framing (23 overlapping
+ * pairs at zoom -0.5). A 24px roundel is ~26px on screen, so the
+ * same pile measures 8 pairs with cards kept full-size. The glyph
+ * steps down with the face (13px, the measured legibility floor —
+ * the is-unnamed 24px/13px precedent); the counter-rotation and
+ * the -2px glyph offset go away with the rotation. Cards stay
+ * 32px with the full 17px glyph and paint on top (MapView
+ * z-order), so the checklist reads first. Dots, region markers
+ * and hero zoom are untouched — dots keep :not(.is-dot), regions
+ * keep :not(.is-region), and .is-hero-zoom never co-occurs with
+ * .is-compact-zoom. Full teardrops return at street zoom. */
+.atlas-map-view.is-compact-zoom .atlas-map-marker:not(.is-region) .atlas-pin-face:not(.is-dot),
+.atlas-map-view.is-compact-zoom .atlas-map-marker .atlas-cluster-face:not(.is-dot) {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  transform: none;
+}
+.atlas-map-view.is-compact-zoom .atlas-map-marker:not(.is-region) .atlas-pin-face:not(.is-dot) svg,
+.atlas-map-view.is-compact-zoom .atlas-map-marker .atlas-cluster-face:not(.is-dot) svg {
+  width: 13px;
+  height: 13px;
+  transform: none;
+  top: 0;
+}
+.atlas-map-view.is-compact-zoom .atlas-map-marker:not(.is-region) .atlas-pin-face:not(.is-dot) .atlas-found-badge,
+.atlas-map-view.is-compact-zoom .atlas-map-marker .atlas-cluster-face:not(.is-dot) .atlas-cluster-count {
+  transform: none;
+}
+/* Card pins stay full-size in the compact band — the checklist is
+ * the thing he's hunting. Out-specifies the 24px rule above. */
+.atlas-map-view.is-compact-zoom .atlas-map-marker.is-card-pin:not(.is-region) .atlas-pin-face:not(.is-dot),
+.atlas-map-view.is-compact-zoom .atlas-map-marker.is-card-pin .atlas-cluster-face:not(.is-dot) {
+  width: 32px;
+  height: 32px;
+}
+.atlas-map-view.is-compact-zoom .atlas-map-marker.is-card-pin:not(.is-region) .atlas-pin-face:not(.is-dot) svg,
+.atlas-map-view.is-compact-zoom .atlas-map-marker.is-card-pin .atlas-cluster-face:not(.is-dot) svg {
+  width: 17px;
+  height: 17px;
+}
 .atlas-map-marker:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 5px;

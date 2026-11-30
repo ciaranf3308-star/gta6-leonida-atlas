@@ -1,0 +1,3 @@
+PASS icons (88s): PASS no failed requests (tile aborts on camera moves excluded) —  |  | 29/29 checks passed
+PASS lane-a (252s): PASS no failed requests — none (only fly-cancelled tile loads) |  | 14/14 checks passed (after mode)
+FAIL lane-b (149s): PASS found Kandi pin: tick survives a reload — {"present":true,"isCluster":false,"isDot":false,"isFound":true,"badge":true,"color":"#6fb7e8","glyph":"lucide lucide-card"} | PASS no page errors — none | PASS no failed requests — none (only fly-cancelled tile loads) |  | 21/22 checks passed | FAILED: street Hamlet: markers readable (min separation >= 20px, coincident pairs excepted)

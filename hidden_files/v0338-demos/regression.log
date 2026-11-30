@@ -1,0 +1,29 @@
+v0.33 regression set — 2026-11-30T16:08:37.053Z
+
+FAIL lane-c (34s):     '  - navigating to "http://127.0.0.1:4346/gta6-leonida-atlas/", waiting until "networkidle"' |   ], |   name: 'TimeoutError' | } |  | Node.js v24.22.1
+PASS lane-d-demo (127s):  |  | 16/17 checks passed
+PASS lane-d-text (68s): area-page: 1809 words (188 prose), longest 12w — "The estimated extent comes from member locations — no official boundary published." |  | Wrote /home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v033-lane-d-text/text-run.json
+PASS ask-chat (75s): PASS  no console errors (other than the expected OpenAI abort) | PASS  no failed requests (tile aborts on camera moves excluded) | ASK CHAT: ALL PASS
+PASS ask-qa (39s): PASS  (b) 401: spinner stops | PASS  no console errors (other than the expected 401 resource log) | QA ASK: ALL PASS
+PASS ask-cards (42s): PASS  gang-op kind ask shows the ops (or the area-only advice) | PASS  no console errors | ASK CARDS PROBE: all checks passed
+
+done
+v0.33 regression set — 2026-11-30T16:21:16.217Z
+
+PASS banner (75s): PASS L3-4a no-regions state reached again: banner present :: labels=0 rects=0 banner=true | PASS L3-4b "Show everything": layers on, places showing, banner gone :: banner=false markers=19 labels=19 rects=19 — NOTE (v0.32.1 Finding 4 fix): turnOnLayers now clears the narrow filter too; if this FAILS it is a real regression of that fix (see DEMOS-REGIONS.md), not a probe bug | PASS L3-5 all layers off again: banner absent, no regions (hint stays dismissed — persisted, by design) :: banner=false hint=false (dismissed for good once any layer was turned on — App.tsx first-open comment) labels=0 rects=0
+PASS regions (42s): PASS R8b3 the Port Gellhorn town rect is still drawn under the Kelly page :: Kingpin Bowling · June Warehouse · La Cascara Motel · Brooks Boatworks · Stash House · Backroom Weed Front · likely area | PASS R8c closing the sheet via X exits isolation (mask gone) :: closed=true masks=0 sheet=false | PASS R8d regions return once isolation exits :: labels=19 rects=19
+PASS demo-c (199s): PASS C-B3 jot card offers a vehicle-loot "Mark as looted" (no invented loot) :: vehicle-loot opportunity, detail "Vehicle or safe the player marked", no code line | PASS C-B4 jot id resolves for the restart deep link :: id=custom:81c252e8-964f-47de-9511-ceb61290b727 | PASS C-B5 restart: jot still Looted x1 with its note :: jotted spot survives restart with loot + note
+FAIL small (71s):     '  - fonts loaded' |   ], |   name: 'TimeoutError' | } |  | Node.js v24.22.1
+PASS killswitch (32s): PASS kill-switch (3/3): one tap returns to 0 markers — markers=0 |  | 3/3 checks passed
+FAIL labels (50s):     '  - navigating to "http://127.0.0.1:4348/gta6-leonida-atlas/?place=L2626", waiting until "networkidle"' |   ], |   name: 'TimeoutError' | } |  | Node.js v24.22.1
+
+done
+v0.33 regression set — 2026-11-30T16:38:03.519Z
+
+PASS v0333 (130s): PASS no failed requests (tile aborts on camera moves excluded) —  |  | 37/37 checks passed
+FAIL import-demo (522s): PASS  D3 v0.32.1-shaped backup merges without error | PASS  D3 after old backup: fbrito pins still render | PASS  No failed requests / page errors during the demo — [] |  | 49 passed, 1 failed | FAILED: D1 Amber checkbox ticks in the sheet
+PASS shops (153s): PASS no failed requests / page errors during the demo — [] |  | 24 passed, 0 failed
+PASS cardart (90s): horizontal overflow px: 0 | console errors: 0 [] | CARD-ART DEMOS DONE — screenshots in hidden_files/v0337-cardart/demos/
+PASS pile (56s):   ], |   "pageErrors": [] | }
+
+done

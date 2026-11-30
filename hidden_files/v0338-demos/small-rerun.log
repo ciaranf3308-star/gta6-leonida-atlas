@@ -1,0 +1,172 @@
+shot: /home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v032-demos/shots/f18-album-delights-reopened.png
+PASS — F-persist album still shows Vicki collected after sheet close — "1 found"=true "Collected ✓"=true (Delights set re-opened)
+shot: /home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v032-demos/shots/s01-fresh-home.png
+shot: /home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v032-demos/shots/s02-recent-activity.png
+--- Recent activity section ---
+RECENT ACTIVITY
+Looted
+Break-in
+Nov 30, 2026, 04:30 PM
+Undo
+Undid loot
+Break-in
+Nov 30, 2026, 03:05 PM
+Looted
+Break-in
+Nov 30, 2026, 03:05 PM
+Undo
+Undid loot
+Break-in
+Nov 30, 2026, 02:53 PM
+Looted
+Break-in
+Nov 30, 2026, 02:53 PM
+Undo
+Undid loot
+Break-in
+Nov 30, 2026, 01:44 PM
+Looted
+Break-in
+Nov 30, 2026, 01:44 PM
+Undo
+Undid loot
+Break-in
+Nov 30, 2026, 12:54 PM
+Looted
+Break-in
+Nov 30, 2026, 12:54 PM
+Undo
+Undid loot
+Break-in
+Nov 30, 2026, 12:38 PM
+Looted
+Break-in
+Nov 30, 2026, 12:38 PM
+Undo
+Explored
+Starlet Motel, Historic Route 628, Kelly County
+Nov 20, 2026, 10:00 AM
+Undo
+Explored
+Delights, Interstate 404, Port Gellhorn
+Nov 20, 2026, 10:00 AM
+Undo
+Looted
+Hold-up target
+Nov 20, 2026, 10:00 AM
+Undo
+Looted
+Hold-up target · Sara's Unisex Salon, Hamlet
+Nov 20, 2026, 10:00 AM
+Undo
+Discovered
+Delights, Interstate 404, Port Gellhorn
+Nov 20, 2026, 10:00 AM
+Undo
+Discovered
+L99999
+Nov 20, 2026, 10:00 AM
+Undo
+Looted
+Break-in · Parlor Apartments
+Nov 20, 2026, 10:00 AM
+Undo
+Looted
+Break-in · Breakable house
+Nov 20, 2026, 10:00 AM
+Undo
+Discovered
+Capri garage gym
+Nov 20, 2026, 10:00 AM
+Undo
+Discovered
+custom:gone
+Nov 20, 2026, 10:00 AM
+Undo
+Looted
+Bank job · Lombank · Bayside
+Nov 20, 2026, 10:00
+PASS — S1 Recent activity list renders with the looted record + a date — list present, newest loot row shown with a date
+Undo buttons in Recent activity: 18
+PASS — S2 Recent activity row carries an Undo button — Undo present on the newest row
+shot: /home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v032-demos/shots/s03-recent-after-undo.png
+log after list-undo: 24 records in the log (was 23)
+PASS — S2 Undo from Recent activity appends the compensating record — log: 23 -> 24 records
+shot: /home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v032-demos/shots/s04-card-after-list-undo.png
+PASS — S2 card back to 0 loots after list Undo — card no longer shows Looted ×N
+shot: /home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v032-demos/shots/s05-ask-hint-harley.png
+--- hint answer (last) ---
+give me a hint for the Harley card
+
+NEAR LUMMOX COUNTY
+
+The nearest card to lummox county is Chrissy Deangelo — Backyard Wrestling, in Boulder Cabin, Lummox County (GTADB L3905) (about 1000 map units away). 2 are near lummox county.
+
+Bigger hint
+Chrissy Deangelo — Backyard Wrestling
+Boulder Cabin, Lummox County (GTADB L3905)
+Close by · about 1,000 map units away
+President Quinn (blue) — Right Wing: America's Hero
+Eastern Lummox County - US-628
+Close by · about 1,600 map units away
+Side Effect (pink) — Ed Comics Universe
+Eastern Lummox County
+about 2,100 map units away
+Terrence Jackson (silver) — Los Santos Corkers
+Eastern Lummox County
+about 2,200 map units away
+Ratface (purple) — The Legends of Ratface
+Eastern Lummox County - Tidewater Dr
+about 2,200 map units away
+Jakob Markic (yellow) — Los Santos Panic
+Eastern Lummox County
+about 2,200 map units away
+Ask Nylah about the map
+
+Written answers need your OpenAI key. Add it in Settings
+"Bigger hint" buttons in Ask panel: 1
+PASS — "Bigger hint" button present in Ask after a hint question — button renders on the hint answer
+shot: /home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v032-demos/shots/s06-bigger-hint-clicked.png
+--- after Bigger hint click ---
+A bigger hint for Harley needs your OpenAI key — add it in Settings and ask again.
+
+Add your OpenAI key in Settings
+Ask Nylah about the map
+
+Written answers need your OpenAI key. Add it in Settings
+PASS — S3 Bigger hint click refuses honestly without a key (no faked level) — honest refusal, no invented hint level
+shot: /home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v032-demos/shots/s07-ask-explored-lummox.png
+--- D3 answer (last) ---
+where have I explored in Lummox County?
+
+I can't check that without your OpenAI key — questions about what you've found, looted or explored need the tools path, and the local finder can only list what's on the map. It can't tell what you've done, and guessing would get it wrong. Add your key in Settings and ask again.
+
+Add your OpenAI key in Settings
+Ask Nylah about the map
+
+Written answers need your OpenAI key. Add it in Settings
+PASS — S4 D3 refused honestly without a key (no proximity verdict, no cards) — honest refusal; Redshaw answer on-device-owed
+area sheet open: 1
+shot: /home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v032-demos/shots/s08-area-sheet-open.png
+shot: /home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v032-demos/shots/s09-capri-page-sheet.png
+--- elementFromPoint with area sheet open ---
+{
+  "heroCrumb": "area-crumb -> hit: BUTTON.area-crumb (same=true)",
+  "standaloneCrumb": "MISSING",
+  "searchBtn": "area-search-button -> hit: SPAN. (same=true)",
+  "sheetOpen": true
+}
+PASS — S5 hero "Go to Leonida" crumb clickable with the area sheet open — {"heroCrumb":"area-crumb -> hit: BUTTON.area-crumb (same=true)","standaloneCrumb":"MISSING","searchBtn":"area-search-button -> hit: SPAN. (same=true)","sheetOpen":true}
+PASS — S5 "Search for an area" button clickable with the area sheet open — area-search-button -> hit: SPAN. (same=true)
+
+=== SMALL-1 SUMMARY ===
+PASS F-persist album still shows Vicki collected after sheet close :: "1 found"=true "Collected ✓"=true (Delights set re-opened)
+PASS S1 Recent activity list renders with the looted record + a date :: list present, newest loot row shown with a date
+PASS S2 Recent activity row carries an Undo button :: Undo present on the newest row
+PASS S2 Undo from Recent activity appends the compensating record :: log: 23 -> 24 records
+PASS S2 card back to 0 loots after list Undo :: card no longer shows Looted ×N
+PASS "Bigger hint" button present in Ask after a hint question :: button renders on the hint answer
+PASS S3 Bigger hint click refuses honestly without a key (no faked level) :: honest refusal, no invented hint level
+PASS S4 D3 refused honestly without a key (no proximity verdict, no cards) :: honest refusal; Redshaw answer on-device-owed
+PASS S5 hero "Go to Leonida" crumb clickable with the area sheet open :: {"heroCrumb":"area-crumb -> hit: BUTTON.area-crumb (same=true)","standaloneCrumb":"MISSING","searchBtn":"area-search-button -> hit: SPAN. (same=true)","sheetOpen":true}
+PASS S5 "Search for an area" button clickable with the area sheet open :: area-search-button -> hit: SPAN. (same=true)

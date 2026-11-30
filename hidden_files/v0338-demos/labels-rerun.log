@@ -1,0 +1,67 @@
+PASS clean launch: 0 markers, layers off — total=0
+PASS seed: 14 island houses typed as AI house records — seeded=14
+PASS tiles: real graded tiles load — {"total":60,"graded":60,"loaded":60}
+PASS (a) user zoom reached — zoom=-0.5 cam={"center":{"x":510.5310960166873,"y":1147.6343058657665},"zoom":-0.5}
+PASS (a) 16 markers total — 2 cards + 1 home pin + 13 import pins, nothing else — total=16 labels=["Anthony Ross (Dusty Pink) — Vice City Manatees","Noah Marcus (bronze) — Liberty City Penetrators","Pfister Bubblegum Growler","Pfister Pink Licorice Astron","Yellow Loot Box","Progen Royal Ruby Emerus","Weed Bag","Book Swap 5","Vice Vinyl Coquette","Drive Shaft 2","Maibatsu Penumbra FF (Paul Walker tribute)","Book: Passion B.C.","Ashure Chrono","Cocaine Flamingos · Rialto Islands","Vapid Hustler (1932)","Rialto Islands"]
+PASS (a) ZERO clusters at the user zoom — clusters=0
+PASS (a) ZERO count badges at the user zoom — badges=0
+PASS (a) ZERO dots at the user zoom — houses render nothing — dots=0
+PASS (a) ZERO bridge pins — bridges are text now, not pins — bridgePins=0
+PASS (a) the 2 in-band cards are individual light-blue cards — ["Anthony Ross (Dusty Pink) — Vice City Manatees","Noah Marcus (bronze) — Liberty City Penetrators"]
+PASS (a) exactly ONE home glyph — the seeded breakable house, never a cluster — ["Rialto Islands"]
+PASS (a) no marker sits on a seeded house (unnamed houses render nothing) — [{"id":"L791","projected":{"x":183.7,"y":343.2},"clear":true,"blocking":null},{"id":"L792","projected":{"x":194.3,"y":333.8},"clear":true,"blocking":null},{"id":"L1206","projected":{"x":270,"y":283.1},"clear":true,"blocking":null}]
+PASS (a) text layer draws AT the user zoom (alpha 0.67, the 2 bridge names) — {"candidates":2,"placed":2,"suppressed":0,"zoom":-0.5,"alpha":0.6666666666666666,"labels":[{"id":"L1875","text":"Bridge","x":139,"y":335,"w":37,"h":16},{"id":"L1876","text":"Bridge","x":303,"y":289,"w":37,"h":16}]}
+PASS (a) ZERO DOM pin tooltips anywhere — pins are just pins — tooltips=0
+PASS (b) Redwood Suites (L151): street zoom reached — zoom=0.5
+PASS (b) Redwood Suites (L151): label SUPPRESSED by a pin keep-out (by design) — diagnostics={"candidates":4,"placed":2,"suppressed":2,"zoom":0.5,"alpha":1,"labels":[{"id":"L602","text":"Vice Pass","x":324,"y":492,"w":55,"h":16},{"id":"L714","text":"Tennis Court","x":347,"y":439,"w":72,"h":16}]}
+PASS (b) Redwood Suites (L151): suppressor pin present (Benefactor Schutzen, 71px right, same height) — Benefactor Schutzen dx=70.5 dy=2.8
+PASS (b) Rivo Bridge (L422): street zoom reached — zoom=0.5
+PASS (b) Rivo Bridge (L422): label placed — centre=(195,383)
+PASS (b) Rivo Bridge (L422): label near its spot (<=40px) — distPx=0.3 expected=(194.7,383)
+PASS (b) Rivo Bridge (L422): label covers no pin — clear
+PASS (b) Rivo Bridge (L422): label overlaps no other label — clear
+PASS (b) Rivo Bridge (L422): tapping the label opens its sheet — sheet open
+PASS (b) Bridge (L564): street zoom reached — zoom=0.5
+PASS (b) Bridge (L564): label placed — centre=(199,384)
+PASS (b) Bridge (L564): label near its spot (<=40px) — distPx=0.5 expected=(198.8,383.5)
+PASS (b) Bridge (L564): label covers no pin — clear
+PASS (b) Bridge (L564): label overlaps no other label — clear
+PASS (b) Bridge (L564): tapping the label opens its sheet — sheet open
+PASS (b) Vice Pass (L602): street zoom reached — zoom=0.5
+PASS (b) Vice Pass (L602): label placed — centre=(194,386)
+PASS (b) Vice Pass (L602): label near its spot (<=40px) — distPx=1.1 expected=(193.2,385.3)
+PASS (b) Vice Pass (L602): label covers no pin — clear
+PASS (b) Vice Pass (L602): label overlaps no other label — clear
+PASS (b) Vice Pass (L602): tapping the label opens its sheet — sheet open
+PASS (b) Tennis Court (L714): street zoom reached — zoom=0.5
+PASS (b) Tennis Court (L714): label placed — centre=(196,382)
+PASS (b) Tennis Court (L714): label near its spot (<=40px) — distPx=0.3 expected=(196.3,382)
+PASS (b) Tennis Court (L714): label covers no pin — clear
+PASS (b) Tennis Court (L714): label overlaps no other label — clear
+PASS (b) Tennis Court (L714): tapping the label opens its sheet — sheet open
+PASS (b) Bridge (L1875): street zoom reached — zoom=0.5
+PASS (b) Bridge (L1875): label placed — centre=(197,382)
+PASS (b) Bridge (L1875): label near its spot (<=40px) — distPx=0.5 expected=(196.5,382.1)
+PASS (b) Bridge (L1875): label covers no pin — clear
+PASS (b) Bridge (L1875): label overlaps no other label — clear
+PASS (b) Bridge (L1875): tapping the label opens its sheet — sheet open
+PASS (b) Bridge (L1876): street zoom reached — zoom=0.5
+PASS (b) Bridge (L1876): label placed — centre=(197,385)
+PASS (b) Bridge (L1876): label near its spot (<=40px) — distPx=0.4 expected=(196.6,385.1)
+PASS (b) Bridge (L1876): label covers no pin — clear
+PASS (b) Bridge (L1876): label overlaps no other label — clear
+PASS (b) Bridge (L1876): tapping the label opens its sheet — sheet open
+PASS (b) Vercetti Estate (L2731): street zoom reached — zoom=0.5
+PASS (b) Vercetti Estate (L2731): label placed — centre=(194,366)
+PASS (b) Vercetti Estate (L2731): label near its spot (<=40px) — distPx=20.2 expected=(193.3,386.2)
+PASS (b) Vercetti Estate (L2731): label covers no pin — clear
+PASS (b) Vercetti Estate (L2731): label overlaps no other label — clear
+PASS (b) Vercetti Estate (L2731): tapping the label opens its sheet — sheet open
+PASS (b) Piano (L1377, uncertain): street zoom reached — zoom=0.5
+PASS (b) Piano (L1377, uncertain): NO text label — no label
+PASS (b) Piano (L1377, uncertain): keeps its pin — Piano, Vice-Dale County
+PASS (b) 7 of 8 island text candidates placed (Redwood Suites suppressed by the Benefactor Schutzen pin keep-out, by design) — placed=7/8 suppressedTotal=5
+PASS no page errors — 
+PASS no failed requests (tile aborts on camera moves excluded) — 
+
+65/65 checks passed

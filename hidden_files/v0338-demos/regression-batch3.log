@@ -1,0 +1,7 @@
+PASS v0333 (130s): PASS no failed requests (tile aborts on camera moves excluded) —  |  | 37/37 checks passed
+FAIL import-demo (522s): PASS  D3 v0.32.1-shaped backup merges without error | PASS  D3 after old backup: fbrito pins still render | PASS  No failed requests / page errors during the demo — [] |  | 49 passed, 1 failed | FAILED: D1 Amber checkbox ticks in the sheet
+PASS shops (153s): PASS no failed requests / page errors during the demo — [] |  | 24 passed, 0 failed
+PASS cardart (90s): horizontal overflow px: 0 | console errors: 0 [] | CARD-ART DEMOS DONE — screenshots in hidden_files/v0337-cardart/demos/
+PASS pile (56s):   ], |   "pageErrors": [] | }
+
+wrote /home/hatch/workspace/gta6-leonida-atlas-declutter/hidden_files/v0338-demos/regression.log

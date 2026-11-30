@@ -1,11 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
+  COMPACT_PIN_ZOOM_MAX,
   ICON_COMPONENTS,
+  ISLAND_DOT_ZOOM_MAX,
   iconKeyForAiCategory,
   iconKeyForAiRecord,
   iconKeyForLayer,
   iconKeyForPlace,
+  isCompactPinZoom,
+  pinFormForPlace,
   placeIconSvg,
   type IconKey,
 } from '../../src/features/map/place-icons';
@@ -137,5 +141,29 @@ describe('place icons — one designed set, no coloured dots', () => {
     expect(svg).toContain('stroke="#fff"');
     expect(svg).toContain('lucide-dumbbell');
     expect(placeIconSvg('gym', 17)).toBe(svg);
+  });
+});
+
+describe('v0.33.8 declutter — the compact-pin band', () => {
+  it('the band is above island zoom and below street zoom, exclusive at both ends', () => {
+    // -2.5 is hero zoom (dots for collectibles, 38px heroes) and
+    // 0.5 is street zoom (full 32px teardrops) — the compact band
+    // is strictly between them, so neither edge double-applies.
+    expect(ISLAND_DOT_ZOOM_MAX).toBe(-2.5);
+    expect(COMPACT_PIN_ZOOM_MAX).toBe(0.5);
+    expect(isCompactPinZoom(-3)).toBe(false);
+    expect(isCompactPinZoom(-2.5)).toBe(false);
+    expect(isCompactPinZoom(-2.49)).toBe(true);
+    expect(isCompactPinZoom(-0.5)).toBe(true);
+    expect(isCompactPinZoom(0.49)).toBe(true);
+    expect(isCompactPinZoom(0.5)).toBe(false);
+    expect(isCompactPinZoom(1)).toBe(false);
+  });
+
+  it('the dot rule is untouched: collectibles are dots at/below -2.5, pins above it', () => {
+    const card = fakePlace(['trading-card'], 'loot-collectibles');
+    expect(pinFormForPlace(card, -2.5)).toBe('dot');
+    expect(pinFormForPlace(card, -0.5)).toBe('pin');
+    expect(pinFormForPlace(card, 0.5)).toBe('pin');
   });
 });

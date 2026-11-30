@@ -1,0 +1,25 @@
+PASS d0 progress baseline 0 of 1,790, card-sets 0 / 480 — 100% completion — 0 of 1,790 required · 0% |  | Three numbers, never mixed — finds, in-game counts, map estimate.
+PASS d0 Club De Fútbol 0 / 30 found in the journal — Vice City Club De Fútbol · 0 / 30 found
+PASS a district search opens the area page — page open
+PASS a Port Gellhorn grab list: 85 rows — GRABBABLE IN PORT GELLHORN (85) · rows=85
+PASS a Harley row: Delights Dancers (standard), pinned — Harley Delights Dancers (standard)
+PASS a row tap opens the host pin dialog, map centred on it — sheet="DELIGHTS, INTERSTATE 404, PORT GELLHORN" marker={"present":true,"isFound":false} camera={"x":-6373.0411029991965,"y":3097.034787095801}
+PASS a district-name tap on the map reopens the area page — label tapped=true page open=true
+PASS a county tap opens the county grab list: 264 rows — GRABBABLE IN KELLY COUNTY (264) · rows=264
+PASS d0 Ask (Not found yet) lists Emma Croydon silver before collecting — 10 cards: Emma Croydon (silver) — Vice City Club De FútbolWaning SandsClose by · Right here | Oskar Wolff (teal) — Vice City Club De FútbolBelvilleClose by · about 400 map units away | Ian Harris (gold) — Vice City Club De FútbolLeaf LinksClose by · about 1,100 map units away
+PASS b "Not here" button on the candidate pin sheet — button present
+PASS b Not here closes the sheet and drops the pin — sheet gone=true marker present=false
+PASS b fix log shows the report: Emma Croydon (silver), Open, research queued — Reported pins · 1 | Emma Croydon (silver) | Open — pin dropped, research queued · Nov 30, 2026 | card-vice-city-club-de-futbol-014 | Undo — pin was right
+PASS b Undo withdraws the report: Withdrawn — pin restored — Reported pins · 1 | Emma Croydon (silver) | Withdrawn — pin restored · Nov 30, 2026 | card-vice-city-club-de-futbol-014 | Report again
+PASS b Report again re-files it: Open again, still 1 queued request (no duplicate) — Reported pins · 2 | Emma Croydon (silver) | Open — pin dropped, research queued · Nov 30, 2026 | card-vice-city-club-de-futbol-014 | Undo — pin was right | Emma
+PASS d Got it: sheet shows Found — mark-found flipped
+PASS d map pin shows the found tick immediately — {"present":true,"isFound":true}
+PASS d progress moves per card: 1 of 1,790, card-sets 1 / 480 — 100% completion — 1 of 1,790 required · 0% |  | Three numbers, never mixed — finds, in-game counts, map estimate. | 
+PASS d journal set count moves: 1 / 30 found — Vice City Club De Fútbol · 1 / 30 found
+PASS d second card moves it again: 2 of 1,790 — 100% completion — 2 of 1,790 required · 0% | 
+PASS d Ask (Not found yet) drops Emma after collecting, keeps other cards — emma cards=10 gerry cards=10: Gerry Northgate (standard) — Vice City Club De FútbolOcean BeachClose by · Right here | Ian Harris (silver) — Vice City Club De FútbolOcean BeachClose by · about 1,400 map units away
+PASS a Remaining only hides the collected Harley: 84 rows — GRABBABLE IN PORT GELLHORN (84) · rows=84 harley present=false
+PASS d restart: progress still 2 of 1,790 — 100% completion — 2 of 1,790 required · 0% | 
+PASS d Remaining filter shows only what is left (2533 rows, no Emma/Harley) — Remaining · 2533
+
+23/23 checks passed

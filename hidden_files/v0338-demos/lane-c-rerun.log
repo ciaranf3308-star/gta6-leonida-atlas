@@ -1,0 +1,36 @@
+PASS clean launch: 0 markers, layers off — {"total":0,"clusters":0,"dots":0,"found":0,"colours":{},"glyphs":{}}
+PASS island All on: baseline for the exit check — total=20 zoom=-5
+PASS drive banner: set name (whole, untruncated) + 0 / 18 found + 18 pinned of 18 + counties — {"count":"0 / 18 found","pill":"0 / 18 found","title":"Delights Dancers","counties":"Vice-Dale County 9 · Kelly County 3 · Mariana County 3 · Lummox County 2 · Leonard County 1","pinned":"18 pinned of 18","full":"Delights Dancers0 / 18 found18 pinned of 18Vice-Dale County 9 · Kelly County 3 · Mariana County 3 · Lummox County 2 · Leonard County 1Hide foundShow all"}
+PASS drive pill: the identical "0 / 18 found" string — 0 / 18 found
+PASS drive island-wide: ONLY the 18 Delights pins show (Harley incl.) — {"total":18,"clusters":0,"dots":18,"found":0,"colours":{"#6fb7e8":18},"glyphs":{"dot":18}}
+PASS drive pins: all eighteen light-blue card dots (island zoom renders dots, not full pins) — {"colours":{"#6fb7e8":18},"glyphs":{"dot":18},"dots":18}
+  drive zoom=-5 (hero mode, island-wide)
+PASS Kandi pin is tappable at island zoom (tap chooser picks her) — pin click + chooser
+PASS Kandi dialog opens from the pin — pin click + chooser; title=Kandi — Delights Dancers
+PASS Kandi Mark found: FOUND stamp + button flips to unmark + banner 1 / 18 found — stamp=1 unmarkBtn=1 banner=1 / 18 found
+PASS Kandi tick VISIBLE on the map right after marking (no Clear highlights) — {"present":true,"isCluster":false,"isDot":true,"isFound":true,"badge":true,"color":"#6fb7e8","glyph":null}
+PASS Hide found: the found pin vanishes, the header count stands at 1 / 18 found — total=17 banner=1 / 18 found
+PASS Hide found off: all 18 pins back — total=18
+PASS Next-in-set footer: "Next in Delights Dancers · 1 / 18 found — Lance >" — Next in Delights Dancers · 1 / 18 found — Lance >
+PASS Next-in-set: tapping it opens Lance’s dialog — title=Lance (standard) — Delights Dancers
+PASS Kandi unmark: banner back to 0 / 18 found, stamp gone — banner=0 / 18 found
+PASS Kandi unmark: tick gone from the pin — {"present":true,"isCluster":false,"isDot":true,"isFound":false,"badge":false,"color":"#6fb7e8","glyph":null}
+PASS count identity (1/5 banner): "0 / 18 found" — 0 / 18 found
+PASS count identity (2/5 pill): "0 / 18 found" — 0 / 18 found
+PASS count identity (3/5 dialog footer): "0 / 18 found" — Next in Delights Dancers · 0 / 18 found — Lance >
+PASS count identity (4/5 journal row): "0 / 18 found" — Delights Dancers · 0 / 18 found
+PASS count identity (5/5 album cover): "0 / 18 found" — Delights Dancers
+0 / 18 found
+Still to find: Amber, Chip, Cleo, Crystal, Cyrus, and 13 more
+PASS exit drive: banner gone, All-on layer state restored, camera restored to pre-drive — banner=0 total=21 (was 20) removed=[] added=["Kandi — Delights Dancers"] camera={"center":{"x":-3360,"y":2544},"zoom":-5} (was {"center":{"x":-3350,"y":2520},"zoom":-5})
+PASS kill-switch: one tap turns everything off (layers + reveal) — total=0
+PASS TRAP: Jason tick visible as a SINGLE pin right after host-sheet marking (no Clear highlights) — {"present":true,"isCluster":false,"isDot":true,"isFound":true,"badge":true,"color":"#6fb7e8","glyph":null}
+PASS Jason dialog opens (deep link) — title=Jason — Delights Dancers
+PASS Jason unmark from his own dialog: tick gone — {"present":true,"isCluster":false,"isDot":true,"isFound":false,"badge":false,"color":"#6fb7e8","glyph":null}
+PASS reload: the drive does NOT persist (clean launch rule) — banner=0
+PASS Kandi tick survives a reload (completion log persisted) — {"present":true,"isCluster":false,"isDot":true,"isFound":true,"badge":true,"color":"#6fb7e8","glyph":null}
+PASS final state: Kandi unmarked again (0 / 18 found) — {"present":true,"isCluster":false,"isDot":true,"isFound":false,"badge":false,"color":"#6fb7e8","glyph":null}
+PASS no page errors — none
+PASS no failed requests — none (only fly-cancelled tile loads)
+
+31/31 checks passed

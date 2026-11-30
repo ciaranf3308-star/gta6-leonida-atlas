@@ -1,0 +1,744 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.5 [39m[90m/home/hatch/workspace/gta6-leonida-atlas-declutter[39m
+
+ [32m✓[39m tests/unit/ask-nylah.test.ts [2m([22m[2m74 tests[22m[2m)[22m[33m 600[2mms[22m[39m
+ [32m✓[39m tests/unit/backup-v4.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 11213[2mms[22m[39m
+   [32m✓[39m backup v4 — headline: a v0.31.5 backup survives import + migration [2m(1)[22m
+     [33m[2m✓[22m[39m restores every record and migrates visited/explored/tallies[33m 2194[2mms[22m[39m
+   [32m✓[39m backup v4 — round-trip: export → wipe → import preserves the log exactly [2m(1)[22m
+     [33m[2m✓[22m[39m restores completionRecords, reconciliation and personalItemState deep-equal[33m 5711[2mms[22m[39m
+   [32m✓[39m backup v4 — follow-up ruling 1: carried screenshot/research sections ignored on import [2m(1)[22m
+     [33m[2m✓[22m[39m imports the valid sections and leaves the screenshot/research tables empty[33m 597[2mms[22m[39m
+   [32m✓[39m backup v4 — follow-up ruling 2: drop-and-count on import [2m(2)[22m
+     [33m[2m✓[22m[39m imports the valid records and reports 1 dropped with the reason — in the result and the migration log[33m 916[2mms[22m[39m
+     [33m[2m✓[22m[39m imports the rest of the backup when ALL completion records are malformed[33m 983[2mms[22m[39m
+ [32m✓[39m tests/unit/ai-categorisation.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 1409[2mms[22m[39m
+   [32m✓[39m AI categorisation — real counts (no invented figures) [2m(1)[22m
+     [33m[2m✓[22m[39m counts the catalogue honestly: 7,598 places in-app, 4,380 GTADB records, 3,280 unnamed, 1,064 named[33m 409[2mms[22m[39m
+   [32m✓[39m AI categorisation — the job runner (mocked fetch) [2m(3)[22m
+     [33m[2m✓[22m[39m indexes in batches of 8, saves after each batch, and resumes where it stopped[33m 318[2mms[22m[39m
+ [32m✓[39m tests/unit/ask-tools.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 22038[2mms[22m[39m
+   [32m✓[39m Ask tools — §7.4 regression cases (DESIGN §7.2, real data) [2m(17)[22m
+     [33m[2m✓[22m[39m case 1: remaining_collectibles({setId: delights-dancers}) returns all 18, including the loot Harley[33m 2140[2mms[22m[39m
+     [33m[2m✓[22m[39m case 1b: setId wins over areaId — Delights in Port Gellhorn is 2[33m 1058[2mms[22m[39m
+     [33m[2m✓[22m[39m case 2: "cards for delight dancers near Capri" — set first, area as a sort, honest nearest[33m 540[2mms[22m[39m
+     [33m[2m✓[22m[39m case 3: "Nightclub in Vice City" returns the nightclubs — not the nearest thirty shops[33m 473[2mms[22m[39m
+     [33m[2m✓[22m[39m case 3b: "Nightclub in Vice City" through the tools returns the clubs AND a player-tagged bar AND a confident-AI bar — still not thirty shops[33m 812[2mms[22m[39m
+     [33m[2m✓[22m[39m case 3c: a location with only a user tag ("nightclub" / "bar") answers a tools nightlife question[33m 674[2mms[22m[39m
+     [33m[2m✓[22m[39m case 3d: a location with only a confident AI "bar" type answers a tools nightlife question[33m 1730[2mms[22m[39m
+     [33m[2m✓[22m[39m case 3e: a user tag "barbecue" does NOT answer a tools nightlife question (whole-word rule)[33m 697[2mms[22m[39m
+     [33m[2m✓[22m[39m case 3f: source-#tag behaviour unchanged — empty evidence returns exactly the no-deps result[33m 676[2mms[22m[39m
+     [33m[2m✓[22m[39m case 5: "I found the Tracy card" proposes, never writes — confirm moves progress 5→6 found[33m 2115[2mms[22m[39m
+     [33m[2m✓[22m[39m update_completion rejects illegal verbs with plain words, never a silent mapping[33m 496[2mms[22m[39m
+     [33m[2m✓[22m[39m search_locations finds by name, exact first, and never needs a layer on[33m 2089[2mms[22m[39m
+     [33m[2m✓[22m[39m get_location_detail returns the card — and strips the spot unless explicitly asked[33m 689[2mms[22m[39m
+     [33m[2m✓[22m[39m remaining_collectibles strips hints by default — the spot needs an explicit ask[33m 596[2mms[22m[39m
+     [33m[2m✓[22m[39m personal_progress answers from the selectors — overall, set, and category[33m 987[2mms[22m[39m
+     [33m[2m✓[22m[39m focus_map validates exactly one target[33m 319[2mms[22m[39m
+   [32m✓[39m Ask tools — get_hint ladder (addendum §5.2, Demo G) [2m(4)[22m
+     [33m[2m✓[22m[39m levels reveal one step at a time — and never the next level in the same answer[33m 409[2mms[22m[39m
+     [33m[2m✓[22m[39m an unpinned card stops at level 3 with the honest no-location message[33m 479[2mms[22m[39m
+     [33m[2m✓[22m[39m a hint for a collected card is refused[33m 1090[2mms[22m[39m
+     [33m[2m✓[22m[39m a level outside 1–4 is a tool error, never an inference[33m 433[2mms[22m[39m
+   [32m✓[39m Ask tools — research_missing (addendum §5.3) [2m(2)[22m
+     [33m[2m✓[22m[39m queues when the cache misses, returns cached when it hits[33m 567[2mms[22m[39m
+     [33m[2m✓[22m[39m an unknown target is a tool error[33m 497[2mms[22m[39m
+   [32m✓[39m Ask tools — resolve helpers [2m(4)[22m
+     [33m[2m✓[22m[39m resolveSetId takes an id or a name; resolveAreaId takes an id or a name[33m 405[2mms[22m[39m
+     [33m[2m✓[22m[39m record_sale proposes only for a collected item[33m 619[2mms[22m[39m
+     [33m[2m✓[22m[39m an unknown tool name is a tool error, not a crash[33m 571[2mms[22m[39m
+     [33m[2m✓[22m[39m hintForItem level 1 never carries geography[33m 638[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-walk-map.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 195[2mms[22m[39m
+ [32m✓[39m tests/unit/game-db.test.ts [2m([22m[2m26 tests[22m[2m)[22m[33m 21696[2mms[22m[39m
+   [32m✓[39m game-db — §3.2 derivation from the real catalogue (26 Nov 2026) [2m(13)[22m
+     [33m[2m✓[22m[39m derives the database at the measured counts: 7,553 locations, 1,802 opportunities, 2,535 items, 18 sets, 241 areas[33m 1732[2mms[22m[39m
+     [33m[2m✓[22m[39m Delights (L629) is ONE location with 4 opportunities + 2 items[33m 919[2mms[22m[39m
+     [33m[2m✓[22m[39m a Style shop yields BOTH a shop and a robbery-shop opportunity (v0.31.3, structurally fixed)[33m 1703[2mms[22m[39m
+     [33m[2m✓[22m[39m weapons regression (v0.32 step 1): gun shops surface as weapons shops, never hide under Robberies[33m 1099[2mms[22m[39m
+     [33m[2m✓[22m[39m card ids resolve to items, not locations — Vicki and Victor Maravilla are two items on one location (L304)[33m 1224[2mms[22m[39m
+     [33m[2m✓[22m[39m every cards:* pin joins to exactly one checklist item (no orphan pins, no missing pins)[33m 599[2mms[22m[39m
+     [33m[2m✓[22m[39m the loot dancer cards keep their set ids and resolve to their hosts[33m 536[2mms[22m[39m
+     [33m[2m✓[22m[39m breakable examples become area-known locations + break-in opportunities, with the loot line as detail[33m 534[2mms[22m[39m
+     [33m[2m✓[22m[39m gyms and equipment become locations + gym / workout-equipment opportunities[33m 1261[2mms[22m[39m
+     [33m[2m✓[22m[39m loot heists become locations + bank-job opportunities; loot collectibles become items hosted at their own location[33m 901[2mms[22m[39m
+     [33m[2m✓[22m[39m "?" records become locations with a null name, never an invented one[33m 701[2mms[22m[39m
+     [33m[2m✓[22m[39m region places become area nodes with member locations — never locations[33m 774[2mms[22m[39m
+     [33m[2m✓[22m[39m a personal marker becomes a personal location + opportunity, visible with all filters off[33m 730[2mms[22m[39m
+   [32m✓[39m game-db — §3.4 selectors [2m(10)[22m
+     [33m[2m✓[22m[39m §7.4 case 1 shape: remaining_items by setId returns all 18 Delights items, including the loot Harley[33m 1089[2mms[22m[39m
+     [33m[2m✓[22m[39m remaining_items: setId wins over areaId — set members with no location are never dropped[33m 493[2mms[22m[39m
+     [33m[2m✓[22m[39m §4.3 no-double-counting, derived category: card sets supersede reconciliation and are never summed[33m 598[2mms[22m[39m
+     [33m[2m✓[22m[39m §4.3 no-double-counting, reconciled category: missions show the game-stat count, never a derived zero[33m 813[2mms[22m[39m
+     [33m[2m✓[22m[39m §4.3 no-double-counting, bank jobs: one looted job + a reconciled 5 displays 1, not 6[33m 966[2mms[22m[39m
+     [33m[2m✓[22m[39m §4.3: store stick-ups flip from reconciled to derived on the first looted convenience shop[33m 1139[2mms[22m[39m
+     [33m[2m✓[22m[39m overall progress caps per category (1,790 required)[33m 795[2mms[22m[39m
+     [33m[2m✓[22m[39m visibleOpportunities: filter-on, reveal-only, and personal (DESIGN §3.3)[33m 1491[2mms[22m[39m
+     [33m[2m✓[22m[39m completedOpportunityIds sums-then-filters: a -1 record sorting before its +1s still counts (step-2 lane finding)[33m 809[2mms[22m[39m
+     [33m[2m✓[22m[39m locationCard returns null for an unknown id[33m 583[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-region-builders.test.ts [2m([22m[2m58 tests[22m[2m)[22m[33m 9180[2mms[22m[39m
+   [32m✓[39m Street Leonida lazy region builders [2m(58)[22m
+     [33m[2m✓[22m[39m keeps a shared regional geometry alive until every simultaneous owner releases it[33m 1095[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps vice-city continuity below source roads while preserving authored paving[33m 521[2mms[22m[39m
+     [33m[2m✓[22m[39m builds an approximate vice-city terrain silhouette without square ground or water patches[33m 467[2mms[22m[39m
+ [32m✓[39m tests/unit/shops-import.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 6712[2mms[22m[39m
+   [32m✓[39m fbrito shops import — pins file [2m(8)[22m
+     [33m[2m✓[22m[39m carries per-record provenance on every pin, and its category equals categoryFor[33m 403[2mms[22m[39m
+   [32m✓[39m fbrito shops import — game-db opportunities [2m(4)[22m
+     [33m[2m✓[22m[39m derives the database at the measured counts: 7,553 locations, 1,802 opportunities, 2,535 items, 18 sets, 241 areas[33m 998[2mms[22m[39m
+     [33m[2m✓[22m[39m a pawn pin is a shop opportunity labelled Pawn shop — never a robbery or an interior[33m 683[2mms[22m[39m
+     [33m[2m✓[22m[39m the three pool-opponent venues with no GTADB record now yield an activity opportunity[33m 794[2mms[22m[39m
+     [33m[2m✓[22m[39m the gt-only restaurant creates the East Belville town node[33m 429[2mms[22m[39m
+   [32m✓[39m fbrito shops import — Ask routing [2m(7)[22m
+     [33m[2m✓[22m[39m a pawn question asks for the shops family, and answers with pawn shops only[33m 373[2mms[22m[39m
+     [33m[2m✓[22m[39m a gas question labels its highlight "Vehicle services", not the first shops layer[33m 321[2mms[22m[39m
+     [33m[2m✓[22m[39m an arcade question answers with arcade cabinets, a mini-golf question with the 2 courses[33m 497[2mms[22m[39m
+     [33m[2m✓[22m[39m a generic kind name is not a place anchor — but a specific place still wins[33m 816[2mms[22m[39m
+ [32m✓[39m tests/unit/fbrito-import.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 1873[2mms[22m[39m
+   [32m✓[39m fbrito import — join integration on fixtures [2m(1)[22m
+     [33m[2m✓[22m[39m resolves description + elimination + area matches, holds ties, never moves the host pin[33m 333[2mms[22m[39m
+   [32m✓[39m fbrito import — game database [2m(1)[22m
+     [33m[2m✓[22m[39m resolves imported items to their fbrito pin locations; host items unchanged[33m 1080[2mms[22m[39m
+ [32m✓[39m tests/unit/lane-b-icons-density.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 131[2mms[22m[39m
+ [32m✓[39m tests/unit/gang-op-likely-area.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 6519[2mms[22m[39m
+   [32m✓[39m gang-op likely-area measurement (v0.32 lane 1) [2m(14)[22m
+     [33m[2m✓[22m[39m the layer description states the measured likely-area split — asserted against the live measurement[33m 726[2mms[22m[39m
+     [33m[2m✓[22m[39m measures all 39 ops: 2 hosted, 29 own-bounds, 7 county-fallback, 1 no-extent, 36 drawn[33m 696[2mms[22m[39m
+     [33m[2m✓[22m[39m resolves area ids from the full region path, counties included[33m 689[2mms[22m[39m
+     [33m[2m✓[22m[39m Brooks Boatworks draws the PORT GELLHORN town extent — the guides’ county-qualified name is the same town (v0.32 regions-fix, lane 4)[33m 418[2mms[22m[39m
+     [33m[2m✓[22m[39m the merge is generalised to Hamlet, Watson Bay and Emerald Springs — but NOT Grassrivers, Starlet Motel or La Perle (v0.32 regions-fix, lane 4b)[33m 574[2mms[22m[39m
+     [33m[2m✓[22m[39m the three newly-merged towns draw their own extents, with exact bounds[33m 418[2mms[22m[39m
+     [33m[2m✓[22m[39m an own-bounds op draws its named area: Hog Stars Garage → Ambrosia extent[33m 419[2mms[22m[39m
+     [33m[2m✓[22m[39m a county-fallback region is labelled as an estimate, with the county named[33m 606[2mms[22m[39m
+     [33m[2m✓[22m[39m a no-extent op renders nothing: Fishing Shacks — Chatfield now draws (a v0333-data SCOOP pin gave Waxman Island an extent); Vespucci Mansion still draws[33m 578[2mms[22m[39m
+     [33m[2m✓[22m[39m layer off → no regions; layer on → 36 regions, matching the measurement[33m 490[2mms[22m[39m
+     [33m[2m✓[22m[39m regions sharing one extent draw once: 36 regions group into 19 rects, Kelly County carrying Walker Farm alone, Mariana County carrying 2[33m 340[2mms[22m[39m
+     [33m[2m✓[22m[39m zoom can never turn a region into a pin: regions are zoom-independent and gang-op places are unpositioned[33m 478[2mms[22m[39m
+ [32m✓[39m tests/unit/step5-nav-location-card.test.ts [2m([22m[2m39 tests[22m[2m)[22m[33m 12506[2mms[22m[39m
+   [32m✓[39m tab homes — §6.5c re-homing (step 5) [2m(3)[22m
+     [33m[2m✓[22m[39m Progress holds the completion panel and the per-layer rows[33m 807[2mms[22m[39m
+     [33m[2m✓[22m[39m Collections holds the library, the journal and Add to the map[33m 1496[2mms[22m[39m
+   [32m✓[39m location-card actions per opportunity kind (step 5) [2m(7)[22m
+     [33m[2m✓[22m[39m a Style shop gets Shop here, Mark as looted (robbery-shop), discovered and explored[33m 498[2mms[22m[39m
+     [33m[2m✓[22m[39m a shop with no hold-up (Delights) gets Shop here + discovered + explored + two collect checkboxes — never looted[33m 485[2mms[22m[39m
+     [33m[2m✓[22m[39m a bank job gets exactly Mark as looted — nothing else[33m 308[2mms[22m[39m
+     [33m[2m✓[22m[39m Parlor Apartments gets two loot rows (break-in + San4San gang-op) plus discovered + explored[33m 394[2mms[22m[39m
+     [33m[2m✓[22m[39m a gym-only location gets the discovered fallback — one honest action, no invented verb[33m 308[2mms[22m[39m
+     [33m[2m✓[22m[39m completed state reads back from the log: Looted ×2, Discovered ✓, Collected ✓[33m 384[2mms[22m[39m
+   [32m✓[39m recordCompletion actually records (step-2 API, step-5 actions) [2m(3)[22m
+     [33m[2m✓[22m[39m looting a bank job twice reads back as Looted ×2[33m 2016[2mms[22m[39m
+     [33m[2m✓[22m[39m discovering a break-in location and collecting its card both land in the rebuilt db[33m 1978[2mms[22m[39m
+     [33m[2m✓[22m[39m shopping records nothing — there is no verb for it[33m 431[2mms[22m[39m
+   [32m✓[39m View Area uses the area’s own bounds (step 5) [2m(5)[22m
+     [33m[2m✓[22m[39m an area with positioned members shows its own extent, no fallback, no note[33m 387[2mms[22m[39m
+     [33m[2m✓[22m[39m an area with no extent falls back to the county — and says so[33m 499[2mms[22m[39m
+     [33m[2m✓[22m[39m an area with no extent and no county to fall back to moves no camera — just the reason[33m 323[2mms[22m[39m
+   [32m✓[39m descendant-aware area filter (step 5) [2m(4)[22m
+     [33m[2m✓[22m[39m a Vice City filter includes Downtown items; exact-match does not[33m 399[2mms[22m[39m
+     [33m[2m✓[22m[39m a Port Gellhorn filter includes its children — pinned on a Port-Gellhorn-shaped hierarchy, because today’s data has none[33m 412[2mms[22m[39m
+     [33m[2m✓[22m[39m a one-member set behaves exactly like the old exact-match areaId[33m 387[2mms[22m[39m
+     [33m[2m✓[22m[39m subtreeAreaIds is the area plus every descendant, deduped[33m 321[2mms[22m[39m
+ [32m✓[39m tests/unit/card-matcher.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 4183[2mms[22m[39m
+   [32m✓[39m card matcher — deterministic yield on the real data [2m(5)[22m
+     [33m[2m✓[22m[39m the fbrito import resolved the one deterministic slot — the real pool now proposes nothing[33m 991[2mms[22m[39m
+     [33m[2m✓[22m[39m D2 and D3 propose nothing today — the AI index is 32/3,280 typed and only 19 residential records are named, none on any direction street[33m 586[2mms[22m[39m
+     [33m[2m✓[22m[39m counts the LLM-eligible pool: 0 proposed, 1 ambiguous, 1 more with candidates, 92 with none[33m 2223[2mms[22m[39m
+ [32m✓[39m tests/unit/ask-intent.test.ts [2m([22m[2m29 tests[22m[2m)[22m[33m 15103[2mms[22m[39m
+   [32m✓[39m Ask intent — router → tools → narration (DESIGN §7.3) [2m(13)[22m
+     [33m[2m✓[22m[39m routes "Delight dancers" to remaining_collectibles and narrates the tool result[33m 927[2mms[22m[39m
+     [33m[2m✓[22m[39m routes "cards near Capri" with sortNearAreaId and leads with the honest nearest verdict[33m 993[2mms[22m[39m
+     [33m[2m✓[22m[39m a model that cannot map the question returns no_tool — its free text is never shown[33m 493[2mms[22m[39m
+     [33m[2m✓[22m[39m a content-only answer (no tool call) is no_tool, even when it names a place[33m 330[2mms[22m[39m
+     [33m[2m✓[22m[39m a model inventing a tool name is no_tool[33m 364[2mms[22m[39m
+     [33m[2m✓[22m[39m no key means no_tool — the finder works without one, and no request is made[33m 497[2mms[22m[39m
+     [33m[2m✓[22m[39m a tool error is the answer — the narrator gets it, and the fallback summary carries it[33m 508[2mms[22m[39m
+     [33m[2m✓[22m[39m a router network failure is an error, not a guessed answer[33m 489[2mms[22m[39m
+     [33m[2m✓[22m[39m a narration failure still returns the tools result with the deterministic summary[33m 339[2mms[22m[39m
+     [33m[2m✓[22m[39m an update_completion call returns a proposal — never a write[33m 873[2mms[22m[39m
+     [33m[2m✓[22m[39m a router timeout is an error, and the test does not hang[33m 477[2mms[22m[39m
+   [32m✓[39m Ask intent — sanitizeToolsNarration (the spoiler rule in code) [2m(8)[22m
+     [33m[2m✓[22m[39m keeps a sentence naming only what the tool results named[33m 428[2mms[22m[39m
+     [33m[2m✓[22m[39m drops a sentence naming a place that was not in the tool results[33m 400[2mms[22m[39m
+     [33m[2m✓[22m[39m drops a sentence naming a card that was not in the tool results[33m 574[2mms[22m[39m
+     [33m[2m✓[22m[39m drops the cross-layer extra — "you will also find cards in them houses"[33m 913[2mms[22m[39m
+     [33m[2m✓[22m[39m does not drop a set name that masks a card name inside it[33m 581[2mms[22m[39m
+     [33m[2m✓[22m[39m an area name is geography, not a find — "in Capri" never counts as a place leak[33m 521[2mms[22m[39m
+     [33m[2m✓[22m[39m allowedNamesForResults collects names from calls and results[33m 704[2mms[22m[39m
+     [33m[2m✓[22m[39m requestedLayersForToolCalls maps calls to layer ids for the spoiler check[33m 771[2mms[22m[39m
+   [32m✓[39m Ask intent — conversation history (v0.33.4) [2m(2)[22m
+     [33m[2m✓[22m[39m the router and the narration both receive the recent turns[33m 698[2mms[22m[39m
+     [33m[2m✓[22m[39m without history the router messages are unchanged[33m 1008[2mms[22m[39m
+   [32m✓[39m Ask intent — plain error words (v0.33.4) [2m(3)[22m
+     [33m[2m✓[22m[39m a stalled model call fails with the plain timeout message, never the raw AbortError[33m 1109[2mms[22m[39m
+     [33m[2m✓[22m[39m a 401 fails with the plain key message, never raw JSON braces[33m 619[2mms[22m[39m
+     [33m[2m✓[22m[39m an abort from the SHARED signal is a timeout too — the deadline aborts it first[33m 467[2mms[22m[39m
+ [32m✓[39m tests/unit/lane-c-set-drive.test.ts [2m([22m[2m23 tests[22m[2m)[22m[33m 19387[2mms[22m[39m
+   [32m✓[39m v0.33 Lane C — D-5 count hygiene (one shared selector) [2m(5)[22m
+     [33m[2m✓[22m[39m setFoundLabel is the one "x / y found" string for Delights[33m 1794[2mms[22m[39m
+     [33m[2m✓[22m[39m journal row, album cover and Progress by set render the identical string[33m 2088[2mms[22m[39m
+     [33m[2m✓[22m[39m unknown sets throw instead of inventing a count[33m 508[2mms[22m[39m
+     [33m[2m✓[22m[39m the drive banner + pill carry the same string as journal / album / progress[33m 514[2mms[22m[39m
+     [33m[2m✓[22m[39m the journal set offers "Show on map" with its pinned count[33m 1888[2mms[22m[39m
+   [32m✓[39m v0.33 Lane C — D-3 set drive members (measured from the data) [2m(5)[22m
+     [33m[2m✓[22m[39m Delights Dancers is 18 pinned of 18 — counted, never hard-coded[33m 808[2mms[22m[39m
+     [33m[2m✓[22m[39m the drive rides every layer the set uses — cards:* AND loot-collectibles[33m 697[2mms[22m[39m
+     [33m[2m✓[22m[39m per-county breakdown counts PINNED cards by county[33m 584[2mms[22m[39m
+     [33m[2m✓[22m[39m itemForPlace resolves a card pin and a loot pin to the same item model[33m 619[2mms[22m[39m
+     [33m[2m✓[22m[39m the other loot-joined sets ride the same rule[33m 600[2mms[22m[39m
+   [32m✓[39m v0.33 Lane C — Next in set [2m(4)[22m
+     [33m[2m✓[22m[39m walks the set in set order, wrapping from the last pinned card[33m 800[2mms[22m[39m
+     [33m[2m✓[22m[39m skips collected cards and lands on the next uncollected pin[33m 801[2mms[22m[39m
+     [33m[2m✓[22m[39m returns null when every pinned card is found[33m 2094[2mms[22m[39m
+     [33m[2m✓[22m[39m reads "Set complete" only when the whole set is found[33m 1085[2mms[22m[39m
+   [32m✓[39m v0.33 Lane C — hero exemption by place id (set members, every layer) [2m(3)[22m
+     [33m[2m✓[22m[39m all eighteen Delights pins show at island zoom when the set is driven[33m 697[2mms[22m[39m
+     [33m[2m✓[22m[39m without the exemption the Vicki/Jason/Harley cell collapses to at most one pin[33m 597[2mms[22m[39m
+   [32m✓[39m v0.33 Lane C — Hide found drops found set pins (never the count) [2m(1)[22m
+     [33m[2m✓[22m[39m a collected card pin is hidden by hideFound while the header count stands[33m 675[2mms[22m[39m
+   [32m✓[39m v0.33 drive fix — setDriveBounds (the drive fits the set, not the island) [2m(4)[22m
+     [33m[2m✓[22m[39m Delights pin bounds are the min/max of its 18 member pins[33m 410[2mms[22m[39m
+     [33m[2m✓[22m[39m an unknown set throws, like the other set-drive selectors[33m 795[2mms[22m[39m
+   [32m✓[39m v0.33 drive fix — the pin-fit padding clears all four extreme Delights pins [2m(1)[22m
+     [33m[2m✓[22m[39m Nevaeh (north), Thelma (south), Jason (west), Lance (east) all render at the live drive geometry[33m 1277[2mms[22m[39m
+ [32m✓[39m tests/unit/geography.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 14312[2mms[22m[39m
+   [32m✓[39m geography — §6.1 hierarchy (step 4) [2m(8)[22m
+     [33m[2m✓[22m[39m derives 241 area nodes: 1 state + 5 counties + 235 areas[33m 2291[2mms[22m[39m
+     [33m[2m✓[22m[39m parents every node: Downtown → Vice City → Vice-Dale → Leonida[33m 908[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps same-name areas apart by path: two Baysides, two Port Gellhorns[33m 1090[2mms[22m[39m
+     [33m[2m✓[22m[39m membership is the hierarchy: Vice City holds its neighbourhoods too[33m 1194[2mms[22m[39m
+     [33m[2m✓[22m[39m Ambrosia is county-disputed: no single parent, both claims, listed under both[33m 1500[2mms[22m[39m
+   [32m✓[39m geography — §6.1 extents (step 4) [2m(6)[22m
+     [33m[2m✓[22m[39m §6.2 town isolation keeps the rect outline, labelled "estimated extent"[33m 992[2mms[22m[39m
+     [33m[2m✓[22m[39m bounds a city by its positioned members, padded 12% / ≥200 units[33m 906[2mms[22m[39m
+     [33m[2m✓[22m[39m county bounds are today’s counties.ts rects, labelled estimates[33m 791[2mms[22m[39m
+     [33m[2m✓[22m[39m state bounds are the whole-map rect[33m 830[2mms[22m[39m
+     [33m[2m✓[22m[39m bounds are null when the area has no positioned members — still selectable[33m 821[2mms[22m[39m
+     [33m[2m✓[22m[39m §6.3 View Area: own bounds, county fallback only when the area has none — and never for a disputed area[33m 444[2mms[22m[39m
+   [32m✓[39m geography — §6.4 geo labels (step 4) [2m(3)[22m
+     [33m[2m✓[22m[39m labels for the whole map: 5 counties at island zoom, 190 at district zoom, 34 at street zoom[33m 805[2mms[22m[39m
+     [33m[2m✓[22m[39m the selected area gets no label, and labels outside the viewport are skipped[33m 621[2mms[22m[39m
+   [32m✓[39m geography — §6.5 every named area is selectable (no 50/150/top-15) [2m(3)[22m
+     [33m[2m✓[22m[39m every node is reachable by breadcrumb and has a parent chain to the state[33m 717[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-arrival-fidelity.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 5941[2mms[22m[39m
+   [32m✓[39m Street Leonida evidence-led arrival fidelity [2m(12)[22m
+     [33m[2m✓[22m[39m uses one shared modern silhouette for every named arrival road vehicle[33m 2421[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps modern Vice City traffic instanced within three drawables and preserves its lanes[33m 890[2mms[22m[39m
+     [33m[2m✓[22m[39m builds a layered, non-landmark Vice City boulevard silhouette[33m 584[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps four-sided facade cavities and nearby parcels in a bounded number of draws[33m 510[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps Port Gellhorn named venues on their individual GTADB anchors[33m 327[2mms[22m[39m
+ [32m✓[39m tests/unit/label-placement.test.ts [2m([22m[2m36 tests[22m[2m)[22m[32m 127[2mms[22m[39m
+ [32m✓[39m tests/unit/step6-collections-progress.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 29711[2mms[22m[39m
+   [32m✓[39m journal spoiler gating (DESIGN §3.5) [2m(4)[22m
+     [33m[2m✓[22m[39m an unpinned row shows name, set and checkbox — no hint until its own tap[33m 4785[2mms[22m[39m
+     [33m[2m✓[22m[39m a collected row shows the found treatment — and no artwork, ever[33m 3615[2mms[22m[39m
+     [33m[2m✓[22m[39m sets are never hidden for being unmapped, and the filters split the list[33m 4488[2mms[22m[39m
+     [33m[2m✓[22m[39m Collections holds the journal (not the old per-set layer list)[33m 2023[2mms[22m[39m
+   [32m✓[39m Progress dashboard (DESIGN §4) [2m(3)[22m
+     [33m[2m✓[22m[39m shows the three numbers with their bases labelled, never conflated[33m 1308[2mms[22m[39m
+     [33m[2m✓[22m[39m carries the meditation 15-vs-11 gap as an honest note, not invented spots[33m 977[2mms[22m[39m
+     [33m[2m✓[22m[39m every category row carries a reconciliation input (in-game counter as source)[33m 697[2mms[22m[39m
+   [32m✓[39m §4.3 no-double-counting (read-time rule) [2m(4)[22m
+     [33m[2m✓[22m[39m derived applies on an import-complete category with zero records — the reconciled number is shown, not counted[33m 329[2mms[22m[39m
+     [33m[2m✓[22m[39m the overall total is the sum of the displayed values — never derived + reconciled for one category[33m 1072[2mms[22m[39m
+     [33m[2m✓[22m[39m a reconciled count above the game total is capped at read time[33m 394[2mms[22m[39m
+     [33m[2m✓[22m[39m estimated coverage counts pins, never completions[33m 536[2mms[22m[39m
+   [32m✓[39m store replacement — the log feeds the map (selector level) [2m(4)[22m
+     [33m[2m✓[22m[39m a recordCompletion write dims the pin and hides it under Hide completed, and survives a restart[33m 3391[2mms[22m[39m
+     [33m[2m✓[22m[39m a looted bank job marks its location found and explored stays separate[33m 3827[2mms[22m[39m
+     [33m[2m✓[22m[39m the log store load() runs the startup migration (step 2 handoff)[33m 1095[2mms[22m[39m
+     [33m[2m✓[22m[39m recordReconciliation validates, migrates first, and never overwrites with stale tallies[33m 464[2mms[22m[39m
+   [32m✓[39m parser unification — one path for v3 and v4 [2m(4)[22m
+     [33m[2m✓[22m[39m the 10 MiB cap is still enforced on the unified path[33m 593[2mms[22m[39m
+ [32m✓[39m tests/unit/migration-v3-completion.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 10127[2mms[22m[39m
+   [32m✓[39m v3 → v4 completion migration (DESIGN §5, headline) [2m(4)[22m
+     [33m[2m✓[22m[39m moves every record from a v4 database into the v4 log without losing one[33m 4815[2mms[22m[39m
+     [33m[2m✓[22m[39m restores a v3 backup into v4, including the AI index[33m 2401[2mms[22m[39m
+     [33m[2m✓[22m[39m fails loudly and leaves old data untouched when the write fails[33m 1807[2mms[22m[39m
+     [33m[2m✓[22m[39m migrates nothing and still marks itself done on a fresh profile[33m 1097[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-map-navigation.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 284[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-rockstar-reference.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 4067[2mms[22m[39m
+   [32m✓[39m Street Leonida Rockstar visual references [2m(13)[22m
+     [33m[2m✓[22m[39m builds screenshot-grounded hero details for leonida-keys[33m 1206[2mms[22m[39m
+     [33m[2m✓[22m[39m builds screenshot-grounded hero details for port-gellhorn[33m 306[2mms[22m[39m
+     [33m[2m✓[22m[39m uses L544 as approximate Keys context without merging Watson Bay into Rusty Anchor[33m 316[2mms[22m[39m
+     [33m[2m✓[22m[39m labels the inferred Mount Kalaga roadside arrival instead of inventing a trailhead[33m 395[2mms[22m[39m
+     [33m[2m✓[22m[39m switches the world light and sky palette by active Rockstar region profile[32m 300[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-cartography.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 2330[2mms[22m[39m
+   [32m✓[39m Street Leonida GTADB ground cartography [2m(21)[22m
+     [33m[2m✓[22m[39m rebuilds loaded footprints and protects a selected arrival before async tiles resolve[33m 324[2mms[22m[39m
+     [33m[2m✓[22m[39m retains every nearby source building at radius one on desktop[33m 870[2mms[22m[39m
+     [33m[2m✓[22m[39m retains every nearby source building at radius one on mobile[33m 413[2mms[22m[39m
+ [32m✓[39m tests/unit/atlas-spoiler-free.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 1111[2mms[22m[39m
+   [32m✓[39m Gyms and Workout equipment layers [2m(6)[22m
+     [33m[2m✓[22m[39m files the named clothes / hair / shoe / tattoo shops under Style, not Robberies[33m 482[2mms[22m[39m
+ [32m✓[39m tests/unit/ai-index-storage.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 892[2mms[22m[39m
+ [32m✓[39m tests/unit/search-split.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 19488[2mms[22m[39m
+   [32m✓[39m search — §6.5a geographical search (areas only) [2m(7)[22m
+     [33m[2m✓[22m[39m ranks exact first, then prefix, then typo[33m 2803[2mms[22m[39m
+     [33m[2m✓[22m[39m whole-name typo has a length floor (§6.5: edit distance ≤2 on tokens ≥4 chars)[33m 1287[2mms[22m[39m
+     [33m[2m✓[22m[39m aliases resolve: "VC" → Vice City, "the Keys" → Leonida Keys[33m 1414[2mms[22m[39m
+     [33m[2m✓[22m[39m every named area is searchable, including one-place areas[33m 1710[2mms[22m[39m
+     [33m[2m✓[22m[39m no-match is the exact string, and the five counties are offered[33m 1078[2mms[22m[39m
+     [33m[2m✓[22m[39m geo results carry no gameplay information[33m 724[2mms[22m[39m
+   [32m✓[39m search — §6.5b explicit POI search (database, not the visible subset) [2m(7)[22m
+     [33m[2m✓[22m[39m finds Delights the location plus its four opportunities, by name — and the real typo neighbours[33m 1286[2mms[22m[39m
+     [33m[2m✓[22m[39m finds items by their own name (Harley lives at Delights)[33m 1586[2mms[22m[39m
+     [33m[2m✓[22m[39m result rows show the name and kind only — no detail, loot, description or position[33m 2217[2mms[22m[39m
+     [33m[2m✓[22m[39m a search matching only unpositioned records says so, with the real count[33m 1478[2mms[22m[39m
+     [33m[2m✓[22m[39m a POI no-match says what was searched and offers the nearest spelling[33m 2097[2mms[22m[39m
+     [33m[2m✓[22m[39m "Delites" does NOT no-match on this data: it typo-matches "Al Dentes" (distance 2), while "Delights" is distance 3[33m 1727[2mms[22m[39m
+ [32m✓[39m tests/unit/enrichment-research.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 485[2mms[22m[39m
+ [32m✓[39m tests/unit/ask-chat.test.ts [2m([22m[2m26 tests[22m[2m)[22m[33m 329[2mms[22m[39m
+ [32m✓[39m tests/unit/atlas-navigation.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 5683[2mms[22m[39m
+   [32m✓[39m real counts — no 5k, ever [2m(2)[22m
+     [33m[2m✓[22m[39m counts the snapshot's own names: 1,064 known, 3,316 unknown, 3,280 still ?[33m 592[2mms[22m[39m
+   [32m✓[39m Capri gym hunting — honest, from the real data [2m(7)[22m
+     [33m[2m✓[22m[39m finds 0 gym tags in the snapshot outside Ajax Gym, and 230 Capri records[33m 408[2mms[22m[39m
+     [33m[2m✓[22m[39m Ask for a gym near Capri lists the Capri houses to check — as candidates, not gyms[33m 1418[2mms[22m[39m
+     [33m[2m✓[22m[39m Ask for a gym where one IS near offers no houses to check[33m 881[2mms[22m[39m
+   [32m✓[39m Gyms vs workout equipment — the split (user, 2026-11-23) [2m(5)[22m
+     [33m[2m✓[22m[39m Ask 'workout equipment near Capri' answers from equipment only, with the houses as candidates[33m 1302[2mms[22m[39m
+     [33m[2m✓[22m[39m Ask 'gym near Capri' still answers from the member gyms only[33m 691[2mms[22m[39m
+ [32m✓[39m tests/unit/index-resolver.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 27278[2mms[22m[39m
+   [32m✓[39m index resolver v2 — guide match [2m(2)[22m
+     [33m[2m✓[22m[39m matches a '?' near a verified guide pin (25 units — guide pins are approximate)[33m 625[2mms[22m[39m
+     [33m[2m✓[22m[39m does NOT guide-match past 25 units — Y Hotel's nearest '?' is 80 away[33m 363[2mms[22m[39m
+   [32m✓[39m index resolver v2 — the job runner (mocked fetch) [2m(2)[22m
+     [33m[2m✓[22m[39m a batch the data already resolves makes no API call at all[33m 786[2mms[22m[39m
+     [33m[2m✓[22m[39m a mixed batch sends only the unresolved rest to the LLM[33m 516[2mms[22m[39m
+   [32m✓[39m index resolver v2 — order and real-snapshot yields [2m(4)[22m
+     [33m[2m✓[22m[39m resolves 771 of 3,280 '?' from data alone on the real snapshot — 2,509 left for the LLM[33m 24884[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-vice-city.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 4402[2mms[22m[39m
+   [32m✓[39m Street Leonida Vice City district [2m(9)[22m
+     [33m[2m✓[22m[39m does not upload image textures before TextureLoader has image data[33m 1170[2mms[22m[39m
+     [33m[2m✓[22m[39m exposes every planned Vice City landmark as a concrete scene object[33m 326[2mms[22m[39m
+     [33m[2m✓[22m[39m builds the mapped Catalan Boulevard as a legible street-level corridor[33m 401[2mms[22m[39m
+     [33m[2m✓[22m[39m uses detailed instanced traffic and single-mesh motorcycles on Catalan Boulevard[33m 984[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps authored buildings clear of the Vice City arrival and one another[33m 511[2mms[22m[39m
+     [33m[2m✓[22m[39m anchors Sahara Arena to L187 and labels the wheel as approximate visual-reference geometry[33m 301[2mms[22m[39m
+     [33m[2m✓[22m[39m adds varied PBR facade, rooftop and balcony detail with a smaller mobile budget[33m 464[2mms[22m[39m
+ [32m✓[39m tests/unit/ask-cards.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 227[2mms[22m[39m
+ [32m✓[39m tests/unit/atlas-map-core.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 1401[2mms[22m[39m
+   [32m✓[39m Atlas viewport grid [2m(7)[22m
+     [33m[2m✓[22m[39m bounds rendered marker count at scale without dropping records, even with clustering disabled[33m 535[2mms[22m[39m
+   [32m✓[39m 120-DOM cap order (v0.33.5) [2m(4)[22m
+     [33m[2m✓[22m[39m the (a2) island-cards regression: with the shop pins in, the Rialto cards still survive the cap[33m 706[2mms[22m[39m
+ [32m✓[39m tests/unit/screenshot-match.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 19294[2mms[22m[39m
+   [32m✓[39m resolveMatchCandidate — names resolve to ids in code, never by the model [2m(2)[22m
+     [33m[2m✓[22m[39m resolves Vicki by name, and narrows by set[33m 1900[2mms[22m[39m
+     [33m[2m✓[22m[39m returns null for an unknown name and ambiguous for a name shared by several slots[33m 1609[2mms[22m[39m
+   [32m✓[39m buildScreenshotProposals — the executor rules (§3.5) [2m(3)[22m
+     [33m[2m✓[22m[39m tiers by confidence: ≥0.8 confirmable, 0.5–0.8 possible, <0.5 never proposed[33m 1208[2mms[22m[39m
+     [33m[2m✓[22m[39m drops unknown names, ambiguous names and already-collected items[33m 702[2mms[22m[39m
+     [33m[2m✓[22m[39m dedupes a repeated candidate and caps a batch at 30[33m 1582[2mms[22m[39m
+   [32m✓[39m matchScreenshot — stubbed matcher, never a real key [2m(4)[22m
+     [33m[2m✓[22m[39m with no key it says so honestly and never calls the network[33m 1016[2mms[22m[39m
+     [33m[2m✓[22m[39m a stubbed match returns a confirmable Vicki proposal stamped with the saved screenshot id[33m 1489[2mms[22m[39m
+     [33m[2m✓[22m[39m a collection-screen stub proposes the delta only — already-collected is dropped[33m 1209[2mms[22m[39m
+     [33m[2m✓[22m[39m a failed request and an unparseable reply both propose nothing[33m 1179[2mms[22m[39m
+   [32m✓[39m applyScreenshotProposals — confirm applies, dismiss applies nothing [2m(4)[22m
+     [33m[2m✓[22m[39m confirm applies the updates: collected, source screenshot, note carries the screenshot id[33m 4000[2mms[22m[39m
+     [33m[2m✓[22m[39m dismiss applies nothing: an empty confirm list writes no records[33m 1001[2mms[22m[39m
+     [33m[2m✓[22m[39m an already-collected proposal is skipped, never double-written[33m 2217[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-geography.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 107[2mms[22m[39m
+ [32m✓[39m tests/unit/atlas-security.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 155602[2mms[22m[39m
+   [33m[2m✓[22m[39m keeps instance measurement identifiers out of public source and release documentation[33m 911[2mms[22m[39m
+   [32m✓[39m generated service worker privacy and availability [2m(15)[22m
+     [33m[2m✓[22m[39m caches public assets and changes the cache when only basemap bytes change[33m 23134[2mms[22m[39m
+     [33m[2m✓[22m[39m changes the cache when only graded tile bytes change[33m 25623[2mms[22m[39m
+     [33m[2m✓[22m[39m changes the cache when tile bytes change at the SAME size[33m 23768[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps the cache when nothing changed[33m 21228[2mms[22m[39m
+     [33m[2m✓[22m[39m does NOT change the cache when a file appears at a dead tile path[33m 25289[2mms[22m[39m
+ [32m✓[39m tests/unit/loot-map.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 997[2mms[22m[39m
+   [32m✓[39m Loot Map import — v0.31.1 [2m(10)[22m
+     [33m[2m✓[22m[39m the catalogue carries all 49 loot places[33m 720[2mms[22m[39m
+ [32m✓[39m tests/unit/card-checklist.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1403[2mms[22m[39m
+   [32m✓[39m card checklist — 480 slots over a six.mics.dev identity backbone (26 Nov 2026) [2m(7)[22m
+     [33m[2m✓[22m[39m tracks every slot regardless of position: 386 pinned, 94 area-known, 0 unmapped, 490 pickups[33m 408[2mms[22m[39m
+     [33m[2m✓[22m[39m joins every pinned slot to its catalogue pin[33m 683[2mms[22m[39m
+ [32m✓[39m tests/unit/atlas-release.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 506[2mms[22m[39m
+ [32m✓[39m tests/unit/lane-d-pin-report.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 33491[2mms[22m[39m
+   [32m✓[39m reportPinWrong — "Not here" drops the pin to area-known [2m(6)[22m
+     [33m[2m✓[22m[39m reports the thinnest match: slot area-known, pin off the map, research queued[33m 4279[2mms[22m[39m
+     [33m[2m✓[22m[39m persists across a reopen — the pin stays dropped[33m 3112[2mms[22m[39m
+     [33m[2m✓[22m[39m a second report for the same open pin is a no-op returning the existing report[33m 3694[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a host pin — GTADB-verified positions are not reportable[33m 906[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a collected card — a found card is proven, unmark is the path[33m 2390[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a slot that is already area-known[33m 1016[2mms[22m[39m
+   [32m✓[39m undoPinReport — withdrawal restores the pin, history stays [2m(3)[22m
+     [33m[2m✓[22m[39m undo restores the pin and keeps the withdrawn report in the log[33m 3991[2mms[22m[39m
+     [33m[2m✓[22m[39m a re-report after undo reuses the queued research request[33m 5395[2mms[22m[39m
+     [33m[2m✓[22m[39m undoing a withdrawn report is a validation error[33m 3621[2mms[22m[39m
+   [32m✓[39m pinReportStatus — a later re-pin resolves the report [2m(1)[22m
+     [33m[2m✓[22m[39m a confirmed match to a host in the guide area resolves the open report[33m 3707[2mms[22m[39m
+   [32m✓[39m pinReports in the backup — the fix log survives a restore [2m(3)[22m
+     [33m[2m✓[22m[39m a backup round-trip keeps the report and the pin stays dropped[33m 1024[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-gtadb.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 320[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-surface-realism.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 1522[2mms[22m[39m
+   [32m✓[39m Street Leonida surface materials [2m(1)[22m
+     [33m[2m✓[22m[39m lights every walkable ground surface with deterministic tangent-space detail[33m 491[2mms[22m[39m
+   [32m✓[39m Street Leonida humid atmosphere [2m(5)[22m
+     [33m[2m✓[22m[39m adds depth-cued aerosols with a smaller mobile particle budget[33m 491[2mms[22m[39m
+ [32m✓[39m tests/unit/analytics-consent.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 905[2mms[22m[39m
+   [32m✓[39m explicit analytics consent and isolated identity [2m(14)[22m
+     [33m[2m✓[22m[39m starts unknown with no frame, Google request or measurement identity before consent[33m 610[2mms[22m[39m
+ [32m✓[39m tests/unit/completion-record.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 53713[2mms[22m[39m
+   [32m✓[39m recordCompletion — the one write path (DESIGN §3.4) [2m(8)[22m
+     [33m[2m✓[22m[39m collects a card through its legacy id and the rebuilt db agrees everywhere[33m 4931[2mms[22m[39m
+     [33m[2m✓[22m[39m a second collected for the same item is a no-op returning the existing record[33m 4673[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects illegal verbs with plain messages and writes nothing[33m 6694[2mms[22m[39m
+     [33m[2m✓[22m[39m loots a repeatable opportunity repeatedly and counts each time[33m 4206[2mms[22m[39m
+     [33m[2m✓[22m[39m accepts discovered/explored on locations and opportunities, idempotently[33m 6424[2mms[22m[39m
+     [33m[2m✓[22m[39m accepts source screenshot (addendum §3.4)[33m 1875[2mms[22m[39m
+     [33m[2m✓[22m[39m undoes a collected record by deleting it and a looted record with a compensating record[33m 13592[2mms[22m[39m
+     [33m[2m✓[22m[39m reports storageError and leaves the old state on a failed write[33m 431[2mms[22m[39m
+   [32m✓[39m recordSale — sold is personal state, not completion (addendum §3.4) [2m(3)[22m
+     [33m[2m✓[22m[39m rejects a sale before the item is collected[33m 608[2mms[22m[39m
+     [33m[2m✓[22m[39m records a sale without moving completion, and undo keeps the row with soldAt null[33m 3376[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a sale for an unknown item and a negative price[33m 3913[2mms[22m[39m
+   [32m✓[39m recordCompletion runs the v3 migration first [2m(1)[22m
+     [33m[2m✓[22m[39m converts a visited card before the new write, so the no-op sees it[33m 2982[2mms[22m[39m
+ [32m✓[39m tests/unit/atlas-db.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 5398[2mms[22m[39m
+   [32m✓[39m local atlas repository [2m(10)[22m
+     [33m[2m✓[22m[39m returns defaults from a fresh database and durably reloads all editable data[33m 696[2mms[22m[39m
+     [33m[2m✓[22m[39m serializes concurrent favorite toggles and deletes an empty note[33m 381[2mms[22m[39m
+     [33m[2m✓[22m[39m merges backups, preserves newer local edits, and exports an independent snapshot[33m 392[2mms[22m[39m
+     [33m[2m✓[22m[39m merges newer imported edits, keeps local ties, and remains idempotent[33m 409[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects direct saves that would make existing data exceed the restorable backup limit[33m 2469[2mms[22m[39m
+ [32m✓[39m tests/unit/fbrito-collectibles-import.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 3013[2mms[22m[39m
+   [32m✓[39m fbrito collectibles import — pins file [2m(7)[22m
+     [33m[2m✓[22m[39m passes the apply-script check: pins match the manifest[33m 380[2mms[22m[39m
+     [33m[2m✓[22m[39m carries per-record provenance on every pin[33m 1537[2mms[22m[39m
+     [33m[2m✓[22m[39m the pins are in the catalogue[33m 702[2mms[22m[39m
+ [32m✓[39m tests/unit/completion.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 106[2mms[22m[39m
+ [32m✓[39m tests/unit/game-db-ingest.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 12517[2mms[22m[39m
+   [32m✓[39m game-db ingest — the 480-slot checklist becomes 597 items (26 Nov 2026) [2m(8)[22m
+     [33m[2m✓[22m[39m carries 2,535 items: the 597 checklist items (480 slots + 117 extras) + 17 loot non-card items + 1,921 fbrito collectible pins[33m 2193[2mms[22m[39m
+     [33m[2m✓[22m[39m reconciles 596 game-text tiers: 479 slot pairs + 117 extras, Crystal Standard filling two slots[33m 1797[2mms[22m[39m
+     [33m[2m✓[22m[39m per-set sizes are exact, extras never count toward a set, Manatees carries the 24 vs 30 dispute[33m 2008[2mms[22m[39m
+     [33m[2m✓[22m[39m tracks every slot regardless of position: 386 pinned, 94 area-known, 0 unmapped, 490 pickups[33m 1804[2mms[22m[39m
+     [33m[2m✓[22m[39m per-set pinned counts match the checklist release notes (386 pinned of 480)[33m 1201[2mms[22m[39m
+     [33m[2m✓[22m[39m every pinned slot resolves to a real location; host spot-checks match the checklist lane[33m 1286[2mms[22m[39m
+     [33m[2m✓[22m[39m bundles no printed text, and artwork only as bundled art under the owner override[33m 1097[2mms[22m[39m
+     [33m[2m✓[22m[39m loot non-card items land as items hosted at their own location (17: 10 meditations, 5 magazines, watch, scan)[33m 1094[2mms[22m[39m
+ [32m✓[39m tests/unit/album.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 23703[2mms[22m[39m
+   [32m✓[39m Album — the 480 slots, as a view over the same log (addendum §3.2) [2m(4)[22m
+     [33m[2m✓[22m[39m renders all 480 checklist slots across the 18 sets[33m 1829[2mms[22m[39m
+     [33m[2m✓[22m[39m counts found/remaining/unpositioned/sold from the completion log + sold join[33m 1481[2mms[22m[39m
+     [33m[2m✓[22m[39m filters: found / remaining / unpositioned / sold[33m 812[2mms[22m[39m
+     [33m[2m✓[22m[39m rarity frames map tiers to classes (applied to collected cards only, by the component)[33m 583[2mms[22m[39m
+   [32m✓[39m Album artwork — the two hard lines (addendum §3.3) [2m(7)[22m
+     [33m[2m✓[22m[39m an uncollected card NEVER renders artwork — even when a photo URL is handed in[33m 995[2mms[22m[39m
+     [33m[2m✓[22m[39m a collected card shows the player photo, else the honest empty slot[33m 1389[2mms[22m[39m
+     [33m[2m✓[22m[39m a collected card with bundled art shows it (front + back, credited) — never uncollected[33m 1019[2mms[22m[39m
+     [33m[2m✓[22m[39m a back-only slot shows the back, labelled as the back[33m 1095[2mms[22m[39m
+     [33m[2m✓[22m[39m renders all 480 slots with uncollected concealed: silhouettes, no <img> anywhere[33m 1897[2mms[22m[39m
+     [33m[2m✓[22m[39m a collected card with no art renders found state, flip affordance and rarity frame — still no <img>[33m 2694[2mms[22m[39m
+     [33m[2m✓[22m[39m a collected card with bundled art renders the picture + credit, with a flip affordance for its back[33m 1607[2mms[22m[39m
+   [32m✓[39m recordSale — collected-first validation, sold never moves progress (addendum §3.4) [2m(2)[22m
+     [33m[2m✓[22m[39m rejects selling a card that has not been collected[33m 1270[2mms[22m[39m
+     [33m[2m✓[22m[39m records the sale after collecting; the set still counts the card and Progress is unchanged[33m 7002[2mms[22m[39m
+ [32m✓[39m tests/unit/find-card.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 10083[2mms[22m[39m
+   [32m✓[39m Find this card — web search (step-7 scope item 2) [2m(10)[22m
+     [33m[2m✓[22m[39m returns a proposal with sources + confidence when search finds the card[33m 2078[2mms[22m[39m
+     [33m[2m✓[22m[39m queues a ResearchRequest when search finds nothing usable[33m 1027[2mms[22m[39m
+     [33m[2m✓[22m[39m a low-confidence answer is queued, never proposed[33m 1200[2mms[22m[39m
+     [33m[2m✓[22m[39m a confident answer with no cited source is queued, never proposed[33m 1303[2mms[22m[39m
+     [33m[2m✓[22m[39m an answer without the JSON block is queued, never guessed from the prose[33m 518[2mms[22m[39m
+     [33m[2m✓[22m[39m no key means no_key — no request is made[33m 880[2mms[22m[39m
+     [33m[2m✓[22m[39m an API failure is an error — nothing is queued on a failure[33m 706[2mms[22m[39m
+     [33m[2m✓[22m[39m a timeout is an error, and the test does not hang[33m 896[2mms[22m[39m
+     [33m[2m✓[22m[39m the prompt carries what the search needs — and the JSON instruction[33m 1325[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-vehicles.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 2917[2mms[22m[39m
+   [32m✓[39m Street Leonida vehicle rendering [2m(6)[22m
+     [33m[2m✓[22m[39m gives every road category a recognisable detailed silhouette[33m 1798[2mms[22m[39m
+     [33m[2m✓[22m[39m aligns each sedan window with the tapered cabin face beneath it[33m 307[2mms[22m[39m
+ [32m✓[39m tests/unit/ai-backup.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 88[2mms[22m[39m
+ [32m✓[39m tests/unit/atlas-graded-full-map.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 410[2mms[22m[39m
+   [32m✓[39m Collectable card sets [2m(2)[22m
+     [33m[2m✓[22m[39m pins only cards whose host building is verified, never by guess — plus the 346 fbrito candidate pins, kept separate[33m 316[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-world-life.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 21823[2mms[22m[39m
+   [32m✓[39m Street Leonida living world [2m(10)[22m
+     [33m[2m✓[22m[39m keeps traffic and walkers on the active arrival roads, including rotated Ambrosia[33m 4193[2mms[22m[39m
+     [33m[2m✓[22m[39m animates road traffic, pedestrians, boats and a helicopter[33m 1684[2mms[22m[39m
+     [33m[2m✓[22m[39m shows Vice City traffic at the boulevard arrival and aligns it with Catalan lanes[33m 2430[2mms[22m[39m
+     [33m[2m✓[22m[39m reduces repeated moving objects for coarse-pointer devices[33m 2275[2mms[22m[39m
+     [33m[2m✓[22m[39m renders each repeated pedestrian as one vertex-coloured mesh[33m 1422[2mms[22m[39m
+     [33m[2m✓[22m[39m animates an Ambrosia motorcycle convoy and reduces it on coarse pointers[33m 2200[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps the Ambrosia arrival sightline clear while the opening view settles[33m 1899[2mms[22m[39m
+     [33m[2m✓[22m[39m orients every moving road vehicle in its direction of travel[33m 1595[2mms[22m[39m
+     [33m[2m✓[22m[39m never lets moving traffic enter a solid world collision[33m 3202[2mms[22m[39m
+     [33m[2m✓[22m[39m hides life from unrelated regions instead of compressing the whole state into view[33m 840[2mms[22m[39m
+ [32m✓[39m tests/unit/collectables.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 3004[2mms[22m[39m
+   [32m✓[39m collectable cards — v0.31.5 written-guides import + lorenzone.fr host-match (26 Nov 2026) [2m(4)[22m
+     [33m[2m✓[22m[39m every card carries its source, an approximate pin and a GTADB host (or the one GPS pin) — fbrito pins carry their own source instead[33m 715[2mms[22m[39m
+     [33m[2m✓[22m[39m a Delights Dancers set question over the real catalogue returns the pinned cards:* cards — and the loot Harley card (step-7 set-wins fix)[33m 1187[2mms[22m[39m
+     [33m[2m✓[22m[39m cards for Delights Dancers near Capri still answers honestly — none is near Capri[33m 990[2mms[22m[39m
+ [32m✓[39m tests/unit/index-rescan.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 2208[2mms[22m[39m
+   [32m✓[39m v0.14.0 — not-sure places are re-queued on a new resolver version [2m(6)[22m
+     [33m[2m✓[22m[39m the runner never marks a not-sure place attempted[33m 530[2mms[22m[39m
+   [32m✓[39m v0.14.0 — county / area isolation [2m(5)[22m
+     [33m[2m✓[22m[39m Capri isolates to the box around its own places[33m 517[2mms[22m[39m
+     [33m[2m✓[22m[39m a Vice City neighbourhood belongs to the Vice City area[33m 308[2mms[22m[39m
+     [33m[2m✓[22m[39m the area picker offers Capri, Port Gellhorn and Vice City[33m 694[2mms[22m[39m
+ [32m✓[39m tests/unit/gang-operations.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 8203[2mms[22m[39m
+   [32m✓[39m gang operations — §8.1 import (Demo C) [2m(8)[22m
+     [33m[2m✓[22m[39m host-matches instead of duplicating: Sunrise RV Park → L265, Parlor Apartments → the breakable example[33m 2229[2mms[22m[39m
+     [33m[2m✓[22m[39m La Cascara Motel stays area-known: two GTADB records share the name, so no host is guessed[33m 1132[2mms[22m[39m
+     [33m[2m✓[22m[39m Brooks Boatworks carries the Demo C loot: safe code 6823, Caracara 4×4, Clunker 556[33m 1078[2mms[22m[39m
+     [33m[2m✓[22m[39m 11 safe codes, 16 vehicle-loot opportunities, 23 sites with published loot, 16 without[33m 579[2mms[22m[39m
+     [33m[2m✓[22m[39m Gang Operations progress is derived now that the import is complete[33m 3007[2mms[22m[39m
+ [32m✓[39m tests/unit/atlas-workspaces.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 2285[2mms[22m[39m
+   [32m✓[39m isolated optional account workspaces [2m(9)[22m
+     [33m[2m✓[22m[39m deletes only the requested inactive account namespace and refuses guest/active deletion[33m 372[2mms[22m[39m
+     [33m[2m✓[22m[39m finishes namespace deletion before a queued switch may open it[33m 483[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-ambrosia.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 617[2mms[22m[39m
+ [32m✓[39m tests/unit/service-worker-tiles.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 40982[2mms[22m[39m
+   [32m✓[39m generated service worker — land tiles are never ocean (v0.30.0) [2m(9)[22m
+     [33m[2m✓[22m[39m the cache name moves when a tile is added to the pyramid[33m 25584[2mms[22m[39m
+ [32m✓[39m tests/unit/atlas-interiors.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 2511[2mms[22m[39m
+   [32m✓[39m Breakable homes — the systemic model, not a list [2m(4)[22m
+     [33m[2m✓[22m[39m holds the 33 GTADB-tagged houses, the 8 Capri candidates and the trailer park — and labels the gap[33m 501[2mms[22m[39m
+     [33m[2m✓[22m[39m counts enterable places by venue type — 391 in total, houses included[33m 389[2mms[22m[39m
+   [32m✓[39m Interior houses + venue type filters [2m(2)[22m
+     [33m[2m✓[22m[39m Interior houses is residential + enterable, nothing else[33m 316[2mms[22m[39m
+     [33m[2m✓[22m[39m venue type narrows enterable places only[33m 313[2mms[22m[39m
+   [32m✓[39m Resolve every POI — from the map data’s own tags [2m(4)[22m
+     [33m[2m✓[22m[39m counts the real resolution: 580 resolved from tags, 2,700 still unknown[33m 423[2mms[22m[39m
+     [33m[2m✓[22m[39m searching "house" finds a residential "?"[33m 489[2mms[22m[39m
+ [32m✓[39m tests/unit/card-art.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 8613[2mms[22m[39m
+   [32m✓[39m card art mapping — every file maps to exactly one real slot [2m(3)[22m
+     [33m[2m✓[22m[39m every file record names a real checklist slot[33m 1698[2mms[22m[39m
+   [32m✓[39m card art provenance — source + image URL + honesty on every record [2m(4)[22m
+     [33m[2m✓[22m[39m the bundled asset files exist on disk with the recorded bytes + sha256[33m 1930[2mms[22m[39m
+   [32m✓[39m card art in the database — the overlay fills only null artwork [2m(3)[22m
+     [33m[2m✓[22m[39m a slot with bundled art carries it (Vicki: GTADB front + back)[33m 1514[2mms[22m[39m
+     [33m[2m✓[22m[39m a back-only slot has a bundled back and no front (Dravy Mease Deep Red)[33m 530[2mms[22m[39m
+     [33m[2m✓[22m[39m a slot with no published picture keeps null artwork (Flamingos)[33m 506[2mms[22m[39m
+   [32m✓[39m card art takedown — the script refuses unsafe runs [2m(3)[22m
+     [33m[2m✓[22m[39m no args prints usage and exits 2 (nothing touched)[33m 685[2mms[22m[39m
+     [33m[2m✓[22m[39m --all without --yes refuses (nothing touched)[33m 598[2mms[22m[39m
+     [33m[2m✓[22m[39m an unknown slot id is rejected, not silently skipped[33m 614[2mms[22m[39m
+[90mstderr[2m | tests/unit/street-leonida-surface-assets.test.ts[2m > [22m[2mlocally served photographic surfaces[2m > [22m[2mkeeps the fallback until the whole PBR set loads, then applies linear data and independent UVs
+[22m[39mTHREE.Source: "Source" has been renamed to "TextureSource". Please update your code to use "THREE.TextureSource" instead.
+
+ [32m✓[39m tests/unit/street-leonida-surface-assets.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 868[2mms[22m[39m
+   [32m✓[39m locally served photographic surfaces [2m(8)[22m
+     [33m[2m✓[22m[39m keeps authored trail parcels out of the canyon surface (coarse=false)[33m 327[2mms[22m[39m
+ [32m✓[39m tests/unit/game-db-matches.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 99[2mms[22m[39m
+ [32m✓[39m tests/unit/lane-d-progress.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 21714[2mms[22m[39m
+   [32m✓[39m Lane D — collections + progress logic (v0.33) [2m(8)[22m
+     [33m[2m✓[22m[39m one card moves the row and the overall % per card[33m 4013[2mms[22m[39m
+     [33m[2m✓[22m[39m two cards move the % twice — never only on whole-set completion[33m 3970[2mms[22m[39m
+     [33m[2m✓[22m[39m 17 of Delights completes no set; 18 completes exactly one[33m 2215[2mms[22m[39m
+     [33m[2m✓[22m[39m extras never count toward the 480 — in-set, set-less, or loot-joined[33m 1700[2mms[22m[39m
+     [33m[2m✓[22m[39m journal reconciliation holds with the imported pins: 2535 = 480 + 62 + 55 + 1938[33m 1388[2mms[22m[39m
+     [33m[2m✓[22m[39m per-set x/y is identical everywhere — one producer, one log[33m 2924[2mms[22m[39m
+     [33m[2m✓[22m[39m the "not yet done" filter shows only what is left[33m 1879[2mms[22m[39m
+     [33m[2m✓[22m[39m the "not yet done" filter is exposed in the UI with counts, per set[33m 3606[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-world-scale.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 3790[2mms[22m[39m
+   [32m✓[39m Street Leonida human and world scale [2m(13)[22m
+     [33m[2m✓[22m[39m limits desktop facade detail to 300 metres without deleting distant buildings[33m 2801[2mms[22m[39m
+     [33m[2m✓[22m[39m limits mobile facade detail to 220 metres without deleting distant buildings[33m 900[2mms[22m[39m
+ [32m✓[39m tests/unit/match-store.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 786[2mms[22m[39m
+ [32m✓[39m tests/unit/chrome-geometry.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 99[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-fabric.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 789[2mms[22m[39m
+ [32m✓[39m tests/unit/empty-state-banner.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 10888[2mms[22m[39m
+   [32m✓[39m empty-state banner showing computation (v0.32 lane 3, Finding 3) [2m(7)[22m
+     [33m[2m✓[22m[39m regions drawn: the gang-op layer on draws 36 regions, so nothing is "not showing"[33m 2489[2mms[22m[39m
+     [33m[2m✓[22m[39m nothing drawn: layer off draws no regions, so the banner fires when no place shows either[33m 1495[2mms[22m[39m
+     [33m[2m✓[22m[39m nothing drawn: a revealed op with the layer off draws no region — the banner still fires[33m 1431[2mms[22m[39m
+     [33m[2m✓[22m[39m nothing drawn: the 1 no-extent op on its own draws nothing and must not count as showing[33m 1197[2mms[22m[39m
+   [32m✓[39m "Show everything" clears the narrow filters (v0.32.1, Finding 4) [2m(7)[22m
+     [33m[2m✓[22m[39m Saved only with nothing saved drops every gang-op place, so the banner fires — the L3-4b state[33m 892[2mms[22m[39m
+     [33m[2m✓[22m[39m Lootable only with nothing saved drops every gang-op place, so the banner fires — the L3-4b state[33m 976[2mms[22m[39m
+     [33m[2m✓[22m[39m My markers only with nothing saved drops every gang-op place, so the banner fires — the L3-4b state[33m 922[2mms[22m[39m
+     [33m[2m✓[22m[39m after the filter reset the same feed draws 36 regions again, so the banner goes away[33m 1379[2mms[22m[39m
+ [32m✓[39m tests/unit/gang-op-regions-isolation.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 9802[2mms[22m[39m
+   [32m✓[39m gang-op regions survive area isolation (v0.32 regions fix, lane 2) [2m(7)[22m
+     [33m[2m✓[22m[39m the area filter drops unpositioned gang-op places — the trap Finding 2 fell into[33m 2206[2mms[22m[39m
+     [33m[2m✓[22m[39m the county filter drops them too — Kelly County isolates by countyId, not area[33m 1290[2mms[22m[39m
+     [33m[2m✓[22m[39m the region feed — same pipeline, geo filters lifted — keeps every drawable region under a Kelly isolation[33m 1826[2mms[22m[39m
+     [33m[2m✓[22m[39m the region feed keeps the Kelly region under an unrelated area isolation (Ambrosia)[33m 1385[2mms[22m[39m
+     [33m[2m✓[22m[39m the region feed still respects the layer switch: layer off draws nothing[33m 1309[2mms[22m[39m
+     [33m[2m✓[22m[39m the region feed still respects the other filters: a non-matching query hides the regions[33m 1306[2mms[22m[39m
+     [33m[2m✓[22m[39m isolation still hides other areas’ positioned pins — only the region feed is geo-free[33m 391[2mms[22m[39m
+ [32m✓[39m tests/unit/atlas-db-concurrency.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 2309[2mms[22m[39m
+   [32m✓[39m edits from independent Atlas tabs [2m(9)[22m
+     [33m[2m✓[22m[39m keeps parallel membership additions and a rename on the current collection[33m 400[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects marker edits from an old revision even when timestamps repeat[33m 391[2mms[22m[39m
+     [33m[2m✓[22m[39m does not delete a marker or note from a stale confirmation[33m 301[2mms[22m[39m
+ [32m✓[39m tests/unit/place-icons.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 705[2mms[22m[39m
+   [32m✓[39m place icons — one designed set, no coloured dots [2m(10)[22m
+     [33m[2m✓[22m[39m every icon key renders valid SVG with its own lucide-<glyph> class[33m 324[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-postprocessing.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 189[2mms[22m[39m
+ [32m✓[39m tests/unit/atlas-backup.test.ts [2m([22m[2m29 tests[22m[2m)[22m[33m 813[2mms[22m[39m
+   [32m✓[39m portable backup validation [2m(29)[22m
+     [33m[2m✓[22m[39m rejects aggregate data beyond the portable file limit even when individual notes fit[33m 597[2mms[22m[39m
+ [32m✓[39m tests/unit/onboarding.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 101[2mms[22m[39m
+ [32m✓[39m tests/unit/lane-d-grabbable.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 9812[2mms[22m[39m
+   [32m✓[39m Lane D — area grab list (v0.33, step 6, fixed step 9) [2m(8)[22m
+     [33m[2m✓[22m[39m Port Gellhorn lists everything grabbable: 85 rows, pinned + likely-area[33m 2206[2mms[22m[39m
+     [33m[2m✓[22m[39m cards sort before loot, grouped by set then name[33m 1500[2mms[22m[39m
+     [33m[2m✓[22m[39m a county tap opens the whole county list — Port Gellhorn inside Kelly[33m 1088[2mms[22m[39m
+     [33m[2m✓[22m[39m an unmapped slot is a likely-area row with its gap reason, never a pin[33m 816[2mms[22m[39m
+     [33m[2m✓[22m[39m the tap is the ask — the list is complete with every layer off[33m 985[2mms[22m[39m
+     [33m[2m✓[22m[39m a found card shows its tick in the list[33m 680[2mms[22m[39m
+     [33m[2m✓[22m[39m the area page renders the grab list with rows, tiers and the remaining toggle[33m 1490[2mms[22m[39m
+     [33m[2m✓[22m[39m a collected row renders ticked, so Remaining only has something to hide[33m 1027[2mms[22m[39m
+ [32m✓[39m tests/unit/lane-v0331-icons.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 108[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-regional-scenery.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 2794[2mms[22m[39m
+   [32m✓[39m source-informed regional scenery parcels [2m(12)[22m
+     [33m[2m✓[22m[39m attaches meaningful parcels to all six real arrival builders[33m 2511[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-pedestrians.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1422[2mms[22m[39m
+   [32m✓[39m anatomical pedestrians [2m(5)[22m
+     [33m[2m✓[22m[39m shares geometry within a library but isolates independently unloadable regions[33m 1093[2mms[22m[39m
+ [32m✓[39m tests/unit/lane-d-fix-log.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 16775[2mms[22m[39m
+   [32m✓[39m Journal fix log — "Reported pins" [2m(5)[22m
+     [33m[2m✓[22m[39m an open report shows the card, the date, the fbrito record and Undo[33m 3882[2mms[22m[39m
+     [33m[2m✓[22m[39m a withdrawn report shows "Withdrawn — pin restored" and Report again[33m 2601[2mms[22m[39m
+     [33m[2m✓[22m[39m a re-pinned card shows "Resolved — re-pinned" with no action[33m 3580[2mms[22m[39m
+     [33m[2m✓[22m[39m newest first: two reports order by reported date[33m 3221[2mms[22m[39m
+     [33m[2m✓[22m[39m no reports, no fix-log section — no empty lecture[33m 2701[2mms[22m[39m
+   [32m✓[39m "Not here" button inputs (PlaceDetails reads these) [2m(2)[22m
+     [33m[2m✓[22m[39m the card is unfound + pinned in the baseline db, so the button shows[33m 783[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-photo-vegetation.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 412[2mms[22m[39m
+ [32m✓[39m tests/unit/completion-record-list.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 5922[2mms[22m[39m
+   [32m✓[39m completion record list — Recent activity (v0.32 step-9, Demo D step 2) [2m(5)[22m
+     [33m[2m✓[22m[39m renders one row per record, newest first, with what / where / when[33m 2595[2mms[22m[39m
+     [33m[2m✓[22m[39m a ×2 loot reads "Looted ×2", and its undo target is the latest +1 record[33m 1399[2mms[22m[39m
+     [33m[2m✓[22m[39m a compensating record shows as its own "Undid loot" row and is never undoable[33m 977[2mms[22m[39m
+     [33m[2m✓[22m[39m a record whose target no longer exists still lists, under its id[33m 921[2mms[22m[39m
+ [32m✓[39m tests/unit/atlas-redesign.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 396[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-native-vegetation.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1011[2mms[22m[39m
+   [32m✓[39m regional native tree geometry [2m(7)[22m
+     [33m[2m✓[22m[39m cypress keeps a full 3D crown within near/mid geometry budgets[33m 479[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-actor-contact.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 9611[2mms[22m[39m
+   [32m✓[39m living actor contact and surfaces [2m(7)[22m
+     [33m[2m✓[22m[39m uses the shared rig in the legacy boulevard and releases its skeleton once[33m 1288[2mms[22m[39m
+     [33m[2m✓[22m[39m places articulated walkers on the sidewalk and faces them along their motion[33m 1706[2mms[22m[39m
+     [33m[2m✓[22m[39m keeps tyre bottoms on the road surface instead of burying them[33m 1513[2mms[22m[39m
+     [33m[2m✓[22m[39m releases moving instance buffers exactly once when the world is disposed[33m 1686[2mms[22m[39m
+     [33m[2m✓[22m[39m uses real current-corridor obstacles and stops traffic entering them[33m 2080[2mms[22m[39m
+     [33m[2m✓[22m[39m gives rubber, paint and glazing different physical responses in the same draw[33m 1011[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-landmark-upgrade.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1289[2mms[22m[39m
+   [32m✓[39m source-anchored landmark reconstruction [2m(5)[22m
+     [33m[2m✓[22m[39m keeps credible stepped hotel floors and the exact L32 arrival clear (touch=false)[33m 605[2mms[22m[39m
+ [32m✓[39m tests/unit/location-actions.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 3783[2mms[22m[39m
+   [32m✓[39m locationCardActions — vehicle-loot is looted, with its code on the row (Demo C) [2m(4)[22m
+     [33m[2m✓[22m[39m Brooks Boatworks offers Mark as looted on BOTH its gang-op and its vehicle-loot opportunity[33m 1396[2mms[22m[39m
+     [33m[2m✓[22m[39m after looting, the row shows Looted ×1 and stays live (repeatable)[33m 1011[2mms[22m[39m
+     [33m[2m✓[22m[39m a jotted vehicle-loot spot offers Mark as looted too (no imported loot needed)[33m 697[2mms[22m[39m
+     [33m[2m✓[22m[39m a site with no published loot still offers the loot action, with no loot on the row[33m 669[2mms[22m[39m
+ [32m✓[39m tests/unit/v016-clean-fast.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 188[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-walk-engine.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 120[2mms[22m[39m
+ [32m✓[39m tests/unit/vehicle-loot-marker.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 5522[2mms[22m[39m
+   [32m✓[39m vehicle-loot marker kind — the Demo C jot path [2m(4)[22m
+     [33m[2m✓[22m[39m the jot derives a repeatable vehicle-loot opportunity — with no invented loot[33m 1799[2mms[22m[39m
+     [33m[2m✓[22m[39m a jotted vehicle-loot spot can be marked looted, and the record survives a reopen[33m 3681[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-architectural-kit.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 274[2mms[22m[39m
+ [32m✓[39m tests/unit/completion-note.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 18790[2mms[22m[39m
+   [32m✓[39m attachCompletionNote — the no-key note on a looted record (Demo C) [2m(4)[22m
+     [33m[2m✓[22m[39m attaches a safe-code note to a looted record, and it survives a reopen[33m 7126[2mms[22m[39m
+     [33m[2m✓[22m[39m replacing a note overwrites it; an empty note clears it[33m 6692[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects an unknown record, an over-long note, and a note on an undo[33m 4883[2mms[22m[39m
+ [32m✓[39m tests/unit/tile-prefetch.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 205[2mms[22m[39m
+ [32m✓[39m tests/unit/leonida-atlas-releases.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 565[2mms[22m[39m
+   [32m✓[39m Leonida Atlas release history [2m(3)[22m
+     [33m[2m✓[22m[39m retains every release since v0.5.0 in newest-first order across the changelog and documentation[33m 335[2mms[22m[39m
+ [32m✓[39m tests/unit/journal-counts.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 7020[2mms[22m[39m
+   [32m✓[39m Journal header vs filter row — the row accounting (v0.32 gang-op follow-up) [2m(4)[22m
+     [33m[2m✓[22m[39m counts every row: 2,535 = 480 slots + 117 extras + 1,938 other collectibles[33m 1719[2mms[22m[39m
+     [33m[2m✓[22m[39m found / remaining move together when a card is collected[33m 1978[2mms[22m[39m
+     [33m[2m✓[22m[39m renders the header and the filter row from the same counts[33m 3313[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-arrival-architecture.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 4877[2mms[22m[39m
+   [32m✓[39m arrival architecture attached to existing footprints [2m(7)[22m
+     [33m[2m✓[22m[39m leonida-keys adds batched geometry and keeps the full entry road clear[33m 1985[2mms[22m[39m
+     [33m[2m✓[22m[39m grassrivers adds batched geometry and keeps the full entry road clear[33m 496[2mms[22m[39m
+     [33m[2m✓[22m[39m port-gellhorn adds batched geometry and keeps the full entry road clear[33m 899[2mms[22m[39m
+     [33m[2m✓[22m[39m ambrosia adds batched geometry and keeps the full entry road clear[33m 598[2mms[22m[39m
+     [33m[2m✓[22m[39m mount-kalaga adds batched geometry and keeps the full entry road clear[33m 532[2mms[22m[39m
+ [32m✓[39m tests/unit/vch-links.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-region-streaming.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 99[2mms[22m[39m
+ [32m✓[39m tests/unit/atlas-regional-research.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 884[2mms[22m[39m
+   [32m✓[39m regional research data still feeds place descriptions [2m(1)[22m
+     [33m[2m✓[22m[39m adds source context without changing any source coordinate or introducing discovery pins[33m 880[2mms[22m[39m
+ [32m✓[39m tests/unit/spoiler-visibility.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m tests/unit/atlas-view-persistence.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 79[2mms[22m[39m
+ [32m✓[39m tests/unit/completion-undo-loot.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 12393[2mms[22m[39m
+   [32m✓[39m undoCompletion — undoing a looted record (v0.32 step-9, Demo B step 3) [2m(2)[22m
+     [33m[2m✓[22m[39m undo of a looted record decrements the count via a compensating record[33m 8901[2mms[22m[39m
+     [33m[2m✓[22m[39m a compensating record is itself an undo and cannot be undone[33m 3489[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-map-travel.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 97[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-facade-shell.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 183[2mms[22m[39m
+ [32m✓[39m tests/unit/first-open.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m tests/unit/after-hours.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 94[2mms[22m[39m
+ [32m✓[39m tests/unit/hero-candidate-tiebreak.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m tests/unit/game-db-marker-places.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 2583[2mms[22m[39m
+   [32m✓[39m game-db marker places (v0.32 demo regression) [2m(3)[22m
+     [33m[2m✓[22m[39m markers arrive via user.markers on catalogue-only input[33m 1402[2mms[22m[39m
+     [33m[2m✓[22m[39m tolerates the same marker-derived place passed in `places` too[33m 1108[2mms[22m[39m
+ [32m✓[39m tests/unit/a9-unnamed-pins.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m tests/unit/after-hours-geo.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 793[2mms[22m[39m
+   [32m✓[39m traced county outlines (After Hours geo) [2m(4)[22m
+     [33m[2m✓[22m[39m parses the real artifact: all five counties, coast + estimate runs[33m 777[2mms[22m[39m
+ [32m✓[39m tests/unit/atlas-map-catalogue.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 2283[2mms[22m[39m
+   [32m✓[39m Atlas searchable catalogue [2m(4)[22m
+     [33m[2m✓[22m[39m retains all 4,380 community records, six regions, eight member gyms, three outdoor spots, five breakable-home examples, 383 cards, 1,970 Loot Map places and thirty-seven gang operations, including 139 unpositioned records[33m 499[2mms[22m[39m
+     [33m[2m✓[22m[39m uses only source game coordinates and keeps approximate and uncertain evidence explicit[33m 1713[2mms[22m[39m
+ [32m✓[39m tests/unit/atlas-domain.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 108[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-coordinates.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 79[2mms[22m[39m
+ [32m✓[39m tests/unit/atlas-my-markers-launch.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 82[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-links.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m tests/unit/gtadb-tiles.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-webgl-fallback.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 105[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-architecture.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 322[2mms[22m[39m
+ [32m✓[39m tests/unit/leonida-atlas-basemap.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 87[2mms[22m[39m
+ [32m✓[39m tests/unit/likely-area-label.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m tests/unit/place-headline.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m tests/unit/atlas-app-state.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 90[2mms[22m[39m
+ [32m✓[39m tests/unit/gang-op-layer.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 83[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-pan.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m tests/unit/lane-d-gap-reasons.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 8188[2mms[22m[39m
+   [32m✓[39m Lane D — gap reasons (v0.33, step 4) [2m(5)[22m
+     [33m[2m✓[22m[39m every reason is one short line, and every key is a real checklist slot[33m 1804[2mms[22m[39m
+     [33m[2m✓[22m[39m every reason slot is unmapped, and every unmapped slot has a reason[33m 1648[2mms[22m[39m
+     [33m[2m✓[22m[39m the journal shows each unmapped slot with its reason, never as missing[33m 3068[2mms[22m[39m
+     [33m[2m✓[22m[39m the album shows each unmapped slot with its reason[33m 1588[2mms[22m[39m
+ [32m✓[39m tests/unit/ask-personal-progress.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-world-truth.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 124[2mms[22m[39m
+ [32m✓[39m tests/unit/atlas-tags.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 875[2mms[22m[39m
+   [32m✓[39m Unnamed "?" records — tags are the halfway point [2m(3)[22m
+     [33m[2m✓[22m[39m audits the real snapshot: 1,013 usefully tagged, 556 internal-only, 1,711 bare[33m 578[2mms[22m[39m
+ [32m✓[39m tests/unit/atlas-set-focus.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-water-surface.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m tests/unit/tap-overlap.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 84[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-url-state.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m tests/unit/atlas-seo.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 84[2mms[22m[39m
+ [32m✓[39m tests/unit/a9-index-panel-in-settings.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 394[2mms[22m[39m
+   [32m✓[39m index job lives in Settings (v0.33 D-1) [2m(1)[22m
+     [33m[2m✓[22m[39m Settings mounts "Sort the unnamed places" and it lists the unnamed queue[33m 388[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-touch-controls.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m tests/unit/ask-hint.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 5087[2mms[22m[39m
+   [32m✓[39m hintItemForQuestion — the "Bigger hint" button target (Demo G) [2m(4)[22m
+     [33m[2m✓[22m[39m resolves the item a hint question names by name[33m 1494[2mms[22m[39m
+     [33m[2m✓[22m[39m resolves an unpinned card too — the ladder works past level 2 honestly[33m 1392[2mms[22m[39m
+     [33m[2m✓[22m[39m returns null when the question names no item — the button never guesses[33m 1194[2mms[22m[39m
+     [33m[2m✓[22m[39m returns null for non-hint questions, even ones naming an item[33m 996[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-road-context.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-clouds.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 623[2mms[22m[39m
+   [32m✓[39m Cloud color and alpha rendering [2m(2)[22m
+     [33m[2m✓[22m[39m never multiplies cloud instance tint by a missing black vertex attribute[33m 422[2mms[22m[39m
+ [32m✓[39m tests/unit/camera-persistence.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 75[2mms[22m[39m
+ [32m✓[39m tests/unit/leonida-atlas-routes.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m tests/unit/street-leonida-map-dom-budget.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 481[2mms[22m[39m
+   [32m✓[39m Street Leonida atlas DOM budget [2m(1)[22m
+     [33m[2m✓[22m[39m keeps the complete searchable catalogue while windowing visible SVG markers[33m 413[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m142 passed[39m[22m[90m (142)[39m
+[2m      Tests [22m [1m[32m1606 passed[39m[22m[90m (1606)[39m
+[2m   Start at [22m 15:43:04
+[2m   Duration [22m 428.51s[2m (tests 79%, import 16%, transform 4%)[22m
+
+[2m    Isolate [22m [33m142 workers spawned[39m[2m · ~1.28s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~59.40s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
