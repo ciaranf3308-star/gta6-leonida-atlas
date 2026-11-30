@@ -820,8 +820,8 @@ for (const [family, spots] of gtSpotsByFamily) {
       method: 'gtatown-api',
       note: [
         nearFb
-          ? `No Open GTA 6 Map record of the same family within ${round1(nearFb.d)}u — position from gtatown's public API.`
-          : 'No Open GTA 6 Map record of the same family within 100u — position from gtatown\'s public API.',
+          ? `No Open GTA 6 Map record of the same family within ${round1(nearFb.d)}u.`
+          : 'No Open GTA 6 Map record of the same family within 100u.',
         venueMate,
       ]
         .filter(Boolean)
