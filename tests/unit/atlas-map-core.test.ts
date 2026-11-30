@@ -1,8 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Place } from '../../src/domain/types';
+import { catalogueFromSnapshot } from '../../src/data/catalogue';
 import { BASEMAP_BOUNDS, fromMapCoordinate, toMapCoordinate, isValidPosition, getFocusCenter } from '../../src/features/map/coordinates';
 import { DEFAULT_LAYERS, collectiblesChipLayerIds, getVisiblePlaces, layersWithCategoryEnabled } from '../../src/features/map/layers';
-import { buildSpatialIndex, clusterPlaces, querySpatialIndex } from '../../src/features/map/spatial';
+import { kindForPlace } from '../../src/features/map/place-icons';
+import { buildSpatialIndex, capRank, clusterPlaces, compareCapOrder, querySpatialIndex } from '../../src/features/map/spatial';
 
 const place = (id: string, x = 0, y = 0, layerId = 'community'): Place => ({
   id, title: id, description: '', category: 'exploration', position: { x, y }, layerId,
@@ -137,5 +140,90 @@ describe('Atlas viewport grid', () => {
     expect(groups.length).toBeLessThanOrEqual(250);
     expect(new Set(groups.flatMap(group => group.places.map(p => p.id))).size).toBe(10_000);
     expect(groups.some(group => group.places.length === 1 && group.places[0]?.id === '420')).toBe(true);
+  });
+});
+
+describe('120-DOM cap order (v0.33.5)', () => {
+  const centre = { x: 0, y: 0 };
+  it('rank wins over distance — a selected pin beats a nearer kinded pin', () => {
+    expect(compareCapOrder(-1, 0, { x: 1000, y: 1000 }, { x: 1, y: 1 }, centre)).toBeLessThan(0);
+    expect(compareCapOrder(0, 1, { x: 1, y: 1 }, { x: 1000, y: 1000 }, centre)).toBeLessThan(0);
+  });
+  it('within a rank the nearer pin wins, and catalogue order breaks exact ties', () => {
+    expect(compareCapOrder(0, 0, { x: 10, y: 0 }, { x: 100, y: 0 }, centre)).toBeLessThan(0);
+    expect(compareCapOrder(0, 0, { x: 100, y: 0 }, { x: 10, y: 0 }, centre)).toBeGreaterThan(0);
+    expect(compareCapOrder(0, 0, { x: 5, y: 5 }, { x: 5, y: 5 }, centre, 3, 7)).toBeLessThan(0);
+    expect(compareCapOrder(0, 0, { x: 5, y: 5 }, { x: 5, y: 5 }, centre, 7, 3)).toBeGreaterThan(0);
+  });
+  it('capRank: selected/highlighted first, then cards, then other kinded, then unkinded', () => {
+    const card = { id: 'c1', layerId: 'cards:delights' };
+    const shop = { id: 's1', layerId: 'shops-food' };
+    const plain = { id: 'p1', layerId: 'community' };
+    expect(capRank(card, 'card')).toBe(0);
+    expect(capRank(shop, 'restaurant')).toBe(1);
+    expect(capRank(plain, null)).toBe(2);
+    expect(capRank(shop, 'restaurant', 's1')).toBe(-1);
+    expect(capRank(shop, 'restaurant', undefined, new Set(['s1']))).toBe(-1);
+    // A card the player asked to see still ranks first — selection
+    // beats the cards tier, it does not sit under it.
+    expect(capRank(card, 'card', 'c1')).toBe(-1);
+  });
+
+  it('the (a2) island-cards regression: with the shop pins in, the Rialto cards still survive the cap', () => {
+    // The icons probe (a2) — All on, zoom -2, camera on L2626
+    // (508.6, 1147.3), canvas 390x771 — found only iFred, Angel and
+    // Jesenia: the 120-cap slice in catalogue (cell-major) order cut
+    // Anthony Ross, John Morgan and Noah Marcus (cell-major order
+    // 143-146) while keeping western shop pins. The fix ranks cards
+    // first (capRank — the completion backbone), then other kinded
+    // pins by centre distance: the six island cards sit on the
+    // camera centre and iFred, 1,182u out (dist-rank 131, past the
+    // distance cutoff of ~1,101u), survives on the cards tier.
+    const snapshot = JSON.parse(
+      readFileSync(new URL('../../public/assets/street-leonida/maps/gtadb-landmarks-2e9e194.json', import.meta.url), 'utf8'),
+    );
+    const places = catalogueFromSnapshot(snapshot);
+    const cx = 508.6, cy = 1147.3;
+    const box = { west: cx - 390 / 2 / 0.25, east: cx + 390 / 2 / 0.25, south: cy - 771 / 2 / 0.25, north: cy + 771 / 2 / 0.25 };
+    const inBox = places.filter((p) => p.position && p.position.x >= box.west && p.position.x <= box.east && p.position.y >= box.south && p.position.y <= box.north);
+    // Cell-major order, as querySpatialIndex returns it.
+    const cellMajor = [...inBox].sort((a, b) => {
+      const ac = Math.floor(a.position!.x / 512), bc = Math.floor(b.position!.x / 512);
+      if (ac !== bc) return ac - bc;
+      const ar = Math.floor(a.position!.y / 512), br = Math.floor(b.position!.y / 512);
+      if (ar !== br) return ar - br;
+      return inBox.indexOf(a) - inBox.indexOf(b);
+    });
+    const kinded = cellMajor.filter((p) => kindForPlace(p) !== null);
+    expect(kinded.length).toBeGreaterThan(120);
+    const protectedIds = new Set(kinded.map((p) => p.id));
+    const groups = clusterPlaces(kinded, { zoom: -2, enabled: false, maxMarkers: 120, protectedIds });
+    const centre = { x: cx, y: cy };
+    // MapView's clustering-branch sort, via the real rank function:
+    // cards first (capRank), then other kinded by centre distance.
+    const kept = [...groups]
+      .sort((a, b) => {
+        const ap = a.places[0]!;
+        const bp = b.places[0]!;
+        return compareCapOrder(capRank(ap, kindForPlace(ap)), capRank(bp, kindForPlace(bp)), a.position, b.position, centre);
+      })
+      .slice(0, 120);
+    const keptIds = new Set(kept.flatMap((g) => g.places.map((p) => p.id)));
+    for (const name of ['Anthony Ross', 'John Morgan', 'Noah Marcus', 'Angel', 'Jesenia', 'iFred']) {
+      const pin = kinded.find((p) => p.title.startsWith(name));
+      expect(pin, name).toBeDefined();
+      expect(keptIds.has(pin!.id), name).toBe(true);
+    }
+    // And the old order provably dropped them: with a catalogue-order
+    // tiebreak the same three sit past the slice.
+    const oldKept = [...groups]
+      .sort((a, b) => {
+        const ap = a.places.length === 1 && protectedIds.has(a.places[0]!.id) ? 0 : 1;
+        const bp = b.places.length === 1 && protectedIds.has(b.places[0]!.id) ? 0 : 1;
+        return ap - bp;
+      })
+      .slice(0, 120);
+    const oldIds = new Set(oldKept.flatMap((g) => g.places.map((p) => p.id)));
+    expect(oldIds.has(kinded.find((p) => p.title.startsWith('Anthony Ross'))!.id)).toBe(false);
   });
 });

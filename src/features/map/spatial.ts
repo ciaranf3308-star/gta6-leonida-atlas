@@ -205,6 +205,73 @@ export function querySpatialIndex(index: SpatialIndex, bounds: MapBounds): Posit
   return result;
 }
 
+/**
+ * v0.33.5 — the 120-DOM cap rank for one place, shared by MapView's
+ * two cap sorts (the clustering branch and the no-clustering branch).
+ *
+ * -1: the selected pin or an Ask-highlighted pin — a place the
+ *   player explicitly asked to see must never be the one the cap
+ *   drops (the v0.33.4 Lucky fix; the clustering branch ranks it
+ *   first here too, so a selected pin survives even when the
+ *   viewport holds more than 120 protected singletons).
+ *  0: a card pin (layerId starts with 'cards:'). Cards are the
+ *   completion tracker's backbone — the 480-slot checklist the user
+ *   drives around collecting — and the codebase already privileges
+ *   them at island zoom (hero displacement, set-drive exemption,
+ *   "protected singletons"). At island zoom (-2, All on) the
+ *   viewport holds 187 kinded pins; without this tier the cap cut
+ *   the Rialto island cards (Anthony Ross, John Morgan, Noah Marcus)
+ *   while keeping western shop pins.
+ *  1: any other kinded (gameplay) pin.
+ *  2: unkinded.
+ * Inside a rank, compareCapOrder breaks ties by distance to the
+ * viewport centre, then catalogue order (co-located pins).
+ */
+export function capRank(
+  place: { id: string; layerId: string },
+  kind: string | null,
+  selectedId?: string | null,
+  highlightIds?: ReadonlySet<string>,
+): number {
+  if (place.id === selectedId || (highlightIds && highlightIds.has(place.id))) return -1;
+  if (kind === null) return 2;
+  return place.layerId.startsWith('cards:') ? 0 : 1;
+}
+
+/**
+ * v0.33.5 — the 120-DOM cap's ordering, shared by MapView's two
+ * cap sorts (the clustering branch and the no-clustering branch).
+ *
+ * Rank (capRank) still wins: selected/highlighted first, then
+ * cards, then other kinded pins, then the rest. The tiebreak inside
+ * a rank is distance to the viewport centre, NOT catalogue order.
+ * The shops import added 806 kinded pins; at island zoom (-2, All
+ * on) the (a2) viewport holds 187 kinded pins, and the old
+ * catalogue-order slice cut the Rialto island cards (Anthony Ross,
+ * John Morgan, Noah Marcus — cell-major order 143–146) while
+ * keeping western shop pins the player wasn't looking at. The cap
+ * still drops pins past 120 — it just drops the farthest ones
+ * first, after the cards. Catalogue order breaks exact ties
+ * (co-located pins) deterministically.
+ */
+export function compareCapOrder(
+  aRank: number,
+  bRank: number,
+  aPosition: { x: number; y: number },
+  bPosition: { x: number; y: number },
+  centre: { x: number; y: number },
+  aOrder = 0,
+  bOrder = 0,
+): number {
+  if (aRank !== bRank) return aRank - bRank;
+  const aDist =
+    (aPosition.x - centre.x) ** 2 + (aPosition.y - centre.y) ** 2;
+  const bDist =
+    (bPosition.x - centre.x) ** 2 + (bPosition.y - centre.y) ** 2;
+  if (aDist !== bDist) return aDist - bDist;
+  return aOrder - bOrder;
+}
+
 /** Screen-sized cells create stable groups. At extreme density grouping is a mandatory DOM budget. */
 export function clusterPlaces(places: readonly Place[], options: ClusterOptions): PlaceCluster[] {
   const positioned = places.filter((place): place is PositionedPlace =>
