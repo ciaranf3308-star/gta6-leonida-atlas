@@ -2,6 +2,16 @@
 
 Release history, newest first.
 
+## v0.33.8 — 2026-11-30
+
+**Released: Declutter — the Rialto pile, thinned.**
+
+- The Rialto pile at your framing, thinned without moving a single pin: between island zoom and street zoom the pin faces become roundels — cards stay 32px and paint on top so they read first, every other pin drops to 24px — and the full teardrops return at street zoom. Nothing moved, nothing hidden, no new data. Overlapping face pairs fall from 23 to 8.
+- What changed, counted: in the compact band (island zoom up to street zoom, −2.5 < zoom < 0.5) every pin face is a roundel instead of a teardrop — cards stay 32px with a 17px glyph and paint on top (zIndexOffset 1000, compact band only), every other pin shrinks to 24px with a 13px glyph, the measured legibility floor. Full teardrops return at street zoom (≥ 0.5); hero zoom and the island dots are untouched. No pin moved, none hidden, no new data — the change is pin faces only, six files.
+- The pile, measured at your exact framing (zoom −0.5, All on, the 14 AI-typed houses seeded): overlapping face pairs 23 → 8 (−65%), faces touching at least one other 13 of 16 → 10 of 16, the RIALTO ISLANDS pill overlapped by 5 pins → 3, the Vespucci pill 1 → 1, 0 page errors. At street zoom (1.0) the same framing measures 3 pairs — the teardrops are back and the pins have room.
+- The floor, named honestly: 5 of the 8 remaining pairs are coincident knots — anchors 1.4–5.4px apart, so they overlap even as 12px dots. Clearing them would need moving pins or a stack badge, both ruled out. The RIALTO ISLANDS pill still reads partly covered ('RIALTO IS…NDS') — better, not fixed. What was rejected and why: dots below street zoom (deletes the icons), a stack badge (hides the pins), moving the pills (moves the problem).
+- Known issues, carried over and named: the crowns (smash-n-grabs) are still held for the opportunity model — the one kind on his Rialto screenshot we still do not show. The Hamlet 12.6px overlap is real and named, not fixed by moving a pin: the Ratface card and the Yellow Loot Box Hamlet #12 sit 8.9 units apart, and the box is a fbrito-only pin with no cross-check. The Delights verdict says 3 are near delights while showing all 18 set cards (the proximity line is about the anchor; the set-cap ruling shows the whole set). Ajax and Y-Hotel gym pins nearly touch at the fitted zoom (380u apart). A few Delights labels clip at the viewport edges. The two John Morgan cards are coincident (1.3 units apart) and read as one card — the tap chooser handles it. The Vespucci Mansion likely-area pill overlaps pins at island zoom. The keyed Ask path (what is left in a set, break-ins looted in Capri, places explored in Lummox, the whole hint ladder, a live research call, a live screenshot match) still needs your OpenAI key on your phone — the sandbox has no key, so those steps are tool-level verified and on-device owed.
+
 ## v0.33.7 — 2026-11-30
 
 **Released: Card art — 264 slots with real pictures.**
