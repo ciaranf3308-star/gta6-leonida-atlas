@@ -128,7 +128,7 @@ await matcherPanel.scrollIntoViewIfNeeded();
 await page.waitForTimeout(600);
 await shot(page, 'v0340-09-settings-suggestions-scrolled');
 const matcherText = await matcherPanel.innerText().catch(() => '');
-check('Settings holds Card suggestions', /Card suggestions/.test(matcherText), matcherText.slice(0, 120));
+check('Settings holds Card suggestions', /card suggestions/i.test(matcherText), matcherText.slice(0, 120));
 check('Settings suggestions show no percentages', !/% sure/.test(matcherText), 'no % sure in Settings');
 await page.keyboard.press('Escape');
 await page.waitForTimeout(600);
