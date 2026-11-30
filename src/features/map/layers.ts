@@ -163,7 +163,7 @@ export const DEFAULT_LAYERS: LayerDefinition[] = [
     id: 'shops-food',
     name: 'Food & drink shops',
     description:
-      'Bars, cafes, restaurants, convenience stores and liquor stores — the game’s Food & Drink filter. 548 shops: 30 with confirmed GTADB names plus 518 from the Open GTA 6 Map — 132 restaurants, 128 bars, 159 street-food vendors, 69 convenience stores, 13 liquor stores, 17 electronics shops and 5 nightclubs. Robbable shops live in Lootable buildings.',
+      'Bars, cafes, restaurants, convenience stores and liquor stores — the game’s Food & Drink filter. 548 shops: 30 with confirmed GTADB names plus 518 from the Open GTA 6 Map — 132 restaurants, 128 bars, 159 street-food vendors, 69 convenience stores, 13 liquor stores and 17 electronics shops. Two of the 30 GTADB places are nightclubs (NINE1NINE and The Vault). Robbable shops live in Lootable buildings.',
     category: 'activity',
     mapIndex: 'food-drink',
     visible: false,

@@ -361,6 +361,30 @@ describe('fbrito shops import — pins file', () => {
     }
   });
 
+  it('the 30 GTADB shops-food places break down by kind — 2 nightclubs, not 5', () => {
+    // The layer description once claimed 5 nightclubs; the true
+    // breakdown (measured 2026-11-30 from the catalogue) is 18
+    // unkinded + 9 restaurant + 2 nightclub + 1 street-food.
+    const places = catalogueFromSnapshot(snapshot);
+    const gtadbFood = places.filter(
+      (p) => p.layerId === 'shops-food' && !p.id.startsWith('shop:'),
+    );
+    expect(gtadbFood).toHaveLength(30);
+    const byKind = new Map<string, number>();
+    for (const p of gtadbFood) {
+      const kind = kindForPlace(p) ?? '(no kind)';
+      byKind.set(kind, (byKind.get(kind) ?? 0) + 1);
+    }
+    expect(byKind.get('nightclub')).toBe(2);
+    expect(byKind.get('restaurant')).toBe(9);
+    expect(byKind.get('street-food')).toBe(1);
+    expect(byKind.get('(no kind)')).toBe(18);
+    expect(gtadbFood.filter((p) => kindForPlace(p) === 'nightclub').map((p) => p.id).sort()).toEqual([
+      'L190',
+      'L556',
+    ]);
+  });
+
   it('the Credits page attributes the shop import', () => {
     expect(creditsText).toContain('806 shop pins');
     expect(creditsText).toContain('fence');
