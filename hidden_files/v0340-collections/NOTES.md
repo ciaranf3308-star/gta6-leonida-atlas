@@ -103,16 +103,30 @@ the backup parser so notes survive restore). Nothing else on that screen.
 
 ## Gate
 
-- tsc clean, lint 0 errors (full lint on touched files; full-suite lint
-  was 0 errors / 4 pre-existing warnings on the declutter lane's run —
-  re-check at ship).
+- tsc clean, full-repo lint 0 errors / 4 pre-existing warnings (untouched
+  scripts only).
 - Vitest 1604/1604 over 142 files, one clean run (2026-11-30, 475s).
-- Production build: `index-CkSOZV6D.js`, SW cache
-  `atlas-b40404d5-6e261f014078`, offline core 42.
-- `check-v0340-collections.mjs`: ALL PASS 30/30 on the shipped build
-  (fresh profile), re-run after the eager-image fix.
+- Production build 3 (current): `index-B2zhTKEf.js`, SW cache
+  `atlas-b40404d5-4102a227e267`, offline core 42. (Build 2 was
+  `index-CkSOZV6D.js` / `atlas-b40404d5-6e261f014078`.)
+- `check-v0340-collections.mjs`: ALL PASS 30/30 on build 2 (fresh
+  profile), re-run after the eager-image fix; re-run on build 3 in the
+  final batch.
 - Full v0.33 regression: `hidden_files/v0340-collections/tools/run-regression.mjs`
   (pile dropped — declutter lane owns it; collections probes added).
   Log: `hidden_files/v0340-collections/regression.log`.
+  Results on build 3 so far: icons 29/29, lane-a 14/14, lane-b 21/22
+  (Hamlet-only, expected), lane-c 31/31 (solo re-run after a load crash),
+  lane-d-text PASS. lane-d-demo best 14/15 — the (d1) crash was the
+  stranded-detail nav gap (fixed: re-tap resets to the list) plus the
+  already-open set toggle (fixed: openEmma helpers guard on row
+  visibility); needs one clean 23/23 run.
+- Batch-1 failures that were LOAD, not the app (re-run green or
+  explained): lane-a EADDRINUSE 4345 (ship lane held it), lane-b/c
+  EADDRINUSE 4346 (same), lane-c enterDrive timeout + lane-d-demo
+  "Target crashed" renderer crashes while the v0.33.8 ship lane ran its
+  own gate concurrently (its runner binds the same 4345/4346/4348 ports
+  and shares the lane-d OUT dir). Re-run each once on a quieter machine
+  before treating it as real.
 - Screenshots (390px DPR 2, looked at):
   `hidden_files/v032-demos/shots/v0340-01-home.png` … `v0340-10-vicki-back-recheck.png`.
