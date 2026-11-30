@@ -20,11 +20,18 @@ import { pinReportStatus } from '../completion/pin-report';
 export interface CollectionCounts {
   /** Checklist rows in the view (the "All" filter count). */
   all: number;
+  /** Every collected row, any kind — the "Found" filter count. */
   found: number;
   remaining: number;
   unpositioned: number;
   /** In-game checklist slots — the "480 cards". */
   slots: number;
+  /** Checklist slots collected — the header's "N found". This is NOT
+   * `found`: a collected meditation / magazine / watch is a row, not
+   * a card, and must never move the "480 cards · N found" headline
+   * (the v3 seed's migrated meditation did exactly that — header read
+   * 1 found on a fresh restore with zero cards collected). */
+  slotsFound: number;
   /** Extra game-text tiers, never checklist slots. */
   extras: number;
   /** Other collectibles with no set (meditations, magazines…). */
@@ -38,6 +45,7 @@ export function collectionCounts(db: GameDatabase | null): CollectionCounts {
     remaining: 0,
     unpositioned: 0,
     slots: 0,
+    slotsFound: 0,
     extras: 0,
     other: 0,
   };
@@ -49,6 +57,9 @@ export function collectionCounts(db: GameDatabase | null): CollectionCounts {
     remaining: items.filter((item) => !db.completedItemIds.has(item.id)).length,
     unpositioned: items.filter((item) => item.placement !== 'pinned').length,
     slots: items.filter((item) => item.checklistSlot).length,
+    slotsFound: items.filter(
+      (item) => item.checklistSlot && db.completedItemIds.has(item.id),
+    ).length,
     extras: items.filter(
       (item) => !item.checklistSlot && item.kind === 'trading-card',
     ).length,

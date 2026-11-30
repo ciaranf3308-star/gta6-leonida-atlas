@@ -24,3 +24,49 @@ FAIL lane-c (3s):   syscall: 'listen', |   address: '::', |   port: 4346 | } |  
 PASS lane-d-demo (150s):  |  | 14/15 checks passed
 
 done
+v0.33 regression set — 2026-11-30T18:19:10.400Z
+
+PASS lane-a (278s): PASS no failed requests — none (only fly-cancelled tile loads) |  | 14/14 checks passed (after mode)
+FAIL lane-b (213s): PASS found Kandi pin: tick survives a reload — {"present":true,"isCluster":false,"isDot":false,"isFound":true,"badge":true,"color":"#6fb7e8","glyph":"lucide lucide-card"} | PASS no page errors — none | PASS no failed requests — none (only fly-cancelled tile loads) |  | 21/22 checks passed | FAILED: street Hamlet: markers readable (min separation >= 20px, coincident pairs excepted)
+FAIL lane-c (158s):     at enterDrive (/home/hatch/workspace/gta6-leonida-atlas-collections/scripts/check-v033-lane-c.mjs:296:14) |     at async file:///home/hatch/workspace/gta6-leonida-atlas-collections/scripts/check-v033-lane-c.mjs:697:3 { |   log: [] | } |  | Node.js v24.22.1
+PASS lane-d-demo (111s):  |  | 14/15 checks passed
+
+done
+v0.33 regression set — 2026-11-30T18:42:58.271Z
+
+PASS icons (91s): PASS no failed requests (tile aborts on camera moves excluded) —  |  | 29/29 checks passed
+PASS lane-d-text (40s): area-page: 1809 words (188 prose), longest 12w — "The estimated extent comes from member locations — no official boundary published." |  | Wrote /home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v033-lane-d-text/text-run.json
+PASS ask-chat (42s): PASS  no console errors (other than the expected OpenAI abort) | PASS  no failed requests (tile aborts on camera moves excluded) | ASK CHAT: ALL PASS
+PASS ask-qa (31s): PASS  (b) 401: spinner stops | PASS  no console errors (other than the expected 401 resource log) | QA ASK: ALL PASS
+PASS ask-cards (34s): PASS  gang-op kind ask shows the ops (or the area-only advice) | PASS  no console errors | ASK CARDS PROBE: all checks passed
+FAIL banner (3s):     '  - navigating to "http://127.0.0.1:4330/gta6-leonida-atlas/", waiting until "domcontentloaded"' |   ], |   name: 'Error' | } |  | Node.js v24.22.1
+FAIL regions (2s):     '  - navigating to "http://127.0.0.1:4330/gta6-leonida-atlas/", waiting until "domcontentloaded"' |   ], |   name: 'Error' | } |  | Node.js v24.22.1
+FAIL demo-c (120s):     "  - waiting for getByRole('button', { name: 'Your places', exact: true }).first()" |   ], |   name: 'TimeoutError' | } |  | Node.js v24.22.1
+PASS small (99s): PASS S4 D3 refused honestly without a key (no proximity verdict, no cards) :: honest refusal; Redshaw answer on-device-owed | PASS S5 hero "Go to Leonida" crumb clickable with the area sheet open :: {"heroCrumb":"area-crumb -> hit: BUTTON.area-crumb (same=true)","standaloneCrumb":"MISSING","searchBtn":"area-search-button -> hit: SPAN. (same=true)","sheetOpen":true} | PASS S5 "Search for an area" button clickable with the area sheet open :: area-search-button -> hit: SPAN. (same=true)
+PASS killswitch (16s): PASS kill-switch (3/3): one tap returns to 0 markers — markers=0 |  | 3/3 checks passed
+FAIL labels (183s): PASS (b) Piano (L1377, uncertain): keeps its pin — Piano, Vice-Dale County | PASS (b) 7 of 8 island text candidates placed (Redwood Suites suppressed by the Benefactor Schutzen pin keep-out, by design) — placed=7/8 suppressedTotal=5 | FAIL no page errors — Failed to load resource: net::ERR_FAILED | Failed to load resource: net::ERR_FAILED | Failed to load resource: net::ERR_FAILED | FAIL no failed requests (tile aborts on camera moves excluded) — http://127.0.0.1:4348/gta6-leonida-atlas/assets/gta6-leonida-atlas/tiles/graded/6/6,112,136.jpg net::ERR_FAILED | http://127.0.0.1:4348/gta6-leonida-atlas/assets/gta6-leonida-atlas/tiles/graded/6/6,121,137.jpg net::ERR_FAILED | http://127.0.0.1:4348/gta6-leonida-atlas/assets/gta6-leonida-atlas/tiles/graded/6/6,120,137.jpg net::ERR_FAILED |  | 63/65 checks passed — FAILED: no page errors; no failed requests (tile aborts on camera moves excluded)
+PASS v0333 (59s): PASS no failed requests (tile aborts on camera moves excluded) —  |  | 37/37 checks passed
+
+done
+v0.33 regression set — 2026-11-30T18:55:52.102Z
+
+PASS banner (57s): PASS L3-4a no-regions state reached again: banner present :: labels=0 rects=0 banner=true | PASS L3-4b "Show everything": layers on, places showing, banner gone :: banner=false markers=19 labels=19 rects=19 — NOTE (v0.32.1 Finding 4 fix): turnOnLayers now clears the narrow filter too; if this FAILS it is a real regression of that fix (see DEMOS-REGIONS.md), not a probe bug | PASS L3-5 all layers off again: banner absent, no regions (hint stays dismissed — persisted, by design) :: banner=false hint=false (dismissed for good once any layer was turned on — App.tsx first-open comment) labels=0 rects=0
+PASS regions (29s): PASS R8b3 the Port Gellhorn town rect is still drawn under the Kelly page :: Kingpin Bowling · June Warehouse · La Cascara Motel · Brooks Boatworks · Stash House · Backroom Weed Front · likely area | PASS R8c closing the sheet via X exits isolation (mask gone) :: closed=true masks=0 sheet=false | PASS R8d regions return once isolation exits :: labels=19 rects=19
+FAIL demo-c (123s): PASS C-B2 editor opens with kind preset to Vehicle loot :: kind=vehicle-loot | PASS C-B3 jot card offers a vehicle-loot "Mark as looted" (no invented loot) :: vehicle-loot opportunity, detail "Vehicle or safe the player marked", no code line | PASS C-B4 jot id resolves for the restart deep link :: id=custom:bfeb1ce9-09dc-41ed-b19b-e598b5ec4c9e | PASS C-B5 restart: jot still Looted x1 with its note :: jotted spot survives restart with loot + note |  | 6 FAILURES
+PASS labels (171s): PASS no failed requests (tile aborts on camera moves excluded) —  |  | 65/65 checks passed
+
+done
+v0.33 regression set — 2026-11-30T19:04:44.038Z
+
+FAIL import-demo (199s):     at /home/hatch/workspace/gta6-leonida-atlas-collections/scripts/check-v033-import-demo.mjs:182:46 { |   log: [ "  - waiting for locator('.sidebar-settings-link')" ], |   name: 'TimeoutError' | } |  | Node.js v24.22.1
+PASS shops (50s): PASS no failed requests / page errors during the demo — [] |  | 24 passed, 0 failed
+FAIL cardart (21s):                              ^ |  | Error: broken bundled imgs: /gta6-leonida-atlas/assets/cards/nine1nine-dancers/nine1nine-dancers--serena--gold-front.jpg |     at file:///home/hatch/workspace/gta6-leonida-atlas-collections/scripts/check-v0337-cardart.mjs:131:30 |  | Node.js v24.22.1
+FAIL demo-a (50s):     "  - waiting for getByRole('checkbox', { name: /Mark Vicki \\(Standard\\) as collected/i }).first()" |   ], |   name: 'TimeoutError' | } |  | Node.js v24.22.1
+FAIL demo-b (63s):     at /home/hatch/workspace/gta6-leonida-atlas-collections/scripts/demo-b.mjs:153:7 { |   log: [], |   name: 'TimeoutError' | } |  | Node.js v24.22.1
+FAIL demo-d (55s):     '       - waiting 500ms' |   ], |   name: 'TimeoutError' | } |  | Node.js v24.22.1
+PASS demo-f-album (47s): shot: /home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v032-demos/shots/f17-screenshot-saved.png | Still 1 found after sheet close: false | PROBE DONE
+PASS demo-f-upload (11s): photo attached (img present / "Your photo"): true | imgs on card: ["http://127.0.0.1:4330/gta6-leonida-atlas/assets/gta6-leonida","http://127.0.0.1:4330/gta6-leonida-atlas/assets/gta6-leonida","http://127.0.0.1:4330/gta6-leonida-atlas/assets/gta6-leonida","http://127.0.0.1:4330/gta6-leonida-atlas/assets/gta6-leonida","http://127.0.0.1:4330/gta6-leonida-atlas/assets/gta6-leonida","http://127.0.0.1:4330/gta6-leonida-atlas/assets/gta6-leonida","http://127.0.0.1:4330/gta6-leonida-atlas/assets/gta6-leonida","http://127.0.0.1:4330/gta6-leonida-atlas/assets/gta6-leonida"] | F upload probe done
+PASS probe-collections-header (9s): header: 18 sets · 480 cards · 1 found | filters: All · 2535 | Found · 1 | Remaining · 2534 | Unpositioned · 211 | PASS — collections header reconciles (18 sets · 480 cards, All 2535 = Found + Remaining, Unpositioned 211, no gate, no footnote)
+PASS v0340-collections (32s): PASS Settings suggestions show no percentages :: no % sure in Settings |  | ALL PASS
+
+done

@@ -46,6 +46,7 @@ describe('Collections header vs filter row — the row accounting (v0.32 gang-op
       remaining: 2535, // 614 + 1,921
       unpositioned: 211,
       slots: 480,
+      slotsFound: 0,
       extras: 117,
       other: 1938, // 17 + 1,921 fbrito collectible pins
     });
@@ -90,8 +91,25 @@ describe('Collections header vs filter row — the row accounting (v0.32 gang-op
     const db = dbWithCollected(slot.id);
     const counts = collectionCounts(db);
     expect(counts.found).toBe(1);
+    expect(counts.slotsFound).toBe(1);
     expect(counts.remaining).toBe(2534); // 2,535 - 1 collected
     expect(counts.all).toBe(2535);
+  });
+
+  it('a collected non-card row moves Found but never the card headline', () => {
+    // The v3 seed's migrated meditation: a fresh restore reads "1 found"
+    // in the header with zero cards collected. The headline counts
+    // slots only; the Found filter still counts the row.
+    const meditation = [...buildGameDatabase({ places }).items.values()].find(
+      (i) => i.kind === 'meditation' && !i.checklistSlot,
+    )!;
+    const db = dbWithCollected(meditation.id);
+    const counts = collectionCounts(db);
+    expect(counts.found).toBe(1);
+    expect(counts.slotsFound).toBe(0);
+    const html = renderToStaticMarkup(createElement(Collections, { db }));
+    expect(html).toContain('18 sets · 480 cards · 0 found');
+    expect(html).toContain('Found · 1');
   });
 
   it('renders the header and the filter row from the same counts', () => {
@@ -119,6 +137,7 @@ describe('Collections header vs filter row — the row accounting (v0.32 gang-op
       remaining: 0,
       unpositioned: 0,
       slots: 0,
+      slotsFound: 0,
       extras: 0,
       other: 0,
     });

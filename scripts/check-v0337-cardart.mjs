@@ -121,11 +121,13 @@ console.log('Flamingos imgs (must be 0):', flamingoImgs);
 if (flamingoImgs !== 0) throw new Error(`Flamingos shows ${flamingoImgs} imgs uncollected`);
 await shot('05-flamingos-uncollected.png');
 
-// Every shown card photo must have loaded (naturalWidth > 0).
-const broken = await page.evaluate(() =>
-  [...document.querySelectorAll('img.collections-thumb-img')]
-    .filter((img) => !img.complete || img.naturalWidth === 0)
-    .map((img) => img.getAttribute('src')),
+// Every SHOWN card photo must have loaded (naturalWidth > 0). Only
+// visible thumbs count: row thumbs are lazy, and a closed set's thumbs
+// never load by design (v0.34.0 collapses sets into <details>) —
+// demanding those would fail a working page. The Delights/Panic/
+// Nine1Nine thumbs above were each asserted in their open set.
+const broken = await page.locator('img.collections-thumb-img:visible').evaluateAll((imgs) =>
+  imgs.filter((img) => !img.complete || img.naturalWidth === 0).map((img) => img.getAttribute('src')),
 );
 console.log('broken bundled imgs:', broken.length, broken);
 if (broken.length > 0) throw new Error(`broken bundled imgs: ${broken.join(', ')}`);

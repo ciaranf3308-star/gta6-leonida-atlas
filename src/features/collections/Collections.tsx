@@ -596,7 +596,7 @@ export function Collections({
     <section className="collections" aria-label="Collections">
       <h3>Collections</h3>
       <p className="panel-intro">
-        {sets.length} sets · {counts.slots} cards · {counts.found} found
+        {sets.length} sets · {counts.slots} cards · {counts.slotsFound} found
       </p>
       <div className="journal-filters" role="group" aria-label="Filter collections">
         {COLLECTION_FILTERS.map((option) => (

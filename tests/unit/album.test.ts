@@ -90,6 +90,7 @@ describe('Collections — the 480 slots, as one flow over the same log (addendum
       remaining: 2534,
       unpositioned: 211,
       slots: 480,
+      slotsFound: 1,
       extras: 117,
       other: 1938,
     });
