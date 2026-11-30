@@ -72,14 +72,28 @@ await page.waitForTimeout(2000);
 const clean = await countMarkers();
 check('kill-switch (1/3): clean launch is 0 markers', clean === 0, `markers=${clean}`);
 
-await page.locator('.map-chip', { hasText: 'All' }).first().click();
+async function turnAllOn() {
+  // v0.33.9: the filter pills are gone — "All on" lives in the left
+  // slide-out drawer (Filters button); the drawer closes again so the
+  // map underneath is what the probe measures.
+  await page.locator('.map-filters-button').click();
+  await page.waitForTimeout(500);
+  await page.locator('.filter-drawer-actions button', { hasText: 'All on' }).click();
+  await page.waitForTimeout(400);
+  await page.locator('.map-filter-drawer [aria-label="Close map filters"]').click();
+  await page.waitForTimeout(400);
+  // Markers settle after the layer change, like the old 2500ms wait.
+  await page.waitForTimeout(1500);
+}
+
+await turnAllOn();
 await page.waitForTimeout(2500);
 const on = await countMarkers();
 check('kill-switch (2/3): All on shows markers', on > 0, `markers=${on}`);
 
 await page.getByRole('button', { name: 'Open map filters' }).first().click();
 await page.waitForTimeout(1000);
-const turnOff = page.locator('.map-filter-sheet button', { hasText: /Turn everything off/i }).first();
+const turnOff = page.locator('.map-filter-drawer button', { hasText: /Turn everything off/i }).first();
 await turnOff.click();
 await page.waitForTimeout(1500);
 await page.getByRole('button', { name: 'Close map filters' }).first().click();

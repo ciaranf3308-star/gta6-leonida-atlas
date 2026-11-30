@@ -196,9 +196,38 @@ async function setZoom(target) {
 
 const shot = (name) => page.screenshot({ path: `${OUT}lane-b-${name}.png` });
 
+// v0.33.9: the filter pills are gone — "All on" lives in the left
+// slide-out drawer (Filters button); the drawer closes again so the
+// map underneath is what the probe measures.
 async function turnAllOn() {
-  await page.locator('.map-chip').first().click();
-  await page.waitForTimeout(2500);
+  await page.locator('.map-filters-button').click();
+  await page.waitForTimeout(500);
+  await page.locator('.filter-drawer-actions button', { hasText: 'All on' }).click();
+  await page.waitForTimeout(400);
+  await page.locator('.map-filter-drawer [aria-label="Close map filters"]').click();
+  await page.waitForTimeout(400);
+  // Markers settle after the layer change, like the old 2500ms wait.
+  await page.waitForTimeout(1500);
+}
+
+// v0.33.9: the Collectibles chip is gone — its job (cards:* +
+// loot-collectibles on, everything else off) is All off plus the 17
+// Collectibles kind rows. The layer set is identical, and no
+// collectible place is unkinded, so the visible set is the same.
+async function turnCollectiblesOn() {
+  await page.locator('.map-filters-button').click();
+  await page.waitForTimeout(500);
+  await page.locator('.filter-drawer-actions button', { hasText: 'All off' }).click();
+  await page.waitForTimeout(400);
+  const rows = page.locator('section[aria-label="Collectibles"] .kind-row');
+  for (let i = 0; i < (await rows.count()); i++) {
+    await rows.nth(i).click();
+    await page.waitForTimeout(120);
+  }
+  await page.locator('.map-filter-drawer [aria-label="Close map filters"]').click();
+  await page.waitForTimeout(400);
+  // Markers settle after the layer change, like the old 2500ms wait.
+  await page.waitForTimeout(1500);
 }
 
 try {
@@ -219,7 +248,7 @@ try {
   check('island All on: markers render', island.total > 0, `total=${island.total} zoom=${islandZoom}`);
 
   // ---- (d) island zoom, Collectibles chip (closest browser proxy for a set view)
-  await page.locator('.map-chip', { hasText: 'Collectibles' }).click();
+  await turnCollectiblesOn();
   await page.waitForTimeout(2500);
   const collIsland = await markerCounts();
   await shot('02-island-collectibles');
@@ -467,7 +496,7 @@ try {
     await page.waitForTimeout(800);
   };
   await markCollectedOnHost('L629', 'Jason');
-  await page.locator('.map-chip', { hasText: 'Collectibles' }).click();
+  await turnCollectiblesOn();
   await page.waitForTimeout(2500);
   const cardPin = async (prefix) =>
     page.evaluate((prefix) => {
@@ -500,7 +529,7 @@ try {
   // the deep link centres exactly on Farmacia, which is Kandi's spot.
   await markCollectedOnHost('L3078', 'Kandi');
   await clearHighlights();
-  await page.locator('.map-chip', { hasText: 'Collectibles' }).click();
+  await turnCollectiblesOn();
   await page.waitForTimeout(2500);
   await setZoom(0.5);
   await page.waitForTimeout(2000);
@@ -518,7 +547,7 @@ try {
   await page.keyboard.press('Escape');
   await page.waitForTimeout(800);
   await clearHighlights();
-  await page.locator('.map-chip', { hasText: 'Collectibles' }).click();
+  await turnCollectiblesOn();
   await page.waitForTimeout(2500);
   await setZoom(0.5);
   await page.waitForTimeout(2000);

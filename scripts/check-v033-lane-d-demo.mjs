@@ -80,6 +80,20 @@ page.on('console', (msg) => {
   if (msg.type() === 'error') consoleErrors.push(msg.text());
 });
 const shot = (name) => page.screenshot({ path: `${OUT}lane-d-${name}.png` });
+
+// v0.33.9: the filter pills are gone — "All on" lives in the left
+// slide-out drawer (Filters button); the drawer closes again so the
+// map underneath is what the probe measures.
+async function turnAllOn() {
+  await page.locator('.map-filters-button').click();
+  await page.waitForTimeout(500);
+  await page.locator('.filter-drawer-actions button', { hasText: 'All on' }).click();
+  await page.waitForTimeout(400);
+  await page.locator('.map-filter-drawer [aria-label="Close map filters"]').click();
+  await page.waitForTimeout(400);
+  // Markers settle after the layer change, like the old 2500ms wait.
+  await page.waitForTimeout(1500);
+}
 const navTab = (label) => page.getByRole('button', { name: label, exact: true }).first().click();
 const sleep = (ms) => page.waitForTimeout(ms);
 
@@ -141,11 +155,6 @@ async function openAreaBySearch(name) {
 /** Turn every layer on (the first map chip). Ask name queries only
  * search visible layers, so the (d) Ask checks need the cards layer
  * on; the grab list no longer cares either way. */
-async function turnAllOn() {
-  await page.locator('.map-chip').first().click();
-  await sleep(2500);
-}
-
 /** Flip the "Not found yet" filter. The edge stack (filter button)
  * hides while a place sheet is open, so close the sheet first. */
 async function toggleNotFoundYet() {
