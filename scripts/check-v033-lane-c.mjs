@@ -279,7 +279,7 @@ async function clickMapPin(prefix) {
 const sheetTitle = () =>
   page.evaluate(() => document.querySelector('.place-sheet h2')?.textContent ?? '');
 
-/** Collections → Delights → "Show on map". The journal row may
+/** Collections → Delights → "Show on map". The set may
  * already be expanded (its state survives a reload), so expand
  * only when the button is not visible. */
 async function enterDrive() {
@@ -289,7 +289,7 @@ async function enterDrive() {
     name: 'Show only the Delights Dancers cards on the map',
   });
   if (!(await showBtn.isVisible())) {
-    await page.locator('.journal-set summary', { hasText: 'Delights Dancers' }).click();
+    await page.locator('.collections-set summary', { hasText: 'Delights Dancers' }).click();
     await page.waitForTimeout(800);
   }
   await showBtn.click();
