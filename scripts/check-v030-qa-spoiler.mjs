@@ -287,8 +287,47 @@ check(
   (await page.locator('.ask-card .result-badges', { hasText: 'Gym' }).count()) === 0,
   'a "Gym" badge is on a card',
 );
-// "Top card is a shop" is proven on the card's own sheet: its kind
-// chips name what the place is.
+// The pins are checked FIRST, while the full answer highlight
+// (all cards) is live. Clicking a card replaces that highlight
+// with the one card — and the top card here is an unnamed '?'
+// place, whose highlight draws no pin — so a pins check after the
+// click would read 0 by design. Back to the Map tab to count: the
+// Ask tab unmounts the map, so markerCount reads 0 there no matter
+// how many places are highlighted. The highlights live in the map
+// store and survive the tab switch.
+await goMapTab();
+await page
+  .waitForFunction(
+    (want) => document.querySelectorAll('.atlas-map-marker').length >= want,
+    namedCardCount,
+    { timeout: 15000 },
+  )
+  .catch(() => {});
+const shopMarkers = await markerCount();
+const shopHighlighted = await highlightedCount();
+// The highlight is the finder's FULL result set (result.records),
+// not just the 10 cards shown — so the pin count is larger than
+// the named cards (14 pins for 8 named cards here). The exact
+// count is data-dependent; what the app guarantees is the
+// invariants: pins appear, every pin is a highlight, and at
+// least the named cards the player sees are pinned.
+check('(5) Ask shops: pins on the map (one per named card, at least)', shopMarkers >= namedCardCount && namedCardCount > 0, `${shopMarkers} markers, ${namedCardCount} named cards`);
+check('(5) Ask shops: every pin is an Ask highlight', shopMarkers > 0 && shopMarkers === shopHighlighted, `${shopHighlighted}/${shopMarkers} highlighted`);
+check('(5) Ask shops: no filter-count badge', (await filterCountBadges()) === 0);
+await page.screenshot({ path: `${OUT}spoiler-ask-shops.png` });
+// (5b) The kill switch clears the whole Ask highlight while it is
+// still standing (8 pins), so the 0 below is a real clear, not a
+// vacuous one.
+await openDrawer();
+await page.getByRole('button', { name: /Turn everything off/i }).click();
+await page.waitForTimeout(800);
+check('(5b) kill switch clears Ask highlights', (await markerCount()) === 0, `${await markerCount()} markers`);
+await closeDrawer();
+
+// Back to Ask for the card click: "top card is a shop" is proven
+// on the card's own sheet, whose kind chips name what the place is.
+await page.locator('.bottom-nav').getByRole('button', { name: 'Ask', exact: true }).click();
+await page.waitForSelector('.ask-panel', { timeout: 10000 });
 const firstCard = page.locator('.ask-card').first();
 const firstTitle = ((await firstCard.locator('strong').textContent()) ?? '').trim();
 const firstArea = ((await firstCard.locator('small').first().textContent()) ?? '').trim();
@@ -313,32 +352,19 @@ check(
   `${firstTitle} — chips: ${chipsText}`,
 );
 await closeSheet();
-const shopMarkers = await markerCount();
-const shopHighlighted = await highlightedCount();
-// Only the named cards stand as pins — the '?' cards are
-// highlighted too, but '?' places draw no pin by design.
-check('(5) Ask shops: pins on the map (one per named card)', shopMarkers === namedCardCount && namedCardCount > 0, `${shopMarkers} markers, ${namedCardCount} named cards`);
-check('(5) Ask shops: every pin is an Ask highlight', shopMarkers > 0 && shopMarkers === shopHighlighted, `${shopHighlighted}/${shopMarkers} highlighted`);
-check('(5) Ask shops: no filter-count badge', (await filterCountBadges()) === 0);
-await page.screenshot({ path: `${OUT}spoiler-ask-shops.png` });
-await goMapTab();
-// Clear the Ask highlights with the kill switch before the
-// accumulation test, so the count starts clean.
-await openDrawer();
-await page.getByRole('button', { name: /Turn everything off/i }).click();
-await page.waitForTimeout(800);
-check('(5b) kill switch clears Ask highlights', (await markerCount()) === 0, `${await markerCount()} markers`);
-await closeDrawer();
 
-// (6) Reveal across deep links, three named places in a row. L2/L3
-// are unnamed '?' records (pin-less by design), so the old ids
-// read 0 -> 0 -> 0; L1 (Vice Regal), L192 (Venture Apts North) and
-// L530 (Mount Kalaga) are named, so each stands its own pin. A full
-// navigation clears in-memory reveals (see (3)), so each count is
-// that link's own pin — the within-a-session accumulation is the
-// (2b) case, not this one. This is a note, not a check.
+// (6) Reveal across deep links, three places in a row. The anchor
+// must be NAMED and ENTERABLE: a plain named GTADB record (hotel,
+// street, lake, mountain — L1, L530, L100…) draws no pin, only a
+// canvas text label, and an unnamed '?' record draws nothing at
+// all. L192 (Venture Apts North), L36 (Ocean View Hotel) and L16
+// (Y Vice City) are all named + enterable, so each stands its own
+// pin. A full navigation clears in-memory reveals (see (3)), so
+// each count is that link's own pin — the within-a-session
+// accumulation is the (2b) case, not this one. This is a note,
+// not a check.
 const accCounts = [];
-for (const id of ['L1', 'L192', 'L530']) {
+for (const id of ['L192', 'L36', 'L16']) {
   await page.goto(`${base}?place=${id}`, { waitUntil: 'networkidle' });
   await waitTiles();
   await page.waitForTimeout(1200);
@@ -350,7 +376,7 @@ for (const id of ['L1', 'L192', 'L530']) {
     .catch(() => {});
   accCounts.push(await markerCount());
 }
-note(`(6) reveal across deep links L1 -> L192 -> L530: ${accCounts.join(' -> ')} markers standing`);
+note(`(6) reveal across deep links L192 -> L36 -> L16: ${accCounts.join(' -> ')} markers standing`);
 await page.screenshot({ path: `${OUT}spoiler-accumulation.png` });
 
 // (7) Layer on + kill switch. Recenter to the full island first:

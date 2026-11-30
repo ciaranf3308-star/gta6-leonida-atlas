@@ -299,17 +299,18 @@ await cardSheet.getByRole('button', { name: 'Add tag', exact: true }).click();
 await page.waitForTimeout(800);
 check('tag appears as Your tag', ((await cardSheet.textContent()) ?? '').includes('Your tag: sells t-shirts'));
 await cardSheet.getByRole('button', { name: 'Add to favorites', exact: true }).click();
-// Poll for the flip, don't sleep: the favourite write rebuilds the
-// store and takes ~4.5s under load (the collections lane proved
-// this for the checkbox) — the fixed 800ms missed it on CI.
-await page
-  .waitForFunction(
-    () => document.querySelector('.place-sheet')?.textContent?.includes('Remove from favorites'),
-    null,
-    { timeout: 15000 },
-  )
+// The favourite is a star icon button — its label is an aria-label,
+// not text, so textContent can never contain 'Remove from
+// favorites' (that was the old check's real failure, not timing).
+// Poll the accessible name instead, 15s for the store rebuild.
+await cardSheet
+  .getByRole('button', { name: 'Remove from favorites', exact: true })
+  .waitFor({ state: 'visible', timeout: 15000 })
   .catch(() => {});
-check('favourite flips to Remove from favorites', ((await cardSheet.textContent()) ?? '').includes('Remove from favorites'));
+check(
+  'favourite flips to Remove from favorites',
+  (await cardSheet.getByRole('button', { name: 'Remove from favorites', exact: true }).count()) === 1,
+);
 await cardSheet.getByLabel('Notes', { exact: true }).fill('Return to Ambrosia before sunset.');
 await cardSheet.getByRole('button', { name: 'Save note', exact: true }).click();
 await page.waitForTimeout(800);
@@ -343,7 +344,10 @@ await page.waitForSelector('.place-sheet', { timeout: 10000 });
 await page.waitForTimeout(800);
 const sheet2Text = (await page.locator('.place-sheet').textContent()) ?? '';
 check('tag survives reload', sheet2Text.includes('Your tag: sells t-shirts'));
-check('favourite survives reload', sheet2Text.includes('Remove from favorites'));
+check(
+  'favourite survives reload',
+  (await page.locator('.place-sheet').getByRole('button', { name: 'Remove from favorites', exact: true }).count()) === 1,
+);
 check(
   'note survives reload',
   (await page.locator('.place-sheet').getByLabel('Notes', { exact: true }).inputValue()) ===
