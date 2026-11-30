@@ -47,6 +47,13 @@ describe('index job lives in Settings (v0.33 D-1)', () => {
     // field above it instead of opening Settings again.
     expect(html).toContain('Indexing needs your OpenAI key');
     expect(html).toContain('Add your key');
+    // v0.33.10 onboarding (Dean): where a key is asked for, a player
+    // without one sees the "ask Ciaran" line — in the Ask key row
+    // above AND in the index panel's no-key block. (The apostrophe
+    // in "Can't" renders escaped in static markup, so assert on the
+    // unescaped tail.)
+    const askCiaran = (html.match(/Ask Ciaran, he will give it to ya/g) ?? []).length;
+    expect(askCiaran).toBe(2);
     // The key section itself is still right above the panel.
     expect(html).toContain('Ask Nylah (AI)');
   });

@@ -5,6 +5,7 @@ import { Modal } from '../../app/Modal';
 import type { Place } from '../../domain/types';
 import IndexPanel from '../categorise/IndexPanel';
 import {
+  ASK_CIARAN_FOR_KEY,
   DEFAULT_ASK_MODEL,
   getAskApiKey,
   getAskModel,
@@ -126,6 +127,7 @@ export default function SettingsDialog({
             }}
           />
         </label>
+        <p className="help-text">{ASK_CIARAN_FOR_KEY}</p>
         <label className="ask-setting-row" htmlFor="ask-model">
           <span>
             Model
