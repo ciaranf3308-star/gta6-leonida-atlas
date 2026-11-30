@@ -165,11 +165,18 @@ async function toggleNotFoundYet() {
 async function openEmmaSheet() {
   await navTab('Collections');
   await sleep(1500);
-  await page.locator('.collections-set summary', { hasText: 'Vice City Club De Fútbol' }).click();
-  await sleep(800);
-  const row = page.locator('.collections-row', {
+  // The set may already be open (its state survives leaving the list
+  // — and a re-tap of the Collections tab only drops the card detail,
+  // it does not close the set). Clicking the summary then would CLOSE
+  // it, so open it only when Emma's row is not already visible.
+  const emmaRow = page.locator('.collections-row', {
     has: page.locator('input[aria-label="Mark Emma Croydon (silver) as collected"]'),
   }).first();
+  if (!(await emmaRow.isVisible().catch(() => false))) {
+    await page.locator('.collections-set summary', { hasText: 'Vice City Club De Fútbol' }).click();
+    await sleep(800);
+  }
+  const row = emmaRow;
   // The row opens the card detail; the detail carries Show on map.
   // The location reads on the row itself in plain text — no
   // "Show where to look" tap any more.
@@ -183,11 +190,15 @@ async function openEmmaSheet() {
 async function openEmmaCard() {
   await navTab('Collections');
   await sleep(1500);
-  await page.locator('.collections-set summary', { hasText: 'Vice City Club De Fútbol' }).click();
-  await sleep(800);
-  const row = page.locator('.collections-row', {
+  // Same already-open guard as openEmmaSheet: the summary toggles.
+  const emmaRow = page.locator('.collections-row', {
     has: page.locator('input[aria-label^="Mark Emma Croydon (silver)"]'),
   }).first();
+  if (!(await emmaRow.isVisible().catch(() => false))) {
+    await page.locator('.collections-set summary', { hasText: 'Vice City Club De Fútbol' }).click();
+    await sleep(800);
+  }
+  const row = emmaRow;
   await row.locator('.collections-row-main').click();
   await sleep(800);
 }
