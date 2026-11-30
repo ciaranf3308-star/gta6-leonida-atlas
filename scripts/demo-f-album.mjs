@@ -115,7 +115,15 @@ console.log('Delights cover 0/18:', delightsText.includes('0 / 18 found'));
 const vickiBox = page.getByRole('checkbox', { name: /Mark Vicki \(Standard\) as collected/i }).first();
 console.log('Vicki checkbox present:', await vickiBox.count());
 await vickiBox.click();
-await page.waitForTimeout(1500);
+// Poll for the write to land (don't sleep): recordCompletion rebuilds the
+// whole GameDatabase x2-3, which takes ~4.5s under sandbox load (the
+// collections lane proved this for D1) — the old fixed 1500ms flaked.
+// The assertion below is unchanged — Vicki must read collected.
+await page.waitForFunction(
+  () => document.body.innerText.includes('Collected ✓'),
+  null,
+  { timeout: 15000 },
+).catch(() => {});
 await shot(page, 'f13-album-vicki-collected');
 const afterText = await page.evaluate(() => document.body.innerText);
 console.log('Album now 1 found:', afterText.includes('1 found'));
