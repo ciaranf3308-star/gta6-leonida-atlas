@@ -48,6 +48,7 @@ import type { AreaNode } from '../../domain/geography';
 import {
   iconKeyForAiRecord,
   iconKeyForPlace,
+  isCompactPinZoom,
   isPlainResidential,
   kindForPlace,
   pinFormForPlace,
@@ -740,6 +741,13 @@ export default function MapView(props: MapViewProps) {
         const dot = isCluster
           ? false
           : pinFormForPlace(place, currentZoom, aiRecord) === 'dot';
+        // v0.33.8 declutter: in the compact band (above island zoom,
+        // below street zoom) card pins stay full-size and paint on
+        // top of the pile — the checklist is the thing he's hunting.
+        // A cluster's card-ness comes from its representative, the
+        // same place its glyph comes from.
+        const isCardPin = kindForPlace(stylePlace) === 'cards';
+        const compactZoom = isCompactPinZoom(currentZoom);
         const marker = L.marker(toMapCoordinate(group.position), {
           icon: markerIcon(
             group,
@@ -760,6 +768,7 @@ export default function MapView(props: MapViewProps) {
               : undefined,
             props.exploredIds?.has(place.id),
             dot,
+            isCardPin,
           ),
           title,
           alt: title,
@@ -769,7 +778,15 @@ export default function MapView(props: MapViewProps) {
           autoPan: draggable,
           bubblingMouseEvents: false,
           riseOnHover: true,
-          zIndexOffset: selected ? 1500 : (layer?.order ?? 0) * 5,
+          // v0.33.8: card pins paint above the pile in the compact
+          // band only (1000 clears every layer order — max 80*5 =
+          // 400 — and stays below the selected pin's 1500). At
+          // street zoom and hero zoom the layer order stands.
+          zIndexOffset: selected
+            ? 1500
+            : compactZoom && isCardPin
+              ? 1000
+              : (layer?.order ?? 0) * 5,
         }).addTo(markerGroup);
         const markerElement = marker.getElement();
         markerElement?.setAttribute('aria-label', title);
@@ -1237,7 +1254,7 @@ export default function MapView(props: MapViewProps) {
 
   return (
     <div
-      className={`atlas-map-view ${props.editorMode !== 'none' ? 'is-editing' : ''} ${zoom <= -2.5 ? 'is-hero-zoom' : ''} ${props.promptVisible ? 'has-prompt' : ''} ${props.selectedId !== null ? 'has-details' : ''} ${props.setDriveActive ? 'has-drive' : ''}`}
+      className={`atlas-map-view ${props.editorMode !== 'none' ? 'is-editing' : ''} ${zoom <= -2.5 ? 'is-hero-zoom' : ''} ${isCompactPinZoom(zoom) ? 'is-compact-zoom' : ''} ${props.promptVisible ? 'has-prompt' : ''} ${props.selectedId !== null ? 'has-details' : ''} ${props.setDriveActive ? 'has-drive' : ''}`}
     >
       <p id={descriptionId} className="map-sr-only">
         GTADB in-game map of Leonida. Arrow keys pan, plus/minus zoom, markers are

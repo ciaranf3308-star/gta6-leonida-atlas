@@ -1,0 +1,45 @@
+PASS banner (75s): PASS L3-4a no-regions state reached again: banner present :: labels=0 rects=0 banner=true | PASS L3-4b "Show everything": layers on, places showing, banner gone :: banner=false markers=19 labels=19 rects=19 — NOTE (v0.32.1 Finding 4 fix): turnOnLayers now clears the narrow filter too; if this FAILS it is a real regression of that fix (see DEMOS-REGIONS.md), not a probe bug | PASS L3-5 all layers off again: banner absent, no regions (hint stays dismissed — persisted, by design) :: banner=false hint=false (dismissed for good once any layer was turned on — App.tsx first-open comment) labels=0 rects=0
+PASS regions (42s): PASS R8b3 the Port Gellhorn town rect is still drawn under the Kelly page :: Kingpin Bowling · June Warehouse · La Cascara Motel · Brooks Boatworks · Stash House · Backroom Weed Front · likely area | PASS R8c closing the sheet via X exits isolation (mask gone) :: closed=true masks=0 sheet=false | PASS R8d regions return once isolation exits :: labels=19 rects=19
+PASS demo-c (199s): PASS C-B3 jot card offers a vehicle-loot "Mark as looted" (no invented loot) :: vehicle-loot opportunity, detail "Vehicle or safe the player marked", no code line | PASS C-B4 jot id resolves for the restart deep link :: id=custom:81c252e8-964f-47de-9511-ceb61290b727 | PASS C-B5 restart: jot still Looted x1 with its note :: jotted spot survives restart with loot + note
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.screenshot: Timeout 30000ms exceeded.
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+
+    at shot (/home/hatch/workspace/gta6-leonida-atlas-declutter/scripts/harness.mjs:66:14)
+    at /home/hatch/workspace/gta6-leonida-atlas-declutter/scripts/demo-small.mjs:97:7 {
+  log: [
+    '  - taking page screenshot',
+    '  - waiting for fonts to load...',
+    '  - fonts loaded'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.1
+FAIL small (71s):     '  - fonts loaded' |   ], |   name: 'TimeoutError' | } |  | Node.js v24.22.1
+PASS killswitch (32s): PASS kill-switch (3/3): one tap returns to 0 markers — markers=0 |  | 3/3 checks passed
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "http://127.0.0.1:4348/gta6-leonida-atlas/?place=L2626", waiting until "networkidle"
+
+    at /home/hatch/workspace/gta6-leonida-atlas-declutter/scripts/check-v0332-labels.mjs:278:12 {
+  log: [
+    '  - navigating to "http://127.0.0.1:4348/gta6-leonida-atlas/?place=L2626", waiting until "networkidle"'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.1
+FAIL labels (50s):     '  - navigating to "http://127.0.0.1:4348/gta6-leonida-atlas/?place=L2626", waiting until "networkidle"' |   ], |   name: 'TimeoutError' | } |  | Node.js v24.22.1
+
+wrote /home/hatch/workspace/gta6-leonida-atlas-declutter/hidden_files/v0338-demos/regression.log

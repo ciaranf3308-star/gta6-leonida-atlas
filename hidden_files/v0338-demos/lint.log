@@ -1,0 +1,20 @@
+
+/home/hatch/workspace/gta6-leonida-atlas-declutter/scripts/check-v023-app.mjs
+  14:10  warning  'readFile' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/hatch/workspace/gta6-leonida-atlas-declutter/scripts/check-v0314-ask-cards.mjs
+  18:21  warning  'window' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/hatch/workspace/gta6-leonida-atlas-declutter/scripts/check-v0337-cardart.mjs
+  12:21  warning  'writeFileSync' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/hatch/workspace/gta6-leonida-atlas-declutter/scripts/debug-v0338-region.mjs
+  25:18  error  'document' is not defined          no-undef
+  29:19  error  'getComputedStyle' is not defined  no-undef
+  32:22  error  'document' is not defined          no-undef
+
+/home/hatch/workspace/gta6-leonida-atlas-declutter/scripts/derive-v0333-counts.mjs
+  33:7  warning  'pinIds' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+✖ 7 problems (3 errors, 4 warnings)
+

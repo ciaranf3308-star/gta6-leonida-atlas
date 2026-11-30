@@ -1,0 +1,24 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "http://127.0.0.1:4346/gta6-leonida-atlas/", waiting until "networkidle"
+
+    at /home/hatch/workspace/gta6-leonida-atlas-declutter/scripts/check-v033-lane-c.mjs:301:14 {
+  log: [
+    '  - navigating to "http://127.0.0.1:4346/gta6-leonida-atlas/", waiting until "networkidle"'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.1
+FAIL lane-c (34s):     '  - navigating to "http://127.0.0.1:4346/gta6-leonida-atlas/", waiting until "networkidle"' |   ], |   name: 'TimeoutError' | } |  | Node.js v24.22.1
+PASS lane-d-demo (127s):  |  | 16/17 checks passed
+PASS lane-d-text (68s): area-page: 1809 words (188 prose), longest 12w — "The estimated extent comes from member locations — no official boundary published." |  | Wrote /home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v033-lane-d-text/text-run.json
+PASS ask-chat (75s): PASS  no console errors (other than the expected OpenAI abort) | PASS  no failed requests (tile aborts on camera moves excluded) | ASK CHAT: ALL PASS
+PASS ask-qa (39s): PASS  (b) 401: spinner stops | PASS  no console errors (other than the expected 401 resource log) | QA ASK: ALL PASS
+PASS ask-cards (42s): PASS  gang-op kind ask shows the ops (or the area-only advice) | PASS  no console errors | ASK CARDS PROBE: all checks passed
+
+wrote /home/hatch/workspace/gta6-leonida-atlas-declutter/hidden_files/v0338-demos/regression.log

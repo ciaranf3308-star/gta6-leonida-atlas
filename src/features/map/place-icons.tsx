@@ -245,6 +245,23 @@ export const COLLECTIBLE_KIND_IDS: ReadonlySet<CollectibleKindId> = new Set([
 export const ISLAND_DOT_ZOOM_MAX = -2.5;
 
 /**
+ * v0.33.8 declutter: the compact-pin band — above island zoom and
+ * below street zoom, pin faces shrink to compact roundels instead
+ * of the full teardrop. The teardrop's rotated box is ~45px on a
+ * 32px face, and that is what piles up at his framing (23
+ * overlapping face pairs at zoom -0.5, all on). A 24px roundel is
+ * ~26px on screen; cards stay 32px and paint on top (MapView
+ * z-order), so the checklist reads first. Full teardrops return
+ * at street zoom; hero zoom and dots are untouched. The band is
+ * exclusive at both ends: -2.5 is hero zoom, 0.5 is street zoom.
+ */
+export const COMPACT_PIN_ZOOM_MAX = 0.5;
+
+export function isCompactPinZoom(zoom: number): boolean {
+  return zoom > ISLAND_DOT_ZOOM_MAX && zoom < COMPACT_PIN_ZOOM_MAX;
+}
+
+/**
  * The kind of one place, or null when no D-2 kind claims it (interiors,
  * community places and the rest keep their tag-resolved glyph and layer
  * colour; shops resolve by kind tag / GTADB shop tag — see below).

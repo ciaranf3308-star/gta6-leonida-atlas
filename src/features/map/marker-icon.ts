@@ -29,6 +29,12 @@ export function markerIcon(
   // below street zoom. The 48px hit area stays, the colour stays,
   // and a found dot keeps its tick badge (scaled down in map.css).
   dot = false,
+  // v0.33.8 declutter: a card pin in the compact band stays
+  // full-size (32px roundel, 17px glyph) while other pins shrink
+  // to 24px — the checklist is the thing he's hunting, so it reads
+  // first. MapView sets this from kindForPlace; the CSS class is
+  // what the compact-band rules key on.
+  cardPin = false,
 ): L.DivIcon {
   const cluster = group.places.length > 1;
   const content = document.createElement('span');
@@ -73,7 +79,7 @@ export function markerIcon(
   const size = 48;
   return L.divIcon({
     html: content,
-    className: `atlas-map-marker ${cluster ? 'is-cluster' : ''} ${selected ? 'is-selected' : ''} ${found && !cluster ? 'is-found' : ''} ${explored && !found && !cluster ? 'is-explored' : ''} ${highlighted ? 'is-highlighted' : ''} ${group.places[0]?.layerId === 'regions' ? 'is-region' : ''} ${unnamed ? 'is-unnamed' : ''}`,
+    className: `atlas-map-marker ${cluster ? 'is-cluster' : ''} ${selected ? 'is-selected' : ''} ${found && !cluster ? 'is-found' : ''} ${explored && !found && !cluster ? 'is-explored' : ''} ${highlighted ? 'is-highlighted' : ''} ${group.places[0]?.layerId === 'regions' ? 'is-region' : ''} ${unnamed ? 'is-unnamed' : ''} ${cardPin ? 'is-card-pin' : ''}`,
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
   });
