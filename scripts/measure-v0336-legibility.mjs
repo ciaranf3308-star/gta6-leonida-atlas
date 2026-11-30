@@ -2,6 +2,7 @@
 // 48px inside the teardrop pin (and raw on white), screenshots it at
 // 390px DPR 2 so the glyphs can be judged at the sizes the map uses.
 // Not shipped — a lane measurement tool only.
+/* global window, document */
 import { execFileSync } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { chromium } from 'playwright';

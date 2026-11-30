@@ -239,14 +239,14 @@ export const DEFAULT_LAYERS: LayerDefinition[] = [
     order: 89,
     source: GANG_OP_SOURCE.title,
     style: { color: '#ff8f8f', radius: 7 },
-    icon: 'users',
+    icon: 'crown',
     interactive: true,
   },
   {
     id: 'loot-collectibles',
     name: 'Collectibles · Loot Map',
     description:
-      'Meditations, magazines, cards and watches from the GTA 6 Loot Map community dataset — 20 places — plus 1,921 candidate pins from the Open GTA 6 Map (fbritoferreira, CC BY 4.0): basketball hoops, magazines, standout vehicles, Cocaine Flamingos, yellow loot boxes, drug stashes, SCOOP containers, meteorites, murals, treasure, easter eggs, bottles, underwater packages, luxury watches, WAiNK scans and one meditation spot. Community-sourced positions, not in-game verified. Trading-card sets live in their own Cards layers. Each pin wears its own kind — Loot Map places: meditations green/moon (10), magazines blue/book (5), cards light blue/gem (3), watch grey/watch (1), sculpture scan brown/camera (1); candidate pins: cars red/steering-wheel, hoops orange/ball, yellow boxes yellow/package, drug stashes violet/pill, flamingos pink/bird, magazines blue/book.',
+      'Meditations, magazines, cards and watches from the GTA 6 Loot Map community dataset — 20 places — plus 1,921 candidate pins from the Open GTA 6 Map (fbritoferreira, CC BY 4.0): basketball hoops, magazines, standout vehicles, Cocaine Flamingos, yellow loot boxes, drug stashes, SCOOP containers, meteorites, murals, treasure, easter eggs, bottles, underwater packages, luxury watches, WAiNK scans and one meditation spot. Community-sourced positions, not in-game verified. Trading-card sets live in their own Cards layers. Each pin wears its own kind — Loot Map places: meditations green/lotus (10), magazines blue/magazine (5), cards light blue/card (3), watch steel/watch (1), sculpture scan brown/camera (1); candidate pins: cars red/car, hoops orange/hoop, yellow boxes yellow/loot box, drug stashes violet/pill, flamingos pink/flamingo, magazines blue/magazine.',
     category: 'collectible',
     mapIndex: 'collectibles',
     visible: false,
@@ -281,7 +281,7 @@ export const DEFAULT_LAYERS: LayerDefinition[] = [
     order: 55,
     source: 'GTA6 GPS / GTADB · approximate',
     style: { color: '#7ddb8a', radius: 7 },
-    icon: 'weight',
+    icon: 'kettlebell',
     interactive: true,
   },
   {
@@ -321,11 +321,11 @@ export const DEFAULT_LAYERS: LayerDefinition[] = [
     order: 1 + index,
     source: 'GTA6Info / PowerPyx · approximate',
     // v0.33 D-2: colour codes by KIND, never by set or tier — all 18
-    // sets share one light-blue card pin (#6FB7E8, gem). The old pink
+    // sets share one light-blue card pin (#6FB7E8, card). The old pink
     // (#d98cb3, pin) made every card indistinguishable from the
     // rest of the pink map. Tier stays text in the name only.
     style: { color: '#6FB7E8', radius: 6 },
-    icon: 'gem',
+    icon: 'card',
     interactive: true,
   })),
 ];

@@ -144,6 +144,29 @@
   width: 32px;
   height: 32px;
 }
+/* v0.33.6 — teardrop pins, gtatown-style: the face is a round head
+ * with a point, so a pin reads as a pin at a glance and the glyph
+ * head stays centred on its spot. The sharp corner is the
+ * bottom-left of the square; rotating -45deg drops it to the
+ * bottom, so the tip dangles below the latlng and the head sits
+ * on it. Dots stay discs and region markers stay rounded squares
+ * (their own rules below out-specify this one). The glyph and the
+ * badges counter-rotate 45deg so they read upright. */
+.atlas-map-marker:not(.is-region) .atlas-pin-face:not(.is-dot),
+.atlas-cluster-face:not(.is-dot) {
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+}
+.atlas-map-marker:not(.is-region) .atlas-pin-face:not(.is-dot) svg,
+.atlas-cluster-face:not(.is-dot) svg {
+  transform: rotate(45deg);
+  position: relative;
+  top: -2px;
+}
+.atlas-map-marker:not(.is-region) .atlas-pin-face:not(.is-dot) .atlas-found-badge,
+.atlas-cluster-face:not(.is-dot) .atlas-cluster-count {
+  transform: rotate(45deg);
+}
 /* Hero zoom (whole island, ~24 pins): the reference pins are big
  * and glowing at island zoom — a 28px blip reads as a speck on
  * the illustrated map. MapView adds .is-hero-zoom at zoom <= -2.5. */
@@ -276,9 +299,16 @@
   border-radius: 8px;
 }
 .atlas-map-marker.is-selected .atlas-pin-face {
-  outline: 3px solid #fff;
-  outline-offset: 3px;
-  box-shadow: 0 0 0 8px #e8823a50;
+  /* v0.33.6: no outline — an outline traces the teardrop's rotated
+   * box and renders as a diamond. The ring is a box-shadow spread,
+   * which follows the teardrop shape, on top of the base face
+   * shadow stack. */
+  box-shadow:
+    0 2px 8px #120e0a80,
+    inset 0 0 0 1px #ffffff2e,
+    0 0 12px color-mix(in srgb, var(--pin-color, #e8823a) 65%, transparent),
+    0 0 0 3px #fff,
+    0 0 0 6px #e8823a50;
 }
 /* Found places keep their glyph and gain a small green tick badge. */
 .atlas-map-marker.is-found .atlas-pin-face {
@@ -303,11 +333,15 @@
   border: 1.5px solid #1b1815;
   font: 700 9px/1 sans-serif;
 }
-/* Ask Nylah highlights: gold ring, so an answer's places stand out. */
+/* Ask Nylah highlights: gold ring, so an answer's places stand out.
+ * Box-shadow ring, not outline — see the selected rule above. */
 .atlas-map-marker.is-highlighted .atlas-pin-face {
-  outline: 3px solid #ffd166;
-  outline-offset: 3px;
-  box-shadow: 0 0 0 8px #ffd16640;
+  box-shadow:
+    0 2px 8px #120e0a80,
+    inset 0 0 0 1px #ffffff2e,
+    0 0 12px color-mix(in srgb, var(--pin-color, #e8823a) 65%, transparent),
+    0 0 0 3px #ffd166,
+    0 0 0 6px #ffd16640;
 }
 .atlas-map-marker:focus-visible {
   outline: 3px solid #fff;

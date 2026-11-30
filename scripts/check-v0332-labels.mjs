@@ -10,7 +10,7 @@
 //      the zoom-ladder probe's verified centre for his 22:42
 //      screenshot), All on, with the 14 island houses seeded as AI
 //      'house' records: 16 markers total (2 individual light-blue
-//      card gems + the 1 breakable home glyph + 13 import pins), zero dots, zero
+//      card pins + the 1 breakable home glyph + 13 import pins), zero dots, zero
 //      clusters, zero badges, zero bridge pins (bridges are text
 //      now, not pins), and the text layer draws AT the user zoom
 //      (fade -1 -> -0.25: alpha 0.67 at -0.5, the 2 bridge names
@@ -288,7 +288,7 @@ const projA = await getProjection();
 const markersA = await readMarkers();
 const clustersA = markersA.filter((m) => m.isCluster);
 const badgesA = markersA.filter((m) => m.hasCountBadge);
-const gemsA = markersA.filter((m) => m.color === '#6fb7e8');
+const cardsA = markersA.filter((m) => m.color === '#6fb7e8');
 const homesA = markersA.filter((m) => m.glyph === 'home' || m.glyph === 'house');
 const dotsA = markersA.filter((m) => m.isDot);
 const bridgePinsA = markersA.filter((m) => m.color === '#73cbbb');
@@ -307,17 +307,17 @@ const houseSpotsA = VISIBLE_HOUSES_A.map((d) => {
 });
 check('tiles: real graded tiles load', tilesA.loaded > 0, JSON.stringify(tilesA));
 check('(a) user zoom reached', zoomA !== null && Math.abs(zoomA - -0.5) < 0.01, `zoom=${zoomA} cam=${JSON.stringify(camA)}`);
-check('(a) 16 markers total — 2 gems + 1 home pin + 13 import pins, nothing else', markersA.length === 16, `total=${markersA.length} labels=${JSON.stringify(markersA.map((m) => m.label))}`);
+check('(a) 16 markers total — 2 cards + 1 home pin + 13 import pins, nothing else', markersA.length === 16, `total=${markersA.length} labels=${JSON.stringify(markersA.map((m) => m.label))}`);
 check('(a) ZERO clusters at the user zoom', clustersA.length === 0, `clusters=${clustersA.length}`);
 check('(a) ZERO count badges at the user zoom', badgesA.length === 0, `badges=${badgesA.length}`);
 check('(a) ZERO dots at the user zoom — houses render nothing', dotsA.length === 0, `dots=${dotsA.length}`);
 check('(a) ZERO bridge pins — bridges are text now, not pins', bridgePinsA.length === 0, `bridgePins=${bridgePinsA.length}`);
 check(
-  '(a) the 2 in-band cards are individual light-blue gems',
-  gemsA.length === 2 && gemsA.every((g) => !g.isCluster && g.glyph === 'gem') &&
-    gemsA.some((g) => g.label.startsWith('Anthony Ross')) &&
-    gemsA.some((g) => g.label.startsWith('Noah Marcus')),
-  JSON.stringify(gemsA.map((g) => g.label)),
+  '(a) the 2 in-band cards are individual light-blue cards',
+  cardsA.length === 2 && cardsA.every((g) => !g.isCluster && g.glyph === 'card') &&
+    cardsA.some((g) => g.label.startsWith('Anthony Ross')) &&
+    cardsA.some((g) => g.label.startsWith('Noah Marcus')),
+  JSON.stringify(cardsA.map((g) => g.label)),
 );
 check(
   '(a) exactly ONE home glyph — the seeded breakable house, never a cluster',

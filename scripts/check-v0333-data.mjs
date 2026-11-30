@@ -8,16 +8,16 @@
 // What it proves, in the real browser:
 //  (a) Rialto Islands at the USER'S framing (zoom -0.5, centre
 //      (510,1147), All on) — the 30 imported pins from the manifest's
-//      Rialto measurement, kind by kind: 13 cars (red lifebuoy),
-//      5 yellow boxes (yellow package), 3 hoops (orange volleyball),
-//      4 magazines (blue book), 1 flamingo (pink bird), 1 drug stash
-//      (violet pill), 3 watches (silver watch). Each pin individual
+//      Rialto measurement, kind by kind: 13 cars (red car),
+//      5 yellow loot boxes (yellow lootbox), 3 hoops (orange hoop),
+//      4 magazines (blue magazine), 1 flamingo (pink flamingo),
+//      1 drug stash (violet pill), 3 watches (steel watch). Each pin individual
 //      with its own colour+glyph on its projected spot (<=30px),
 //      zero clusters, zero count badges. The 2 in-band cards stay
-//      individual light-blue gems (v0331 must not regress).
+//      individual light-blue cards (v0331 must not regress).
 //  (b) Street zoom (0.5) around (600,1150) — all six hero kinds side
-//      by side in one frame: red steering wheel, orange ball, yellow
-//      box, pink bird, violet pill, light-blue gem. Screenshot for
+//      by side in one frame: red car, orange hoop, yellow loot box,
+//      pink flamingo, violet pill, light-blue card. Screenshot for
 //      the side-by-side judgement against his gtatown screenshot.
 //  (c) Jack of Hearts club at street zoom (0.5) — 5 magazine pins
 //      within ~16u (Body Copy 1, Ashes of Glory, Lethal by Design,
@@ -86,16 +86,18 @@ for (const [kind, pins] of Object.entries(manifest.stats.rialtoPins)) {
   for (const p of pins) RIALTO.push({ ...p, kind });
 }
 const KIND_STYLE = {
-  // Rendered Lucide SVG class (after stripping 'lucide-'): BookOpen
-  // renders 'book-open' and LifeBuoy renders 'life-buoy' — the
-  // KIND_STYLES keys ('book', 'lifebuoy') are NOT the class names.
-  vehicles: { color: '#e5484d', glyph: 'life-buoy' },
-  'loot-box': { color: '#f2c230', glyph: 'package' },
-  hoops: { color: '#f28c28', glyph: 'volleyball' },
-  magazines: { color: '#5b8def', glyph: 'book-open' },
-  flamingos: { color: '#f27fb0', glyph: 'bird' },
+  // Rendered ViceWire SVG class (after stripping 'lucide-'): the
+  // glyph class equals the KIND_STYLES icon key (v0.33.6 bespoke set),
+  // except gym which renders 'dumbbell' and food which renders
+  // 'cloche'. The old Lucide stand-ins are gone: no more LifeBuoy
+  // ('life-buoy') for cars, no more Volleyball for hoops.
+  vehicles: { color: '#e5484d', glyph: 'car' },
+  'loot-box': { color: '#f2c230', glyph: 'lootbox' },
+  hoops: { color: '#f28c28', glyph: 'hoop' },
+  magazines: { color: '#5b8def', glyph: 'magazine' },
+  flamingos: { color: '#f27fb0', glyph: 'flamingo' },
   'drug-stash': { color: '#7c3aed', glyph: 'pill' },
-  watches: { color: '#b9bdc4', glyph: 'watch' },
+  watches: { color: '#8a919e', glyph: 'watch' },
 };
 // Match a pin by POSITION + colour + glyph, not by label: generic
 // titles ("Yellow Loot Box") are shared by hundreds of pins, so a
@@ -324,7 +326,7 @@ const projA = await getProjection();
 const markersA = await readMarkers();
 const clustersA = markersA.filter((m) => m.isCluster);
 const badgesA = markersA.filter((m) => m.hasCountBadge);
-const gemsA = markersA.filter((m) => m.color === '#6fb7e8');
+const cardsA = markersA.filter((m) => m.color === '#6fb7e8');
 const tilesA = await page.evaluate(() => {
   const imgs = [...document.querySelectorAll('.leaflet-tile-pane img')];
   const graded = imgs.filter((img) => (img.getAttribute('src') ?? '').includes('tiles/graded'));
@@ -363,11 +365,11 @@ check('(a) markers render', markersA.length > 0, `total=${markersA.length}`);
 check('(a) ZERO clusters at the user zoom', clustersA.length === 0, `clusters=${clustersA.length}`);
 check('(a) ZERO count badges at the user zoom', badgesA.length === 0, `badges=${badgesA.length}`);
 check(
-  '(a) the 2 in-band cards are individual light-blue gems (v0331 holds)',
-  gemsA.length === 2 && gemsA.every((g) => !g.isCluster && g.glyph === 'gem') &&
-    gemsA.some((g) => g.label.startsWith('Anthony Ross')) &&
-    gemsA.some((g) => g.label.startsWith('Noah Marcus')),
-  JSON.stringify(gemsA.map((g) => g.label)),
+  '(a) the 2 in-band cards are individual light-blue cards (v0331 holds)',
+  cardsA.length === 2 && cardsA.every((g) => !g.isCluster && g.glyph === 'card') &&
+    cardsA.some((g) => g.label.startsWith('Anthony Ross')) &&
+    cardsA.some((g) => g.label.startsWith('Noah Marcus')),
+  JSON.stringify(cardsA.map((g) => g.label)),
 );
 for (const kind of Object.keys(KIND_STYLE)) {
   const want = shouldRender.filter((d) => d.kind === kind).length;
@@ -389,7 +391,7 @@ const geoB = await getChromeGeometry();
 const markersB = await readMarkers();
 const streetDetail = [];
 for (const pin of STREET) {
-  const style = pin.kind === 'cards' ? { color: '#6fb7e8', glyph: 'gem' } : KIND_STYLE[pin.kind];
+  const style = pin.kind === 'cards' ? { color: '#6fb7e8', glyph: 'card' } : KIND_STYLE[pin.kind];
   const p = project(projB, pin.x, pin.y);
   const clamped = clampReasons(p.x, p.y, geoB);
   const m = clamped.length === 0 ? findPin(markersB, projB, pin, style) : null;
@@ -411,7 +413,7 @@ for (const d of streetDetail.filter((x) => x.clamped.length > 0)) {
 // kind legitimately share a pair (the two cars at one spot).
 const pairKinds = new Map();
 for (const d of streetDetail.filter((x) => x.found)) {
-  const style = d.kind === 'cards' ? { color: '#6fb7e8', glyph: 'gem' } : KIND_STYLE[d.kind];
+  const style = d.kind === 'cards' ? { color: '#6fb7e8', glyph: 'card' } : KIND_STYLE[d.kind];
   const key = `${style.color}|${style.glyph}`;
   if (!pairKinds.has(key)) pairKinds.set(key, new Set());
   pairKinds.get(key).add(d.kind);
@@ -463,7 +465,7 @@ const projC = await getProjection();
 const markersC = await readMarkers();
 const jackDetail = [];
 for (const pin of JACK) {
-  const m = findPin(markersC, projC, pin, { color: '#5b8def', glyph: 'book-open' });
+  const m = findPin(markersC, projC, pin, { color: '#5b8def', glyph: 'magazine' });
   let distPx = null;
   if (m) {
     const p = project(projC, pin.x, pin.y);

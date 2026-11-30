@@ -44,32 +44,33 @@ function fakePlace(
 // (marker-icon.ts needs Leaflet + a DOM); it is asserted in the
 // Playwright demo probe instead (scripts/check-v033-lane-b.mjs, (e)).
 const D2_TABLE: Array<[KindId, string, IconKey]> = [
-  ['cards', '#6FB7E8', 'gem'],
-  ['loot-box', '#F2C230', 'package'],
+  ['cards', '#6FB7E8', 'card'],
+  ['loot-box', '#F2C230', 'lootbox'],
   // v0.33.3: drug stashes are their own kind (violet pill) — the sources
   // split them from loot boxes by name; a stash is not a yellow box.
   ['drug-stash', '#7C3AED', 'pill'],
   ['waink', '#A9805B', 'camera'],
-  ['scoop', '#2EC4B6', 'package'],
-  ['meteorite', '#9B7EDE', 'sparkles'],
-  // v0.33.3: hoops are a ball (volleyball — Lucide has no basketball
-  // glyph) and cars are a red steering wheel (lifebuoy), as gtatown
-  // draws them. Red is the one warm hue no other kind uses.
-  ['hoops', '#F28C28', 'volleyball'],
-  ['murals', '#F27FB0', 'brush'],
-  ['flamingos', '#F27FB0', 'bird'],
-  ['watches', '#B9BDC4', 'watch'],
-  ['meditations', '#58B368', 'moon'],
-  ['magazines', '#5B8DEF', 'book'],
-  ['treasure', '#E8B64C', 'star'],
+  ['scoop', '#2EC4B6', 'container'],
+  ['meteorite', '#5A6470', 'meteorite'],
+  // v0.33.6: hoops are a backboard + rim + ball (hoop) and cars are a
+  // red car silhouette (car) — the bespoke literal set, no more
+  // volleyball / LifeBuoy stand-ins. Loot boxes and SCOOP no longer
+  // share a glyph; murals and flamingos no longer share a colour.
+  ['hoops', '#F28C28', 'hoop'],
+  ['murals', '#A06CD5', 'spraycan'],
+  ['flamingos', '#F27FB0', 'flamingo'],
+  ['watches', '#8A919E', 'watch'],
+  ['meditations', '#58B368', 'lotus'],
+  ['magazines', '#5B8DEF', 'magazine'],
+  ['treasure', '#E8B64C', 'chest'],
   ['easter-eggs', '#A8D94A', 'egg'],
-  ['bottles', '#4AD0D8', 'mail'],
-  ['underwater', '#2E6FB0', 'waves'],
-  ['vehicles', '#E5484D', 'lifebuoy'],
+  ['bottles', '#4AD0D8', 'bottle'],
+  ['underwater', '#2E6FB0', 'fish'],
+  ['vehicles', '#E5484D', 'car'],
   ['breakable', '#E07A5F', 'home'],
   ['gyms', '#ff8a5c', 'gym'],
-  ['equipment', '#7ddb8a', 'weight'],
-  ['weapons', '#c9a9ef', 'crosshair'],
+  ['equipment', '#7ddb8a', 'kettlebell'],
+  ['weapons', '#c9a9ef', 'pistol'],
 ];
 
 describe('v0.33 Lane B — D-2 icon taxonomy', () => {
@@ -82,25 +83,27 @@ describe('v0.33 Lane B — D-2 icon taxonomy', () => {
     }
   });
 
-  it('no two kinds share a glyph AND a colour', () => {
-    const seen = new Map<string, KindId>();
+  it('no two kinds share a glyph, and no two share a colour (v0.33.6: stricter than the old glyph+colour pair rule)', () => {
+    const glyphs = new Map<string, KindId>();
+    const colours = new Map<string, KindId>();
     for (const [kind, color, icon] of D2_TABLE) {
-      const key = `${icon}@${color}`;
-      expect(seen.get(key), `${kind} collides with ${seen.get(key)}`).toBeUndefined();
-      seen.set(key, kind);
+      expect(glyphs.get(icon), `${kind} shares glyph ${icon} with ${glyphs.get(icon)}`).toBeUndefined();
+      glyphs.set(icon, kind);
+      expect(colours.get(color), `${kind} shares colour ${color} with ${colours.get(color)}`).toBeUndefined();
+      colours.set(color, kind);
     }
   });
 
-  it('every kind glyph is a real Lucide component and renders as SVG', () => {
+  it('every kind glyph is a real ViceWire component and renders as SVG', () => {
     for (const [, , icon] of D2_TABLE) {
       expect(ICON_COMPONENTS[icon], icon).toBeDefined();
       const svg = placeIconSvg(icon, 17);
       expect(svg).toMatch(/^<svg /);
       expect(svg).toContain('stroke="#fff"');
+      expect(svg).toContain(`lucide-${icon === 'gym' ? 'dumbbell' : icon}`);
     }
-    // The new keys the table needed (no invented brand marks, no
-    // closed-site assets — plain Lucide, same stroke/weight).
-    for (const key of ['package', 'camera', 'bird', 'watch', 'moon', 'egg', 'mail', 'target', 'lifebuoy', 'volleyball', 'pill'] as IconKey[]) {
+    // The new keys the table needed (bespoke SVG, same stroke/weight).
+    for (const key of ['lootbox', 'camera', 'flamingo', 'watch', 'lotus', 'egg', 'bottle', 'target', 'car', 'hoop', 'pill'] as IconKey[]) {
       expect(ICON_COMPONENTS[key], key).toBeDefined();
     }
   });
@@ -110,7 +113,7 @@ describe('v0.33 Lane B — D-2 icon taxonomy', () => {
     expect(cardLayers).toHaveLength(18);
     for (const layer of cardLayers) {
       expect(layer.style.color, layer.id).toBe('#6FB7E8');
-      expect(layer.icon, layer.id).toBe('gem');
+      expect(layer.icon, layer.id).toBe('card');
     }
   });
 
@@ -171,17 +174,17 @@ describe('v0.33 Lane B — D-2 icon taxonomy', () => {
     const cardLayer = DEFAULT_LAYERS.find((l) => l.id === 'cards:delights-dancers')!;
     expect(
       pinStyleForPlace(fakePlace(['collectible', 'trading-card'], 'cards:delights-dancers'), cardLayer, null),
-    ).toEqual({ color: '#6FB7E8', icon: 'gem' });
+    ).toEqual({ color: '#6FB7E8', icon: 'card' });
     const lootLayer = DEFAULT_LAYERS.find((l) => l.id === 'loot-collectibles')!;
     expect(
       pinStyleForPlace(fakePlace(['collectible', 'loot-map', 'meditation'], 'loot-collectibles'), lootLayer, null),
-    ).toEqual({ color: '#58B368', icon: 'moon' });
+    ).toEqual({ color: '#58B368', icon: 'lotus' });
     expect(
       pinStyleForPlace(fakePlace(['collectible', 'loot-map', 'magazine'], 'loot-collectibles'), lootLayer, null),
-    ).toEqual({ color: '#5B8DEF', icon: 'book' });
+    ).toEqual({ color: '#5B8DEF', icon: 'magazine' });
     expect(
       pinStyleForPlace(fakePlace(['collectible', 'loot-map', 'watch'], 'loot-collectibles'), lootLayer, null),
-    ).toEqual({ color: '#B9BDC4', icon: 'watch' });
+    ).toEqual({ color: '#8A919E', icon: 'watch' });
     expect(
       pinStyleForPlace(fakePlace(['collectible', 'loot-map', 'scan'], 'loot-collectibles'), lootLayer, null),
     ).toEqual({ color: '#A9805B', icon: 'camera' });
@@ -191,8 +194,8 @@ describe('v0.33 Lane B — D-2 icon taxonomy', () => {
     });
     // A kinded place wears its kind glyph in every surface, not just
     // on the map — iconKeyForPlace consults the kind too.
-    expect(iconKeyForPlace(fakePlace(['collectible', 'loot-map', 'meditation'], 'loot-collectibles'))).toBe('moon');
-    expect(iconKeyForPlace(fakePlace(['collectible', 'trading-card'], 'cards:delights-dancers'))).toBe('gem');
+    expect(iconKeyForPlace(fakePlace(['collectible', 'loot-map', 'meditation'], 'loot-collectibles'))).toBe('lotus');
+    expect(iconKeyForPlace(fakePlace(['collectible', 'trading-card'], 'cards:delights-dancers'))).toBe('card');
   });
 
   it('unkinded places keep their layer colour and tag glyph', () => {

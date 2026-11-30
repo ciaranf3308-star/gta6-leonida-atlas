@@ -36,7 +36,7 @@ export const MAP_INDEX_GROUPS: { id: MapIndexCategory; name: string; icon: IconK
   {
     id: 'story',
     name: 'Story',
-    icon: 'book',
+    icon: 'magazine',
     blurb: 'Main and optional missions.',
   },
   {
@@ -48,7 +48,7 @@ export const MAP_INDEX_GROUPS: { id: MapIndexCategory; name: string; icon: IconK
   {
     id: 'activities',
     name: 'Activities',
-    icon: 'weight',
+    icon: 'kettlebell',
     blurb: 'Races, ranges, golf, hunting, fishing, gyms, clubs.',
   },
   {
@@ -66,7 +66,7 @@ export const MAP_INDEX_GROUPS: { id: MapIndexCategory; name: string; icon: IconK
   {
     id: 'weapons',
     name: 'Weapons',
-    icon: 'crosshair',
+    icon: 'pistol',
     blurb: 'Ammu-Nation locations.',
   },
   {
@@ -88,7 +88,7 @@ export const EXTRA_GROUPS: { id: Category; name: string; icon: IconKey; blurb: s
   {
     id: 'collectibles',
     name: 'Collectibles',
-    icon: 'gem',
+    icon: 'card',
     blurb: 'Progress > Collections — cards, WAiNK, flamingos and more.',
   },
   {

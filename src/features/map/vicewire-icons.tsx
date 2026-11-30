@@ -61,7 +61,7 @@ function makeIcon(
       </svg>
     );
   };
-  Icon.displayName = `Vicewire${glyph[0].toUpperCase()}${glyph.slice(1)}`;
+  Icon.displayName = `Vicewire${glyph.charAt(0).toUpperCase()}${glyph.slice(1)}`;
   return Icon;
 }
 
