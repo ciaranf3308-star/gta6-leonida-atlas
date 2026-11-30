@@ -135,8 +135,10 @@ export const EMPTY_GROUP_NOTES: Partial<Record<Category, string>> = {
     'No verified places yet — your safehouse, owned garages and ATMs are not in the public map data, so there is nothing to turn on here. Your own markers are under My markers below.',
   story:
     'Missions are not mapped yet — the atlas covers places, not the story so far.',
-  weapons:
-    '3 verified gun shops are in the data — Phil’s Ammu-Nation, Pawn & Gun, Gellhorn Outfitters. The community list names 24 Ammu-Nations; ~19 have no position in any licensed dataset yet.',
+  // No weapons entry: Weapons has 23 gun shops since v0.33.5 (the 3
+  // verified GTADB shops plus 20 from the Open GTA 6 Map). It had one
+  // until then ("3 verified gun shops… ~19 have no position"), retired
+  // when the import positioned them.
   // No style entry: Style has 7 verified shops (Stock 305, A1 Fashions,
   // Electric Fang Tattoo, Sara's, Kurt's, The Old Mill, Au Courant).
   // It had one until v0.31.3, when the filing put the other six back —

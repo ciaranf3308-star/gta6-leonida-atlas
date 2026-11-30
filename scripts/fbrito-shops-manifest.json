@@ -17049,7 +17049,7 @@
     },
     {
       "kind": "pawn-shop",
-      "reason": "gtatown pawn-shop total 24, full list. 15 spots have no fbrito Fence record within 100u; 7 import as gt-only pins (the rest are safes, gun stores, loot boxes or the Pawn & Gun Ammu-Nation, filtered out)."
+      "reason": "gtatown pawn-shop total 24, full list. 15 spots have no fbrito Fence record within 100u; 5 import as gt-only pins (Avery Pawn and Buck's Jewelry & Pawn are already in the app as GTADB pins; the rest are safes, gun stores, loot boxes or the Pawn & Gun Ammu-Nation, filtered out)."
     }
   ],
   "removed": [],

@@ -247,10 +247,6 @@ const HELD_CLASS = {
 const SHOP_KINDS = ['shop', 'food', 'store', 'fence', 'bank', 'arcade'];
 
 // ------------------------------------------------------------ GTADB side
-const SHOP_TAGS = ['retail', 'restaurant', '#gas', '#supermarket', '#clothes', '#hair', '#guns', '#food', '#vendor', '#electronics', '#shoes', '#tattoos', '#fastfood', '#bar', '#stripclub', '#nightclub', '#modshop', "#pay'n'spray", '#drinks', '#carwash', '#bikeshop', '#liquor', '#pharmacy'];
-const STYLE_SHOP_TAGS = ['#clothes', '#shoes', '#tattoos', '#hair'];
-const ROBBABLE_SHOP_TAGS = ['retail', '#supermarket', '#gas', '#food', '#vendor', 'restaurant', '#bar', '#liquor', '#pharmacy'];
-
 const places = gtadb.landmarks.map((l) => ({
   id: l.id,
   name: (l.inGameAddress ?? '').split(',')[0].trim(),
@@ -296,14 +292,6 @@ function gtadbFamily(p) {
   if (p.tags.includes('retail')) return 'retail';
   return 'unknown';
 }
-// A GTADB place that already files as a shop pin (STYLE / robbable /
-// any SHOP_TAGS member) — the uncertainty flag is ignored: an
-// unconfirmed Xero is still the same gas station.
-function gtadbIsShopPin(p) {
-  if (p.tags.some((t) => STYLE_SHOP_TAGS.includes(t))) return true;
-  if (p.tags.includes('enterable') && ROBBABLE_SHOP_TAGS.some((t) => p.tags.includes(t))) return true;
-  return SHOP_TAGS.some((t) => p.tags.includes(t));
-}
 // A big venue that contains facilities (a bar / pool / deli inside it
 // is a different opportunity, not the venue itself).
 function gtadbIsVenue(p) {
@@ -322,10 +310,6 @@ const AREA_WORDS = new Set([
   'south', 'north', 'east', 'west', 'watsonbay', 'ambrosia', 'leonard',
   'mariana', 'salton', 'yorktown', 'redwood', 'chatfield', 'vice', 'keys',
   'leonida', 'kelly', 'county', 'vicecity', 'downtown', 'uptown',
-]);
-const KIND_WORDS = new Set([
-  'bar', 'restaurant', 'cafe', 'shop', 'store', 'salon', 'market', 'club',
-  'pub', 'grill', 'diner', 'eatery', 'bakery',
 ]);
 const FACILITY_WORDS = new Set([
   'poolside', 'outdoor', 'lobby', 'picnic', 'deli', 'coffee', 'pool',
@@ -456,7 +440,6 @@ for (const item of importable) {
   const { words } = remainderWords(r.name, p.name, r.area);
   const meaningful = words.filter((w) => !DESCRIPTOR_WORDS.has(w));
   const hasFacility = meaningful.some((w) => FACILITY_WORDS.has(w));
-  const onlyKindOrArea = meaningful.length === 0 || meaningful.every((w) => KIND_WORDS.has(w));
   let decision;
   if (isVenue) {
     decision = meaningful.length === 0 ? 'hold' : 'keep';
@@ -963,7 +946,7 @@ const manifest = {
     {
       kind: 'pawn-shop',
       reason:
-        'gtatown pawn-shop total 24, full list. 15 spots have no fbrito Fence record within 100u; 7 import as gt-only pins (the rest are safes, gun stores, loot boxes or the Pawn & Gun Ammu-Nation, filtered out).',
+        'gtatown pawn-shop total 24, full list. 15 spots have no fbrito Fence record within 100u; 5 import as gt-only pins (Avery Pawn and Buck\'s Jewelry & Pawn are already in the app as GTADB pins; the rest are safes, gun stores, loot boxes or the Pawn & Gun Ammu-Nation, filtered out).',
     },
   ],
   removed: [],

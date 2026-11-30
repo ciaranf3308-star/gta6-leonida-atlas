@@ -2,6 +2,7 @@ import type { Category, PersonalMarker, Place } from '../domain/types';
 import { COLLECTABLE_CARD_PLACES } from './collectables';
 import { LOOT_MAP_PLACES } from './loot-map';
 import { GENERATED_FBRITO_COLLECTIBLE_PLACES } from './collectibles-fbrito-pins.generated';
+import { GENERATED_FBRITO_SHOP_PLACES } from './shops-fbrito-pins.generated';
 import { BREAKABLE_HOME_PLACES } from './breakable-homes';
 import { GANG_OP_GTADB_HOSTS, GANG_OP_PLACES, gangOpHasVehicleLoot } from './gang-operations';
 import { EQUIPMENT_PLACES, GYM_PLACES } from './gyms';
@@ -43,6 +44,12 @@ export const SHOP_TAGS: readonly string[] = [
   '#bikeshop',
   '#liquor',
   '#pharmacy',
+  // v0.33.5: vehicle-rental businesses are a vehicle service — the
+  // fbrito import tags them '#rental' so they file under Vehicles in
+  // the game's Map Index (shopMapIndex) instead of Food & Drink.
+  // No GTADB record carries '#rental' today, so this changes no
+  // existing place's layer or category.
+  '#rental',
 ];
 
 /**
@@ -98,7 +105,7 @@ export function shopMapIndex(tags: readonly string[]): 'weapons' | 'style' | 'fo
   if (tags.includes('#guns')) return 'weapons';
   if (tags.some((tag) => STYLE_SHOP_TAGS.includes(tag))) return 'style';
   if (
-    tags.some((tag) => ['#gas', '#modshop', "#pay'n'spray", '#carwash', '#bikeshop'].includes(tag))
+    tags.some((tag) => ['#gas', '#modshop', "#pay'n'spray", '#carwash', '#bikeshop', '#rental'].includes(tag))
   )
     return 'vehicles';
   return 'food-drink';
@@ -110,7 +117,10 @@ export function shopLayerFor(tags: readonly string[]): string {
   return group === 'food-drink' ? 'shops-food' : `shops-${group}`;
 }
 
-function categoryFor(tags: readonly string[], layerId: string): Category {
+// Exported for the shops-import test invariant: every generated shop
+// pin's category must equal categoryFor(pin.tags, pin.layerId), so a
+// drift between the apply script and the app fails the suite.
+export function categoryFor(tags: readonly string[], layerId: string): Category {
   // Robbery targets first: lootable shops and breakable homes are
   // Robberies whatever else they are.
   if (layerId === 'lootable' || layerId === 'breakable') return 'robberies';
@@ -120,6 +130,9 @@ function categoryFor(tags: readonly string[], layerId: string): Category {
   if (layerId === 'uncertain') return 'unverified';
   if (layerId.startsWith('cards:')) return 'collectibles';
   if (layerId === 'gyms' || layerId === 'equipment') return 'activities';
+  // v0.33.5: arcades, pool tables and mini golf are Activities, not
+  // Exploration — they are things you go and do, like the gyms.
+  if (layerId === 'activities-arcade') return 'activities';
   if (layerId === 'personal' || layerId === 'my-markers') return 'my-markers';
   if (layerId === 'regions') return 'exploration';
   // Shops split by type — the game's own filing, not "Business".
@@ -155,6 +168,14 @@ export function layerForGtadbLandmark(
   // Style in the game's Map Index even when it is enterable and
   // carries the generic 'retail' tag (see STYLE_SHOP_TAGS above).
   if (tags.some((tag) => STYLE_SHOP_TAGS.includes(tag))) return shopLayerFor(tags);
+  // Weapons before lootable, the same ordering: an Ammu-Nation is
+  // Weapons in the game's Map Index even when it is enterable and
+  // carries the generic 'retail' tag. Without this the 3 verified gun
+  // shops (L298, L1074, L2413) filed to Lootable buildings — the exact
+  // v0.31.3 Style bug class — while the Weapons layer showed only the
+  // fbrito imports. The robbery-shop opportunity already excludes
+  // '#guns' (opportunities.ts); this is the layer side of the same rule.
+  if (tags.includes('#guns')) return shopLayerFor(tags);
   if (
     tags.includes('enterable') &&
     ROBBABLE_SHOP_TAGS.some((tag) => tags.includes(tag))
@@ -325,6 +346,15 @@ export function catalogueFromSnapshot(input: unknown): Place[] {
     // underwater, watches, waink, meditations. Evidence "approximate";
     // see the generated file + scripts/fbrito-collectibles-manifest.json.
     ...GENERATED_FBRITO_COLLECTIBLE_PLACES,
+    // 30 Nov 2026 (v0.33.5): 806 candidate shop pins from the SAME
+    // pinned Open GTA 6 Map file + 11 gtatown-API-only spots — clothes,
+    // hair salons, shoe shops, tattoo parlours, Ammu-Nations, gas
+    // stations, electronics, car washes, vehicle rentals, mod shops,
+    // street food, bars, restaurants, nightclubs, convenience stores,
+    // liquor stores, Pay 'n' Spray garages, pawn shops, arcades, pool
+    // tables, mini golf. Evidence "approximate"; see the generated file
+    // + scripts/fbrito-shops-manifest.json. No pin carries 'enterable'.
+    ...GENERATED_FBRITO_SHOP_PLACES,
   ];
 }
 

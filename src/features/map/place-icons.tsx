@@ -288,8 +288,48 @@ export type CollectibleKindId =
   | 'underwater'
   | 'vehicles';
 
+/**
+ * v0.33.5 — one distinct icon per SHOP kind, same D-2 rule (colour +
+ * glyph, no two kinds sharing a pair): clothes are a rose shirt,
+ * hair salons violet scissors, shoe shops orange footprints, tattoo
+ * parlours ink-black brush, restaurants red utensils, street food
+ * amber pizza, bars purple martini, nightclubs pink disc, convenience
+ * stores green storefront, liquor stores dark-red wine, electronics
+ * blue TV, gas stations green fuel pump, mod shops grey wrench,
+ * Pay 'n' Spray orange car, car washes sky sparkles, vehicle rentals
+ * blue key, pawn shops lime dollarsign, arcades gold trophy, pool
+ * tables teal target, mini golf green flag. Shared glyphs stay
+ * distinct by colour (brush: murals pink / tattoo ink; book:
+ * magazines blue / comics amber; sparkles: meteorite violet /
+ * car wash sky). The v0.33.6 icons lane re-skins these glyphs as
+ * bespoke SVGs; the colour + kind table is the contract it keeps.
+ */
+export type ShopKindId =
+  | 'clothes'
+  | 'hair-salon'
+  | 'shoe-shop'
+  | 'tattoo'
+  | 'restaurant'
+  | 'street-food'
+  | 'bar'
+  | 'nightclub'
+  | 'convenience-store'
+  | 'liquor-store'
+  | 'electronics'
+  | 'comics'
+  | 'gas-station'
+  | 'mod-shop'
+  | 'pay-n-spray'
+  | 'car-wash'
+  | 'vehicle-rental'
+  | 'pawn-shop'
+  | 'arcade'
+  | 'pool'
+  | 'mini-golf';
+
 export type KindId =
   | CollectibleKindId
+  | ShopKindId
   | 'breakable'
   | 'gyms'
   | 'equipment'
@@ -317,6 +357,27 @@ export const KIND_STYLES: Record<KindId, { color: string; icon: IconKey }> = {
   gyms: { color: '#ff8a5c', icon: 'gym' },
   equipment: { color: '#7ddb8a', icon: 'weight' },
   weapons: { color: '#c9a9ef', icon: 'crosshair' },
+  clothes: { color: '#E11D48', icon: 'shirt' },
+  'hair-salon': { color: '#C026D3', icon: 'scissors' },
+  'shoe-shop': { color: '#EA580C', icon: 'shoes' },
+  tattoo: { color: '#1F2937', icon: 'brush' },
+  restaurant: { color: '#DC2626', icon: 'food' },
+  'street-food': { color: '#F59E0B', icon: 'pizza' },
+  bar: { color: '#7E22CE', icon: 'bar' },
+  nightclub: { color: '#EC4899', icon: 'nightclub' },
+  'convenience-store': { color: '#16A34A', icon: 'store' },
+  'liquor-store': { color: '#991B1B', icon: 'wine' },
+  electronics: { color: '#2563EB', icon: 'tv' },
+  comics: { color: '#D97706', icon: 'book' },
+  'gas-station': { color: '#059669', icon: 'fuel' },
+  'mod-shop': { color: '#4B5563', icon: 'wrench' },
+  'pay-n-spray': { color: '#F97316', icon: 'car' },
+  'car-wash': { color: '#38BDF8', icon: 'sparkles' },
+  'vehicle-rental': { color: '#0EA5E9', icon: 'key' },
+  'pawn-shop': { color: '#84CC16', icon: 'dollarsign' },
+  arcade: { color: '#EAB308', icon: 'trophy' },
+  pool: { color: '#14B8A6', icon: 'target' },
+  'mini-golf': { color: '#22C55E', icon: 'flag' },
 };
 
 /** The kinds that shrink to coloured dots at island zoom (D-6). */
@@ -351,12 +412,13 @@ export const COLLECTIBLE_KIND_IDS: ReadonlySet<CollectibleKindId> = new Set([
 export const ISLAND_DOT_ZOOM_MAX = -2.5;
 
 /**
- * The kind of one place, or null when no D-2 kind claims it (shops,
- * interiors, community places and the rest keep their tag-resolved
- * glyph and layer colour). Personal markers are never kinded: a
- * marker's own colour/icon is the player's choice. `loot-collectibles`
- * is the one multi-kind layer — its items split by their own tags,
- * derived from the data model, never guessed:
+ * The kind of one place, or null when no D-2 kind claims it (interiors,
+ * community places and the rest keep their tag-resolved glyph and layer
+ * colour; shops resolve by kind tag / GTADB shop tag — see below).
+ * Personal markers are never kinded: a marker's own colour/icon is the
+ * player's choice. `loot-collectibles` is the one multi-kind layer — its
+ * items split by their own tags, derived from the data model, never
+ * guessed:
  * - `meditation` → meditations, `magazine` → magazines,
  *   `watch` → watches, `trading-card` → cards;
  * - `scan` (the Wonder Whale sculpture scan) → WAiNK: it is a phone
@@ -401,6 +463,57 @@ export function kindForPlace(
   if (place.layerId === 'gyms') return 'gyms';
   if (place.layerId === 'equipment') return 'equipment';
   if (place.layerId === 'shops-weapons') return 'weapons';
+  // v0.33.5: the four shops-* layers + shops-pawn + activities-arcade
+  // resolve by their own singular kind tag first (the fbrito import
+  // pins every kind through its layer with its own tag — 'clothes',
+  // 'hair-salon', 'pawn-shop', 'arcade' …), then by the GTADB shop tag
+  // so a GTADB clothes shop gets the same clothes icon as an fbrito
+  // one. A 'retail'-only pin has no specific kind and keeps the layer
+  // glyph. Shop kinds are never collectibles, so they never shrink to
+  // dots (pinFormForPlace).
+  if (
+    place.layerId === 'shops-style' ||
+    place.layerId === 'shops-food' ||
+    place.layerId === 'shops-vehicles' ||
+    place.layerId === 'shops-pawn' ||
+    place.layerId === 'activities-arcade'
+  ) {
+    const SHOP_KINDS: ShopKindId[] = [
+      'clothes', 'hair-salon', 'shoe-shop', 'tattoo', 'restaurant',
+      'street-food', 'bar', 'nightclub', 'convenience-store',
+      'liquor-store', 'electronics', 'comics', 'gas-station', 'mod-shop',
+      'pay-n-spray', 'car-wash', 'vehicle-rental', 'pawn-shop', 'arcade',
+      'pool', 'mini-golf',
+    ];
+    for (const kind of SHOP_KINDS) if (place.tags.includes(kind)) return kind;
+    const GTADB_TAG_KIND: [string, ShopKindId][] = [
+      ['#clothes', 'clothes'],
+      ['#hair', 'hair-salon'],
+      ['#shoes', 'shoe-shop'],
+      ['#tattoos', 'tattoo'],
+      ['#gas', 'gas-station'],
+      ['#food', 'restaurant'],
+      ['restaurant', 'restaurant'],
+      ['#fastfood', 'restaurant'],
+      ['#bar', 'bar'],
+      ['#nightclub', 'nightclub'],
+      ['#stripclub', 'nightclub'],
+      ['#supermarket', 'convenience-store'],
+      ['#liquor', 'liquor-store'],
+      ['#electronics', 'electronics'],
+      ['#modshop', 'mod-shop'],
+      ["#pay'n'spray", 'pay-n-spray'],
+      ['#carwash', 'car-wash'],
+      ['#bikeshop', 'vehicle-rental'],
+      ['#rental', 'vehicle-rental'],
+      ['#fence', 'pawn-shop'],
+      ['#vendor', 'street-food'],
+    ];
+    for (const [tag, kind] of GTADB_TAG_KIND) {
+      if (place.tags.includes(tag)) return kind;
+    }
+    return null;
+  }
   return null;
 }
 

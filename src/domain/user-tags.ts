@@ -116,6 +116,14 @@ export function userTagMatchesLayer(tag: string, layerId: string): boolean {
     return has('food', 'bar', 'drink', 'restaurant', 'cafe', 'coffee', 'supermarket', 'grocery', 'liquor', 'snack', 'convenience');
   if (layerId === 'shops-vehicles')
     return has('gas', 'petrol', 'fuel', 'mod shop', 'pay', 'spray', 'car wash', 'mechanic', 'rental', 'bike shop');
+  // v0.33.5: pawn shops and arcades get their own user-tag words — a
+  // "pawn shop" tag answers a pawn question, an "arcade" tag an arcade
+  // one. The generic shops- fallback below still covers 'shop' /
+  // 'store' / 'sells' / 'buy' for every shops-* layer.
+  if (layerId === 'shops-pawn')
+    return has('pawn', 'pawnshop', 'jewelry', 'jewellery', 'fence', 'sell');
+  if (layerId === 'activities-arcade')
+    return has('arcade', 'pool table', 'mini golf', 'minigolf', '8-ball', '8 ball');
   if (layerId.startsWith('shops-')) return has('shop', 'store', 'sells', 'buy');
   return false;
 }

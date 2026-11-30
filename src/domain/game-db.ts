@@ -1142,7 +1142,13 @@ function categoryDerivation(categoryId: string): CategoryDerivation | null {
     case 'payday-loans':
       return { opportunityKind: 'bank-job', opportunityDetail: 'Payday loan', importComplete: true };
     case 'smash-grabs':
-      // Jewellery/pawn robbery-shops: 0 exist today — needs the shop import.
+      // Jewellery/pawn robbery-shops: 0 exist today. The v0.33.5 shop
+      // import mapped 17 pawn shops, but no source states enterability
+      // per shop, so no robbery-shop opportunity derives from them — a
+      // pawn pin is a 'shop' opportunity (buy/sell), not a hold-up
+      // target. Flips when a source confirms a pawn shop is enterable
+      // / a stick-up target (gtatown calls its pawn shops smash-n-grabs,
+      // but that is its own description, not per-shop evidence here).
       return { opportunityKind: 'robbery-shop', opportunityDetail: 'pawn', importComplete: false };
     case 'store-stickups':
       return {

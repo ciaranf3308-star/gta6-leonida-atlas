@@ -385,6 +385,31 @@ function Credits() {
           (hidden_files/v0333-data/IMPORT-OVERRIDE.md) and the manifest
           (scripts/fbrito-collectibles-manifest.json).
         </p>
+        <p>
+          The same file supplies 806 shop pins (30 Nov 2026): clothes
+          shops, hair salons, shoe shops, tattoo parlours, Ammu-Nations,
+          gas stations, electronics shops, car washes, vehicle rentals,
+          mod shops, street-food vendors, bars, restaurants, nightclubs,
+          convenience stores, liquor stores, Pay &apos;n&apos; Spray
+          garages, pawn shops, arcade cabinets, pool tables and mini-golf
+          courses — the shops the map was missing, which is why the
+          Weapons layer showed 3 gun shops and the Style layer 7. The
+          same rules hold: positions come from the Open GTA 6 Map file,
+          never from gtatown&apos;s compilation, except 11 spots
+          gtatown&apos;s public API alone carries (5 restaurants, 1 car
+          wash, 5 pawn shops), each labelled with its gtatown page. A
+          &ldquo;fence&rdquo; record is a pawn shop — the record names
+          say so (Vice City Pawn, La Perle Pawn Shop, Hamlet Pawn) — and
+          the 18 hair salons include the barbers. ATMs (161) and EV
+          chargers (89) are held out as utility, not shops; the 22 banks
+          are already shown as Bank jobs &amp; vaults; the 7
+          &ldquo;Comics&rdquo; records are magazine-rack spots already
+          carried as magazine pins, not shops. No pin claims enterability
+          — the file never states it per shop — so no robbery-shop or
+          interior opportunity derives from these pins. See the import
+          provenance note (hidden_files/v0335-shops/JOIN-REPORT.md) and
+          the manifest (scripts/fbrito-shops-manifest.json).
+        </p>
       </Section>
       <Section title="Rockstar Games references">
         <p>
