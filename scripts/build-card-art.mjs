@@ -36,7 +36,9 @@ const TOTAL_SLOTS = 480;
 
 const manifest = JSON.parse(readFileSync(MANIFEST_PATH, 'utf8'));
 const resolved = manifest.resolved ?? [];
-if (resolved.length === 0) throw new Error('card-art manifest has no resolved records');
+// An empty resolved list is valid: a full takedown (--all --yes) leaves
+// the album with no bundled art at all, and the generated file must say
+// so (empty CARD_ART, all 480 slots missing) rather than failing.
 
 const esc = (s) => JSON.stringify(s);
 
