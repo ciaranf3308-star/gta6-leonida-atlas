@@ -522,6 +522,25 @@ export function shopKindTagsForQuestion(question: string): string[] {
   return tags;
 }
 
+/**
+ * Kind tag → the layer that owns it, so a narrowed kind question
+ * labels its highlight with the kind's layer ("Pawn shops"), not the
+ * first shops-* layer in registry order ("Weapons shops" — a pawn
+ * question's highlight chip read that until v0.33.5 fixed it, while
+ * showing 19 pawn shops).
+ */
+export const SHOP_KIND_TAG_LAYER: Record<string, string> = {
+  'pawn-shop': 'shops-pawn',
+  '#fence': 'shops-pawn',
+  'vehicle-rental': 'shops-vehicles',
+  '#rental': 'shops-vehicles',
+  'gas-station': 'shops-vehicles',
+  '#gas': 'shops-vehicles',
+  pool: 'activities-arcade',
+  arcade: 'activities-arcade',
+  'mini-golf': 'activities-arcade',
+};
+
 export function layersRequestedByQuestion(
   question: string,
   layers: readonly LayerDefinition[],
@@ -1238,6 +1257,21 @@ export function retrieveForAsk(input: AskRetrievalInput): AskRetrievalResult {
     eligible = eligible.filter((place) =>
       kindTags.some((tag) => place.tags.includes(tag)),
     );
+    // The chip label (AskPanel settledForFinder) reads
+    // requestedLayerNames[0] — the first requested layer. A kind
+    // question asks for the whole shops family, but the answer is one
+    // kind, so the narrowed kind's layer leads: "where is a pawn
+    // shop?" highlights "Pawn shops", not "Weapons shops". Only the
+    // label order changes — the scope is the same set of layers.
+    const kindLayer = kindTags
+      .map((tag) => SHOP_KIND_TAG_LAYER[tag])
+      .find((layerId): layerId is string => layerId !== undefined);
+    if (kindLayer && requestedLayerIds.includes(kindLayer)) {
+      requestedLayerIds = [
+        kindLayer,
+        ...requestedLayerIds.filter((id) => id !== kindLayer),
+      ];
+    }
   }
   // Card narrowing (reported 2026-11-26): a question that asks for
   // CARDS takes trading cards only — the Loot Map collectibles bucket

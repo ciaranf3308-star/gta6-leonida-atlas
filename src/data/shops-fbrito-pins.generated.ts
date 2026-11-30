@@ -42,7 +42,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-002"
     },
     "evidence": "approximate"
   },
@@ -64,7 +64,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-003"
     },
     "evidence": "approximate"
   },
@@ -86,7 +86,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Waning Sands",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-004"
     },
     "evidence": "approximate"
   },
@@ -108,7 +108,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=vehicle-mod-shop-004"
     },
     "evidence": "approximate"
   },
@@ -130,7 +130,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-007"
     },
     "evidence": "approximate"
   },
@@ -153,7 +153,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=fence-002"
     },
     "evidence": "approximate"
   },
@@ -175,7 +175,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=ammu-nation-003"
     },
     "evidence": "approximate"
   },
@@ -198,7 +198,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=fence-004"
     },
     "evidence": "approximate"
   },
@@ -220,7 +220,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-008"
     },
     "evidence": "approximate"
   },
@@ -242,7 +242,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-005"
     },
     "evidence": "approximate"
   },
@@ -264,7 +264,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=tattoo-002"
     },
     "evidence": "approximate"
   },
@@ -286,7 +286,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-016"
     },
     "evidence": "approximate"
   },
@@ -308,7 +308,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Waning Sands",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-010"
     },
     "evidence": "approximate"
   },
@@ -330,7 +330,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=ammu-nation-004"
     },
     "evidence": "approximate"
   },
@@ -352,7 +352,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=food-and-drink-015"
     },
     "evidence": "approximate"
   },
@@ -374,7 +374,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=food-and-drink-016"
     },
     "evidence": "approximate"
   },
@@ -396,7 +396,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-017"
     },
     "evidence": "approximate"
   },
@@ -418,7 +418,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-011"
     },
     "evidence": "approximate"
   },
@@ -440,7 +440,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=car-wash-008"
     },
     "evidence": "approximate"
   },
@@ -462,7 +462,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=ammu-nation-005"
     },
     "evidence": "approximate"
   },
@@ -484,7 +484,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=ammu-nation-006"
     },
     "evidence": "approximate"
   },
@@ -506,7 +506,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Watson Bay",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=ammu-nation-007"
     },
     "evidence": "approximate"
   },
@@ -528,7 +528,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=ammu-nation-008"
     },
     "evidence": "approximate"
   },
@@ -550,7 +550,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=ammu-nation-010"
     },
     "evidence": "approximate"
   },
@@ -572,7 +572,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=ammu-nation-011"
     },
     "evidence": "approximate"
   },
@@ -594,7 +594,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=ammu-nation-012"
     },
     "evidence": "approximate"
   },
@@ -616,7 +616,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=ammu-nation-013"
     },
     "evidence": "approximate"
   },
@@ -638,7 +638,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=ammu-nation-014"
     },
     "evidence": "approximate"
   },
@@ -660,7 +660,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=ammu-nation-015"
     },
     "evidence": "approximate"
   },
@@ -682,7 +682,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=ammu-nation-016"
     },
     "evidence": "approximate"
   },
@@ -704,7 +704,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=ammu-nation-017"
     },
     "evidence": "approximate"
   },
@@ -726,7 +726,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=ammu-nation-018"
     },
     "evidence": "approximate"
   },
@@ -748,7 +748,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=ammu-nation-019"
     },
     "evidence": "approximate"
   },
@@ -770,7 +770,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=ammu-nation-021"
     },
     "evidence": "approximate"
   },
@@ -792,7 +792,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=ammu-nation-022"
     },
     "evidence": "approximate"
   },
@@ -814,7 +814,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=ammu-nation-024"
     },
     "evidence": "approximate"
   },
@@ -836,7 +836,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=ammu-nation-025"
     },
     "evidence": "approximate"
   },
@@ -858,7 +858,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=car-wash-002"
     },
     "evidence": "approximate"
   },
@@ -880,7 +880,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=car-wash-003"
     },
     "evidence": "approximate"
   },
@@ -902,7 +902,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=car-wash-004"
     },
     "evidence": "approximate"
   },
@@ -924,7 +924,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=car-wash-005"
     },
     "evidence": "approximate"
   },
@@ -946,7 +946,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=car-wash-006"
     },
     "evidence": "approximate"
   },
@@ -968,7 +968,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-006"
     },
     "evidence": "approximate"
   },
@@ -990,7 +990,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-007"
     },
     "evidence": "approximate"
   },
@@ -1012,7 +1012,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-008"
     },
     "evidence": "approximate"
   },
@@ -1034,7 +1034,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-009"
     },
     "evidence": "approximate"
   },
@@ -1056,7 +1056,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-010"
     },
     "evidence": "approximate"
   },
@@ -1078,7 +1078,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-011"
     },
     "evidence": "approximate"
   },
@@ -1100,7 +1100,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-012"
     },
     "evidence": "approximate"
   },
@@ -1122,7 +1122,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-013"
     },
     "evidence": "approximate"
   },
@@ -1144,7 +1144,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-014"
     },
     "evidence": "approximate"
   },
@@ -1166,7 +1166,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-015"
     },
     "evidence": "approximate"
   },
@@ -1188,7 +1188,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-016"
     },
     "evidence": "approximate"
   },
@@ -1210,7 +1210,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-017"
     },
     "evidence": "approximate"
   },
@@ -1232,7 +1232,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-018"
     },
     "evidence": "approximate"
   },
@@ -1254,7 +1254,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-019"
     },
     "evidence": "approximate"
   },
@@ -1276,7 +1276,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Waning Sands",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-020"
     },
     "evidence": "approximate"
   },
@@ -1298,7 +1298,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Waning Sands",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-021"
     },
     "evidence": "approximate"
   },
@@ -1320,7 +1320,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-022"
     },
     "evidence": "approximate"
   },
@@ -1342,7 +1342,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-023"
     },
     "evidence": "approximate"
   },
@@ -1364,7 +1364,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-024"
     },
     "evidence": "approximate"
   },
@@ -1386,7 +1386,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-025"
     },
     "evidence": "approximate"
   },
@@ -1408,7 +1408,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-026"
     },
     "evidence": "approximate"
   },
@@ -1430,7 +1430,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-027"
     },
     "evidence": "approximate"
   },
@@ -1452,7 +1452,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-028"
     },
     "evidence": "approximate"
   },
@@ -1474,7 +1474,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-029"
     },
     "evidence": "approximate"
   },
@@ -1496,7 +1496,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-030"
     },
     "evidence": "approximate"
   },
@@ -1518,7 +1518,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-031"
     },
     "evidence": "approximate"
   },
@@ -1540,7 +1540,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Waning Sands",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-032"
     },
     "evidence": "approximate"
   },
@@ -1562,7 +1562,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-033"
     },
     "evidence": "approximate"
   },
@@ -1584,7 +1584,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-034"
     },
     "evidence": "approximate"
   },
@@ -1606,7 +1606,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-035"
     },
     "evidence": "approximate"
   },
@@ -1628,7 +1628,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-036"
     },
     "evidence": "approximate"
   },
@@ -1650,7 +1650,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-037"
     },
     "evidence": "approximate"
   },
@@ -1672,7 +1672,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-038"
     },
     "evidence": "approximate"
   },
@@ -1694,7 +1694,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-039"
     },
     "evidence": "approximate"
   },
@@ -1716,7 +1716,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-040"
     },
     "evidence": "approximate"
   },
@@ -1738,7 +1738,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-041"
     },
     "evidence": "approximate"
   },
@@ -1760,7 +1760,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Waning Sands",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-042"
     },
     "evidence": "approximate"
   },
@@ -1782,7 +1782,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-043"
     },
     "evidence": "approximate"
   },
@@ -1804,7 +1804,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-045"
     },
     "evidence": "approximate"
   },
@@ -1826,7 +1826,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-046"
     },
     "evidence": "approximate"
   },
@@ -1848,7 +1848,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-047"
     },
     "evidence": "approximate"
   },
@@ -1870,7 +1870,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-048"
     },
     "evidence": "approximate"
   },
@@ -1892,7 +1892,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-049"
     },
     "evidence": "approximate"
   },
@@ -1914,7 +1914,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-050"
     },
     "evidence": "approximate"
   },
@@ -1936,7 +1936,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-051"
     },
     "evidence": "approximate"
   },
@@ -1958,7 +1958,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-052"
     },
     "evidence": "approximate"
   },
@@ -1980,7 +1980,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-053"
     },
     "evidence": "approximate"
   },
@@ -2002,7 +2002,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-054"
     },
     "evidence": "approximate"
   },
@@ -2024,7 +2024,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-055"
     },
     "evidence": "approximate"
   },
@@ -2046,7 +2046,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-056"
     },
     "evidence": "approximate"
   },
@@ -2068,7 +2068,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-057"
     },
     "evidence": "approximate"
   },
@@ -2090,7 +2090,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-058"
     },
     "evidence": "approximate"
   },
@@ -2112,7 +2112,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-059"
     },
     "evidence": "approximate"
   },
@@ -2134,7 +2134,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-060"
     },
     "evidence": "approximate"
   },
@@ -2156,7 +2156,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-061"
     },
     "evidence": "approximate"
   },
@@ -2178,7 +2178,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-062"
     },
     "evidence": "approximate"
   },
@@ -2200,7 +2200,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-063"
     },
     "evidence": "approximate"
   },
@@ -2222,7 +2222,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-064"
     },
     "evidence": "approximate"
   },
@@ -2244,7 +2244,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-065"
     },
     "evidence": "approximate"
   },
@@ -2266,7 +2266,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-066"
     },
     "evidence": "approximate"
   },
@@ -2288,7 +2288,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-067"
     },
     "evidence": "approximate"
   },
@@ -2310,7 +2310,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-068"
     },
     "evidence": "approximate"
   },
@@ -2332,7 +2332,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-069"
     },
     "evidence": "approximate"
   },
@@ -2354,7 +2354,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-070"
     },
     "evidence": "approximate"
   },
@@ -2376,7 +2376,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=electronics-001"
     },
     "evidence": "approximate"
   },
@@ -2398,7 +2398,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=electronics-002"
     },
     "evidence": "approximate"
   },
@@ -2420,7 +2420,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=electronics-003"
     },
     "evidence": "approximate"
   },
@@ -2442,7 +2442,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=electronics-004"
     },
     "evidence": "approximate"
   },
@@ -2464,7 +2464,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=electronics-005"
     },
     "evidence": "approximate"
   },
@@ -2486,7 +2486,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=electronics-006"
     },
     "evidence": "approximate"
   },
@@ -2508,7 +2508,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=electronics-007"
     },
     "evidence": "approximate"
   },
@@ -2530,7 +2530,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=electronics-008"
     },
     "evidence": "approximate"
   },
@@ -2552,7 +2552,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=electronics-009"
     },
     "evidence": "approximate"
   },
@@ -2574,7 +2574,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=electronics-010"
     },
     "evidence": "approximate"
   },
@@ -2596,7 +2596,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=electronics-011"
     },
     "evidence": "approximate"
   },
@@ -2618,7 +2618,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=electronics-012"
     },
     "evidence": "approximate"
   },
@@ -2640,7 +2640,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=electronics-013"
     },
     "evidence": "approximate"
   },
@@ -2662,7 +2662,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=electronics-014"
     },
     "evidence": "approximate"
   },
@@ -2684,7 +2684,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=food-and-drink-017"
     },
     "evidence": "approximate"
   },
@@ -2706,7 +2706,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=food-and-drink-018"
     },
     "evidence": "approximate"
   },
@@ -2728,7 +2728,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=food-and-drink-019"
     },
     "evidence": "approximate"
   },
@@ -2750,7 +2750,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=food-and-drink-020"
     },
     "evidence": "approximate"
   },
@@ -2772,7 +2772,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=food-and-drink-021"
     },
     "evidence": "approximate"
   },
@@ -2794,7 +2794,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=food-and-drink-022"
     },
     "evidence": "approximate"
   },
@@ -2816,7 +2816,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=food-and-drink-024"
     },
     "evidence": "approximate"
   },
@@ -2838,7 +2838,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=food-and-drink-025"
     },
     "evidence": "approximate"
   },
@@ -2860,7 +2860,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=food-and-drink-026"
     },
     "evidence": "approximate"
   },
@@ -2882,7 +2882,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=food-and-drink-027"
     },
     "evidence": "approximate"
   },
@@ -2904,7 +2904,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Waning Sands",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=food-and-drink-028"
     },
     "evidence": "approximate"
   },
@@ -2926,7 +2926,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Waning Sands",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=food-and-drink-029"
     },
     "evidence": "approximate"
   },
@@ -2948,7 +2948,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=food-and-drink-031"
     },
     "evidence": "approximate"
   },
@@ -2970,7 +2970,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=food-and-drink-032"
     },
     "evidence": "approximate"
   },
@@ -2992,7 +2992,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=food-and-drink-033"
     },
     "evidence": "approximate"
   },
@@ -3015,7 +3015,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=fence-005"
     },
     "evidence": "approximate"
   },
@@ -3038,7 +3038,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=fence-006"
     },
     "evidence": "approximate"
   },
@@ -3061,7 +3061,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=fence-007"
     },
     "evidence": "approximate"
   },
@@ -3084,7 +3084,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=fence-008"
     },
     "evidence": "approximate"
   },
@@ -3107,7 +3107,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=fence-009"
     },
     "evidence": "approximate"
   },
@@ -3129,7 +3129,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=footwear-001"
     },
     "evidence": "approximate"
   },
@@ -3151,7 +3151,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=footwear-002"
     },
     "evidence": "approximate"
   },
@@ -3173,7 +3173,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=footwear-003"
     },
     "evidence": "approximate"
   },
@@ -3195,7 +3195,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=footwear-004"
     },
     "evidence": "approximate"
   },
@@ -3217,7 +3217,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=footwear-005"
     },
     "evidence": "approximate"
   },
@@ -3239,7 +3239,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=footwear-006"
     },
     "evidence": "approximate"
   },
@@ -3261,7 +3261,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=footwear-007"
     },
     "evidence": "approximate"
   },
@@ -3283,7 +3283,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=footwear-008"
     },
     "evidence": "approximate"
   },
@@ -3305,7 +3305,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=footwear-009"
     },
     "evidence": "approximate"
   },
@@ -3327,7 +3327,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=footwear-010"
     },
     "evidence": "approximate"
   },
@@ -3349,7 +3349,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=footwear-011"
     },
     "evidence": "approximate"
   },
@@ -3371,7 +3371,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Waning Sands",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=footwear-012"
     },
     "evidence": "approximate"
   },
@@ -3393,7 +3393,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Waning Sands",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=footwear-013"
     },
     "evidence": "approximate"
   },
@@ -3415,7 +3415,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=footwear-014"
     },
     "evidence": "approximate"
   },
@@ -3437,7 +3437,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=haircut-004"
     },
     "evidence": "approximate"
   },
@@ -3459,7 +3459,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Watson Bay",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=haircut-005"
     },
     "evidence": "approximate"
   },
@@ -3481,7 +3481,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=haircut-006"
     },
     "evidence": "approximate"
   },
@@ -3503,7 +3503,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=haircut-008"
     },
     "evidence": "approximate"
   },
@@ -3525,7 +3525,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=haircut-009"
     },
     "evidence": "approximate"
   },
@@ -3547,7 +3547,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=haircut-010"
     },
     "evidence": "approximate"
   },
@@ -3569,7 +3569,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=haircut-011"
     },
     "evidence": "approximate"
   },
@@ -3591,7 +3591,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=haircut-012"
     },
     "evidence": "approximate"
   },
@@ -3613,7 +3613,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=haircut-013"
     },
     "evidence": "approximate"
   },
@@ -3635,7 +3635,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=haircut-014"
     },
     "evidence": "approximate"
   },
@@ -3657,7 +3657,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=haircut-015"
     },
     "evidence": "approximate"
   },
@@ -3679,7 +3679,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=haircut-016"
     },
     "evidence": "approximate"
   },
@@ -3701,7 +3701,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=haircut-017"
     },
     "evidence": "approximate"
   },
@@ -3723,7 +3723,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=haircut-018"
     },
     "evidence": "approximate"
   },
@@ -3745,7 +3745,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=liquor-store-001"
     },
     "evidence": "approximate"
   },
@@ -3767,7 +3767,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=liquor-store-002"
     },
     "evidence": "approximate"
   },
@@ -3789,7 +3789,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=liquor-store-003"
     },
     "evidence": "approximate"
   },
@@ -3811,7 +3811,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=liquor-store-004"
     },
     "evidence": "approximate"
   },
@@ -3833,7 +3833,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=liquor-store-005"
     },
     "evidence": "approximate"
   },
@@ -3855,7 +3855,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=liquor-store-006"
     },
     "evidence": "approximate"
   },
@@ -3877,7 +3877,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=liquor-store-007"
     },
     "evidence": "approximate"
   },
@@ -3899,7 +3899,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=liquor-store-008"
     },
     "evidence": "approximate"
   },
@@ -3921,7 +3921,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=liquor-store-009"
     },
     "evidence": "approximate"
   },
@@ -3943,7 +3943,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=liquor-store-010"
     },
     "evidence": "approximate"
   },
@@ -3965,7 +3965,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=liquor-store-011"
     },
     "evidence": "approximate"
   },
@@ -3987,7 +3987,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=liquor-store-012"
     },
     "evidence": "approximate"
   },
@@ -4009,7 +4009,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=liquor-store-013"
     },
     "evidence": "approximate"
   },
@@ -4031,7 +4031,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=vehicle-mod-shop-006"
     },
     "evidence": "approximate"
   },
@@ -4053,7 +4053,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=vehicle-mod-shop-008"
     },
     "evidence": "approximate"
   },
@@ -4075,7 +4075,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=vehicle-mod-shop-009"
     },
     "evidence": "approximate"
   },
@@ -4097,7 +4097,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=vehicle-mod-shop-010"
     },
     "evidence": "approximate"
   },
@@ -4119,7 +4119,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=vehicle-mod-shop-012"
     },
     "evidence": "approximate"
   },
@@ -4141,7 +4141,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=vehicle-mod-shop-013"
     },
     "evidence": "approximate"
   },
@@ -4163,7 +4163,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=vehicle-mod-shop-016"
     },
     "evidence": "approximate"
   },
@@ -4185,7 +4185,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pay-n-spray-001"
     },
     "evidence": "approximate"
   },
@@ -4207,7 +4207,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pay-n-spray-002"
     },
     "evidence": "approximate"
   },
@@ -4229,7 +4229,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Watson Bay",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pay-n-spray-003"
     },
     "evidence": "approximate"
   },
@@ -4251,7 +4251,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pay-n-spray-004"
     },
     "evidence": "approximate"
   },
@@ -4273,7 +4273,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pay-n-spray-005"
     },
     "evidence": "approximate"
   },
@@ -4295,7 +4295,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pay-n-spray-006"
     },
     "evidence": "approximate"
   },
@@ -4317,7 +4317,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pay-n-spray-007"
     },
     "evidence": "approximate"
   },
@@ -4339,7 +4339,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pay-n-spray-008"
     },
     "evidence": "approximate"
   },
@@ -4361,7 +4361,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pay-n-spray-009"
     },
     "evidence": "approximate"
   },
@@ -4383,7 +4383,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pay-n-spray-010"
     },
     "evidence": "approximate"
   },
@@ -4405,7 +4405,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pay-n-spray-011"
     },
     "evidence": "approximate"
   },
@@ -4427,7 +4427,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pay-n-spray-012"
     },
     "evidence": "approximate"
   },
@@ -4449,7 +4449,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pay-n-spray-013"
     },
     "evidence": "approximate"
   },
@@ -4471,7 +4471,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pay-n-spray-014"
     },
     "evidence": "approximate"
   },
@@ -4493,7 +4493,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Waning Sands",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pay-n-spray-015"
     },
     "evidence": "approximate"
   },
@@ -4515,7 +4515,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pay-n-spray-016"
     },
     "evidence": "approximate"
   },
@@ -4537,7 +4537,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pay-n-spray-017"
     },
     "evidence": "approximate"
   },
@@ -4559,7 +4559,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pay-n-spray-018"
     },
     "evidence": "approximate"
   },
@@ -4581,7 +4581,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pay-n-spray-019"
     },
     "evidence": "approximate"
   },
@@ -4603,7 +4603,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=tattoo-003"
     },
     "evidence": "approximate"
   },
@@ -4625,7 +4625,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=tattoo-004"
     },
     "evidence": "approximate"
   },
@@ -4647,7 +4647,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=tattoo-005"
     },
     "evidence": "approximate"
   },
@@ -4669,7 +4669,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=tattoo-006"
     },
     "evidence": "approximate"
   },
@@ -4691,7 +4691,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=tattoo-007"
     },
     "evidence": "approximate"
   },
@@ -4713,7 +4713,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=tattoo-008"
     },
     "evidence": "approximate"
   },
@@ -4735,7 +4735,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=tattoo-009"
     },
     "evidence": "approximate"
   },
@@ -4757,7 +4757,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=tattoo-010"
     },
     "evidence": "approximate"
   },
@@ -4779,7 +4779,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=tattoo-011"
     },
     "evidence": "approximate"
   },
@@ -4801,7 +4801,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-005"
     },
     "evidence": "approximate"
   },
@@ -4823,7 +4823,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-006"
     },
     "evidence": "approximate"
   },
@@ -4845,7 +4845,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-007"
     },
     "evidence": "approximate"
   },
@@ -4867,7 +4867,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Watson Bay",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-008"
     },
     "evidence": "approximate"
   },
@@ -4889,7 +4889,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-009"
     },
     "evidence": "approximate"
   },
@@ -4911,7 +4911,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-010"
     },
     "evidence": "approximate"
   },
@@ -4933,7 +4933,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Watson Bay",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-011"
     },
     "evidence": "approximate"
   },
@@ -4955,7 +4955,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-012"
     },
     "evidence": "approximate"
   },
@@ -4977,7 +4977,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-013"
     },
     "evidence": "approximate"
   },
@@ -4999,7 +4999,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-014"
     },
     "evidence": "approximate"
   },
@@ -5021,7 +5021,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-015"
     },
     "evidence": "approximate"
   },
@@ -5043,7 +5043,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-016"
     },
     "evidence": "approximate"
   },
@@ -5065,7 +5065,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-017"
     },
     "evidence": "approximate"
   },
@@ -5087,7 +5087,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-018"
     },
     "evidence": "approximate"
   },
@@ -5109,7 +5109,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-020"
     },
     "evidence": "approximate"
   },
@@ -5131,7 +5131,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-021"
     },
     "evidence": "approximate"
   },
@@ -5153,7 +5153,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-022"
     },
     "evidence": "approximate"
   },
@@ -5175,7 +5175,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-023"
     },
     "evidence": "approximate"
   },
@@ -5197,7 +5197,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-025"
     },
     "evidence": "approximate"
   },
@@ -5219,7 +5219,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-027"
     },
     "evidence": "approximate"
   },
@@ -5241,7 +5241,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-028"
     },
     "evidence": "approximate"
   },
@@ -5263,7 +5263,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-029"
     },
     "evidence": "approximate"
   },
@@ -5285,7 +5285,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-030"
     },
     "evidence": "approximate"
   },
@@ -5307,7 +5307,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-031"
     },
     "evidence": "approximate"
   },
@@ -5329,7 +5329,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-032"
     },
     "evidence": "approximate"
   },
@@ -5351,7 +5351,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-033"
     },
     "evidence": "approximate"
   },
@@ -5373,7 +5373,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-034"
     },
     "evidence": "approximate"
   },
@@ -5395,7 +5395,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-035"
     },
     "evidence": "approximate"
   },
@@ -5417,7 +5417,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-036"
     },
     "evidence": "approximate"
   },
@@ -5439,7 +5439,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-037"
     },
     "evidence": "approximate"
   },
@@ -5461,7 +5461,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-038"
     },
     "evidence": "approximate"
   },
@@ -5483,7 +5483,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-039"
     },
     "evidence": "approximate"
   },
@@ -5505,7 +5505,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-040"
     },
     "evidence": "approximate"
   },
@@ -5527,7 +5527,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-041"
     },
     "evidence": "approximate"
   },
@@ -5549,7 +5549,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-042"
     },
     "evidence": "approximate"
   },
@@ -5571,7 +5571,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-043"
     },
     "evidence": "approximate"
   },
@@ -5593,7 +5593,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-044"
     },
     "evidence": "approximate"
   },
@@ -5615,7 +5615,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-045"
     },
     "evidence": "approximate"
   },
@@ -5637,7 +5637,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-046"
     },
     "evidence": "approximate"
   },
@@ -5659,7 +5659,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-047"
     },
     "evidence": "approximate"
   },
@@ -5681,7 +5681,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-048"
     },
     "evidence": "approximate"
   },
@@ -5703,7 +5703,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-049"
     },
     "evidence": "approximate"
   },
@@ -5725,7 +5725,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-051"
     },
     "evidence": "approximate"
   },
@@ -5747,7 +5747,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-052"
     },
     "evidence": "approximate"
   },
@@ -5769,7 +5769,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-053"
     },
     "evidence": "approximate"
   },
@@ -5791,7 +5791,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-054"
     },
     "evidence": "approximate"
   },
@@ -5813,7 +5813,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-055"
     },
     "evidence": "approximate"
   },
@@ -5835,7 +5835,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-056"
     },
     "evidence": "approximate"
   },
@@ -5857,7 +5857,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-057"
     },
     "evidence": "approximate"
   },
@@ -5879,7 +5879,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-058"
     },
     "evidence": "approximate"
   },
@@ -5901,7 +5901,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-059"
     },
     "evidence": "approximate"
   },
@@ -5923,7 +5923,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-060"
     },
     "evidence": "approximate"
   },
@@ -5945,7 +5945,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-061"
     },
     "evidence": "approximate"
   },
@@ -5967,7 +5967,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-062"
     },
     "evidence": "approximate"
   },
@@ -5989,7 +5989,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-063"
     },
     "evidence": "approximate"
   },
@@ -6011,7 +6011,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-064"
     },
     "evidence": "approximate"
   },
@@ -6033,7 +6033,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-065"
     },
     "evidence": "approximate"
   },
@@ -6055,7 +6055,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-066"
     },
     "evidence": "approximate"
   },
@@ -6077,7 +6077,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-067"
     },
     "evidence": "approximate"
   },
@@ -6099,7 +6099,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-068"
     },
     "evidence": "approximate"
   },
@@ -6121,7 +6121,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-069"
     },
     "evidence": "approximate"
   },
@@ -6143,7 +6143,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-070"
     },
     "evidence": "approximate"
   },
@@ -6165,7 +6165,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-071"
     },
     "evidence": "approximate"
   },
@@ -6187,7 +6187,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-072"
     },
     "evidence": "approximate"
   },
@@ -6209,7 +6209,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-073"
     },
     "evidence": "approximate"
   },
@@ -6231,7 +6231,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-074"
     },
     "evidence": "approximate"
   },
@@ -6253,7 +6253,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-075"
     },
     "evidence": "approximate"
   },
@@ -6275,7 +6275,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-076"
     },
     "evidence": "approximate"
   },
@@ -6297,7 +6297,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-077"
     },
     "evidence": "approximate"
   },
@@ -6319,7 +6319,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-078"
     },
     "evidence": "approximate"
   },
@@ -6341,7 +6341,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-079"
     },
     "evidence": "approximate"
   },
@@ -6363,7 +6363,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-080"
     },
     "evidence": "approximate"
   },
@@ -6385,7 +6385,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-081"
     },
     "evidence": "approximate"
   },
@@ -6407,7 +6407,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-082"
     },
     "evidence": "approximate"
   },
@@ -6429,7 +6429,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-083"
     },
     "evidence": "approximate"
   },
@@ -6451,7 +6451,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-084"
     },
     "evidence": "approximate"
   },
@@ -6473,7 +6473,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-085"
     },
     "evidence": "approximate"
   },
@@ -6495,7 +6495,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-086"
     },
     "evidence": "approximate"
   },
@@ -6517,7 +6517,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-087"
     },
     "evidence": "approximate"
   },
@@ -6539,7 +6539,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-088"
     },
     "evidence": "approximate"
   },
@@ -6561,7 +6561,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-089"
     },
     "evidence": "approximate"
   },
@@ -6583,7 +6583,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-090"
     },
     "evidence": "approximate"
   },
@@ -6605,7 +6605,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-091"
     },
     "evidence": "approximate"
   },
@@ -6627,7 +6627,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-092"
     },
     "evidence": "approximate"
   },
@@ -6649,7 +6649,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-093"
     },
     "evidence": "approximate"
   },
@@ -6671,7 +6671,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-094"
     },
     "evidence": "approximate"
   },
@@ -6693,7 +6693,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-095"
     },
     "evidence": "approximate"
   },
@@ -6715,7 +6715,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-096"
     },
     "evidence": "approximate"
   },
@@ -6737,7 +6737,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Gloriana Key",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-097"
     },
     "evidence": "approximate"
   },
@@ -6759,7 +6759,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Gloriana Key",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-098"
     },
     "evidence": "approximate"
   },
@@ -6781,7 +6781,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Gloriana Key",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-099"
     },
     "evidence": "approximate"
   },
@@ -6803,7 +6803,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-100"
     },
     "evidence": "approximate"
   },
@@ -6825,7 +6825,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-101"
     },
     "evidence": "approximate"
   },
@@ -6847,7 +6847,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-103"
     },
     "evidence": "approximate"
   },
@@ -6869,7 +6869,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-104"
     },
     "evidence": "approximate"
   },
@@ -6891,7 +6891,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-105"
     },
     "evidence": "approximate"
   },
@@ -6913,7 +6913,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-106"
     },
     "evidence": "approximate"
   },
@@ -6935,7 +6935,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-107"
     },
     "evidence": "approximate"
   },
@@ -6957,7 +6957,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Waning Sands",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-108"
     },
     "evidence": "approximate"
   },
@@ -6979,7 +6979,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-109"
     },
     "evidence": "approximate"
   },
@@ -7001,7 +7001,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-111"
     },
     "evidence": "approximate"
   },
@@ -7023,7 +7023,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-112"
     },
     "evidence": "approximate"
   },
@@ -7045,7 +7045,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-113"
     },
     "evidence": "approximate"
   },
@@ -7067,7 +7067,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-114"
     },
     "evidence": "approximate"
   },
@@ -7089,7 +7089,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-115"
     },
     "evidence": "approximate"
   },
@@ -7111,7 +7111,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-001"
     },
     "evidence": "approximate"
   },
@@ -7133,7 +7133,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-002"
     },
     "evidence": "approximate"
   },
@@ -7155,7 +7155,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-003"
     },
     "evidence": "approximate"
   },
@@ -7177,7 +7177,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Watson Bay",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-004"
     },
     "evidence": "approximate"
   },
@@ -7199,7 +7199,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-005"
     },
     "evidence": "approximate"
   },
@@ -7221,7 +7221,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Watson Bay",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-006"
     },
     "evidence": "approximate"
   },
@@ -7243,7 +7243,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-007"
     },
     "evidence": "approximate"
   },
@@ -7265,7 +7265,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Watson Bay",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-008"
     },
     "evidence": "approximate"
   },
@@ -7287,7 +7287,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-009"
     },
     "evidence": "approximate"
   },
@@ -7309,7 +7309,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-010"
     },
     "evidence": "approximate"
   },
@@ -7331,7 +7331,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-011"
     },
     "evidence": "approximate"
   },
@@ -7353,7 +7353,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-012"
     },
     "evidence": "approximate"
   },
@@ -7375,7 +7375,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-013"
     },
     "evidence": "approximate"
   },
@@ -7397,7 +7397,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-014"
     },
     "evidence": "approximate"
   },
@@ -7419,7 +7419,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-015"
     },
     "evidence": "approximate"
   },
@@ -7441,7 +7441,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-016"
     },
     "evidence": "approximate"
   },
@@ -7463,7 +7463,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-017"
     },
     "evidence": "approximate"
   },
@@ -7485,7 +7485,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-018"
     },
     "evidence": "approximate"
   },
@@ -7507,7 +7507,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-019"
     },
     "evidence": "approximate"
   },
@@ -7529,7 +7529,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-020"
     },
     "evidence": "approximate"
   },
@@ -7551,7 +7551,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-021"
     },
     "evidence": "approximate"
   },
@@ -7573,7 +7573,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-022"
     },
     "evidence": "approximate"
   },
@@ -7595,7 +7595,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-023"
     },
     "evidence": "approximate"
   },
@@ -7617,7 +7617,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-024"
     },
     "evidence": "approximate"
   },
@@ -7639,7 +7639,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-025"
     },
     "evidence": "approximate"
   },
@@ -7661,7 +7661,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-026"
     },
     "evidence": "approximate"
   },
@@ -7683,7 +7683,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-027"
     },
     "evidence": "approximate"
   },
@@ -7705,7 +7705,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-028"
     },
     "evidence": "approximate"
   },
@@ -7727,7 +7727,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-030"
     },
     "evidence": "approximate"
   },
@@ -7749,7 +7749,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-031"
     },
     "evidence": "approximate"
   },
@@ -7771,7 +7771,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-032"
     },
     "evidence": "approximate"
   },
@@ -7793,7 +7793,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-033"
     },
     "evidence": "approximate"
   },
@@ -7815,7 +7815,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-034"
     },
     "evidence": "approximate"
   },
@@ -7837,7 +7837,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-035"
     },
     "evidence": "approximate"
   },
@@ -7859,7 +7859,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-036"
     },
     "evidence": "approximate"
   },
@@ -7881,7 +7881,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-038"
     },
     "evidence": "approximate"
   },
@@ -7903,7 +7903,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-039"
     },
     "evidence": "approximate"
   },
@@ -7925,7 +7925,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-040"
     },
     "evidence": "approximate"
   },
@@ -7947,7 +7947,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-041"
     },
     "evidence": "approximate"
   },
@@ -7969,7 +7969,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-042"
     },
     "evidence": "approximate"
   },
@@ -7991,7 +7991,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-043"
     },
     "evidence": "approximate"
   },
@@ -8013,7 +8013,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-044"
     },
     "evidence": "approximate"
   },
@@ -8035,7 +8035,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-045"
     },
     "evidence": "approximate"
   },
@@ -8057,7 +8057,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-046"
     },
     "evidence": "approximate"
   },
@@ -8079,7 +8079,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-047"
     },
     "evidence": "approximate"
   },
@@ -8101,7 +8101,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-048"
     },
     "evidence": "approximate"
   },
@@ -8123,7 +8123,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-049"
     },
     "evidence": "approximate"
   },
@@ -8145,7 +8145,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-050"
     },
     "evidence": "approximate"
   },
@@ -8167,7 +8167,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-051"
     },
     "evidence": "approximate"
   },
@@ -8189,7 +8189,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-053"
     },
     "evidence": "approximate"
   },
@@ -8211,7 +8211,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-054"
     },
     "evidence": "approximate"
   },
@@ -8233,7 +8233,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-055"
     },
     "evidence": "approximate"
   },
@@ -8255,7 +8255,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-056"
     },
     "evidence": "approximate"
   },
@@ -8277,7 +8277,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-057"
     },
     "evidence": "approximate"
   },
@@ -8299,7 +8299,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-058"
     },
     "evidence": "approximate"
   },
@@ -8321,7 +8321,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-059"
     },
     "evidence": "approximate"
   },
@@ -8343,7 +8343,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-060"
     },
     "evidence": "approximate"
   },
@@ -8365,7 +8365,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-061"
     },
     "evidence": "approximate"
   },
@@ -8387,7 +8387,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-062"
     },
     "evidence": "approximate"
   },
@@ -8409,7 +8409,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-063"
     },
     "evidence": "approximate"
   },
@@ -8431,7 +8431,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-064"
     },
     "evidence": "approximate"
   },
@@ -8453,7 +8453,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-065"
     },
     "evidence": "approximate"
   },
@@ -8475,7 +8475,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-066"
     },
     "evidence": "approximate"
   },
@@ -8497,7 +8497,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-067"
     },
     "evidence": "approximate"
   },
@@ -8519,7 +8519,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-068"
     },
     "evidence": "approximate"
   },
@@ -8541,7 +8541,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-069"
     },
     "evidence": "approximate"
   },
@@ -8563,7 +8563,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Gloriana Key",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-070"
     },
     "evidence": "approximate"
   },
@@ -8585,7 +8585,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-071"
     },
     "evidence": "approximate"
   },
@@ -8607,7 +8607,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-072"
     },
     "evidence": "approximate"
   },
@@ -8629,7 +8629,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Waning Sands",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-073"
     },
     "evidence": "approximate"
   },
@@ -8651,7 +8651,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Waning Sands",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-074"
     },
     "evidence": "approximate"
   },
@@ -8673,7 +8673,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-075"
     },
     "evidence": "approximate"
   },
@@ -8695,7 +8695,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-076"
     },
     "evidence": "approximate"
   },
@@ -8717,7 +8717,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-077"
     },
     "evidence": "approximate"
   },
@@ -8739,7 +8739,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-078"
     },
     "evidence": "approximate"
   },
@@ -8761,7 +8761,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-079"
     },
     "evidence": "approximate"
   },
@@ -8783,7 +8783,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-080"
     },
     "evidence": "approximate"
   },
@@ -8805,7 +8805,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-012"
     },
     "evidence": "approximate"
   },
@@ -8827,7 +8827,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-013"
     },
     "evidence": "approximate"
   },
@@ -8849,7 +8849,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Watson Bay",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-014"
     },
     "evidence": "approximate"
   },
@@ -8871,7 +8871,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-015"
     },
     "evidence": "approximate"
   },
@@ -8893,7 +8893,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-016"
     },
     "evidence": "approximate"
   },
@@ -8915,7 +8915,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Watson Bay",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-017"
     },
     "evidence": "approximate"
   },
@@ -8937,7 +8937,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-018"
     },
     "evidence": "approximate"
   },
@@ -8959,7 +8959,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-019"
     },
     "evidence": "approximate"
   },
@@ -8981,7 +8981,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-020"
     },
     "evidence": "approximate"
   },
@@ -9003,7 +9003,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Watson Bay",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-021"
     },
     "evidence": "approximate"
   },
@@ -9025,7 +9025,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Watson Bay",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-022"
     },
     "evidence": "approximate"
   },
@@ -9047,7 +9047,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-023"
     },
     "evidence": "approximate"
   },
@@ -9069,7 +9069,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-024"
     },
     "evidence": "approximate"
   },
@@ -9091,7 +9091,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-025"
     },
     "evidence": "approximate"
   },
@@ -9113,7 +9113,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-026"
     },
     "evidence": "approximate"
   },
@@ -9135,7 +9135,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-027"
     },
     "evidence": "approximate"
   },
@@ -9157,7 +9157,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-028"
     },
     "evidence": "approximate"
   },
@@ -9179,7 +9179,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-029"
     },
     "evidence": "approximate"
   },
@@ -9201,7 +9201,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-030"
     },
     "evidence": "approximate"
   },
@@ -9223,7 +9223,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-031"
     },
     "evidence": "approximate"
   },
@@ -9245,7 +9245,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-032"
     },
     "evidence": "approximate"
   },
@@ -9267,7 +9267,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-033"
     },
     "evidence": "approximate"
   },
@@ -9289,7 +9289,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-034"
     },
     "evidence": "approximate"
   },
@@ -9311,7 +9311,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-035"
     },
     "evidence": "approximate"
   },
@@ -9333,7 +9333,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-036"
     },
     "evidence": "approximate"
   },
@@ -9355,7 +9355,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-037"
     },
     "evidence": "approximate"
   },
@@ -9377,7 +9377,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-039"
     },
     "evidence": "approximate"
   },
@@ -9399,7 +9399,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-040"
     },
     "evidence": "approximate"
   },
@@ -9421,7 +9421,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-041"
     },
     "evidence": "approximate"
   },
@@ -9443,7 +9443,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-042"
     },
     "evidence": "approximate"
   },
@@ -9465,7 +9465,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-043"
     },
     "evidence": "approximate"
   },
@@ -9487,7 +9487,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-044"
     },
     "evidence": "approximate"
   },
@@ -9509,7 +9509,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-045"
     },
     "evidence": "approximate"
   },
@@ -9531,7 +9531,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-046"
     },
     "evidence": "approximate"
   },
@@ -9553,7 +9553,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-047"
     },
     "evidence": "approximate"
   },
@@ -9575,7 +9575,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-048"
     },
     "evidence": "approximate"
   },
@@ -9597,7 +9597,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-049"
     },
     "evidence": "approximate"
   },
@@ -9619,7 +9619,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-050"
     },
     "evidence": "approximate"
   },
@@ -9641,7 +9641,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-051"
     },
     "evidence": "approximate"
   },
@@ -9663,7 +9663,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-052"
     },
     "evidence": "approximate"
   },
@@ -9685,7 +9685,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Waning Sands",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-053"
     },
     "evidence": "approximate"
   },
@@ -9707,7 +9707,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-054"
     },
     "evidence": "approximate"
   },
@@ -9729,7 +9729,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-055"
     },
     "evidence": "approximate"
   },
@@ -9751,7 +9751,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-056"
     },
     "evidence": "approximate"
   },
@@ -9773,7 +9773,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-057"
     },
     "evidence": "approximate"
   },
@@ -9795,7 +9795,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-058"
     },
     "evidence": "approximate"
   },
@@ -9817,7 +9817,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-059"
     },
     "evidence": "approximate"
   },
@@ -9839,7 +9839,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-060"
     },
     "evidence": "approximate"
   },
@@ -9861,7 +9861,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-061"
     },
     "evidence": "approximate"
   },
@@ -9883,7 +9883,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-062"
     },
     "evidence": "approximate"
   },
@@ -9905,7 +9905,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-063"
     },
     "evidence": "approximate"
   },
@@ -9927,7 +9927,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-064"
     },
     "evidence": "approximate"
   },
@@ -9949,7 +9949,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-065"
     },
     "evidence": "approximate"
   },
@@ -9971,7 +9971,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-066"
     },
     "evidence": "approximate"
   },
@@ -9993,7 +9993,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-067"
     },
     "evidence": "approximate"
   },
@@ -10015,7 +10015,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-068"
     },
     "evidence": "approximate"
   },
@@ -10037,7 +10037,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-070"
     },
     "evidence": "approximate"
   },
@@ -10059,7 +10059,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-071"
     },
     "evidence": "approximate"
   },
@@ -10081,7 +10081,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-018"
     },
     "evidence": "approximate"
   },
@@ -10103,7 +10103,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-019"
     },
     "evidence": "approximate"
   },
@@ -10125,7 +10125,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Watson Bay",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-020"
     },
     "evidence": "approximate"
   },
@@ -10147,7 +10147,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-021"
     },
     "evidence": "approximate"
   },
@@ -10169,7 +10169,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-022"
     },
     "evidence": "approximate"
   },
@@ -10191,7 +10191,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-023"
     },
     "evidence": "approximate"
   },
@@ -10213,7 +10213,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-024"
     },
     "evidence": "approximate"
   },
@@ -10235,7 +10235,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-025"
     },
     "evidence": "approximate"
   },
@@ -10257,7 +10257,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-027"
     },
     "evidence": "approximate"
   },
@@ -10279,7 +10279,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-028"
     },
     "evidence": "approximate"
   },
@@ -10301,7 +10301,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-029"
     },
     "evidence": "approximate"
   },
@@ -10323,7 +10323,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-030"
     },
     "evidence": "approximate"
   },
@@ -10345,7 +10345,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-031"
     },
     "evidence": "approximate"
   },
@@ -10367,7 +10367,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-032"
     },
     "evidence": "approximate"
   },
@@ -10389,7 +10389,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-033"
     },
     "evidence": "approximate"
   },
@@ -10411,7 +10411,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-034"
     },
     "evidence": "approximate"
   },
@@ -10433,7 +10433,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-035"
     },
     "evidence": "approximate"
   },
@@ -10455,7 +10455,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-036"
     },
     "evidence": "approximate"
   },
@@ -10477,7 +10477,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-037"
     },
     "evidence": "approximate"
   },
@@ -10499,7 +10499,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-038"
     },
     "evidence": "approximate"
   },
@@ -10521,7 +10521,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-039"
     },
     "evidence": "approximate"
   },
@@ -10543,7 +10543,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-040"
     },
     "evidence": "approximate"
   },
@@ -10565,7 +10565,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-041"
     },
     "evidence": "approximate"
   },
@@ -10587,7 +10587,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-042"
     },
     "evidence": "approximate"
   },
@@ -10609,7 +10609,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-043"
     },
     "evidence": "approximate"
   },
@@ -10631,7 +10631,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-045"
     },
     "evidence": "approximate"
   },
@@ -10653,7 +10653,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-046"
     },
     "evidence": "approximate"
   },
@@ -10675,7 +10675,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-047"
     },
     "evidence": "approximate"
   },
@@ -10697,7 +10697,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-048"
     },
     "evidence": "approximate"
   },
@@ -10719,7 +10719,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-049"
     },
     "evidence": "approximate"
   },
@@ -10741,7 +10741,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-050"
     },
     "evidence": "approximate"
   },
@@ -10763,7 +10763,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-051"
     },
     "evidence": "approximate"
   },
@@ -10785,7 +10785,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-052"
     },
     "evidence": "approximate"
   },
@@ -10807,7 +10807,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-053"
     },
     "evidence": "approximate"
   },
@@ -10829,7 +10829,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-055"
     },
     "evidence": "approximate"
   },
@@ -10851,7 +10851,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-056"
     },
     "evidence": "approximate"
   },
@@ -10873,7 +10873,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-057"
     },
     "evidence": "approximate"
   },
@@ -10895,7 +10895,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-058"
     },
     "evidence": "approximate"
   },
@@ -10917,7 +10917,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-059"
     },
     "evidence": "approximate"
   },
@@ -10939,7 +10939,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-001"
     },
     "evidence": "approximate"
   },
@@ -10961,7 +10961,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-002"
     },
     "evidence": "approximate"
   },
@@ -10983,7 +10983,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-003"
     },
     "evidence": "approximate"
   },
@@ -11005,7 +11005,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-004"
     },
     "evidence": "approximate"
   },
@@ -11027,7 +11027,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Watson Bay",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-005"
     },
     "evidence": "approximate"
   },
@@ -11049,7 +11049,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-006"
     },
     "evidence": "approximate"
   },
@@ -11071,7 +11071,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Watson Bay",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-007"
     },
     "evidence": "approximate"
   },
@@ -11093,7 +11093,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-008"
     },
     "evidence": "approximate"
   },
@@ -11115,7 +11115,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-009"
     },
     "evidence": "approximate"
   },
@@ -11137,7 +11137,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-010"
     },
     "evidence": "approximate"
   },
@@ -11159,7 +11159,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-011"
     },
     "evidence": "approximate"
   },
@@ -11181,7 +11181,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-012"
     },
     "evidence": "approximate"
   },
@@ -11203,7 +11203,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-013"
     },
     "evidence": "approximate"
   },
@@ -11225,7 +11225,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-014"
     },
     "evidence": "approximate"
   },
@@ -11247,7 +11247,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-015"
     },
     "evidence": "approximate"
   },
@@ -11269,7 +11269,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-016"
     },
     "evidence": "approximate"
   },
@@ -11291,7 +11291,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-017"
     },
     "evidence": "approximate"
   },
@@ -11313,7 +11313,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-018"
     },
     "evidence": "approximate"
   },
@@ -11335,7 +11335,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-019"
     },
     "evidence": "approximate"
   },
@@ -11357,7 +11357,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-020"
     },
     "evidence": "approximate"
   },
@@ -11379,7 +11379,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-021"
     },
     "evidence": "approximate"
   },
@@ -11401,7 +11401,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-022"
     },
     "evidence": "approximate"
   },
@@ -11423,7 +11423,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-023"
     },
     "evidence": "approximate"
   },
@@ -11445,7 +11445,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-024"
     },
     "evidence": "approximate"
   },
@@ -11467,7 +11467,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-025"
     },
     "evidence": "approximate"
   },
@@ -11489,7 +11489,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-026"
     },
     "evidence": "approximate"
   },
@@ -11511,7 +11511,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-027"
     },
     "evidence": "approximate"
   },
@@ -11533,7 +11533,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-028"
     },
     "evidence": "approximate"
   },
@@ -11555,7 +11555,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-029"
     },
     "evidence": "approximate"
   },
@@ -11577,7 +11577,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-030"
     },
     "evidence": "approximate"
   },
@@ -11599,7 +11599,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Capri",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-031"
     },
     "evidence": "approximate"
   },
@@ -11621,7 +11621,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-032"
     },
     "evidence": "approximate"
   },
@@ -11643,7 +11643,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-033"
     },
     "evidence": "approximate"
   },
@@ -11665,7 +11665,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-034"
     },
     "evidence": "approximate"
   },
@@ -11687,7 +11687,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-035"
     },
     "evidence": "approximate"
   },
@@ -11709,7 +11709,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-036"
     },
     "evidence": "approximate"
   },
@@ -11731,7 +11731,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-037"
     },
     "evidence": "approximate"
   },
@@ -11753,7 +11753,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-038"
     },
     "evidence": "approximate"
   },
@@ -11775,7 +11775,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-039"
     },
     "evidence": "approximate"
   },
@@ -11797,7 +11797,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-040"
     },
     "evidence": "approximate"
   },
@@ -11819,7 +11819,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-041"
     },
     "evidence": "approximate"
   },
@@ -11841,7 +11841,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-042"
     },
     "evidence": "approximate"
   },
@@ -11863,7 +11863,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-043"
     },
     "evidence": "approximate"
   },
@@ -11885,7 +11885,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-044"
     },
     "evidence": "approximate"
   },
@@ -11907,7 +11907,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-045"
     },
     "evidence": "approximate"
   },
@@ -11929,7 +11929,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-046"
     },
     "evidence": "approximate"
   },
@@ -11951,7 +11951,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-047"
     },
     "evidence": "approximate"
   },
@@ -11973,7 +11973,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-048"
     },
     "evidence": "approximate"
   },
@@ -11995,7 +11995,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-049"
     },
     "evidence": "approximate"
   },
@@ -12017,7 +12017,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-050"
     },
     "evidence": "approximate"
   },
@@ -12039,7 +12039,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-051"
     },
     "evidence": "approximate"
   },
@@ -12061,7 +12061,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-052"
     },
     "evidence": "approximate"
   },
@@ -12083,7 +12083,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-053"
     },
     "evidence": "approximate"
   },
@@ -12105,7 +12105,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-054"
     },
     "evidence": "approximate"
   },
@@ -12127,7 +12127,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-055"
     },
     "evidence": "approximate"
   },
@@ -12149,7 +12149,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-056"
     },
     "evidence": "approximate"
   },
@@ -12171,7 +12171,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-057"
     },
     "evidence": "approximate"
   },
@@ -12193,7 +12193,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-058"
     },
     "evidence": "approximate"
   },
@@ -12215,7 +12215,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-059"
     },
     "evidence": "approximate"
   },
@@ -12237,7 +12237,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-060"
     },
     "evidence": "approximate"
   },
@@ -12259,7 +12259,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-061"
     },
     "evidence": "approximate"
   },
@@ -12281,7 +12281,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-062"
     },
     "evidence": "approximate"
   },
@@ -12303,7 +12303,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-063"
     },
     "evidence": "approximate"
   },
@@ -12325,7 +12325,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-064"
     },
     "evidence": "approximate"
   },
@@ -12347,7 +12347,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-065"
     },
     "evidence": "approximate"
   },
@@ -12369,7 +12369,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-066"
     },
     "evidence": "approximate"
   },
@@ -12391,7 +12391,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-067"
     },
     "evidence": "approximate"
   },
@@ -12413,7 +12413,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-068"
     },
     "evidence": "approximate"
   },
@@ -12435,7 +12435,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-069"
     },
     "evidence": "approximate"
   },
@@ -12457,7 +12457,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-071"
     },
     "evidence": "approximate"
   },
@@ -12479,7 +12479,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-072"
     },
     "evidence": "approximate"
   },
@@ -12501,7 +12501,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-073"
     },
     "evidence": "approximate"
   },
@@ -12523,7 +12523,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Gloriana Key",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-074"
     },
     "evidence": "approximate"
   },
@@ -12545,7 +12545,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Watson Bay",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-075"
     },
     "evidence": "approximate"
   },
@@ -12567,7 +12567,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-076"
     },
     "evidence": "approximate"
   },
@@ -12589,7 +12589,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-077"
     },
     "evidence": "approximate"
   },
@@ -12611,7 +12611,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-078"
     },
     "evidence": "approximate"
   },
@@ -12633,7 +12633,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-079"
     },
     "evidence": "approximate"
   },
@@ -12655,7 +12655,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-080"
     },
     "evidence": "approximate"
   },
@@ -12677,7 +12677,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-081"
     },
     "evidence": "approximate"
   },
@@ -12699,7 +12699,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-082"
     },
     "evidence": "approximate"
   },
@@ -12721,7 +12721,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-083"
     },
     "evidence": "approximate"
   },
@@ -12743,7 +12743,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-084"
     },
     "evidence": "approximate"
   },
@@ -12765,7 +12765,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-085"
     },
     "evidence": "approximate"
   },
@@ -12787,7 +12787,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-086"
     },
     "evidence": "approximate"
   },
@@ -12809,7 +12809,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-087"
     },
     "evidence": "approximate"
   },
@@ -12831,7 +12831,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-088"
     },
     "evidence": "approximate"
   },
@@ -12853,7 +12853,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-089"
     },
     "evidence": "approximate"
   },
@@ -12875,7 +12875,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-090"
     },
     "evidence": "approximate"
   },
@@ -12897,7 +12897,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-091"
     },
     "evidence": "approximate"
   },
@@ -12919,7 +12919,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-092"
     },
     "evidence": "approximate"
   },
@@ -12941,7 +12941,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-093"
     },
     "evidence": "approximate"
   },
@@ -12963,7 +12963,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Waning Sands",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-094"
     },
     "evidence": "approximate"
   },
@@ -12985,7 +12985,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Waning Sands",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-095"
     },
     "evidence": "approximate"
   },
@@ -13007,7 +13007,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Waning Sands",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-096"
     },
     "evidence": "approximate"
   },
@@ -13029,7 +13029,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-097"
     },
     "evidence": "approximate"
   },
@@ -13051,7 +13051,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-098"
     },
     "evidence": "approximate"
   },
@@ -13073,7 +13073,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-099"
     },
     "evidence": "approximate"
   },
@@ -13095,7 +13095,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-100"
     },
     "evidence": "approximate"
   },
@@ -13117,7 +13117,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-101"
     },
     "evidence": "approximate"
   },
@@ -13139,7 +13139,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-102"
     },
     "evidence": "approximate"
   },
@@ -13161,7 +13161,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-103"
     },
     "evidence": "approximate"
   },
@@ -13183,7 +13183,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-104"
     },
     "evidence": "approximate"
   },
@@ -13205,7 +13205,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-105"
     },
     "evidence": "approximate"
   },
@@ -13227,7 +13227,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-106"
     },
     "evidence": "approximate"
   },
@@ -13249,7 +13249,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-107"
     },
     "evidence": "approximate"
   },
@@ -13271,7 +13271,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-108"
     },
     "evidence": "approximate"
   },
@@ -13293,7 +13293,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-109"
     },
     "evidence": "approximate"
   },
@@ -13315,7 +13315,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-110"
     },
     "evidence": "approximate"
   },
@@ -13337,7 +13337,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-111"
     },
     "evidence": "approximate"
   },
@@ -13358,7 +13358,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pool-001"
     },
     "evidence": "approximate"
   },
@@ -13379,7 +13379,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-001"
     },
     "evidence": "approximate"
   },
@@ -13400,7 +13400,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-002"
     },
     "evidence": "approximate"
   },
@@ -13421,7 +13421,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-003"
     },
     "evidence": "approximate"
   },
@@ -13442,7 +13442,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-004"
     },
     "evidence": "approximate"
   },
@@ -13463,7 +13463,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-005"
     },
     "evidence": "approximate"
   },
@@ -13484,7 +13484,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-006"
     },
     "evidence": "approximate"
   },
@@ -13505,7 +13505,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-007"
     },
     "evidence": "approximate"
   },
@@ -13526,7 +13526,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-008"
     },
     "evidence": "approximate"
   },
@@ -13547,7 +13547,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-009"
     },
     "evidence": "approximate"
   },
@@ -13568,7 +13568,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-010"
     },
     "evidence": "approximate"
   },
@@ -13589,7 +13589,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-011"
     },
     "evidence": "approximate"
   },
@@ -13610,7 +13610,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-012"
     },
     "evidence": "approximate"
   },
@@ -13631,7 +13631,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-013"
     },
     "evidence": "approximate"
   },
@@ -13652,7 +13652,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-014"
     },
     "evidence": "approximate"
   },
@@ -13673,7 +13673,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-015"
     },
     "evidence": "approximate"
   },
@@ -13694,7 +13694,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-016"
     },
     "evidence": "approximate"
   },
@@ -13715,7 +13715,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-017"
     },
     "evidence": "approximate"
   },
@@ -13736,7 +13736,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-018"
     },
     "evidence": "approximate"
   },
@@ -13757,7 +13757,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-019"
     },
     "evidence": "approximate"
   },
@@ -13778,7 +13778,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-020"
     },
     "evidence": "approximate"
   },
@@ -13799,7 +13799,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-021"
     },
     "evidence": "approximate"
   },
@@ -13820,7 +13820,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-022"
     },
     "evidence": "approximate"
   },
@@ -13841,7 +13841,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-023"
     },
     "evidence": "approximate"
   },
@@ -13862,7 +13862,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-024"
     },
     "evidence": "approximate"
   },
@@ -13883,7 +13883,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-025"
     },
     "evidence": "approximate"
   },
@@ -13904,7 +13904,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-026"
     },
     "evidence": "approximate"
   },
@@ -13925,7 +13925,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-027"
     },
     "evidence": "approximate"
   },
@@ -13946,7 +13946,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Watson Bay",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-028"
     },
     "evidence": "approximate"
   },
@@ -13967,7 +13967,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-029"
     },
     "evidence": "approximate"
   },
@@ -13988,7 +13988,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-030"
     },
     "evidence": "approximate"
   },
@@ -14009,7 +14009,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=arcade-031"
     },
     "evidence": "approximate"
   },
@@ -14031,7 +14031,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-117"
     },
     "evidence": "approximate"
   },
@@ -14053,7 +14053,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-118"
     },
     "evidence": "approximate"
   },
@@ -14075,7 +14075,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-119"
     },
     "evidence": "approximate"
   },
@@ -14097,7 +14097,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-120"
     },
     "evidence": "approximate"
   },
@@ -14119,7 +14119,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-121"
     },
     "evidence": "approximate"
   },
@@ -14141,7 +14141,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-122"
     },
     "evidence": "approximate"
   },
@@ -14163,7 +14163,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-123"
     },
     "evidence": "approximate"
   },
@@ -14185,7 +14185,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-124"
     },
     "evidence": "approximate"
   },
@@ -14207,7 +14207,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-125"
     },
     "evidence": "approximate"
   },
@@ -14229,7 +14229,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-126"
     },
     "evidence": "approximate"
   },
@@ -14251,7 +14251,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-127"
     },
     "evidence": "approximate"
   },
@@ -14273,7 +14273,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-128"
     },
     "evidence": "approximate"
   },
@@ -14295,7 +14295,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-129"
     },
     "evidence": "approximate"
   },
@@ -14317,7 +14317,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-130"
     },
     "evidence": "approximate"
   },
@@ -14339,7 +14339,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-131"
     },
     "evidence": "approximate"
   },
@@ -14361,7 +14361,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-132"
     },
     "evidence": "approximate"
   },
@@ -14383,7 +14383,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-134"
     },
     "evidence": "approximate"
   },
@@ -14405,7 +14405,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-135"
     },
     "evidence": "approximate"
   },
@@ -14427,7 +14427,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-136"
     },
     "evidence": "approximate"
   },
@@ -14449,7 +14449,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-137"
     },
     "evidence": "approximate"
   },
@@ -14471,7 +14471,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Waning Sands",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-081"
     },
     "evidence": "approximate"
   },
@@ -14493,7 +14493,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Waning Sands",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-082"
     },
     "evidence": "approximate"
   },
@@ -14515,7 +14515,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Waning Sands",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-083"
     },
     "evidence": "approximate"
   },
@@ -14537,7 +14537,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-084"
     },
     "evidence": "approximate"
   },
@@ -14559,7 +14559,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-085"
     },
     "evidence": "approximate"
   },
@@ -14581,7 +14581,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-086"
     },
     "evidence": "approximate"
   },
@@ -14603,7 +14603,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-087"
     },
     "evidence": "approximate"
   },
@@ -14625,7 +14625,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-088"
     },
     "evidence": "approximate"
   },
@@ -14647,7 +14647,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-089"
     },
     "evidence": "approximate"
   },
@@ -14669,7 +14669,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-090"
     },
     "evidence": "approximate"
   },
@@ -14691,7 +14691,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-091"
     },
     "evidence": "approximate"
   },
@@ -14713,7 +14713,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-092"
     },
     "evidence": "approximate"
   },
@@ -14735,7 +14735,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-093"
     },
     "evidence": "approximate"
   },
@@ -14757,7 +14757,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-094"
     },
     "evidence": "approximate"
   },
@@ -14779,7 +14779,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-095"
     },
     "evidence": "approximate"
   },
@@ -14801,7 +14801,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-096"
     },
     "evidence": "approximate"
   },
@@ -14823,7 +14823,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-097"
     },
     "evidence": "approximate"
   },
@@ -14845,7 +14845,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-098"
     },
     "evidence": "approximate"
   },
@@ -14867,7 +14867,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-100"
     },
     "evidence": "approximate"
   },
@@ -14889,7 +14889,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-101"
     },
     "evidence": "approximate"
   },
@@ -14911,7 +14911,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-102"
     },
     "evidence": "approximate"
   },
@@ -14933,7 +14933,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Watson Bay",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-103"
     },
     "evidence": "approximate"
   },
@@ -14955,7 +14955,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-072"
     },
     "evidence": "approximate"
   },
@@ -14977,7 +14977,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-074"
     },
     "evidence": "approximate"
   },
@@ -14999,7 +14999,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-075"
     },
     "evidence": "approximate"
   },
@@ -15021,7 +15021,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-076"
     },
     "evidence": "approximate"
   },
@@ -15044,7 +15044,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=fence-010"
     },
     "evidence": "approximate"
   },
@@ -15067,7 +15067,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=fence-011"
     },
     "evidence": "approximate"
   },
@@ -15090,7 +15090,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=fence-012"
     },
     "evidence": "approximate"
   },
@@ -15113,7 +15113,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=fence-013"
     },
     "evidence": "approximate"
   },
@@ -15136,7 +15136,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=fence-014"
     },
     "evidence": "approximate"
   },
@@ -15158,7 +15158,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=footwear-015"
     },
     "evidence": "approximate"
   },
@@ -15180,7 +15180,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=footwear-016"
     },
     "evidence": "approximate"
   },
@@ -15202,7 +15202,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=footwear-017"
     },
     "evidence": "approximate"
   },
@@ -15224,7 +15224,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-060"
     },
     "evidence": "approximate"
   },
@@ -15246,7 +15246,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-061"
     },
     "evidence": "approximate"
   },
@@ -15268,7 +15268,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=gas-station-062"
     },
     "evidence": "approximate"
   },
@@ -15290,7 +15290,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=haircut-019"
     },
     "evidence": "approximate"
   },
@@ -15311,7 +15311,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=mini-golf-001"
     },
     "evidence": "approximate"
   },
@@ -15332,7 +15332,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Waning Sands",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=mini-golf-002"
     },
     "evidence": "approximate"
   },
@@ -15353,7 +15353,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pool-002"
     },
     "evidence": "approximate"
   },
@@ -15374,7 +15374,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Waning Sands",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pool-003"
     },
     "evidence": "approximate"
   },
@@ -15395,7 +15395,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Ambrosia",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pool-004"
     },
     "evidence": "approximate"
   },
@@ -15416,7 +15416,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pool-005"
     },
     "evidence": "approximate"
   },
@@ -15437,7 +15437,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pool-006"
     },
     "evidence": "approximate"
   },
@@ -15458,7 +15458,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pool-007"
     },
     "evidence": "approximate"
   },
@@ -15479,7 +15479,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pool-008"
     },
     "evidence": "approximate"
   },
@@ -15500,7 +15500,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pool-009"
     },
     "evidence": "approximate"
   },
@@ -15521,7 +15521,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pool-010"
     },
     "evidence": "approximate"
   },
@@ -15542,7 +15542,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pool-011"
     },
     "evidence": "approximate"
   },
@@ -15563,7 +15563,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pool-012"
     },
     "evidence": "approximate"
   },
@@ -15584,7 +15584,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Watson Bay",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pool-013"
     },
     "evidence": "approximate"
   },
@@ -15605,7 +15605,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pool-014"
     },
     "evidence": "approximate"
   },
@@ -15626,7 +15626,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pool-015"
     },
     "evidence": "approximate"
   },
@@ -15647,7 +15647,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pool-016"
     },
     "evidence": "approximate"
   },
@@ -15668,7 +15668,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=pool-017"
     },
     "evidence": "approximate"
   },
@@ -15690,7 +15690,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-112"
     },
     "evidence": "approximate"
   },
@@ -15712,7 +15712,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-113"
     },
     "evidence": "approximate"
   },
@@ -15734,7 +15734,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-114"
     },
     "evidence": "approximate"
   },
@@ -15756,7 +15756,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-115"
     },
     "evidence": "approximate"
   },
@@ -15778,7 +15778,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Port Gellhorn",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-116"
     },
     "evidence": "approximate"
   },
@@ -15800,7 +15800,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-117"
     },
     "evidence": "approximate"
   },
@@ -15822,7 +15822,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-118"
     },
     "evidence": "approximate"
   },
@@ -15844,7 +15844,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-119"
     },
     "evidence": "approximate"
   },
@@ -15866,7 +15866,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-120"
     },
     "evidence": "approximate"
   },
@@ -15888,7 +15888,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-121"
     },
     "evidence": "approximate"
   },
@@ -15910,7 +15910,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-122"
     },
     "evidence": "approximate"
   },
@@ -15932,7 +15932,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-123"
     },
     "evidence": "approximate"
   },
@@ -15954,7 +15954,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-124"
     },
     "evidence": "approximate"
   },
@@ -15976,7 +15976,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-125"
     },
     "evidence": "approximate"
   },
@@ -15998,7 +15998,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-126"
     },
     "evidence": "approximate"
   },
@@ -16020,7 +16020,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-127"
     },
     "evidence": "approximate"
   },
@@ -16042,7 +16042,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-128"
     },
     "evidence": "approximate"
   },
@@ -16064,7 +16064,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-129"
     },
     "evidence": "approximate"
   },
@@ -16086,7 +16086,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-130"
     },
     "evidence": "approximate"
   },
@@ -16108,7 +16108,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-131"
     },
     "evidence": "approximate"
   },
@@ -16130,7 +16130,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-132"
     },
     "evidence": "approximate"
   },
@@ -16152,7 +16152,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-133"
     },
     "evidence": "approximate"
   },
@@ -16174,7 +16174,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-134"
     },
     "evidence": "approximate"
   },
@@ -16196,7 +16196,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-135"
     },
     "evidence": "approximate"
   },
@@ -16218,7 +16218,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-136"
     },
     "evidence": "approximate"
   },
@@ -16240,7 +16240,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-137"
     },
     "evidence": "approximate"
   },
@@ -16262,7 +16262,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice Beach",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-138"
     },
     "evidence": "approximate"
   },
@@ -16284,7 +16284,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-139"
     },
     "evidence": "approximate"
   },
@@ -16306,7 +16306,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-140"
     },
     "evidence": "approximate"
   },
@@ -16328,7 +16328,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-141"
     },
     "evidence": "approximate"
   },
@@ -16350,7 +16350,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-142"
     },
     "evidence": "approximate"
   },
@@ -16372,7 +16372,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-143"
     },
     "evidence": "approximate"
   },
@@ -16394,7 +16394,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-144"
     },
     "evidence": "approximate"
   },
@@ -16416,7 +16416,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-145"
     },
     "evidence": "approximate"
   },
@@ -16438,7 +16438,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-146"
     },
     "evidence": "approximate"
   },
@@ -16460,7 +16460,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-147"
     },
     "evidence": "approximate"
   },
@@ -16482,7 +16482,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Hamlet",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-148"
     },
     "evidence": "approximate"
   },
@@ -16504,7 +16504,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-149"
     },
     "evidence": "approximate"
   },
@@ -16526,7 +16526,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Key Lento",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-150"
     },
     "evidence": "approximate"
   },
@@ -16548,7 +16548,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=vehicle-rental-001"
     },
     "evidence": "approximate"
   },
@@ -16570,7 +16570,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Vice City",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=vehicle-rental-002"
     },
     "evidence": "approximate"
   },
@@ -16592,7 +16592,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-138"
     },
     "evidence": "approximate"
   },
@@ -16614,7 +16614,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-071"
     },
     "evidence": "approximate"
   },
@@ -16636,7 +16636,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=vehicle-rental-003"
     },
     "evidence": "approximate"
   },
@@ -16658,7 +16658,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-072"
     },
     "evidence": "approximate"
   },
@@ -16680,7 +16680,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-104"
     },
     "evidence": "approximate"
   },
@@ -16702,7 +16702,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-151"
     },
     "evidence": "approximate"
   },
@@ -16724,7 +16724,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-152"
     },
     "evidence": "approximate"
   },
@@ -16746,7 +16746,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-153"
     },
     "evidence": "approximate"
   },
@@ -16768,7 +16768,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-154"
     },
     "evidence": "approximate"
   },
@@ -16790,7 +16790,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=vehicle-rental-004"
     },
     "evidence": "approximate"
   },
@@ -16812,7 +16812,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-139"
     },
     "evidence": "approximate"
   },
@@ -16834,7 +16834,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=bar-140"
     },
     "evidence": "approximate"
   },
@@ -16856,7 +16856,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-155"
     },
     "evidence": "approximate"
   },
@@ -16878,7 +16878,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-156"
     },
     "evidence": "approximate"
   },
@@ -16900,7 +16900,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-157"
     },
     "evidence": "approximate"
   },
@@ -16922,7 +16922,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-158"
     },
     "evidence": "approximate"
   },
@@ -16944,7 +16944,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-105"
     },
     "evidence": "approximate"
   },
@@ -16966,7 +16966,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=electronics-015"
     },
     "evidence": "approximate"
   },
@@ -16988,7 +16988,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=electronics-016"
     },
     "evidence": "approximate"
   },
@@ -17010,7 +17010,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-073"
     },
     "evidence": "approximate"
   },
@@ -17032,7 +17032,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-074"
     },
     "evidence": "approximate"
   },
@@ -17054,7 +17054,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-075"
     },
     "evidence": "approximate"
   },
@@ -17076,7 +17076,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-076"
     },
     "evidence": "approximate"
   },
@@ -17098,7 +17098,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-077"
     },
     "evidence": "approximate"
   },
@@ -17120,7 +17120,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-106"
     },
     "evidence": "approximate"
   },
@@ -17142,7 +17142,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-107"
     },
     "evidence": "approximate"
   },
@@ -17164,7 +17164,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=vehicle-rental-005"
     },
     "evidence": "approximate"
   },
@@ -17186,7 +17186,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-079"
     },
     "evidence": "approximate"
   },
@@ -17208,7 +17208,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-108"
     },
     "evidence": "approximate"
   },
@@ -17230,7 +17230,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-080"
     },
     "evidence": "approximate"
   },
@@ -17252,7 +17252,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=food-and-drink-037"
     },
     "evidence": "approximate"
   },
@@ -17274,7 +17274,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=food-and-drink-036"
     },
     "evidence": "approximate"
   },
@@ -17296,7 +17296,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=food-and-drink-035"
     },
     "evidence": "approximate"
   },
@@ -17318,7 +17318,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=food-and-drink-034"
     },
     "evidence": "approximate"
   },
@@ -17340,7 +17340,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=clothing-078"
     },
     "evidence": "approximate"
   },
@@ -17362,7 +17362,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-159"
     },
     "evidence": "approximate"
   },
@@ -17384,7 +17384,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=convenience-store-077"
     },
     "evidence": "approximate"
   },
@@ -17406,7 +17406,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-109"
     },
     "evidence": "approximate"
   },
@@ -17428,7 +17428,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=cafe-takeout-110"
     },
     "evidence": "approximate"
   },
@@ -17450,7 +17450,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=electronics-017"
     },
     "evidence": "approximate"
   },
@@ -17472,7 +17472,7 @@ export const GENERATED_FBRITO_SHOP_PLACES: Place[] = [
     "region": "Leonida",
     "source": {
       "title": "Open GTA 6 Map (fbritoferreira) · CC BY 4.0",
-      "url": "https://github.com/fbritoferreira/gta6/blob/77cd5024140f8ff857363998a210750191d9c777/public/data/locations.json"
+      "url": "https://fbritoferreira.github.io/gta6/?id=street-food-160"
     },
     "evidence": "approximate"
   },

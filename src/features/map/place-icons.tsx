@@ -471,12 +471,21 @@ export function kindForPlace(
   // one. A 'retail'-only pin has no specific kind and keeps the layer
   // glyph. Shop kinds are never collectibles, so they never shrink to
   // dots (pinFormForPlace).
+  // v0.33.5 fix (demo, 2026-11-30): 'lootable' joins the same branch.
+  // Lootable IS shops — the enterable ones (44 GTADB places). Before
+  // this, every lootable shop wore the same lootable red (#ff5c5c) and
+  // only the glyph said what it was, so a gas station and a restaurant
+  // read identically at a glance — the "icons are very generic"
+  // complaint in miniature. The 27 lootable places with a shop tag now
+  // wear their kind colour; the 16 'retail'-only ones and the pharmacy
+  // keep the layer red, honestly unspecified.
   if (
     place.layerId === 'shops-style' ||
     place.layerId === 'shops-food' ||
     place.layerId === 'shops-vehicles' ||
     place.layerId === 'shops-pawn' ||
-    place.layerId === 'activities-arcade'
+    place.layerId === 'activities-arcade' ||
+    place.layerId === 'lootable'
   ) {
     const SHOP_KINDS: ShopKindId[] = [
       'clothes', 'hair-salon', 'shoe-shop', 'tattoo', 'restaurant',
@@ -499,6 +508,7 @@ export function kindForPlace(
       ['#nightclub', 'nightclub'],
       ['#stripclub', 'nightclub'],
       ['#supermarket', 'convenience-store'],
+      ['supermarket', 'convenience-store'],
       ['#liquor', 'liquor-store'],
       ['#electronics', 'electronics'],
       ['#modshop', 'mod-shop'],
@@ -508,6 +518,7 @@ export function kindForPlace(
       ['#rental', 'vehicle-rental'],
       ['#fence', 'pawn-shop'],
       ['#vendor', 'street-food'],
+      ['fastfood', 'restaurant'],
     ];
     for (const [tag, kind] of GTADB_TAG_KIND) {
       if (place.tags.includes(tag)) return kind;

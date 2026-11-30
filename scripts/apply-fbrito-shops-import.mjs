@@ -180,7 +180,13 @@ export function pinFor(entry) {
     ],
     region: entry.area ?? 'Leonida',
     source: entry.method === 'fbrito'
-      ? { title: 'Open GTA 6 Map (fbritoferreira) · CC BY 4.0', url: entry.sourceUrl }
+      ? {
+          title: 'Open GTA 6 Map (fbritoferreira) · CC BY 4.0',
+          // The per-record viewer page, same as the card/collectible
+          // pins — the manifest keeps the pinned-file blob URL as the
+          // audit-trail sourceUrl; the sheet links the record itself.
+          url: `https://fbritoferreira.github.io/gta6/?id=${entry.fbritoId}`,
+        }
       : { title: 'gtatown public API', url: entry.sourceUrl },
     evidence: 'approximate',
   };

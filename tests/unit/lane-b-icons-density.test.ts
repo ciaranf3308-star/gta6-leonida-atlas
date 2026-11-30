@@ -203,6 +203,19 @@ describe('v0.33 Lane B — D-2 icon taxonomy', () => {
     expect(kindForPlace(fakePlace(['#tattoos'], 'shops-style'))).toBe('tattoo');
     expect(kindForPlace(fakePlace(['#fence'], 'shops-pawn'))).toBe('pawn-shop');
     expect(kindForPlace(fakePlace(['#vendor'], 'shops-food'))).toBe('street-food');
+    // Lootable is the enterable shops — the same GTADB shops, the same
+    // kinds (demo, 2026-11-30: all 44 wore the same lootable red
+    // before this, so a gas station and a restaurant read identically).
+    expect(kindForPlace(fakePlace(['#gas', 'enterable', 'retail'], 'lootable'))).toBe('gas-station');
+    expect(kindForPlace(fakePlace(['#supermarket', 'enterable'], 'lootable'))).toBe('convenience-store');
+    expect(kindForPlace(fakePlace(['#bar', 'enterable', 'leisure'], 'lootable'))).toBe('bar');
+    expect(kindForPlace(fakePlace(['#food', 'enterable', 'l1', 'restaurant'], 'lootable'))).toBe('restaurant');
+    expect(kindForPlace(fakePlace(['#liquor', 'enterable', 'l1'], 'lootable'))).toBe('liquor-store');
+    expect(kindForPlace(fakePlace(['#electronics', 'closed', 'enterable', 'retail'], 'lootable'))).toBe('electronics');
+    // A 'retail'-only lootable shop has no specific kind and keeps the
+    // layer red; the pharmacy has no shop kind either.
+    expect(kindForPlace(fakePlace(['enterable', 'retail'], 'lootable'))).toBeNull();
+    expect(kindForPlace(fakePlace(['#pharmacy', 'enterable', 'retail'], 'lootable'))).toBeNull();
   });
 
   it('kind resolution never claims personal markers or unkinded places', () => {

@@ -297,7 +297,9 @@ describe('fbrito shops import — pins file', () => {
       expect(pin.source.url).toMatch(/^https:\/\//);
       if (pin.tags.includes('fbrito-import')) {
         expect(pin.source.title).toMatch(/Open GTA 6 Map.*CC BY 4\.0/);
-        expect(pin.source.url).toContain('fbritoferreira/gta6');
+        // The per-record viewer page (same as the card/collectible
+        // pins) — the manifest keeps the pinned-file blob URL.
+        expect(pin.source.url).toBe(`https://fbritoferreira.github.io/gta6/?id=${entry.fbritoId}`);
       } else {
         expect(pin.tags).toContain('gtatown-api');
         expect(pin.source.title).toBe('gtatown public API');
@@ -474,6 +476,11 @@ describe('fbrito shops import — Ask routing', () => {
     expect(shopKindTagsForQuestion('where is a pawn shop?')).toEqual(['pawn-shop', '#fence']);
     const result = retrieveForAsk({ question: 'where is a pawn shop?', places, layers: layers(), filters });
     expect(result.requestedLayerIds).toContain('shops-pawn');
+    // The highlight chip reads requestedLayerNames[0] — the narrowed
+    // kind's layer leads, so the chip says "Pawn shops", not "Weapons
+    // shops" (the first shops-* layer in registry order).
+    expect(result.requestedLayerIds[0]).toBe('shops-pawn');
+    expect(result.requestedLayerNames[0]).toBe('Pawn shops');
     // 17 imported pawn pins + the 2 GTADB #fence places (uncertain,
     // demolished — still pawn shops, flagged as such).
     expect(result.records).toHaveLength(19);
@@ -492,11 +499,21 @@ describe('fbrito shops import — Ask routing', () => {
     expect(shopKindTagsForQuestion('where can I play pool?')).toEqual(['pool']);
     const result = retrieveForAsk({ question: 'where can I play pool?', places, layers: layers(), filters });
     expect(result.requestedLayerIds).toEqual(['activities-arcade']);
+    expect(result.requestedLayerNames[0]).toBe('Arcades & games');
     expect(result.records).toHaveLength(17);
     expect(result.records.every((p) => p.tags.includes('pool'))).toBe(true);
     // Not the Starlet Motel swimming pool, not an arcade cabinet.
     expect(result.records.map((p) => p.id)).not.toContain('L1159');
     expect(result.records.some((p) => p.tags.includes('arcade'))).toBe(false);
+  });
+
+  it('a gas question labels its highlight "Vehicle services", not the first shops layer', () => {
+    const result = retrieveForAsk({ question: 'where is a gas station?', places, layers: layers(), filters });
+    expect(result.requestedLayerIds[0]).toBe('shops-vehicles');
+    expect(result.requestedLayerNames[0]).toBe('Vehicle services');
+    // 51 gas-station-tagged places in the catalogue, capped at 30.
+    expect(result.records).toHaveLength(30);
+    expect(result.records.every((p) => p.tags.includes('gas-station') || p.tags.includes('#gas'))).toBe(true);
   });
 
   it('a rental question answers with the 5 vehicle-rental pins', () => {
