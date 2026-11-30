@@ -11,12 +11,17 @@
  * Hard lines (§3.3), as rendered:
  * - Uncollected cards show name + variant + silhouette only — NEVER
  *   artwork, never printed text, never a flip. The silhouette is a
- *   generic set-coloured card back (CSS only).
+ *   generic set-coloured card back (CSS only). Bundled art is held to
+ *   the same line: a slot WITH bundled art still shows the silhouette
+ *   until it is collected.
  * - No fake card faces, ever. A collected card's face is the player's
- *   own photo of that card (when they attached one), or the honest
- *   empty slot ("No licensed artwork yet"). AI illustration may
- *   decorate a set cover — this lane ships plain covers, no generated
- *   art anywhere — never a card front.
+ *   own photo of that card (when they attached one), the bundled
+ *   picture where one exists (a Rockstar-owned gameplay screenshot
+ *   from a community guide, bundled under the owner's override —
+ *   never presented as licensed or verified), or the honest empty
+ *   slot ("No published picture for this card yet"). AI illustration
+ *   may decorate a set cover — this lane ships plain covers, no
+ *   generated art anywhere — never a card front.
  * - Rarity effects (CSS frame + sheen) apply ONLY to collected cards.
  * - Sold is a second flag, never conflated with collected: a sold
  *   card keeps its checkbox checked and shows a "Sold" ribbon; the
@@ -146,10 +151,28 @@ function AlbumCard({
           </div>
         ) : artwork.kind === 'photo' ? (
           <img className="album-photo" src={artwork.url} alt={`Your photo of the ${item.name} card`} />
+        ) : artwork.kind === 'bundled' ? (
+          <figure className="album-bundled">
+            <img
+              className="album-photo album-bundled-img"
+              src={artwork.url}
+              alt={`${item.name} card${artwork.backOnly ? ' — back view' : ''}`}
+              loading="lazy"
+            />
+            <figcaption className="album-bundled-caption">
+              {artwork.backOnly && <span className="album-back-badge">Back of card</span>}
+              <span>
+                Card photo:{' '}
+                <a href={artwork.sourceUrl} target="_blank" rel="noreferrer">
+                  {artwork.sourceTitle}
+                </a>
+              </span>
+            </figcaption>
+          </figure>
         ) : (
           <div className="album-art-empty">
-            <span>No licensed artwork yet</span>
-            <small>Card art is Rockstar / Panini art with no licence to bundle — add your own photo of the card instead.</small>
+            <span>No published picture for this card yet</span>
+            <small>Add your own photo of the card instead.</small>
           </div>
         )}
       </div>
@@ -189,6 +212,19 @@ function AlbumCard({
           </div>
           {flipped && (
             <div className="album-card-back">
+              {artwork.kind === 'bundled' && artwork.backUrl && (
+                <figure className="album-bundled">
+                  <img
+                    className="album-back-img"
+                    src={artwork.backUrl}
+                    alt={`Back of the ${item.name} card`}
+                    loading="lazy"
+                  />
+                  <figcaption className="album-bundled-caption">
+                    <span>Back of card</span>
+                  </figcaption>
+                </figure>
+              )}
               {item.printedText ? (
                 <p>{item.printedText}</p>
               ) : (
@@ -347,7 +383,9 @@ export function Album({
       <p className="panel-intro">
         All 480 cards — {counts.found} found
         {counts.sold > 0 ? `, ${counts.sold} sold` : ''}. Uncollected cards show name +
-        silhouette only; the artwork is the reveal, earned by finding the card.
+        silhouette only; the artwork is the reveal, earned by finding the card. Collected
+        cards show their published photo where one exists — Rockstar-owned screenshots
+        from community guides, bundled for personal use and credited per card.
       </p>
       <div className="journal-filters" role="group" aria-label="Filter album cards">
         {ALBUM_FILTERS.map((option) => (

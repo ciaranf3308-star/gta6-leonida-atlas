@@ -14,9 +14,16 @@
  * Line 2 of §3.3 is absolute: a card FACE is never an AI illustration
  * — `ai-illustration` may decorate a set cover or a card back, never
  * a front.
+ *
+ * `bundled` is a Rockstar-owned gameplay screenshot bundled in this
+ * personal app under the owner's explicit override (2026-11-30) —
+ * never licensed, never verified; see
+ * hidden_files/v0337-cardart/COVERAGE.md. It appears only on
+ * collected cards, never on uncollected ones (enforced in
+ * albumArtwork, not just in the component).
  */
 export interface ArtworkRef {
-  kind: 'official' | 'photo' | 'ai-illustration' | 'silhouette';
+  kind: 'official' | 'photo' | 'ai-illustration' | 'silhouette' | 'bundled';
   /** Local blob id for 'photo'; asset path for the rest. */
   url: string;
   sourceTitle: string;

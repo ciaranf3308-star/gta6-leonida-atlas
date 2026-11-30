@@ -97,7 +97,18 @@ export function isSetComplete(db: GameDatabase, setId: string): boolean {
 export type AlbumArtwork =
   | { kind: 'silhouette' }
   | { kind: 'empty' }
-  | { kind: 'photo'; url: string };
+  | { kind: 'photo'; url: string }
+  | {
+      kind: 'bundled';
+      /** Full asset URL (base-prefixed) for the face shown. */
+      url: string;
+      /** Full asset URL for the back, when a front+back pair exists. */
+      backUrl: string | null;
+      /** True when the only published picture is the back of the card. */
+      backOnly: boolean;
+      sourceTitle: string;
+      sourceUrl: string;
+    };
 
 /**
  * What the card face shows (addendum §3.3, the two hard lines).
@@ -105,20 +116,42 @@ export type AlbumArtwork =
  * - Uncollected: silhouette ONLY — name + silhouette, never artwork.
  *   A photo URL passed for an uncollected card is ignored on purpose:
  *   the artwork is the reveal, earned by finding the card. There is
- *   no branch that returns a photo for an uncollected card.
+ *   no branch that returns a photo for an uncollected card. Bundled
+ *   art is held to the same line: a slot WITH bundled art still shows
+ *   the silhouette until it is collected.
  * - Collected + the player's own photo: the photo, labelled as theirs.
- * - Collected + no photo: the honest empty slot — "No licensed
- *   artwork yet". No fake face is ever generated: no AI illustration
- *   may decorate a card front, so this function has no such branch.
+ * - Collected + no photo + bundled art: the bundled picture — the
+ *   front where one exists, else the back, labelled "Back of card".
+ *   Bundled art is a Rockstar-owned gameplay screenshot from a
+ *   community guide, bundled under the owner's override; it is never
+ *   presented as licensed or verified (the record's license says so).
+ * - Collected + no photo + no bundled art: the honest empty slot —
+ *   "No published picture for this card yet". No fake face is ever
+ *   generated: no AI illustration may decorate a card front, so this
+ *   function has no such branch.
  */
 export function albumArtwork(
   item: CollectibleItem,
   found: boolean,
   photoUrl: string | null,
 ): AlbumArtwork {
-  void item;
   if (!found) return { kind: 'silhouette' };
   if (photoUrl) return { kind: 'photo', url: photoUrl };
+  const front = item.artwork.front;
+  const back = item.artwork.back;
+  if (front?.kind === 'bundled' || back?.kind === 'bundled') {
+    const shown = front ?? back;
+    if (!shown) return { kind: 'empty' };
+    const base = import.meta.env.BASE_URL;
+    return {
+      kind: 'bundled',
+      url: `${base}${shown.url}`,
+      backUrl: front && back ? `${base}${back.url}` : null,
+      backOnly: !front && !!back,
+      sourceTitle: shown.sourceTitle,
+      sourceUrl: shown.sourceUrl,
+    };
+  }
   return { kind: 'empty' };
 }
 
