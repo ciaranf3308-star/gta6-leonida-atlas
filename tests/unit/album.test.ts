@@ -15,17 +15,18 @@ import type { Place } from '../../src/domain/types';
 import type { StorageLike } from '../../src/features/categorise/storage';
 import { recordCompletion, recordSale, undoSale } from '../../src/features/completion/record';
 import {
-  ALBUM_FILTERS,
   albumArtwork,
-  albumCounts,
   albumSlots,
-  allAlbumSlots,
   isSetComplete,
   rarityFrameClass,
-  slotMatchesFilter,
   soldIdsFromStates,
 } from '../../src/features/album/album';
-import { Album } from '../../src/features/album/Album';
+import {
+  COLLECTION_FILTERS,
+  collectionCounts,
+  itemMatchesCollectionFilter,
+} from '../../src/features/collections/collections';
+import { Collections } from '../../src/features/collections/Collections';
 
 const snapshot = JSON.parse(
   readFileSync(
@@ -68,10 +69,9 @@ function memoryStorage(initial: Record<string, string> = {}): StorageLike {
   };
 }
 
-describe('Album — the 480 slots, as a view over the same log (addendum §3.2)', () => {
+describe('Collections — the 480 slots, as one flow over the same log (addendum §3.2, v0.34.0)', () => {
   it('renders all 480 checklist slots across the 18 sets', () => {
     const db = buildGameDatabase({ places });
-    expect(allAlbumSlots(db)).toHaveLength(480);
     expect([...db.sets.values()]).toHaveLength(18);
     const perSet = [...db.sets.values()].reduce((sum, set) => sum + albumSlots(db, set.id).length, 0);
     expect(perSet).toBe(480);
@@ -81,34 +81,40 @@ describe('Album — the 480 slots, as a view over the same log (addendum §3.2)'
     expect(albumSlots(db, 'delights-dancers').every((item) => item.checklistSlot)).toBe(true);
   });
 
-  it('counts found/remaining/unpositioned/sold from the completion log + sold join', () => {
+  it('counts found/remaining/unpositioned from the completion log; sold stays a join, never a count', () => {
     const db = dbWithCollected(VICKI);
-    const counts = albumCounts(db, new Set());
-    expect(counts).toEqual({ all: 480, found: 1, remaining: 479, unpositioned: 94, sold: 0 });
+    const counts = collectionCounts(db);
+    expect(counts).toEqual({
+      all: 2535,
+      found: 1,
+      remaining: 2534,
+      unpositioned: 211,
+      slots: 480,
+      extras: 117,
+      other: 1938,
+    });
     const sold = soldIdsFromStates([{ itemId: VICKI, soldAt: '2026-11-26T10:00:00.000Z' }]);
-    expect(albumCounts(db, sold).sold).toBe(1);
+    expect(sold.size).toBe(1);
     // An undone sale (soldAt null) is the audit trail, not a sold card.
     expect(soldIdsFromStates([{ itemId: VICKI, soldAt: null }]).size).toBe(0);
     expect(isSetComplete(db, 'delights-dancers')).toBe(false);
     expect(setProgress(db, 'delights-dancers').found).toBe(1);
   });
 
-  it('filters: found / remaining / unpositioned / sold', () => {
+  it('filters: all / found / remaining / unpositioned', () => {
     const db = dbWithCollected(VICKI);
     const vicki = db.items.get(VICKI)!;
-    expect(slotMatchesFilter(vicki, true, false, 'found')).toBe(true);
-    expect(slotMatchesFilter(vicki, true, false, 'remaining')).toBe(false);
-    expect(slotMatchesFilter(vicki, true, true, 'sold')).toBe(true);
-    expect(slotMatchesFilter(vicki, false, false, 'sold')).toBe(false);
-    expect(slotMatchesFilter(vicki, true, false, 'unpositioned')).toBe(
+    expect(itemMatchesCollectionFilter(vicki, true, 'found')).toBe(true);
+    expect(itemMatchesCollectionFilter(vicki, true, 'remaining')).toBe(false);
+    expect(itemMatchesCollectionFilter(vicki, true, 'unpositioned')).toBe(
       vicki.placement !== 'pinned',
     );
-    expect(ALBUM_FILTERS.map((option) => option.id)).toEqual([
+    expect(itemMatchesCollectionFilter(vicki, true, 'all')).toBe(true);
+    expect(COLLECTION_FILTERS.map((option) => option.id)).toEqual([
       'all',
       'found',
       'remaining',
       'unpositioned',
-      'sold',
     ]);
   });
 
@@ -127,7 +133,7 @@ describe('Album — the 480 slots, as a view over the same log (addendum §3.2)'
   });
 });
 
-describe('Album artwork — the two hard lines (addendum §3.3)', () => {
+describe('Card artwork — the two hard lines (addendum §3.3)', () => {
   it('an uncollected card NEVER renders artwork — even when a photo URL is handed in', () => {
     const db = buildGameDatabase({ places });
     const vicki = db.items.get(VICKI)!;
@@ -150,7 +156,7 @@ describe('Album artwork — the two hard lines (addendum §3.3)', () => {
     expect(albumArtwork(angel, true, null)).toEqual({ kind: 'empty' });
   });
 
-  it('a collected card with bundled art shows it (front + back, credited) — never uncollected', () => {
+  it('a collected card with bundled art shows it (front + back) — never uncollected', () => {
     const db = buildGameDatabase({ places });
     const vicki = db.items.get(VICKI)!;
     // Uncollected stays silhouette even though the slot HAS bundled art.
@@ -182,45 +188,70 @@ describe('Album artwork — the two hard lines (addendum §3.3)', () => {
     expect(art.backUrl).toBeNull();
   });
 
-  it('renders all 480 slots with uncollected concealed: silhouettes, no <img> anywhere', () => {
+  it('renders all 2,535 rows with uncollected concealed: silhouettes, no <img> anywhere', () => {
     const db = buildGameDatabase({ places });
-    const html = renderToStaticMarkup(createElement(Album, { db }));
-    expect(html).toContain('All 480 cards');
-    expect(html).toContain('0 found');
+    const html = renderToStaticMarkup(createElement(Collections, { db }));
+    expect(html).toContain('18 sets · 480 cards · 0 found');
     expect(html).toContain('Vicki');
-    expect(html).toContain('album-silhouette');
-    // 480 card tiles, one per slot — and no artwork element at all
-    // while nothing is collected (no fake faces, no photos).
-    expect(html.match(/album-card /g)?.length ?? 0).toBe(480);
+    // One thumb per row — 480 slots + 117 extras + 1,938 other — and
+    // no artwork element at all while nothing is collected (no fake
+    // faces, no photos).
+    expect(html.match(/class="collections-thumb"/g)?.length ?? 0).toBe(2535);
+    expect(html).toContain('collections-thumb-silhouette');
     expect(html).not.toContain('<img');
     expect(html).not.toContain('No licensed artwork yet');
+    // v0.34.0: the card face stands alone — no caption, no source
+    // line, no confidence, no confirmation block anywhere in the flow.
+    expect(html).not.toContain('Card photo:');
+    expect(html).not.toContain('% sure');
+    expect(html).not.toContain('Source:');
+    expect(html).not.toContain('Match the unplaced cards');
   });
 
-  it('a collected card with no art renders found state, flip affordance and rarity frame — still no <img>', () => {
+  it('a collected card with no art renders found state and the honest empty slot in its detail — still no <img>', () => {
     const db = dbWithCollected(FLAMINGO_NO_ART);
-    const html = renderToStaticMarkup(createElement(Album, { db }));
-    expect(html).toContain('1 found');
+    const html = renderToStaticMarkup(
+      createElement(Collections, {
+        db,
+        onSelectPlace: () => {},
+        initialOpenSetId: 'vice-city-flamingos',
+        initialSelectedItemId: FLAMINGO_NO_ART,
+      }),
+    );
+    expect(html).toContain('1 / 24 found');
     expect(html).toContain('Collected ✓');
-    expect(html).toContain('Flip card');
     expect(html).toContain('No published picture for this card yet');
+    expect(html).toContain('Unmark found');
     expect(html).not.toContain('<img');
     const angel = db.items.get(FLAMINGO_NO_ART)!;
     expect(html).toContain(rarityFrameClass(angel));
   });
 
-  it('a collected card with bundled art renders the picture + credit, with a flip affordance for its back', () => {
+  it('a collected card with bundled art renders the picture in its detail, with a flip to its back — and no caption', () => {
     const db = dbWithCollected(VICKI);
-    const html = renderToStaticMarkup(createElement(Album, { db }));
-    expect(html).toContain('1 found');
+    const html = renderToStaticMarkup(
+      createElement(Collections, {
+        db,
+        onSelectPlace: () => {},
+        initialOpenSetId: 'delights-dancers',
+        initialSelectedItemId: VICKI,
+      }),
+    );
+    expect(html).toContain('1 / 18 found');
     expect(html).toContain('<img');
     expect(html).toContain('delights-dancers--vicki--standard-front.webp');
-    expect(html).toContain('Card photo:');
-    expect(html).toContain('GTADB');
-    expect(html).toContain('Flip card');
+    expect(html).toContain('Show back of card');
+    expect(html).toContain('Show on map');
+    expect(html).toContain('Unmark found');
+    // The picture stands alone: attribution lives in the data file,
+    // not on the card.
+    expect(html).not.toContain('Card photo:');
+    expect(html).not.toContain('GTADB');
+    expect(html).not.toContain('% sure');
   });
 });
 
-describe('recordSale — collected-first validation, sold never moves progress (addendum §3.4)', () => {
+describe('recordSale — collected-first validation, sold never moves a set count (addendum §3.4)', () => {
   let repo: AtlasDatabase;
   let storage: StorageLike;
   beforeEach(() => {
@@ -239,7 +270,7 @@ describe('recordSale — collected-first validation, sold never moves progress (
     expect(await repo.loadPersonalItemStates()).toHaveLength(0);
   });
 
-  it('records the sale after collecting; the set still counts the card and Progress is unchanged', async () => {
+  it('records the sale after collecting; the set still counts the card', async () => {
     const collected = await recordCompletion(
       { target: { type: 'item', id: VICKI }, verb: 'collected' },
       deps(),
@@ -253,7 +284,7 @@ describe('recordSale — collected-first validation, sold never moves progress (
     // The completion log is untouched by the sale — no record added.
     const { records } = await repo.loadCompletion();
     expect(records.filter((record) => record.target.id === VICKI)).toHaveLength(1);
-    // Progress still counts the card.
+    // The set still counts the card.
     const after = await recordCompletion(
       { target: { type: 'item', id: VICKI }, verb: 'collected' },
       deps(),

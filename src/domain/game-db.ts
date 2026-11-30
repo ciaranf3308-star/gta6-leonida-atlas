@@ -197,7 +197,7 @@ export interface CollectibleItem {
   kind: ItemKind;
   setId: string | null; // null for un-set items (meditations, flamingos)
   /** Host location when pinned; NULL when unpinned — the item still exists
-   *  in the journal, searchable, checkable, with placement 'area-known'
+   *  in Collections, searchable, checkable, with placement 'area-known'
    *  or 'unmapped'. 440 of 480 cards are null today. */
   locationId: string | null;
   placement: Placement;

@@ -27,7 +27,6 @@ import {
 import BottomNav, { NAV_TABS } from '../../src/app/BottomNav';
 import MapFilterSheet, { hideCompletedChecked } from '../../src/features/map/MapFilterSheet';
 import { CollectionsPanel, FindPanel, Sidebar } from '../../src/app/Sidebar';
-import { ProgressPanel } from '../../src/features/completion/ProgressPanel';
 import { useUiStore } from '../../src/stores/atlas';
 
 const snapshot = JSON.parse(
@@ -74,29 +73,20 @@ afterEach(async () => {
 });
 const deps = () => ({ repository: repo, places, storage });
 
-describe('four-tab nav (step 5)', () => {
-  it('is exactly Map, Collections, Progress, Ask — no Find, no Layers, no Saved', () => {
-    expect(NAV_TABS.map((tab) => tab.id)).toEqual([
-      'map',
-      'collections',
-      'progress',
-      'ask',
-    ]);
-    expect(NAV_TABS.map((tab) => tab.label)).toEqual([
-      'Map',
-      'Collections',
-      'Progress',
-      'Ask',
-    ]);
+describe('three-tab nav (step 5; v0.34.0: Progress is gone — Collections is the one flow)', () => {
+  it('is exactly Map, Collections, Ask — no Progress, no Find, no Layers, no Saved', () => {
+    expect(NAV_TABS.map((tab) => tab.id)).toEqual(['map', 'collections', 'ask']);
+    expect(NAV_TABS.map((tab) => tab.label)).toEqual(['Map', 'Collections', 'Ask']);
   });
 
-  it('renders the four labelled tabs and nothing else', () => {
+  it('renders the three labelled tabs and nothing else', () => {
     const html = renderToStaticMarkup(
       createElement(BottomNav, { onNavigate: () => {} }),
     );
-    for (const label of ['Map', 'Collections', 'Progress', 'Ask']) {
+    for (const label of ['Map', 'Collections', 'Ask']) {
       expect(html).toContain(label);
     }
+    expect(html).not.toContain('>Progress<');
     expect(html).not.toContain('>Find<');
     expect(html).not.toContain('>Layers<');
     expect(html).not.toContain('>Saved<');
@@ -121,7 +111,6 @@ describe('four-tab nav (step 5)', () => {
         places: [],
         allPlaces: [],
         db: null,
-        progress: [],
         anyPublicLayerVisible: false,
         showingCount: 0,
         onSelect: () => {},
@@ -131,47 +120,43 @@ describe('four-tab nav (step 5)', () => {
   });
 });
 
-describe('tab homes — §6.5c re-homing (step 5)', () => {
-  it('Progress holds the completion panel and the per-layer rows', () => {
-    const html = renderToStaticMarkup(
-      createElement(ProgressPanel, {
-        progress: [
-          { layerId: 'lootable', name: 'Lootable', total: 47, found: 3, explored: 5 },
-        ],
-        // Step 6: the dashboard reads the completion log, so the
-        // panel takes the database — the old localStorage tally panel
-        // it replaced read 0 after migration.
-        db: buildFullDb(),
-      }),
-    );
-    expect(html).toContain('100% completion');
-    expect(html).toContain('Recorded');
-    expect(html).toContain('Reconciled');
-    expect(html).toContain('Estimated');
-    expect(html).toContain('Progress by layer');
-    expect(html).toContain('Lootable');
-    expect(html).toContain('3 of 47 found');
-    expect(html).not.toContain('Trading cards');
-    expect(html).not.toContain('Add to the map');
-  });
-
-  it('Collections holds the library, the journal and Add to the map', () => {
+describe('tab homes — §6.5c re-homing (step 5; v0.34.0: Progress folded into Collections)', () => {
+  it('there is no Progress surface any more — Collections carries the counts on its set rows', () => {
     const html = renderToStaticMarkup(
       createElement(CollectionsPanel, {
-        // Step 6: the per-set layer list (TradingCardSets) is replaced
-        // by the journal — every set, every item, pinned or not.
+        db: buildFullDb(),
+        onSelect: () => {},
+      }),
+    );
+    expect(html).not.toContain('100% completion');
+    expect(html).not.toContain('Progress by layer');
+    expect(html).not.toContain('Recorded');
+    expect(html).not.toContain('Reconciled');
+    expect(html).not.toContain('Estimated');
+    // The counts survive, on the set rows: "0 / 18 found" per set.
+    expect(html).toContain('0 / 18 found');
+    expect(html).toContain('Delights Dancers');
+  });
+
+  it('Collections holds the sets, the cards, Your places and Add to the map', () => {
+    const html = renderToStaticMarkup(
+      createElement(CollectionsPanel, {
+        // v0.34.0: one flow — sets → cards → card detail. The old
+        // per-set layer list is gone; the journal and album are folded
+        // into this one view.
         db: buildFullDb(),
         onSelect: () => {},
       }),
     );
     expect(html).toContain('Favorites');
     expect(html).toContain('My markers');
-    expect(html).toContain('Collections');
-    expect(html).toContain('Trading cards');
     expect(html).toContain('Delights Dancers');
+    expect(html).toContain('Vice City Manatees');
+    expect(html).toContain('Your places');
     expect(html).toContain('Add to the map');
     expect(html).not.toContain('100% completion');
     expect(html).not.toContain('Progress by layer');
+    expect(html).not.toContain('Show where to look');
   });
 
   it('Find is a Map-tab overlay: search field, county/area/kind filters, category tiles', () => {

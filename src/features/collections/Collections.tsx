@@ -211,6 +211,9 @@ function CardDetail({
   const [noteBusy, setNoteBusy] = useState(false);
   const [reportBusy, setReportBusy] = useState(false);
   const [detailError, setDetailError] = useState('');
+  // Front/back flip for bundled art that has both sides. (Keyed by
+  // item id at the call site, so the flip resets per card.)
+  const [showBack, setShowBack] = useState(false);
   const artwork = albumArtwork(item, found, photoUrl);
   const record = found ? collectedRecordFor(db, item.id) : undefined;
   const location = locationTextForItem(db, item);
@@ -273,15 +276,25 @@ function CardDetail({
           <figure className="album-bundled">
             <img
               className="album-photo album-bundled-img"
-              src={artwork.url}
-              alt={`${item.name} card${artwork.backOnly ? ' — back view' : ''}`}
+              src={showBack && artwork.backUrl ? artwork.backUrl : artwork.url}
+              alt={`${item.name} card${artwork.backOnly || showBack ? ' — back view' : ''}`}
               loading="lazy"
             />
-            {artwork.backOnly && (
+            {artwork.backOnly ? (
               <figcaption className="album-bundled-caption">
                 <span className="album-back-badge">Back of card</span>
               </figcaption>
-            )}
+            ) : artwork.backUrl ? (
+              <figcaption className="album-bundled-caption">
+                <button
+                  type="button"
+                  className="text-button"
+                  onClick={() => setShowBack((current) => !current)}
+                >
+                  {showBack ? 'Show front of card' : 'Show back of card'}
+                </button>
+              </figcaption>
+            ) : null}
           </figure>
         ) : (
           <div className="album-art-empty">
@@ -398,6 +411,7 @@ export function Collections({
   photosRefresh = 0,
   initialFilter = 'all',
   initialOpenSetId,
+  initialSelectedItemId,
 }: {
   db: GameDatabase | null;
   onSelectPlace?: (locationId: string) => void;
@@ -408,10 +422,13 @@ export function Collections({
   photosRefresh?: number;
   initialFilter?: CollectionFilter;
   initialOpenSetId?: string;
+  /** Test hook (and future deep-link target): open the card detail for
+   * this item on first render. */
+  initialSelectedItemId?: string;
 }) {
   const [filter, setFilter] = useState<CollectionFilter>(initialFilter);
   const [openSetId, setOpenSetId] = useState<string | null>(initialOpenSetId ?? null);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(initialSelectedItemId ?? null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [photos, setPhotos] = useState<ReadonlyMap<string, string>>(new Map());
@@ -514,6 +531,7 @@ export function Collections({
     return (
       <section className="collections" aria-label="Collections">
         <CardDetail
+          key={selectedItem.id}
           item={selectedItem}
           db={db}
           photoUrl={photos.get(selectedItem.id) ?? null}

@@ -7,8 +7,8 @@ import {
   CARD_GAP_REASON_COUNT,
   CARD_GAP_REASONS,
 } from '../../src/data/card-gap-reasons.generated';
-import { Album } from '../../src/features/album/Album';
-import { Journal } from '../../src/features/completion/Journal';
+import { Collections } from '../../src/features/collections/Collections';
+import { locationTextForItem } from '../../src/features/collections/collections';
 import { buildGameDatabase, type GameDatabase } from '../../src/domain/game-db';
 
 const snapshot = JSON.parse(
@@ -21,11 +21,16 @@ const snapshot = JSON.parse(
   ),
 );
 
+// Gap (guide shows it, no open dataset gives a position) and
+// no-record (no published position in any open dataset) examples.
+const GAP_SLOT = 'card-checklist:americas-next-top-hooker:angel:bronze';
+const NO_RECORD_SLOT = 'card-checklist:backyard-wrestling:shovel:standard';
+
 function buildDb(): GameDatabase {
   return buildGameDatabase({ places: catalogueFromSnapshot(snapshot) });
 }
 
-describe('Lane D — gap reasons (v0.33, step 4)', () => {
+describe('Lane D — gap reasons (v0.33, step 4; v0.34.0: the reason never renders)', () => {
   it('covers exactly the 94 unmapped slots: 83 gap + 11 no-record', () => {
     const entries = Object.entries(CARD_GAP_REASONS);
     expect(entries).toHaveLength(94);
@@ -61,17 +66,39 @@ describe('Lane D — gap reasons (v0.33, step 4)', () => {
     }
   });
 
-  it('the journal shows each unmapped slot with its reason, never as missing', () => {
+  it('the collections view never renders a gap reason — unmapped slots show their area lead as plain text', () => {
     const db = buildDb();
-    const journal = renderToStaticMarkup(createElement(Journal, { db }));
-    expect(journal.split('Unmapped —').length - 1).toBe(94);
-    expect(journal).toContain('Unmapped — On the community map — no open dataset gives a position');
-    expect(journal).toContain('Unmapped — No published position in any open dataset');
+    const html = renderToStaticMarkup(createElement(Collections, { db }));
+    expect(html).not.toContain('Unmapped —');
+    expect(html).not.toContain('size disputed');
+    expect(html).not.toContain('No published position in any open dataset');
+    expect(html).not.toContain('On the community map — no open dataset gives a position');
+    // The area lead is still there, as the location line — never as
+    // a reason essay.
+    expect(locationTextForItem(db, db.items.get(GAP_SLOT)!).place).toBe('Sandbars');
+    expect(locationTextForItem(db, db.items.get(NO_RECORD_SLOT)!).place).toBe('Wild Hog Point');
   });
 
-  it('the album shows each unmapped slot with its reason', () => {
+  it('an unmapped card detail shows its location in plain text — area lead + spot', () => {
     const db = buildDb();
-    const album = renderToStaticMarkup(createElement(Album, { db }));
-    expect(album.split('Unmapped —').length - 1).toBe(94);
+    const html = renderToStaticMarkup(
+      createElement(Collections, {
+        db,
+        initialOpenSetId: 'americas-next-top-hooker',
+        initialSelectedItemId: GAP_SLOT,
+      }),
+    );
+    expect(html).toContain('Sandbars');
+    expect(html).toContain('Blue Shell Oyster Farms kiosk');
+    expect(html).not.toContain('Unmapped —');
+  });
+
+  it('a card with no published spot at all says so in one plain line', () => {
+    const db = buildDb();
+    // The helper's null path: no host, no area lead, no spot, no
+    // pickup direction — nothing to say beyond the one line.
+    const bare = db.items.get(NO_RECORD_SLOT)!;
+    const withNoLead = { ...bare, areaLead: null, spotDescription: null, pickups: [] };
+    expect(locationTextForItem(db, withNoLead)).toEqual({ place: null, spot: null });
   });
 });

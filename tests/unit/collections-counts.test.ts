@@ -10,7 +10,8 @@ import {
   type GameDatabase,
 } from '../../src/domain/game-db';
 import type { Place } from '../../src/domain/types';
-import { Journal, journalCounts } from '../../src/features/completion/Journal';
+import { collectionCounts } from '../../src/features/collections/collections';
+import { Collections } from '../../src/features/collections/Collections';
 
 const snapshot = JSON.parse(
   readFileSync(
@@ -35,10 +36,10 @@ function dbWithCollected(...itemIds: string[]): GameDatabase {
   return buildGameDatabase({ places, records });
 }
 
-describe('Journal header vs filter row — the row accounting (v0.32 gang-op follow-up)', () => {
+describe('Collections header vs filter row — the row accounting (v0.32 gang-op follow-up, v0.34.0: one flow)', () => {
   it('counts every row: 2,535 = 480 slots + 117 extras + 1,938 other collectibles', () => {
     const db = buildGameDatabase({ places });
-    const counts = journalCounts(db);
+    const counts = collectionCounts(db);
     expect(counts).toEqual({
       all: 2535, // 614 + 1,921 fbrito collectible pins (29 Nov 2026 import)
       found: 0,
@@ -87,7 +88,7 @@ describe('Journal header vs filter row — the row accounting (v0.32 gang-op fol
       (i) => i.checklistSlot,
     )!;
     const db = dbWithCollected(slot.id);
-    const counts = journalCounts(db);
+    const counts = collectionCounts(db);
     expect(counts.found).toBe(1);
     expect(counts.remaining).toBe(2534); // 2,535 - 1 collected
     expect(counts.all).toBe(2535);
@@ -95,9 +96,8 @@ describe('Journal header vs filter row — the row accounting (v0.32 gang-op fol
 
   it('renders the header and the filter row from the same counts', () => {
     const db = buildGameDatabase({ places });
-    const html = renderToStaticMarkup(createElement(Journal, { db }));
-    expect(html).toContain('18 sets · 480 slots');
-    expect(html).toContain('2535 rows: 480 slots + 117 extra tiers + 1938 other.');
+    const html = renderToStaticMarkup(createElement(Collections, { db }));
+    expect(html).toContain('18 sets · 480 cards · 0 found');
     expect(html).toContain('All · 2535');
     expect(html).toContain('Found · 0');
     expect(html).toContain('Remaining · 2535');
@@ -105,10 +105,15 @@ describe('Journal header vs filter row — the row accounting (v0.32 gang-op fol
     // The set-less extras read as what they are, not a raw kind id.
     expect(html).toContain('Extra game-text tiers');
     expect(html).not.toContain('>trading-card ·');
+    // v0.34.0: no confirmation block, no footnote anywhere in the flow.
+    expect(html).not.toContain('Match the unplaced cards');
+    expect(html).not.toContain('waiting for review');
+    expect(html).not.toContain('% sure');
+    expect(html).not.toContain('Source:');
   });
 
   it('returns zeros with no database', () => {
-    expect(journalCounts(null)).toEqual({
+    expect(collectionCounts(null)).toEqual({
       all: 0,
       found: 0,
       remaining: 0,

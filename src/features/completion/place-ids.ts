@@ -6,7 +6,7 @@
  * `visited` + `explored` tables). Those tables froze when step 6
  * replaced the store: the completion log is canonical now, and these
  * pure selectors are the ONLY bridge from the log back to place ids —
- * every reader goes through them, so a mark made in the journal and
+ * every reader goes through them, so a mark made in Collections and
  * a mark made on the map can never disagree.
  *
  * Found (a place whose thing is got) vs explored (a place the player

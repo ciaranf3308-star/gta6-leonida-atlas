@@ -3,7 +3,7 @@
  * selectors over the GameDatabase + the catalogue places. No React,
  * no storage, no writes — the components and the App wiring read
  * these and nothing else, so the drive, the banner, the pill, the
- * pin dialog footer, the journal and the album can never disagree
+ * pin dialog footer and Collections can never disagree
  * about what a set's pins are or how many are found.
  *
  * A set drive shows ALL items of the set, whatever layer they ride
@@ -262,11 +262,11 @@ export function nextInSet(
 
 /** The footer line for a set that has no next pinned card: "Set
  * complete" only when the whole set is found — otherwise the honest
- * remainder, which lives in the journal (unpinned cards have no
+ * remainder, which lives in Collections (unpinned cards have no
  * pin to jump to). Pure, so the footer text is testable without
  * driving the sheet. */
 export function noNextInSetLabel(db: GameDatabase, setId: string): string {
   const { found, total } = setProgress(db, setId);
   if (found >= total) return 'Set complete ✓';
-  return `All pinned cards found — ${total - found} still to find in the journal`;
+  return `All pinned cards found — ${total - found} still to find in Collections`;
 }
