@@ -15,7 +15,7 @@ const logPath = path.join(laneDir, 'regression.log');
 
 const PROBES = [
   ['icons', 'scripts/check-v0331-icons.mjs'],
-  ['lane-a', 'scripts/check-v033-lane-a.mjs'],
+  ['lane-a', 'scripts/check-v033-lane-a.mjs', '--after'],
   ['lane-b', 'scripts/check-v033-lane-b.mjs'],
   ['lane-c', 'scripts/check-v033-lane-c.mjs'],
   ['lane-d-demo', 'scripts/check-v033-lane-d-demo.mjs'],
@@ -34,11 +34,17 @@ const PROBES = [
   ['cardart', 'scripts/check-v0337-cardart.mjs'],
 ];
 
+// The card-art probe defaults to port 4330, which the icons ship lane
+// now serves from the main tree — run it against a dedicated port
+// (CARDART_PORT) with this worktree's own preview server:
+//   node scripts/serve-v0336-preview.mjs 4370
+//   CARDART_PORT=4370 node scripts/check-v0337-cardart.mjs
+
 const lines = [`v0.33 regression set — ${new Date().toISOString()}`, ''];
-for (const [name, rel] of PROBES) {
+for (const [name, rel, ...args] of PROBES) {
   const started = Date.now();
   try {
-    const out = execFileSync(process.execPath, [path.join(repoRoot, rel)], {
+    const out = execFileSync(process.execPath, [path.join(repoRoot, rel), ...args], {
       cwd: repoRoot,
       encoding: 'utf8',
       timeout: 600000,

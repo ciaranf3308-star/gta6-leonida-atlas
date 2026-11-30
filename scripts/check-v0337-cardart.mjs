@@ -16,7 +16,7 @@ const laneDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'hidden_file
 const demoDir = join(laneDir, 'demos');
 mkdirSync(demoDir, { recursive: true });
 
-const base = 'http://127.0.0.1:4330/gta6-leonida-atlas/';
+const base = `http://127.0.0.1:${process.env.CARDART_PORT ?? '4330'}/gta6-leonida-atlas/`;
 const browser = await chromium.launch();
 const page = await browser.newPage({
   viewport: { width: 390, height: 844 },
