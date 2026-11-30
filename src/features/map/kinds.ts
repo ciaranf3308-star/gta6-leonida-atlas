@@ -306,6 +306,19 @@ export const KIND_SEARCH_ALIASES: Partial<Record<KindId, string>> = {
   'mini-golf': 'crazy golf putt',
 };
 
+/**
+ * Does a kind match the drawer search? Label, id and aliases,
+ * case-insensitive, every word must hit somewhere. "shoe" finds the
+ * shoe shop, "net" finds the hoops, "cars" finds the vehicles.
+ */
+export function kindMatchesQuery(kind: KindId, query: string): boolean {
+  const needle = query.trim().toLowerCase();
+  if (!needle) return true;
+  const haystack =
+    `${KIND_LABELS[kind]} ${kind} ${KIND_SEARCH_ALIASES[kind] ?? ''}`.toLowerCase();
+  return needle.split(/\s+/).every((word) => haystack.includes(word));
+}
+
 /** The drawer's sections — every kind exactly once, individually toggleable. */
 export const KIND_SECTIONS: {
   id: 'collectibles' | 'shops' | 'places';

@@ -30,9 +30,9 @@ import {
   activeFilterCount,
   isKindOn,
   KIND_LABELS,
-  KIND_SEARCH_ALIASES,
   KIND_SECTIONS,
   KIND_STYLES,
+  kindMatchesQuery,
   type KindId,
 } from './kinds';
 import {
@@ -294,14 +294,9 @@ function DrawerLayerRow({
   );
 }
 
-/** Does a kind match the drawer search? Label, id and aliases, case-insensitive. */
-export function kindMatchesQuery(kind: KindId, query: string): boolean {
-  const needle = query.trim().toLowerCase();
-  if (!needle) return true;
-  const haystack =
-    `${KIND_LABELS[kind]} ${kind} ${KIND_SEARCH_ALIASES[kind] ?? ''}`.toLowerCase();
-  return needle.split(/\s+/).every((word) => haystack.includes(word));
-}
+// Re-exported so callers that already import it from the sheet keep
+// working; the implementation lives in kinds.ts (pure, unit-tested).
+export { kindMatchesQuery };
 
 export default function MapFilterSheet({
   progress,

@@ -60,12 +60,15 @@ describe('v0.12.0 mobile redesign', () => {
     }
   });
 
-  it('the map is clean: hero banner + one search pill + chips, nothing else over it', async () => {
+  it('the map is clean: hero banner + one search pill + the Filters button, nothing else over it', async () => {
     const app = await readFile(new URL('../../src/app/App.tsx', import.meta.url), 'utf8');
     expect(app).toContain('map-hero');
     expect(app).toContain('map-search-pill');
     expect(app).toContain('map-hero-banner');
-    expect(app).toContain('map-chips');
+    // v0.33.9: the pill row is gone — one Filters button opens the
+    // left slide-out drawer.
+    expect(app).toContain('map-filters-button');
+    expect(app).not.toContain('map-chips');
     expect(app).not.toContain('map-add-buttons');
     expect(app).not.toContain('FilterBar');
   });
