@@ -1360,8 +1360,8 @@ export default function MapView(props: MapViewProps) {
           type="button"
           aria-label={
             activeFilterCountValue > 0
-              ? `Open map filters, ${activeFilterCountValue} active`
-              : 'Open map filters'
+              ? `Map filters, ${activeFilterCountValue} active`
+              : 'Map filters'
           }
           title={
             activeFilterCountValue > 0

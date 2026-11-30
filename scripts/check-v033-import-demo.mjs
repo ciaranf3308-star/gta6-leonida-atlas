@@ -30,6 +30,24 @@ page.on('response', (r) => { if (r.status() >= 400) failedReqs.push(`${r.status(
 page.on('pageerror', (e) => failedReqs.push(`pageerror: ${String(e).slice(0, 200)}`));
 
 const nav = (label) => page.locator('.bottom-nav').getByRole('button', { name: label });
+// v0.33.9: the Collectibles chip is gone — the drawer has one row per
+// collectible kind; turning all 17 on is the same layer set the chip
+// used to turn on (loot-collectibles + the card sets).
+async function turnCollectiblesOn(pg) {
+  await pg.locator('.map-filters-button').click();
+  await pg.waitForTimeout(500);
+  await pg.locator('.filter-drawer-actions button', { hasText: 'All off' }).click();
+  await pg.waitForTimeout(400);
+  const rows = pg.locator('section[aria-label="Collectibles"] .kind-row');
+  for (let i = 0; i < (await rows.count()); i++) {
+    await rows.nth(i).click();
+    await pg.waitForTimeout(120);
+  }
+  await pg.locator('.map-filter-drawer [aria-label="Close map filters"]').click();
+  await pg.waitForTimeout(400);
+  await pg.waitForTimeout(1500);
+}
+
 async function markerLabels() {
   return page.locator('.atlas-map-marker').evaluateAll((els) =>
     els.map((el) => (el.getAttribute('aria-label') || el.textContent || '').trim()),
@@ -53,10 +71,10 @@ await page.waitForTimeout(2000);
 check('A1 tiles load at island zoom', (await page.locator('.leaflet-tile-loaded').count()) > 0);
 check('A1 real graded day tiles load (not just the ocean fill)', (await page.locator('.leaflet-tile-loaded[src*="tiles/graded/"]').count()) > 0, `${await page.locator('.leaflet-tile-loaded[src*="tiles/graded/"]').count()} graded tiles in view`);
 check('A1 clean launch: no pins before any tap', (await page.locator('.atlas-map-marker').count()) === 0);
-await page.getByRole('button', { name: 'Collectibles', exact: true }).first().click();
+await turnCollectiblesOn(page);
 await page.waitForTimeout(3000);
 const islandMarkers = await markerLabels();
-check('A1 Collectibles chip shows pins at island zoom', islandMarkers.length > 0, `${islandMarkers.length} markers`);
+check('A1 Collectibles filter shows pins at island zoom', islandMarkers.length > 0, `${islandMarkers.length} markers`);
 const islandDelights = islandMarkers.filter((l) => l.includes('Delights Dancers'));
 console.log(`A1 Delights pins visible at island zoom (hero cap applies): ${islandDelights.length} — ${JSON.stringify(islandDelights)}`);
 await page.screenshot({ path: `${OUT}/a1-island-collectibles.png` });
@@ -248,7 +266,7 @@ check('D2 restored backup: Delights 1/18 found survives', coll2.includes('Deligh
 check('D2 restored backup: matcher pool still 94', coll2.includes('94 still unmatched'), '');
 await page2.locator('.bottom-nav').getByRole('button', { name: 'Map' }).click();
 await page2.waitForTimeout(1000);
-await page2.getByRole('button', { name: 'Collectibles', exact: true }).first().click();
+await turnCollectiblesOn(page2);
 await page2.waitForTimeout(2500);
 check('D2 restored backup: fbrito pins still render', (await page2.locator('.atlas-map-marker').count()) > 0, `${await page2.locator('.atlas-map-marker').count()} markers`);
 await ctx2.close();
@@ -283,7 +301,7 @@ await page3.locator('.atlas-dialog').getByRole('button', { name: /Close/i }).fir
 await page3.waitForTimeout(800);
 await page3.locator('.bottom-nav').getByRole('button', { name: 'Map' }).click();
 await page3.waitForTimeout(1000);
-await page3.getByRole('button', { name: 'Collectibles', exact: true }).first().click();
+await turnCollectiblesOn(page3);
 await page3.waitForTimeout(2500);
 check('D3 after old backup: fbrito pins still render', (await page3.locator('.atlas-map-marker').count()) > 0, '');
 await ctx3.close();

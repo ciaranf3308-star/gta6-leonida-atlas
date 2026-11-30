@@ -162,7 +162,11 @@ async function toggleNotFoundYet() {
   await sleep(800);
   await navTab('Map');
   await sleep(800);
-  await page.locator('button[aria-label="Open map filters"]').click();
+  // v0.33.9: the hero Filters button carries the active count in its
+  // aria-label ("Open map filters, 3 active"), so the exact-match
+  // locator below would miss whenever a filter is on — the class is
+  // the stable handle.
+  await page.locator('.map-filters-button').click();
   await sleep(800);
   await page.locator('button:has-text("Not found yet")').first().click();
   await sleep(600);

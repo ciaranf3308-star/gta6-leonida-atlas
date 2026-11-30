@@ -251,9 +251,32 @@ async function waitForCamera(x, y, timeoutMs = 15000) {
     await page.waitForTimeout(300);
   }
 }
+// v0.33.9: the "Stores" chip is gone. The drawer has one row per
+// shop kind; turning on the 19 kinds the chip used to turn on
+// (shops-food, shops-vehicles, shops-weapons, shops-style,
+// shops-pawn + lootable) is the same layer set. The 3 arcade kinds
+// (Arcades, Pool tables, Mini golf — activities-arcade) are left off,
+// as the chip never turned that layer on.
+const STORE_KIND_LABELS = [
+  'Clothes shops', 'Hair salons', 'Shoe shops', 'Tattoo parlours',
+  'Restaurants', 'Street food', 'Bars', 'Nightclubs',
+  'Convenience stores', 'Liquor stores', 'Electronics', 'Comics',
+  'Gas stations', 'Mod shops', "Pay 'n' Spray", 'Car washes',
+  'Vehicle rentals', 'Pawn shops',
+];
 async function turnStoresOn() {
-  await page.getByRole('button', { name: 'Stores', exact: true }).first().click();
-  await page.waitForTimeout(2500);
+  await page.locator('.map-filters-button').click();
+  await page.waitForTimeout(500);
+  await page.locator('.filter-drawer-actions button', { hasText: 'All off' }).click();
+  await page.waitForTimeout(400);
+  for (const label of STORE_KIND_LABELS) {
+    await page.locator('section[aria-label="Shops"] .kind-row', { hasText: label }).first().click();
+    await page.waitForTimeout(120);
+  }
+  await page.locator('.map-filter-drawer [aria-label="Close map filters"]').click();
+  await page.waitForTimeout(400);
+  // Markers settle after the layer change, like the old 2500ms wait.
+  await page.waitForTimeout(1500);
 }
 // Match a pin by POSITION + colour, not by label: generic titles
 // ("Bar", "Cafe") are shared by dozens of pins. A marker is consumed

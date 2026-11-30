@@ -167,7 +167,7 @@ async function openDrawerViaHero() {
   await page.waitForTimeout(500);
 }
 async function openDrawerViaEdge() {
-  await page.locator('.atlas-edge-stack button[aria-label^="Open map filters"]').click();
+  await page.locator('.atlas-edge-stack button[aria-label^="Map filters"]').click();
   await page.waitForTimeout(500);
 }
 async function closeDrawerViaScrim() {
