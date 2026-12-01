@@ -174,7 +174,7 @@ check('interiors pins appear after toggling', (await markerCount()) > 0);
 check('no empty-map banner after toggling', (await page.locator('.empty-map-prompt').count()) === 0);
 await shot('b-drawer-interiors');
 
-// (c) Hero + edge stack + zoom + subtle clouds + no text labels.
+// (c) Hero + edge stack + zoom + no text labels.
 check('hero banner still visible', await page.locator('.map-hero-banner').isVisible());
 check('search pill still visible', await page.locator('.map-search-pill').isVisible());
 const stackButtons = page.locator('.atlas-edge-stack button');
@@ -196,27 +196,11 @@ check(
     (await page.locator('.atlas-map-illustration-note').count()) === 0,
 );
 check('no horizontal overflow', await page.evaluate(() => document.documentElement.scrollWidth <= 390));
-const clouds = await page.evaluate(() =>
-  [...document.querySelectorAll('.atlas-clouds span')].map((el) => ({
-    w: el.getBoundingClientRect().width,
-    h: el.getBoundingClientRect().height,
-    filter: getComputedStyle(el).filter,
-    bg: getComputedStyle(el).backgroundImage,
-  })),
-);
-check(
-  'clouds are five subtle clusters (v0.25 strength, <=0.6 alpha, 5px blur)',
-  clouds.length === 5 &&
-    // ±1px tolerance on the boundaries: the spans' CSS sizes sit
-    // exactly on 240/380/90/130, so a subpixel rect read (380.4,
-    // 239.6) flips an exact comparison while the render is unchanged
-    // — the check failed three runs in a row on the same in-range
-    // values before this was widened (lead, v0.30.0).
-    clouds.every((c) => c.w >= 239 && c.w <= 381 && c.h >= 89 && c.h <= 131 && c.filter === 'blur(5px)') &&
-    clouds.every((c) => !/0\.[789]/.test(c.bg) && !/0\.9[0-9]/.test(c.bg)),
-  JSON.stringify(clouds.map((c) => `${Math.round(c.w)}x${Math.round(c.h)} ${c.filter}`)),
-);
-await shot('c-hero-clouds');
+// v0.34.2 removed the decorative cloud layer entirely (it read as
+// smudges, not clouds). No check here: the layer is gone from
+// map.css and MapView.tsx, and a repo grep for its class must
+// return nothing.
+await shot('c-hero-clean-map');
 
 // (d) The drawer is the filter now: 3 kind sections, search, bulk
 // actions. The GTADB credit moved to About → Credits & sources.

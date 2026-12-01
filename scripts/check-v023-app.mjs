@@ -111,17 +111,17 @@ check(
 );
 await shot('a-map-hero');
 
-// (b) Edge stack + zoom pill on phones; clouds at island zoom.
+// (b) Edge stack + zoom pill on phones; hero pins at island zoom.
+// v0.34.2 removed the decorative cloud layer entirely (it read as
+// smudges, not clouds). No check here: the layer is gone from
+// map.css and MapView.tsx, and a repo grep for its class must
+// return nothing.
 check('edge stack (layers + recenter) visible', (await page.locator('.atlas-edge-stack').isVisible()) && (await page.locator('.atlas-edge-stack button').count()) === 2);
 check('zoom pill visible', await page.locator('.atlas-edge-zoom').isVisible());
 check(
-  'island zoom class on (clouds + hero pins active)',
+  'island zoom class on (hero pins active)',
   await page.evaluate(() => document.querySelector('.atlas-map-view')?.classList.contains('is-hero-zoom')),
 );
-const cloudOpacity = await page.evaluate(
-  () => getComputedStyle(document.querySelector('.atlas-clouds')).opacity,
-);
-check('clouds visible at island zoom', Number(cloudOpacity) > 0.5, `opacity ${cloudOpacity}`);
 
 // (c) Tighter fit: the loaded tiles must cover the map canvas.
 const fit = await page.evaluate(() => {

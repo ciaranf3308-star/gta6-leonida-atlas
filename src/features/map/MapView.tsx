@@ -1291,15 +1291,6 @@ export default function MapView(props: MapViewProps) {
         aria-describedby={descriptionId}
         tabIndex={0}
       />
-      {/* Decorative clouds over the sea at island zoom (map.css) —
-        pure CSS, no asset, pointer-events none, below the pins. */}
-      <div className="atlas-clouds" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-        <span />
-        <span />
-      </div>
       {props.isolation && (
         <div className="county-map-title" aria-hidden="true">
           <strong>{props.isolation.label}</strong>

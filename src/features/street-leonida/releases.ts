@@ -11,6 +11,22 @@ export interface LeonidaAtlasRelease {
 /** Retained public history starts at v0.5.0; the newest release stays first. */
 export const LEONIDA_ATLAS_RELEASES: readonly LeonidaAtlasRelease[] = [
   {
+    version: "v0.34.2",
+    date: "2026-12-01",
+    title: "Map cleanup — the decorative clouds are gone",
+    summary:
+      "The decorative CSS clouds over the sea at island zoom are removed entirely. On the phone screenshot they read as big white smudges across the top of the map, not clouds — so they go, with no replacement decoration and no fainter version. The island-zoom class itself stays: it still drives the hero pin and cluster sizing.",
+    status: "public",
+    highlights: [
+      "What changed, counted: the whole cloud layer is gone — the cloud block in src/features/map/map.css (base rule, island-zoom visibility rule, five span rules and the drift keyframes) and the clouds div with its five spans in src/features/map/MapView.tsx. Nothing replaces it. A repo-wide grep for the cloud class and keyframes returns nothing: the four version-pinned probe scripts that used to assert the clouds (scripts/check-v023-app.mjs, check-v025-app.mjs, check-v026-app.mjs, check-v0261-fix.mjs) now carry a note that the layer was removed instead of a check that would fail.",
+      "Kept, deliberately: is-hero-zoom still exists and still switches on at zoom <= -2.5 (MapView.tsx) — it drives the hero pin and cluster sizing in map.css. Only the cloud rules that keyed off it were deleted; every pin, cluster and dot rule under is-hero-zoom is untouched.",
+      "Known issues, carried over and named: the crowns (smash-n-grabs) are still held for the opportunity model. 18 food places have no kind. The Rialto pile is 8 overlapping pairs. Tap-to-tick is still ~5 seconds under load. Settings is still unreachable from the Map tab. The keyed Ask path still needs your OpenAI key on your phone — the sandbox has no key, so those steps are tool-level verified and on-device owed. v0.34.1 (other collectibles art crop) shipped as the previous release.",
+    ],
+    verification: [
+      "Verification on the remove-clouds branch: tsc --noEmit clean; eslint 0 errors (4 pre-existing warnings in untouched scripts); vitest 1661/1661 over 144 files in one clean run; one-command production build green; repo-wide grep for the cloud class and keyframes returns nothing (the street-leonida 3D atmosphere clouds are a different feature and are untouched). No browser probe was run from this lane — the phone check of the island zoom is owed to the separate verifier.",
+    ],
+  },
+  {
     version: "v0.34.1",
     date: "2026-12-01",
     title: "Other collectibles — the wide shots now fill the album frame",

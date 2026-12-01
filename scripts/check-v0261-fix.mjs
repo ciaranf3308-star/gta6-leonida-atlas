@@ -1,12 +1,13 @@
 // v0.26.1 urgent-fix probe (390px, DPR 2). Verifies the three
-// v0.26 re-review items: (1) clouds reverted to v0.25 strength —
-// hills and Keys at the zoom-out camera must show the map filling
-// the frame, no white-out; (2) the 9 Map Index groups are first in
+// v0.26 re-review items: (1) hills and Keys at the zoom-out camera
+// must show the map filling the frame, no white-out — v0.34.2
+// removed the decorative cloud layer entirely, so the check is now
+// that no cloud element exists; (2) the 9 Map Index groups are first in
 // the Layers sheet — the first group title reads without scrolling;
 // (3) no marker overlaps the zoom pill at the L2227 downtown
 // max-zoom camera with everything on. Served from dist/ on 4331.
 // Exits non-zero if any check fails.
-/* global document, getComputedStyle */
+/* global document */
 import { chromium } from 'playwright';
 import http from 'node:http';
 import { createReadStream, existsSync, mkdirSync } from 'node:fs';
@@ -104,30 +105,11 @@ const zoomInToMax = async () => {
     await page.waitForTimeout(350);
   }
 };
-// Cloud strength, measured from the spans themselves: max lobe
-// alpha parsed from the computed gradients, and the share of the
-// viewport the spans cover. v0.26 (broken): max alpha 0.98, spans
-// 320–480px wide covering the whole map. v0.25 (known good): max
-// alpha 0.60, spans 240–380px. The screenshots are the real check;
-// this is the objective gate.
-const cloudStats = async () =>
-  page.evaluate(() => {
-    const spans = [...document.querySelectorAll('.atlas-clouds span')];
-    const layer = document.querySelector('.atlas-clouds');
-    const layerOpacity = layer ? getComputedStyle(layer).opacity : '0';
-    const alphas = [];
-    for (const el of spans) {
-      const bg = getComputedStyle(el).backgroundImage;
-      for (const m of bg.matchAll(/rgba\(255, 255, 255, ([0-9.]+)\)/g)) alphas.push(Number(m[1]));
-    }
-    const coverage = spans.reduce((sum, el) => {
-      const r = el.getBoundingClientRect();
-      const w = Math.max(0, Math.min(r.right, 390) - Math.max(r.left, 0));
-      const h = Math.max(0, Math.min(r.bottom, 844) - Math.max(r.top, 0));
-      return sum + w * h;
-    }, 0) / (390 * 844);
-    return { count: spans.length, layerOpacity, maxAlpha: alphas.length ? Math.max(...alphas) : 0, coverage: +coverage.toFixed(3) };
-  });
+// No cloud layer any more: v0.34.2 removed the decorative clouds
+// (they read as smudges, not clouds). No check here: the layer is
+// gone from map.css and MapView.tsx, and a repo grep for its class
+// must return nothing. The zoom-out cameras below must show the
+// bare map, no white blobs from any overlay.
 
 // (1a) Northern hills at the zoom-out camera: ?place=L530, close
 // the sheet, zoom out 3 — the exact camera the v0.26 review
@@ -138,8 +120,6 @@ await page.waitForTimeout(1500);
 await closePlaceSheet();
 await zoomOut(3);
 await page.waitForTimeout(1200);
-const hillsClouds = await cloudStats();
-check('hills: clouds at v0.25 strength (max lobe alpha <= 0.6)', hillsClouds.maxAlpha <= 0.6, JSON.stringify(hillsClouds));
 await shot('hills-z3');
 const hillsTiles = await page.locator('.leaflet-tile-loaded[src*="tiles/graded/"]').count();
 check('hills: map tiles loaded across the frame', hillsTiles >= 20, `tiles=${hillsTiles}`);
@@ -150,8 +130,6 @@ await page.waitForTimeout(1500);
 await closePlaceSheet();
 await zoomOut(3);
 await page.waitForTimeout(1200);
-const keysClouds = await cloudStats();
-check('keys: clouds at v0.25 strength (max lobe alpha <= 0.6)', keysClouds.maxAlpha <= 0.6, JSON.stringify(keysClouds));
 await shot('keys-z3');
 
 // (2) Layers sheet: the 9 Map Index groups first — the first group

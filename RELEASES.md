@@ -2,6 +2,15 @@
 
 Release history, newest first.
 
+## v0.34.2 — 2026-12-01
+
+**Released: Map cleanup — the decorative clouds are gone.**
+
+- The decorative CSS clouds over the sea at island zoom are removed entirely. On the phone screenshot they read as big white smudges across the top of the map, not clouds — so they go, with no replacement decoration and no fainter version. The island-zoom class itself stays: it still drives the hero pin and cluster sizing.
+- What changed, counted: the whole cloud layer is gone — the cloud block in src/features/map/map.css (base rule, island-zoom visibility rule, five span rules and the drift keyframes) and the clouds div with its five spans in src/features/map/MapView.tsx. Nothing replaces it. A repo-wide grep for the cloud class and keyframes returns nothing: the four version-pinned probe scripts that used to assert the clouds (scripts/check-v023-app.mjs, check-v025-app.mjs, check-v026-app.mjs, check-v0261-fix.mjs) now carry a note that the layer was removed instead of a check that would fail.
+- Kept, deliberately: is-hero-zoom still exists and still switches on at zoom <= -2.5 (MapView.tsx) — it drives the hero pin and cluster sizing in map.css. Only the cloud rules that keyed off it were deleted; every pin, cluster and dot rule under is-hero-zoom is untouched.
+- Known issues, carried over and named: the crowns (smash-n-grabs) are still held for the opportunity model. 18 food places have no kind. The Rialto pile is 8 overlapping pairs. Tap-to-tick is still ~5 seconds under load. Settings is still unreachable from the Map tab. The keyed Ask path still needs your OpenAI key on your phone — the sandbox has no key, so those steps are tool-level verified and on-device owed. v0.34.1 (other collectibles art crop) shipped as the previous release.
+
 ## v0.34.1 — 2026-12-01
 
 **Released: Other collectibles — the wide shots now fill the album frame.**
