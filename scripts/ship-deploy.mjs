@@ -26,8 +26,10 @@
 // How it works:
 //   1. BEFORE rsync, snapshot the full-history retain set from gh-pages git
 //      history (batched `git cat-file --batch` reads, one process per round).
-//   2. rsync --delete as before (with --exclude=.git/ so the worktree's
-//      own git directory is never a delete candidate).
+//   2. rsync --delete as before (with --exclude=.git so the worktree's
+//      .git pointer file (not just a .git directory) is never a delete
+//      candidate — a worktree's .git is a file, and --exclude=.git/
+//      only matches a directory, so --delete removed it (v0.34.3)).
 //   3. AFTER rsync, restore any snapshotted file rsync deleted, byte-exact
 //      from gh-pages git history (`git show <deploy-commit>:<path>`), and
 //      verify each restored file hashes identically to its blob.
@@ -545,7 +547,7 @@ async function main() {
     const distFiles = new Set(listFiles(distDir));
     const wouldRestore = [...snap.union.keys()].filter((file) => !distFiles.has(file));
     console.log('dry-run: no changes made');
-    console.log(`  would rsync ${distDir}/ -> ${pagesDir}/ (--delete, --exclude=.git/)`);
+    console.log(`  would rsync ${distDir}/ -> ${pagesDir}/ (--delete, --exclude=.git)`);
     console.log(`  would restore ${wouldRestore.length} retained files rsync would delete`);
     for (const file of wouldRestore.slice(0, 20)) console.log(`    ${file}`);
     if (wouldRestore.length > 20) console.log(`    … +${wouldRestore.length - 20} more`);
@@ -554,7 +556,7 @@ async function main() {
 
   // Phase 2 — rsync as before.
   console.log('phase 2: rsync dist/ -> gh-pages worktree');
-  run('rsync', ['-a', '--delete', '--exclude=.git/', `${distDir}/`, `${pagesDir}/`]);
+  run('rsync', ['-a', '--delete', '--exclude=.git', `${distDir}/`, `${pagesDir}/`]);
 
   // Phase 3 — restore what rsync deleted.
   console.log('phase 3: restore retained hashed assets');
