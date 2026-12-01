@@ -189,7 +189,7 @@ describe('Card artwork — the two hard lines (addendum §3.3)', () => {
     expect(art.backUrl).toBeNull();
   });
 
-  it('renders all 2,535 rows with uncollected concealed: silhouettes, no <img> anywhere', () => {
+  it('renders all 2,535 card rows with uncollected concealed: silhouettes, no card <img> — vehicles excepted', () => {
     const db = buildGameDatabase({ places });
     const html = renderToStaticMarkup(createElement(Collections, { db }));
     expect(html).toContain('18 sets · 480 cards · 0 found');
@@ -199,8 +199,14 @@ describe('Card artwork — the two hard lines (addendum §3.3)', () => {
     // faces, no photos).
     expect(html.match(/class="collections-thumb"/g)?.length ?? 0).toBe(2535);
     expect(html).toContain('collections-thumb-silhouette');
-    expect(html).not.toContain('<img');
+    expect(html).not.toContain('collections-thumb-img');
     expect(html).not.toContain('No licensed artwork yet');
+    // v0.34.4: the Vehicle Hub is the exception, by decision — a
+    // browsable catalogue, not a spoiler set, so its pictures are
+    // always visible. The default Cars chip shows all 157 car rows,
+    // each with its bundled picture.
+    expect(html).toContain('277 vehicles · 0 driven · 0 registered');
+    expect(html.match(/class="vehicle-thumb-img"/g)?.length ?? 0).toBe(157);
     // v0.34.0: the card face stands alone — no caption, no source
     // line, no confidence, no confirmation block anywhere in the flow.
     expect(html).not.toContain('Card photo:');

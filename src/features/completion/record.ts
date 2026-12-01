@@ -42,6 +42,7 @@
  * and writes a `PersonalItemState` row — Progress never moves.
  */
 import { loadCatalogue } from '../../data/catalogue';
+import { VEHICLES } from '../../data/vehicles.generated';
 import { completionThresholdById } from '../../data/completion';
 import {
   atlasRepository,
@@ -728,7 +729,9 @@ export async function saveItemNote(
   const base: PersonalItemState = current ?? { itemId: canonicalId, soldAt: null };
   try {
     await repository.transaction('rw', repository.personalItemState, async () => {
-      if (trimmed === '' && base.soldAt === null) {
+      // A row holding a vehicle mark is never deleted by clearing a
+      // note — the mark is the row's reason to exist (v0.34.4).
+      if (trimmed === '' && base.soldAt === null && !base.drivenAt && !base.registeredAt) {
         await repository.personalItemState.delete(canonicalId);
       } else {
         const next: PersonalItemState = { ...base };
@@ -749,6 +752,83 @@ export async function saveItemNote(
     };
   }
   const state = await repository.getPersonalItemState(canonicalId);
+  return { ok: true, state: state ?? undefined };
+}
+
+export interface SetVehicleMarkResult {
+  ok: boolean;
+  state?: PersonalItemState;
+  error?: string;
+  code?: 'validation' | 'storageError';
+}
+
+/**
+ * Mark / unmark one vehicle Driven or Registered (Vehicle Hub,
+ * v0.34.4). PersonalItemState only — it never writes a
+ * CompletionRecord, so the "480 cards · N found" headline cannot
+ * move, and the two marks are fully independent: setting one never
+ * touches the other, and neither auto-ticks. A model the catalogue
+ * marks non-registerable cannot be marked Registered at all — the
+ * UI shows "Can't be registered in-game" instead of a toggle, and
+ * this write rejects it too. Persist-first, read-back verified,
+ * same shape as recordSale / saveItemNote. A row that ends up
+ * holding nothing (not sold, no note, neither mark) is deleted;
+ * otherwise the row survives, so clearing one mark never drops the
+ * other. Vehicles are not checklist items, so this validates
+ * against the vehicle catalogue, not the GameDatabase.
+ */
+export async function setVehicleMark(
+  input: { itemId: string; mark: 'driven' | 'registered'; on: boolean },
+  deps: { repository?: AtlasDatabase } = {},
+): Promise<SetVehicleMarkResult> {
+  const repository = deps.repository ?? atlasRepository;
+  const vehicle = VEHICLES.find((candidate) => candidate.id === input.itemId);
+  if (!vehicle) {
+    return {
+      ok: false,
+      code: 'validation',
+      error: `No vehicle with id "${input.itemId}" exists — nothing was saved.`,
+    };
+  }
+  if (input.mark === 'registered' && input.on && !vehicle.registerable) {
+    return {
+      ok: false,
+      code: 'validation',
+      error: `"${vehicle.name}" can't be registered in-game — nothing was saved.`,
+    };
+  }
+  const current = await repository.getPersonalItemState(input.itemId);
+  const base: PersonalItemState = current ?? { itemId: input.itemId, soldAt: null };
+  const field = input.mark === 'driven' ? 'drivenAt' : 'registeredAt';
+  try {
+    await repository.transaction('rw', repository.personalItemState, async () => {
+      const next: PersonalItemState = { ...base };
+      if (input.on) next[field] = new Date().toISOString();
+      else delete next[field];
+      const holdsSomething =
+        next.soldAt !== null ||
+        next.note !== undefined ||
+        next.soldPrice !== undefined ||
+        next.drivenAt != null ||
+        next.registeredAt != null;
+      if (!holdsSomething) {
+        await repository.personalItemState.delete(input.itemId);
+      } else {
+        await repository.personalItemState.put(next);
+        const readBack = await repository.personalItemState.get(input.itemId);
+        if (!readBack || (readBack[field] ?? null) !== (next[field] ?? null)) {
+          throw new Error('The vehicle mark did not read back after writing.');
+        }
+      }
+    });
+  } catch (error) {
+    return {
+      ok: false,
+      code: 'storageError',
+      error: `Could not save that — it is not lost, try again (${error instanceof Error ? error.message : 'unknown error'}).`,
+    };
+  }
+  const state = await repository.getPersonalItemState(input.itemId);
   return { ok: true, state: state ?? undefined };
 }
 

@@ -50,6 +50,17 @@ export interface PersonalItemState {
    * a note never moves a count. In the backup like the rest of the
    * row (parsePersonalItemState whitelists it). */
   note?: string;
+  /** ISO UTC; null/undefined = never driven. Vehicle Hub (v0.34.4):
+   * the player has driven this vehicle. Personal state, not a
+   * completion record — it never moves a count, and it is fully
+   * independent of `registeredAt` (no auto-tick either way). */
+  drivenAt?: string | null;
+  /** ISO UTC; null/undefined = not registered. Vehicle Hub (v0.34.4):
+   * the player owns this vehicle — registered in-game at Moses or a
+   * Pay 'n' Spray, sitting in one of their garage slots. Personal
+   * state, not a completion record. Only settable on models the
+   * catalogue marks registerable. */
+  registeredAt?: string | null;
 }
 
 /**

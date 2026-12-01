@@ -56,6 +56,10 @@ import { SavedPlaces } from '../library/SavedPlaces';
 import { AddToMapSection } from '../library/AddToMapSection';
 import { ScreenshotMatchPanel } from '../album/ScreenshotMatchPanel';
 import type { AlbumScreenshotPreset } from '../album/ScreenshotMatchPanel';
+import { VehicleHub } from './Vehicles';
+import { vehicleCounts } from './vehicles';
+import type { PersonalItemState } from '../../domain/album';
+import type { Vehicle } from '../../data/vehicles.generated';
 
 function formatFoundDate(at: string): string {
   const date = new Date(at);
@@ -497,6 +501,12 @@ export function Collections({
   const [error, setError] = useState('');
   const [photos, setPhotos] = useState<ReadonlyMap<string, string>>(new Map());
   const [notes, setNotes] = useState<ReadonlyMap<string, string>>(new Map());
+  // Vehicle Hub (v0.34.4): the player's Driven / Registered marks,
+  // keyed by vehicle id. PersonalItemState rows, never completion
+  // records — the card counts cannot move from here.
+  const [vehicleStates, setVehicleStates] = useState<
+    ReadonlyMap<string, PersonalItemState>
+  >(new Map());
   const [matchOpen, setMatchOpen] = useState(false);
   const [matchPreset, setMatchPreset] = useState<AlbumScreenshotPreset | null>(null);
   const [matchRefresh, setMatchRefresh] = useState(0);
@@ -517,12 +527,16 @@ export function Collections({
     try {
       const states = await atlasRepository.loadPersonalItemStates();
       const next = new Map<string, string>();
+      const vehicles = new Map<string, PersonalItemState>();
       for (const state of states) {
         if (state.note) next.set(state.itemId, state.note);
+        if (state.itemId.startsWith('vehicle:')) vehicles.set(state.itemId, state);
       }
       setNotes(next);
+      setVehicleStates(vehicles);
     } catch {
-      // Notes are the player's own text; collections work without them.
+      // Notes and vehicle marks are the player's own state;
+      // collections work without them.
     }
   }
 
@@ -578,6 +592,26 @@ export function Collections({
     return true;
   }
 
+  function handleVehicleStateChange(itemId: string, state: PersonalItemState | undefined) {
+    setVehicleStates((prev) => {
+      const next = new Map(prev);
+      if (state) next.set(itemId, state);
+      else next.delete(itemId);
+      return next;
+    });
+  }
+
+  /** A vehicle photo is a photo-only attach: no card match runs for
+   * it, and the panel says so (photoOnly preset). */
+  function openVehiclePhoto(vehicle: Vehicle) {
+    openScreenshotMatch({
+      itemId: vehicle.id,
+      kind: 'card-front',
+      photoOnly: true,
+      itemLabel: vehicle.name,
+    });
+  }
+
   if (!db) {
     return (
       <section className="collections" aria-label="Collections">
@@ -588,6 +622,7 @@ export function Collections({
   }
 
   const counts = collectionCounts(db);
+  const hubCounts = vehicleCounts([...vehicleStates.values()]);
   const sets = [...db.sets.values()];
   const selectedItem = selectedId ? db.items.get(selectedId) : undefined;
 
@@ -806,6 +841,20 @@ export function Collections({
           })}
         </>
       )}
+      <details className="layer-group collections-set">
+        <summary>
+          <span className="collections-set-name">Vehicles</span>
+          <span className="collections-set-count collections-set-count--wrap">
+            277 vehicles · {hubCounts.driven} driven · {hubCounts.registered} registered
+          </span>
+        </summary>
+        <VehicleHub
+          states={vehicleStates}
+          photos={photos}
+          onVehicleStateChange={handleVehicleStateChange}
+          onAddPhoto={openVehiclePhoto}
+        />
+      </details>
       <details className="layer-group collections-your-places">
         <summary>Your places</summary>
         <SavedPlaces foundIds={completedPlaceIds(db)} />

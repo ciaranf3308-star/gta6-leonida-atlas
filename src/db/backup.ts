@@ -974,7 +974,10 @@ export function parseCorrection(input: unknown, path = 'correction'): Correction
 }
 
 /** Sold state for one item. `soldAt: null` is a sale that was undone
- * — the row is the audit trail, not a missing row (addendum §3.4). */
+ * — the row is the audit trail, not a missing row (addendum §3.4).
+ * Vehicle Hub (v0.34.4): `drivenAt` / `registeredAt` are whitelisted
+ * the same way — ISO UTC or null; a missing field reads as "never",
+ * never as an error, so old backups restore with both marks unset. */
 export function parsePersonalItemState(
   input: unknown,
   path = 'personalItemState',
@@ -993,11 +996,21 @@ export function parsePersonalItemState(
   const note = item.note;
   if (note !== undefined && (typeof note !== 'string' || note.length > 500))
     invalid(`${path}.note`, 'must be text of 500 characters or fewer');
+  const drivenAt =
+    item.drivenAt === undefined || item.drivenAt === null
+      ? null
+      : timestamp(item.drivenAt, `${path}.drivenAt`);
+  const registeredAt =
+    item.registeredAt === undefined || item.registeredAt === null
+      ? null
+      : timestamp(item.registeredAt, `${path}.registeredAt`);
   return {
     itemId: parseId(item.itemId, `${path}.itemId`),
     soldAt,
     ...(soldPrice === undefined ? {} : { soldPrice }),
     ...(note === undefined ? {} : { note }),
+    ...(drivenAt === null ? {} : { drivenAt }),
+    ...(registeredAt === null ? {} : { registeredAt }),
   };
 }
 
