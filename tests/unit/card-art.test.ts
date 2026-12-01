@@ -135,14 +135,14 @@ describe('card art provenance — source + image URL + honesty on every record',
 });
 
 describe('card art coverage — the honest counts', () => {
-  it('239 front / 26 back-only / 215 missing of 480, 270 files, 265 slots', () => {
+  it('255 front / 26 back-only / 199 missing of 480, 286 files, 281 slots', () => {
     expect(CARD_ART_COVERAGE).toEqual({
       slots: 480,
-      withArt: 265,
-      withFront: 239,
+      withArt: 281,
+      withFront: 255,
       backOnly: 26,
-      missing: 215,
-      files: 270,
+      missing: 199,
+      files: 286,
     });
     const recomputed = { withFront: 0, backOnly: 0 };
     for (const art of Object.values(CARD_ART)) {
@@ -155,11 +155,20 @@ describe('card art coverage — the honest counts', () => {
     expect(CARD_ART_FILES).toHaveLength(CARD_ART_COVERAGE.files);
   });
 
-  it('the zero-coverage sets stay honestly empty (Flamingos, ANTH)', () => {
-    for (const slotId of Object.keys(CARD_ART)) {
-      expect(slotId.startsWith('card-checklist:vice-city-flamingos:'), slotId).toBe(false);
-      expect(slotId.startsWith('card-checklist:americas-next-top-hooker:'), slotId).toBe(false);
-    }
+  it('the Flamingos and ANTH sets are no longer empty (cards-17-faces lane)', () => {
+    // v0.33.7 shipped Flamingos and ANTH at 0/24 each — no published
+    // picture anywhere checked. The cards-17-faces lane found Push Square
+    // faces for both: Flamingos 5 (Angel Pink, Charlie Spears, Jude
+    // Flores, Julian Cruz Bronze, Sammy Woodsworth) and ANTH 1 (Drake
+    // Silver). Every set now has at least one front.
+    const flamingos = Object.keys(CARD_ART).filter((slotId) =>
+      slotId.startsWith('card-checklist:vice-city-flamingos:'),
+    );
+    expect(flamingos).toHaveLength(5);
+    const anth = Object.keys(CARD_ART).filter((slotId) =>
+      slotId.startsWith('card-checklist:americas-next-top-hooker:'),
+    );
+    expect(anth).toEqual(['card-checklist:americas-next-top-hooker:drake:silver']);
   });
 });
 

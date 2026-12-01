@@ -17,34 +17,40 @@ under the owner override; not licensed, not verified", plus its source
 site, source page URL and the image's own URL. Takedown is
 `scripts/remove-card-art.mjs` (--ids or --all --yes).
 
-## Coverage — 238 front / 26 back-only / 216 missing of 480
+## Coverage — 254 front / 26 back-only / 200 missing of 480
 
-269 files bundled. A slot with a front face shows it once collected;
+285 files bundled. A slot with a front face shows it once collected;
 a back-only slot shows the back labelled "Back of card"; a slot with
 nothing stays the honest empty silhouette (uncollected cards never
 show art, even when the slot has it).
+
+> Amendment (cards-17-faces lane, 2026-12-01): this table is the live
+> per-set coverage — it was 238/26/216 at v0.33.7 and moved to 254/26/200
+> here (+16 fronts: Flamingos +5, ANTH +1, Right Wing +4, Ratface +2, ED
+> Comics +2, Penetrators +1, Swingers +1). The lane's own record is
+> `hidden_files/cards-17-faces/COVERAGE.md`.
 
 | Set | Front | Back-only | Missing | Of |
 | --- | ---: | ---: | ---: | ---: |
 | Vice City Narcos | 20 | 4 | 0 | 24 |
 | Los Santos Pounders | 20 | 4 | 0 | 24 |
 | Backyard Wrestling | 12 | 0 | 0 | 12 |
-| The Legends of Ratface | 31 | 0 | 5 | 36 |
+| The Legends of Ratface | 33 | 0 | 3 | 36 |
 | Vice City Club de Fútbol | 19 | 9 | 2 | 30 |
 | Liberty City Wrath | 21 | 0 | 3 | 24 |
-| Liberty City Swingers | 20 | 1 | 3 | 24 |
+| Liberty City Swingers | 21 | 1 | 2 | 24 |
 | Vice City Manatees | 20 | 1 | 3 | 24 |
 | Los Santos Panic | 15 | 5 | 4 | 24 |
 | Los Santos Corkers | 10 | 2 | 12 | 24 |
-| ED Comics Universe | 17 | 0 | 19 | 36 |
-| Right Wing: America's Hero | 12 | 0 | 24 | 36 |
+| ED Comics Universe | 19 | 0 | 17 | 36 |
+| Right Wing: America's Hero | 16 | 0 | 20 | 36 |
 | Delights Dancers | 4 | 0 | 14 | 18 |
 | Jack of Hearts Dancers | 8 | 0 | 28 | 36 |
 | Nine1Nine Dancers | 7 | 0 | 29 | 36 |
-| Liberty City Penetrators | 2 | 0 | 22 | 24 |
-| Vice City Flamingos | 0 | 0 | 24 | 24 |
-| America's Next Top Hooker | 0 | 0 | 24 | 24 |
-| **Total** | **238** | **26** | **216** | **480** |
+| Liberty City Penetrators | 3 | 0 | 21 | 24 |
+| Vice City Flamingos | 5 | 0 | 19 | 24 |
+| America's Next Top Hooker | 1 | 0 | 23 | 24 |
+| **Total** | **254** | **26** | **200** | **480** |
 
 5 slots have both a front and a back (Tusi Taufua Silver, Marquise
 Bernard, Vicki, Victor Maravilla, General Surgeon Pink) — the flip
