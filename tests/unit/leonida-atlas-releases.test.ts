@@ -22,7 +22,7 @@ const escapeHtml = (value: string): string =>
 describe("Leonida Atlas release history", () => {
   it("retains every release since v0.5.0 in newest-first order across the changelog and documentation", async () => {
     expect(LEONIDA_ATLAS_RELEASES.map((release) => release.version)).toEqual([
-      "v0.34.3",
+      "v0.34.4",
       "v0.34.2",
       "v0.34.1",
       "v0.34.0",
@@ -80,7 +80,7 @@ describe("Leonida Atlas release history", () => {
       "v0.5.0",
     ]);
     expect(latestLeonidaAtlasRelease).toMatchObject({
-      version: "v0.34.3",
+      version: "v0.34.4",
       date: "2026-12-01",
       status: "public",
     });

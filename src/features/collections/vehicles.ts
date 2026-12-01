@@ -1,5 +1,5 @@
 /**
- * The Vehicle Hub (v0.34.3) — pure helpers over the vehicle catalogue
+ * The Vehicle Hub (v0.34.4) — pure helpers over the vehicle catalogue
  * + PersonalItemState rows. No writes live here; the write path is
  * `setVehicleMark` in ../completion/record.ts.
  *

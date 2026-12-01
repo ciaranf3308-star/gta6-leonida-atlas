@@ -1,5 +1,5 @@
 /**
- * The Vehicle Hub (v0.34.3) — a top-level section inside Collections,
+ * The Vehicle Hub (v0.34.4) — a top-level section inside Collections,
  * beside Sets / Other collectibles. NOT a bottom-nav tab.
  *
  * A browsable catalogue, not a spoiler set: every vehicle shows its

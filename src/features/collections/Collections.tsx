@@ -501,7 +501,7 @@ export function Collections({
   const [error, setError] = useState('');
   const [photos, setPhotos] = useState<ReadonlyMap<string, string>>(new Map());
   const [notes, setNotes] = useState<ReadonlyMap<string, string>>(new Map());
-  // Vehicle Hub (v0.34.3): the player's Driven / Registered marks,
+  // Vehicle Hub (v0.34.4): the player's Driven / Registered marks,
   // keyed by vehicle id. PersonalItemState rows, never completion
   // records — the card counts cannot move from here.
   const [vehicleStates, setVehicleStates] = useState<

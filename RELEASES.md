@@ -2,7 +2,7 @@
 
 Release history, newest first.
 
-## v0.34.3 — 2026-12-01
+## v0.34.4 — 2026-12-01
 
 **Released: Vehicle Hub — the 277-vehicle catalogue, Driven and Registered.**
 

@@ -40,7 +40,7 @@ export interface AlbumScreenshotPreset {
   setId?: string;
   itemId?: string;
   kind?: ScreenshotKind;
-  /** Photo-only attach (Vehicle Hub, v0.34.3): no card match runs —
+  /** Photo-only attach (Vehicle Hub, v0.34.4): no card match runs —
    * the photo is simply saved as this item's own picture. */
   photoOnly?: boolean;
   /** Plain name shown in the saved note when the item is not a

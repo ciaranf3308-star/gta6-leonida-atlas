@@ -975,7 +975,7 @@ export function parseCorrection(input: unknown, path = 'correction'): Correction
 
 /** Sold state for one item. `soldAt: null` is a sale that was undone
  * — the row is the audit trail, not a missing row (addendum §3.4).
- * Vehicle Hub (v0.34.3): `drivenAt` / `registeredAt` are whitelisted
+ * Vehicle Hub (v0.34.4): `drivenAt` / `registeredAt` are whitelisted
  * the same way — ISO UTC or null; a missing field reads as "never",
  * never as an error, so old backups restore with both marks unset. */
 export function parsePersonalItemState(

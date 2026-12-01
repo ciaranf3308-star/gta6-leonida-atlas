@@ -730,7 +730,7 @@ export async function saveItemNote(
   try {
     await repository.transaction('rw', repository.personalItemState, async () => {
       // A row holding a vehicle mark is never deleted by clearing a
-      // note — the mark is the row's reason to exist (v0.34.3).
+      // note — the mark is the row's reason to exist (v0.34.4).
       if (trimmed === '' && base.soldAt === null && !base.drivenAt && !base.registeredAt) {
         await repository.personalItemState.delete(canonicalId);
       } else {
@@ -764,7 +764,7 @@ export interface SetVehicleMarkResult {
 
 /**
  * Mark / unmark one vehicle Driven or Registered (Vehicle Hub,
- * v0.34.3). PersonalItemState only — it never writes a
+ * v0.34.4). PersonalItemState only — it never writes a
  * CompletionRecord, so the "480 cards · N found" headline cannot
  * move, and the two marks are fully independent: setting one never
  * touches the other, and neither auto-ticks. A model the catalogue

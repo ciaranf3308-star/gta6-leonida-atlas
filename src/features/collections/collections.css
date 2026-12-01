@@ -329,7 +329,7 @@
   color: var(--text);
 }
 
-/* Vehicle Hub (v0.34.3) — a section inside Collections. The bundled
+/* Vehicle Hub (v0.34.4) — a section inside Collections. The bundled
  * pictures are 512x256 (2:1) studio renders, so the thumb and the
  * detail face are 2:1 too: the picture fills the frame exactly, no
  * crop, no letterbox. Pictures are always visible here — no

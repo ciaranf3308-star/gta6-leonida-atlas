@@ -17,7 +17,7 @@ import {
 const drivenVehicle = VEHICLES.find((vehicle) => vehicle.registerable)!;
 const nonRegisterable = VEHICLES.find((vehicle) => !vehicle.registerable)!;
 
-describe('Vehicle Hub catalogue (v0.34.3)', () => {
+describe('Vehicle Hub catalogue (v0.34.4)', () => {
   it('holds 277 base models in the published category split', () => {
     expect(VEHICLE_TOTAL).toBe(277);
     expect(filterVehicles('cars', null)).toHaveLength(157);
@@ -91,7 +91,7 @@ describe('Vehicle Hub catalogue (v0.34.3)', () => {
   });
 });
 
-describe('parsePersonalItemState — drivenAt / registeredAt (v0.34.3)', () => {
+describe('parsePersonalItemState — drivenAt / registeredAt (v0.34.4)', () => {
   it('round-trips both marks and drops unknown keys', () => {
     const parsed = parsePersonalItemState({
       itemId: drivenVehicle.id,
@@ -168,7 +168,7 @@ describe('parsePersonalItemState — drivenAt / registeredAt (v0.34.3)', () => {
   });
 });
 
-describe('setVehicleMark — the vehicle write path (v0.34.3)', () => {
+describe('setVehicleMark — the vehicle write path (v0.34.4)', () => {
   let db: AtlasDatabase;
   beforeEach(() => {
     db = new AtlasDatabase(`vehicle-test-${crypto.randomUUID()}`);

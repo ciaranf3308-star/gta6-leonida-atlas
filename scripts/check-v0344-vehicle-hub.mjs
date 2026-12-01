@@ -1,8 +1,8 @@
 /* global document */
-// Vehicle Hub probe (v0.34.3) — the 277-vehicle catalogue at 390px
+// Vehicle Hub probe (v0.34.4) — the 277-vehicle catalogue at 390px
 // DPR 2, against the production build on port 4330:
 //   node scripts/serve-dist.mjs 4330   (in another shell first)
-//   node scripts/check-v0343-vehicle-hub.mjs
+//   node scripts/check-v0344-vehicle-hub.mjs
 //
 // Fresh profile on every run. Collections -> Vehicles -> the hub
 // header reads "277 vehicles · 0 driven · 0 registered"; every car
@@ -19,7 +19,7 @@ import { rmSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { probeOut, probeProfile } from './probe-out.mjs';
 
-const PROFILE = probeProfile('v0343-vehicle-hub');
+const PROFILE = probeProfile('v0344-vehicle-hub');
 rmSync(PROFILE, { recursive: true, force: true });
 mkdirSync(PROFILE, { recursive: true });
 
@@ -69,7 +69,7 @@ async function laneShot(name) {
   await page.screenshot({ path: join(demoDir, `${name}.png`) });
 }
 
-({ ctx, page } = await launch('v0343-vehicle-hub', 'V0343-VH'));
+({ ctx, page } = await launch('v0344-vehicle-hub', 'V0344-VH'));
 wire(page);
 
 await clickTab(page, 'Collections');
@@ -89,7 +89,7 @@ check(
   (await page.getByText(/277 vehicles · 0 driven · 0 registered/).count()) === 1,
   'summary only — the hub list does not repeat it',
 );
-await laneShot('v0343-vh-01-hub');
+await laneShot('v0344-vh-01-hub');
 
 // ---- 2. Every car row shows its bundled picture, loaded. ----
 // Lazy <img>s below the fold only load once scrolled into view, so
@@ -172,7 +172,7 @@ check(
   /Mark driven/.test(detailText) && /Mark registered/.test(detailText),
   'both toggles present',
 );
-await laneShot('v0343-vh-02-buffalo-detail');
+await laneShot('v0344-vh-02-buffalo-detail');
 
 // ---- 5. Mark Driven, then Registered — header counts move. ----
 await page.getByRole('button', { name: /Mark '19 Bravado Buffalo as driven/ }).first().click();
@@ -192,7 +192,7 @@ await page.getByRole('button', { name: /← Vehicles/ }).first().click();
 await page.waitForTimeout(900);
 await waitForText(page, /277 vehicles · 1 driven · 1 registered/);
 check('marking Registered moves the header to 1 registered', true, '1 driven · 1 registered');
-await laneShot('v0343-vh-03-counts');
+await laneShot('v0344-vh-03-counts');
 
 // ---- 6. Non-registerable model: no working Registered toggle. ----
 await page.getByRole('button', { name: /Sports · 13/ }).first().click();
@@ -218,20 +218,20 @@ check(
   /Mark driven/.test(kitText),
   'Driven is a personal mark, not gated',
 );
-await laneShot('v0343-vh-04-nonregisterable');
+await laneShot('v0344-vh-04-nonregisterable');
 await page.getByRole('button', { name: /← Vehicles/ }).first().click();
 await page.waitForTimeout(900);
 
 // ---- 7. Both marks survive a restart. ----
 await ctx.close();
-({ ctx, page } = await launch('v0343-vehicle-hub', 'V0343-VH-RESTART'));
+({ ctx, page } = await launch('v0344-vehicle-hub', 'V0344-VH-RESTART'));
 wire(page);
 await clickTab(page, 'Collections');
 await waitForText(page, /18 sets · 480 cards/);
 await openVehicles();
 await waitForText(page, /277 vehicles · 1 driven · 1 registered/);
 check('Driven + Registered survive a restart', true, '1 driven · 1 registered after relaunch');
-await laneShot('v0343-vh-05-after-restart');
+await laneShot('v0344-vh-05-after-restart');
 
 // ---- 8. No overflow, no console errors. ----
 check('no horizontal overflow', (await overflow()) === 0, `${await overflow()}px`);

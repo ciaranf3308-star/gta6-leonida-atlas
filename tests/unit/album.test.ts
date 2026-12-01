@@ -201,7 +201,7 @@ describe('Card artwork — the two hard lines (addendum §3.3)', () => {
     expect(html).toContain('collections-thumb-silhouette');
     expect(html).not.toContain('collections-thumb-img');
     expect(html).not.toContain('No licensed artwork yet');
-    // v0.34.3: the Vehicle Hub is the exception, by decision — a
+    // v0.34.4: the Vehicle Hub is the exception, by decision — a
     // browsable catalogue, not a spoiler set, so its pictures are
     // always visible. The default Cars chip shows all 157 car rows,
     // each with its bundled picture.

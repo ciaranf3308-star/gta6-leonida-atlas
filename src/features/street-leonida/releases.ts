@@ -11,7 +11,7 @@ export interface LeonidaAtlasRelease {
 /** Retained public history starts at v0.5.0; the newest release stays first. */
 export const LEONIDA_ATLAS_RELEASES: readonly LeonidaAtlasRelease[] = [
   {
-    version: "v0.34.3",
+    version: "v0.34.4",
     date: "2026-12-01",
     title: "Vehicle Hub — the 277-vehicle catalogue, Driven and Registered",
     summary:
