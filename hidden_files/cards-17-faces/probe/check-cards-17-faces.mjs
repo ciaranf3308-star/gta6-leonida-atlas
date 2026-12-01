@@ -1,3 +1,4 @@
+/* global document, window */
 // CARDS-17 faces probe — Worker C (phone probe), 2026-12-01.
 // Proves each of the 16 new bundled card faces, at 390px DPR 2, against
 // the cards-17-faces worktree dist served at the real subpath:

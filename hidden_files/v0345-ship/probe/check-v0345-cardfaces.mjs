@@ -1,3 +1,4 @@
+/* global document, window */
 // V0.34.5 SHIP probe — sample of the 43 new card faces (16 cards-17 +
 // 27 gta-nexus), 390px DPR 2, against the ship worktree dist served at
 // the real subpath:
