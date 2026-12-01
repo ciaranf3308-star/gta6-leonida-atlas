@@ -135,15 +135,14 @@ describe('card art provenance — source + image URL + honesty on every record',
 });
 
 describe('card art coverage — the honest counts', () => {
-  it('255 front / 26 back-only / 199 missing of 480, 286 files, 281 slots', () => {
+  it('282 front / 21 back-only / 177 missing of 480, 313 files, 303 slots', () => {
     expect(CARD_ART_COVERAGE).toEqual({
       slots: 480,
-      withArt: 281,
-      withFront: 255,
-      backOnly: 26,
-      missing: 199,
-      files: 286,
-    });
+      withArt: 303,
+      withFront: 282,
+      backOnly: 21,
+      missing: 177,
+      files: 313,    });
     const recomputed = { withFront: 0, backOnly: 0 };
     for (const art of Object.values(CARD_ART)) {
       if (art.front) recomputed.withFront++;
@@ -155,20 +154,28 @@ describe('card art coverage — the honest counts', () => {
     expect(CARD_ART_FILES).toHaveLength(CARD_ART_COVERAGE.files);
   });
 
-  it('the Flamingos and ANTH sets are no longer empty (cards-17-faces lane)', () => {
+  it('the Flamingos and ANTH sets are no longer empty (cards-17-faces + cards-gta-nexus lanes)', () => {
     // v0.33.7 shipped Flamingos and ANTH at 0/24 each — no published
     // picture anywhere checked. The cards-17-faces lane found Push Square
     // faces for both: Flamingos 5 (Angel Pink, Charlie Spears, Jude
     // Flores, Julian Cruz Bronze, Sammy Woodsworth) and ANTH 1 (Drake
-    // Silver). Every set now has at least one front.
+    // Silver). The cards-gta-nexus lane added Flamingos 2 (Elias Delgado
+    // Light Blue, Julian Hall) and ANTH 4 (Bambi, Drake Bronze, Kalvyn,
+    // Sapphire Bronze). Every set now has at least one front.
     const flamingos = Object.keys(CARD_ART).filter((slotId) =>
       slotId.startsWith('card-checklist:vice-city-flamingos:'),
     );
-    expect(flamingos).toHaveLength(5);
+    expect(flamingos).toHaveLength(7);
     const anth = Object.keys(CARD_ART).filter((slotId) =>
       slotId.startsWith('card-checklist:americas-next-top-hooker:'),
     );
-    expect(anth).toEqual(['card-checklist:americas-next-top-hooker:drake:silver']);
+    expect(anth).toEqual([
+      'card-checklist:americas-next-top-hooker:bambi:standard',
+      'card-checklist:americas-next-top-hooker:drake:bronze',
+      'card-checklist:americas-next-top-hooker:drake:silver',
+      'card-checklist:americas-next-top-hooker:kalvyn:standard',
+      'card-checklist:americas-next-top-hooker:sapphire:bronze',
+    ]);
   });
 });
 
