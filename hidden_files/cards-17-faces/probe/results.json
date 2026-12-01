@@ -1,0 +1,511 @@
+{
+  "results": [
+    {
+      "step": "app loads at subpath",
+      "ok": true,
+      "detail": "ViceWire — GTA VI Leonida Map"
+    },
+    {
+      "step": "no overflow on entry",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "collections header 0 found at start",
+      "ok": true,
+      "detail": "found=0"
+    },
+    {
+      "step": "no overflow on collections",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "Angel Cienfuegos (pink): silhouette while uncollected",
+      "ok": true,
+      "detail": "imgs=0 silhouette=1"
+    },
+    {
+      "step": "Angel Cienfuegos (pink): header count moves +1",
+      "ok": true,
+      "detail": "0 -> 1"
+    },
+    {
+      "step": "Angel Cienfuegos (pink): detail shows its OWN picture",
+      "ok": true,
+      "detail": "/gta6-leonida-atlas/assets/cards/vice-city-flamingos/vice-city-flamingos--angel-cienfuegos--pink-front.jpg loaded=true 279x401"
+    },
+    {
+      "step": "Angel Cienfuegos (pink): detail is not a silhouette",
+      "ok": true,
+      "detail": "silhouette count=0"
+    },
+    {
+      "step": "Angel Cienfuegos (pink): detail has no overflow",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "Charlie Spears (standard): silhouette while uncollected",
+      "ok": true,
+      "detail": "imgs=0 silhouette=1"
+    },
+    {
+      "step": "Charlie Spears (standard): header count moves +1",
+      "ok": true,
+      "detail": "1 -> 2"
+    },
+    {
+      "step": "Charlie Spears (standard): detail shows its OWN picture",
+      "ok": true,
+      "detail": "/gta6-leonida-atlas/assets/cards/vice-city-flamingos/vice-city-flamingos--charlie-spears--standard-front.webp loaded=true 1248x1856"
+    },
+    {
+      "step": "Charlie Spears (standard): detail is not a silhouette",
+      "ok": true,
+      "detail": "silhouette count=0"
+    },
+    {
+      "step": "Charlie Spears (standard): detail has no overflow",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "Jude Flores (standard): silhouette while uncollected",
+      "ok": true,
+      "detail": "imgs=0 silhouette=1"
+    },
+    {
+      "step": "Jude Flores (standard): header count moves +1",
+      "ok": true,
+      "detail": "2 -> 3"
+    },
+    {
+      "step": "Jude Flores (standard): detail shows its OWN picture",
+      "ok": true,
+      "detail": "/gta6-leonida-atlas/assets/cards/vice-city-flamingos/vice-city-flamingos--jude-flores--standard-front.jpg loaded=true 294x371"
+    },
+    {
+      "step": "Jude Flores (standard): detail is not a silhouette",
+      "ok": true,
+      "detail": "silhouette count=0"
+    },
+    {
+      "step": "Jude Flores (standard): detail has no overflow",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "Julian Cruz (bronze): silhouette while uncollected",
+      "ok": true,
+      "detail": "imgs=0 silhouette=1"
+    },
+    {
+      "step": "Julian Cruz (bronze): header count moves +1",
+      "ok": true,
+      "detail": "3 -> 4"
+    },
+    {
+      "step": "Julian Cruz (bronze): detail shows its OWN picture",
+      "ok": true,
+      "detail": "/gta6-leonida-atlas/assets/cards/vice-city-flamingos/vice-city-flamingos--julian-cruz--bronze-front.jpg loaded=true 289x355"
+    },
+    {
+      "step": "Julian Cruz (bronze): detail is not a silhouette",
+      "ok": true,
+      "detail": "silhouette count=0"
+    },
+    {
+      "step": "Julian Cruz (bronze): detail has no overflow",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "Sammy Woodsworth (standard): silhouette while uncollected",
+      "ok": true,
+      "detail": "imgs=0 silhouette=1"
+    },
+    {
+      "step": "Sammy Woodsworth (standard): header count moves +1",
+      "ok": true,
+      "detail": "4 -> 5"
+    },
+    {
+      "step": "Sammy Woodsworth (standard): detail shows its OWN picture",
+      "ok": true,
+      "detail": "/gta6-leonida-atlas/assets/cards/vice-city-flamingos/vice-city-flamingos--sammy-woodsworth--standard-front.jpg loaded=true 294x361"
+    },
+    {
+      "step": "Sammy Woodsworth (standard): detail is not a silhouette",
+      "ok": true,
+      "detail": "silhouette count=0"
+    },
+    {
+      "step": "Sammy Woodsworth (standard): detail has no overflow",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "Vice City Flamingos: set count moved by 5",
+      "ok": true,
+      "detail": "0 / 24 found -> 5 / 24 found"
+    },
+    {
+      "step": "Drake (silver): silhouette while uncollected",
+      "ok": true,
+      "detail": "imgs=0 silhouette=1"
+    },
+    {
+      "step": "Drake (silver): header count moves +1",
+      "ok": true,
+      "detail": "5 -> 6"
+    },
+    {
+      "step": "Drake (silver): detail shows its OWN picture",
+      "ok": true,
+      "detail": "/gta6-leonida-atlas/assets/cards/americas-next-top-hooker/americas-next-top-hooker--drake--silver-front.jpg loaded=true 280x366"
+    },
+    {
+      "step": "Drake (silver): detail is not a silhouette",
+      "ok": true,
+      "detail": "silhouette count=0"
+    },
+    {
+      "step": "Drake (silver): detail has no overflow",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "America's Next Top Hooker: set count moved by 1",
+      "ok": true,
+      "detail": "0 / 24 found -> 1 / 24 found"
+    },
+    {
+      "step": "Immigrantasma (red): silhouette while uncollected",
+      "ok": true,
+      "detail": "imgs=0 silhouette=1"
+    },
+    {
+      "step": "Immigrantasma (red): header count moves +1",
+      "ok": true,
+      "detail": "6 -> 7"
+    },
+    {
+      "step": "Immigrantasma (red): detail shows its OWN picture",
+      "ok": true,
+      "detail": "/gta6-leonida-atlas/assets/cards/right-wing-americas-hero/right-wing-americas-hero--immigrantasma--red-front.jpg loaded=true 275x386"
+    },
+    {
+      "step": "Immigrantasma (red): detail is not a silhouette",
+      "ok": true,
+      "detail": "silhouette count=0"
+    },
+    {
+      "step": "Immigrantasma (red): detail has no overflow",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "President Blunt (blue): silhouette while uncollected",
+      "ok": true,
+      "detail": "imgs=0 silhouette=1"
+    },
+    {
+      "step": "President Blunt (blue): header count moves +1",
+      "ok": true,
+      "detail": "7 -> 8"
+    },
+    {
+      "step": "President Blunt (blue): detail shows its OWN picture",
+      "ok": true,
+      "detail": "/gta6-leonida-atlas/assets/cards/right-wing-americas-hero/right-wing-americas-hero--president-blunt--blue-front.jpg loaded=true 279x361"
+    },
+    {
+      "step": "President Blunt (blue): detail is not a silhouette",
+      "ok": true,
+      "detail": "silhouette count=0"
+    },
+    {
+      "step": "President Blunt (blue): detail has no overflow",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "President Blunt (red): silhouette while uncollected",
+      "ok": true,
+      "detail": "imgs=0 silhouette=1"
+    },
+    {
+      "step": "President Blunt (red): header count moves +1",
+      "ok": true,
+      "detail": "8 -> 9"
+    },
+    {
+      "step": "President Blunt (red): detail shows its OWN picture",
+      "ok": true,
+      "detail": "/gta6-leonida-atlas/assets/cards/right-wing-americas-hero/right-wing-americas-hero--president-blunt--red-front.jpg loaded=true 289x361"
+    },
+    {
+      "step": "President Blunt (red): detail is not a silhouette",
+      "ok": true,
+      "detail": "silhouette count=0"
+    },
+    {
+      "step": "President Blunt (red): detail has no overflow",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "Right Wing (white): silhouette while uncollected",
+      "ok": true,
+      "detail": "imgs=0 silhouette=1"
+    },
+    {
+      "step": "Right Wing (white): header count moves +1",
+      "ok": true,
+      "detail": "9 -> 10"
+    },
+    {
+      "step": "Right Wing (white): detail shows its OWN picture",
+      "ok": true,
+      "detail": "/gta6-leonida-atlas/assets/cards/right-wing-americas-hero/right-wing-americas-hero--right-wing--white-front.jpg loaded=true 289x361"
+    },
+    {
+      "step": "Right Wing (white): detail is not a silhouette",
+      "ok": true,
+      "detail": "silhouette count=0"
+    },
+    {
+      "step": "Right Wing (white): detail has no overflow",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "Right Wing: America's Hero: set count moved by 4",
+      "ok": true,
+      "detail": "0 / 36 found -> 4 / 36 found"
+    },
+    {
+      "step": "Remy Herbert (Bright Orange): silhouette while uncollected",
+      "ok": true,
+      "detail": "imgs=0 silhouette=1"
+    },
+    {
+      "step": "Remy Herbert (Bright Orange): header count moves +1",
+      "ok": true,
+      "detail": "10 -> 11"
+    },
+    {
+      "step": "Remy Herbert (Bright Orange): detail shows its OWN picture",
+      "ok": true,
+      "detail": "/gta6-leonida-atlas/assets/cards/liberty-city-penetrators/liberty-city-penetrators--remy-herbert--bright-orange-front.jpg loaded=true 279x345"
+    },
+    {
+      "step": "Remy Herbert (Bright Orange): detail is not a silhouette",
+      "ok": true,
+      "detail": "silhouette count=0"
+    },
+    {
+      "step": "Remy Herbert (Bright Orange): detail has no overflow",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "Liberty City Penetrators: set count moved by 1",
+      "ok": true,
+      "detail": "0 / 24 found -> 1 / 24 found"
+    },
+    {
+      "step": "Right Wing (bronze): silhouette while uncollected",
+      "ok": true,
+      "detail": "imgs=0 silhouette=1"
+    },
+    {
+      "step": "Right Wing (bronze): header count moves +1",
+      "ok": true,
+      "detail": "11 -> 12"
+    },
+    {
+      "step": "Right Wing (bronze): detail shows its OWN picture",
+      "ok": true,
+      "detail": "/gta6-leonida-atlas/assets/cards/ed-comics-universe/ed-comics-universe--right-wing--bronze-front.jpg loaded=true 279x371"
+    },
+    {
+      "step": "Right Wing (bronze): detail is not a silhouette",
+      "ok": true,
+      "detail": "silhouette count=0"
+    },
+    {
+      "step": "Right Wing (bronze): detail has no overflow",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "Side Effect (Light Blue): silhouette while uncollected",
+      "ok": true,
+      "detail": "imgs=0 silhouette=1"
+    },
+    {
+      "step": "Side Effect (Light Blue): header count moves +1",
+      "ok": true,
+      "detail": "12 -> 13"
+    },
+    {
+      "step": "Side Effect (Light Blue): detail shows its OWN picture",
+      "ok": true,
+      "detail": "/gta6-leonida-atlas/assets/cards/ed-comics-universe/ed-comics-universe--side-effect--light-blue-front.jpg loaded=true 279x350"
+    },
+    {
+      "step": "Side Effect (Light Blue): detail is not a silhouette",
+      "ok": true,
+      "detail": "silhouette count=0"
+    },
+    {
+      "step": "Side Effect (Light Blue): detail has no overflow",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "Ed Comics Universe: set count moved by 2",
+      "ok": true,
+      "detail": "0 / 36 found -> 2 / 36 found"
+    },
+    {
+      "step": "Diddler (blue): silhouette while uncollected",
+      "ok": true,
+      "detail": "imgs=0 silhouette=1"
+    },
+    {
+      "step": "Diddler (blue): header count moves +1",
+      "ok": true,
+      "detail": "13 -> 14"
+    },
+    {
+      "step": "Diddler (blue): detail shows its OWN picture",
+      "ok": true,
+      "detail": "/gta6-leonida-atlas/assets/cards/the-legends-of-ratface/the-legends-of-ratface--diddler--blue-front.jpg loaded=true 280x371"
+    },
+    {
+      "step": "Diddler (blue): detail is not a silhouette",
+      "ok": true,
+      "detail": "silhouette count=0"
+    },
+    {
+      "step": "Diddler (blue): detail has no overflow",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "The Ratster (purple): silhouette while uncollected",
+      "ok": true,
+      "detail": "imgs=0 silhouette=1"
+    },
+    {
+      "step": "The Ratster (purple): header count moves +1",
+      "ok": true,
+      "detail": "14 -> 15"
+    },
+    {
+      "step": "The Ratster (purple): detail shows its OWN picture",
+      "ok": true,
+      "detail": "/gta6-leonida-atlas/assets/cards/the-legends-of-ratface/the-legends-of-ratface--the-ratster--purple-front.jpg loaded=true 257x356"
+    },
+    {
+      "step": "The Ratster (purple): detail is not a silhouette",
+      "ok": true,
+      "detail": "silhouette count=0"
+    },
+    {
+      "step": "The Ratster (purple): detail has no overflow",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "The Legends of Ratface: set count moved by 2",
+      "ok": true,
+      "detail": "0 / 36 found -> 2 / 36 found"
+    },
+    {
+      "step": "Ichiro Yamada (silver): silhouette while uncollected",
+      "ok": true,
+      "detail": "imgs=0 silhouette=1"
+    },
+    {
+      "step": "Ichiro Yamada (silver): header count moves +1",
+      "ok": true,
+      "detail": "15 -> 16"
+    },
+    {
+      "step": "Ichiro Yamada (silver): detail shows its OWN picture",
+      "ok": true,
+      "detail": "/gta6-leonida-atlas/assets/cards/liberty-city-swingers/liberty-city-swingers--ichiro-yamada--silver-front.jpg loaded=true 294x361"
+    },
+    {
+      "step": "Ichiro Yamada (silver): detail is not a silhouette",
+      "ok": true,
+      "detail": "silhouette count=0"
+    },
+    {
+      "step": "Ichiro Yamada (silver): detail has no overflow",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "Liberty City Swingers: set count moved by 1",
+      "ok": true,
+      "detail": "0 / 24 found -> 1 / 24 found"
+    },
+    {
+      "step": "header shows 16 found at end",
+      "ok": true,
+      "detail": "found=16"
+    },
+    {
+      "step": "no overflow on collections end",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "map tab renders",
+      "ok": true,
+      "detail": "map chrome present"
+    },
+    {
+      "step": "map tiles loaded (200s)",
+      "ok": true,
+      "detail": "588 tile responses OK"
+    },
+    {
+      "step": "map tiles: 0 failed",
+      "ok": true,
+      "detail": "none failed"
+    },
+    {
+      "step": "no overflow on map",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "every shown thumb loaded",
+      "ok": true,
+      "detail": "all loaded"
+    },
+    {
+      "step": "no console errors (whole run)",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "step": "no failed requests (whole run)",
+      "ok": true,
+      "detail": "none"
+    }
+  ],
+  "tileReqs": {
+    "ok": 588,
+    "failed": 0,
+    "failedUrls": []
+  },
+  "errors": [],
+  "failedReqs": []
+}
