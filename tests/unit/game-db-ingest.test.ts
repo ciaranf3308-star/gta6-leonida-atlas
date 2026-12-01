@@ -233,12 +233,13 @@ describe('game-db ingest — the 480-slot checklist becomes 597 items (26 Nov 20
     const withArt = [...db.items.values()].filter(
       (item) => item.artwork.front !== null || item.artwork.back !== null,
     );
-    // v0.33.7: 264 card slots. v0.34.0: +17 non-card loot items (1
-    // watch, 10 meditations, 5 magazines, 1 scan). v0.34.3: +27 Loot
-    // Map watch pins. v0.34.4: +4 more watch pins as noted model
-    // matches. Wider-collectibles lane: +44 distinct
-    // Magazines/books/comics items — 356 in all.
-    expect(withArt).toHaveLength(264 + 92);
+    // v0.33.7: 264 card slots; CARDS complete-the-set lane: +1 Malena
+    // Deep Red — 265. v0.34.0: +17 non-card loot items (1 watch, 10
+    // meditations, 5 magazines, 1 scan). v0.34.3: +27 Loot Map watch
+    // pins. v0.34.4: +4 more watch pins as noted model matches.
+    // Wider-collectibles lane: +44 distinct Magazines/books/comics
+    // items — 357 in all.
+    expect(withArt).toHaveLength(265 + 92);
     for (const item of withArt) {
       const cardArt = CARD_ART[item.id];
       const otherArt = OTHER_COLLECTIBLES_ART[item.id];
