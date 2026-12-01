@@ -11,6 +11,22 @@ export interface LeonidaAtlasRelease {
 /** Retained public history starts at v0.5.0; the newest release stays first. */
 export const LEONIDA_ATLAS_RELEASES: readonly LeonidaAtlasRelease[] = [
   {
+    version: "v0.34.1",
+    date: "2026-12-01",
+    title: "Other collectibles — the wide shots now fill the album frame",
+    summary:
+      "The 16:9 collectible pictures no longer letterbox in the 5:7 album detail: 9 of the 17 are cropped to their subject bounds — the 5 magazine covers, the Kingpin watch pickup scene, and 3 meditation spots — so they fill the frame. The other 8 stay whole, because no honest portrait crop of their subject exists; a bad crop is worse than a letterbox.",
+    status: "public",
+    highlights: [
+      "What changed, counted: 9 cropped / 8 left whole, 1,791,882 bytes total (v0.34.0 shipped 1,352,807 bytes of original JPEGs; the 9 cropped files were re-encoded at quality 92, which is why the total grew while the pixel counts shrank — no upscaling). Cropped: all 5 magazines (the held-up cover bounds), the Kingpin watch (Lucia at the table + WATCH prompt, not the tiny watch itself), Smooth Sand, Swamp and Worn Stone (character at the mat + MEDITATE prompt, mat's full width with its candles and bowl). Every box was measured from the source image directly — zoomed strips pinned the edges the eye gets wrong (the RX-Men cover runs off the frame bottom below the watermark; the swamp and worn-stone mats end ~0.05 further right than a downscaled view suggests) — with a 3% margin and a 0.4–0.95 aspect guard; the tool (hidden_files/other-collectibles-art/tools/crop-wide.mjs) is idempotent and refuses an out-of-range crop. Audit correction: all 17 files were 16:9, not 'four' as the v0.34.0 report claimed. The uncropped originals stay under hidden_files/other-collectibles-art/staged/ (verified byte-identical before the lane ran, never cropped); research.json still records the originals, the manifest and the generated file carry the cropped files' bytes + sha256, and the per-file table (before/after dims, cropped or not, and why) lives in hidden_files/other-collectibles-art/COVERAGE.md. Coverage is unchanged: 17 items, 17 front, 0 missing.",
+      "The honest nos, each with its reason: Wonder Whale (the whale spans the frame — any portrait window cuts its head or its tail), Jason's House (Jason and Lucia sit spread across the frame), Jutting Cliff (Jason + prompt + stone circle; Jason + prompt alone cuts the circle, which is the spot), Red Rocks (the subject is the frame-wide stone circle), Seaside (Jason + Lucia + prompt need aspect ~0.94 at the guard's edge and drag in three HUD fragments — a partial minimap, a partial '0.16 mi' label and the compass line), Water Wheel (people + prompt fit, but the waterwheel itself would be cut out entirely), Waterfall (Lucia + prompt fit, but the stone circle would be cut), Ascent Mountain (Jason alone fits but cuts the circle and the peak vista).",
+      "Known issues, carried over and named: the crowns (smash-n-grabs) are still held for the opportunity model. 18 food places have no kind. The Rialto pile is 8 overlapping pairs. Tap-to-tick is still ~5 seconds under load. Settings is still unreachable from the Map tab. The keyed Ask path still needs your OpenAI key on your phone — the sandbox has no key, so those steps are tool-level verified and on-device owed.",
+    ],
+    verification: [
+      "Verification on the lane branch (local checks; the phone-probe gate on the merged build runs separately before ship): tsc --noEmit clean; other-collectibles-art static check 17/17 bundled, all files on disk with recorded bytes + sha256, all referenced; vite production build clean, offline core 42 files; vitest 1661/1661 over 144 files in one clean run. Every crop was verified on a contact sheet of all 17 files plus a full-size look at the four tightest crops (swamp 0.936, smooth-sand 0.930, high-rollerz, kingpin-watch) — subject intact in all 9, nothing cut except the scenery named in COVERAGE.md. Grade 8/10 (sandbox) — the 9 fill the frame now, but 8 shots still letterbox by design, and the doubled COLLECTIONS title, the Amber/Emma place lines and the ~5s tap-to-tick are still there, and the crowns are still held.",
+    ],
+  },
+  {
     version: "v0.34.0",
     date: "2026-12-01",
     title: "Other collectibles — pictures for the watch, meditations, magazines and the whale",

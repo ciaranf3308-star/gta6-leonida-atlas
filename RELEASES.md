@@ -2,6 +2,15 @@
 
 Release history, newest first.
 
+## v0.34.1 — 2026-12-01
+
+**Released: Other collectibles — the wide shots now fill the album frame.**
+
+- The 16:9 collectible pictures no longer letterbox in the 5:7 album detail: 9 of the 17 are cropped to their subject bounds — the 5 magazine covers, the Kingpin watch pickup scene, and 3 meditation spots — so they fill the frame. The other 8 stay whole, because no honest portrait crop of their subject exists; a bad crop is worse than a letterbox.
+- What changed, counted: 9 cropped / 8 left whole, 1,791,882 bytes total (v0.34.0 shipped 1,352,807 bytes of original JPEGs; the 9 cropped files were re-encoded at quality 92, which is why the total grew while the pixel counts shrank — no upscaling). Cropped: all 5 magazines (the held-up cover bounds), the Kingpin watch (Lucia at the table + WATCH prompt, not the tiny watch itself), Smooth Sand, Swamp and Worn Stone (character at the mat + MEDITATE prompt, mat's full width with its candles and bowl). Every box was measured from the source image directly, with a 3% margin and a 0.4–0.95 aspect guard; the tool is hidden_files/other-collectibles-art/tools/crop-wide.mjs (idempotent). Audit correction: all 17 files were 16:9, not "four" as the v0.34.0 report claimed. The uncropped originals stay under hidden_files/other-collectibles-art/staged/; research.json still records the originals, the manifest and the generated file carry the cropped files' bytes + sha256, and the per-file table lives in hidden_files/other-collectibles-art/COVERAGE.md. Coverage is unchanged: 17 items, 17 front, 0 missing.
+- The honest nos, each with its reason: Wonder Whale (the whale spans the frame), Jason's House (Jason and Lucia sit spread across the frame), Jutting Cliff (Jason + prompt + stone circle), Red Rocks (the subject is the frame-wide stone circle), Seaside (needs aspect ~0.94 at the guard's edge and drags in three HUD fragments), Water Wheel (the waterwheel itself would be cut out), Waterfall (the stone circle would be cut), Ascent Mountain (Jason alone would cut the circle and the vista).
+- Known issues, carried over and named: the crowns (smash-n-grabs) are still held for the opportunity model. 18 food places have no kind. The Rialto pile is 8 overlapping pairs. Tap-to-tick is still ~5 seconds under load. Settings is still unreachable from the Map tab. The keyed Ask path still needs your OpenAI key on your phone — the sandbox has no key, so those steps are tool-level verified and on-device owed.
+
 ## v0.34.0 — 2026-12-01
 
 **Released: Other collectibles — pictures for the watch, meditations, magazines and the whale.**
