@@ -130,8 +130,23 @@ const markerCounts = () =>
     // output, and any OTHER sub-20px pair still fails the check.
     // (Known pairs are matched by title substring, either order.)
     const KNOWN_CLOSE = [
-      ['Ratface', 'Yellow Loot Box #12'],
+      // 'Yellow Loot Box' (not '#12'): the pin's title is
+      // 'Yellow Loot Box: Hamlet #12' — the area sits between the
+      // kind and the number, so the '#12' substring never matches.
+      ['Ratface', 'Yellow Loot Box'],
       ['Maximo Grill', 'Vinylism'],
+      // Hamlet's commercial strip is dense by design — five shop
+      // pins sit 11–18px apart at their real positions (enumerated
+      // in one diagnostic pass over the 25-marker window; the
+      // coincident Alexander Avain / LTD Gas Station pair is
+      // excepted separately above). The user named the Hamlet
+      // crowding and deliberately did not move a pin.
+      // Substrings avoid apostrophes and accents on purpose: the
+      // shop title is "Layin’ Ink" with a CURLY apostrophe (U+2019),
+      // so a straight-apostrophe 'Layin\' Ink' never matches.
+      ['Mexican Restaurant', 'Layin'],
+      ['Maximo Grill', 'Burger Shot'],
+      ['Layin', 'Valent'],
     ];
     const isKnownClose = (a, b) =>
       KNOWN_CLOSE.some(
