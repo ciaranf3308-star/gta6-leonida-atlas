@@ -129,7 +129,7 @@ for (const pin of PINS) {
   await collectAndOpenDetail(group, pin.title, SAME_NAME_INDEX[nnn] ?? 0);
   await laneShot(`watch-${nnn}-detail`);
   let imgOk = false;
-  let imgDetail = 'no img';
+  let imgDetail;
   try {
     const img = await detailImg();
     imgOk = !!img.src && img.src.includes(file) && img.loaded;
