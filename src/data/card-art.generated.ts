@@ -4,9 +4,9 @@
  *
  * Bundled trading-card pictures: one record per image file, mapped
  * to its checklist slot by name + tier + set (never guessed — an
- * ambiguous image stays unmapped). Coverage 238 of
+ * ambiguous image stays unmapped). Coverage 239 of
  * 480 slots with a front face, 26 with a
- * back view only, 216 with no published picture
+ * back view only, 215 with no published picture
  * anywhere. Per-set coverage lives in
  * hidden_files/v0337-cardart/COVERAGE.md.
  *
@@ -517,6 +517,18 @@ export const CARD_ART_FILES: BundledCardArtFile[] = [
     note: "PS: Gellhorn Drive-In, graffiti building, Snap Gun = GTADB \"Lexi Campbell (Gold): disused Gellhorn Drive-In, safe in the storage room\" Cropped to the card bounds for the album face (presentation crop of the gameplay photo; the card art itself is untouched — no stretch, recolour or clean-up).",
     bytes: 18182,
     sha256: "eeec8582267b6d6618739894b7dbbe3f6e7a3da9c77fd8a51174b864dcf0b600",
+  },
+  {
+    slotId: "card-checklist:jack-of-hearts-dancers:malena:deep-red",
+    view: "front",
+    url: "assets/cards/jack-of-hearts-dancers/jack-of-hearts-dancers--malena--deep-red-front.jpg",
+    imageUrl: "https://images.pushsquare.com/d77c6cd96712c/13-malena-red-card-location-6.900x.jpg",
+    sourceSite: "Push Square",
+    sourcePage: "https://www.pushsquare.com/guides/gta-6-jack-of-hearts-dancers-card-locations",
+    how: "pushsquare guide: image after \"looks like\" in the card section; variant matched by in-game pickup text \"+ Malena (Red)\" against the checklist — (Red) is the checklist Deep Red, same alias as Brianna Blue Deep Red",
+    note: "PS JoH guide §13 \"#13 - Malena (Red)\": yellow bungalow with sex dolls on Grace Ave, Bellville; workshop on the northern side, card underneath a prosthetic hand. The audit first read this as a checklist extra (malena:red, checklistSlot false) — but the checklist's only missing Malena slot is Deep Red, and (Red) is its in-game name, so this is the Deep Red face. Original file bundled as-is; no crop, no recolour.",
+    bytes: 40613,
+    sha256: "280b1851c363e5a632eee9386e4be4fcf993fdd87031e73e3e402bf52e76242a",
   },
   {
     slotId: "card-checklist:jack-of-hearts-dancers:malena:pink",
@@ -3553,6 +3565,13 @@ export const CARD_ART: Readonly<Record<string, BundledCardArt>> = {
       sourceUrl: "https://www.pushsquare.com/guides/gta-6-jack-of-hearts-dancers-card-locations",
       license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
     }, back: null },
+  "card-checklist:jack-of-hearts-dancers:malena:deep-red": { front: {
+      kind: 'bundled',
+      url: "assets/cards/jack-of-hearts-dancers/jack-of-hearts-dancers--malena--deep-red-front.jpg",
+      sourceTitle: "Push Square",
+      sourceUrl: "https://www.pushsquare.com/guides/gta-6-jack-of-hearts-dancers-card-locations",
+      license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
+    }, back: null },
   "card-checklist:jack-of-hearts-dancers:malena:pink": { front: {
       kind: 'bundled',
       url: "assets/cards/jack-of-hearts-dancers/jack-of-hearts-dancers--malena--pink-front.jpg",
@@ -5164,9 +5183,9 @@ export const CARD_ART: Readonly<Record<string, BundledCardArt>> = {
 
 export const CARD_ART_COVERAGE = {
   "slots": 480,
-  "withArt": 264,
-  "withFront": 238,
+  "withArt": 265,
+  "withFront": 239,
   "backOnly": 26,
-  "missing": 216,
-  "files": 269
+  "missing": 215,
+  "files": 270
 };

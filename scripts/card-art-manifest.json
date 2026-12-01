@@ -4574,6 +4574,23 @@
       "bytes": 29590,
       "sha256": "02dd8a72e0d913908e5f2ba7fa8c3990e0c8b69dd188283bfd29d973f2484076",
       "format": "jpeg"
+    },
+    {
+      "slotId": "card-checklist:jack-of-hearts-dancers:malena:deep-red",
+      "setId": "jack-of-hearts-dancers",
+      "person": "Malena",
+      "variant": "Deep Red",
+      "view": "front",
+      "source": "pushsquare",
+      "sourceSite": "Push Square",
+      "sourcePage": "https://www.pushsquare.com/guides/gta-6-jack-of-hearts-dancers-card-locations",
+      "imageUrl": "https://images.pushsquare.com/d77c6cd96712c/13-malena-red-card-location-6.900x.jpg",
+      "localFile": "public/assets/cards/jack-of-hearts-dancers/jack-of-hearts-dancers--malena--deep-red-front.jpg",
+      "how": "pushsquare guide: image after \"looks like\" in the card section; variant matched by in-game pickup text \"+ Malena (Red)\" against the checklist — (Red) is the checklist Deep Red, same alias as Brianna Blue Deep Red",
+      "note": "PS JoH guide §13 \"#13 - Malena (Red)\": yellow bungalow with sex dolls on Grace Ave, Bellville; workshop on the northern side, card underneath a prosthetic hand. The audit first read this as a checklist extra (malena:red, checklistSlot false) — but the checklist's only missing Malena slot is Deep Red, and (Red) is its in-game name, so this is the Deep Red face. Original file bundled as-is; no crop, no recolour.",
+      "bytes": 40613,
+      "sha256": "280b1851c363e5a632eee9386e4be4fcf993fdd87031e73e3e402bf52e76242a",
+      "format": "jpeg"
     }
   ],
   "removed": [],

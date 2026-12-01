@@ -45,6 +45,7 @@ const manifest = JSON.parse(
 };
 
 const VICKI = 'card-checklist:delights-dancers:vicki:standard';
+const MALENA_DEEP_RED = 'card-checklist:jack-of-hearts-dancers:malena:deep-red';
 const DRAVY_BACK_ONLY = 'card-checklist:los-santos-pounders:dravy-mease:deep-red';
 const FLAMINGO_NO_ART = 'card-checklist:vice-city-flamingos:angel-cienfuegos:light-blue';
 
@@ -134,14 +135,14 @@ describe('card art provenance — source + image URL + honesty on every record',
 });
 
 describe('card art coverage — the honest counts', () => {
-  it('238 front / 26 back-only / 216 missing of 480, 269 files, 264 slots', () => {
+  it('239 front / 26 back-only / 215 missing of 480, 270 files, 265 slots', () => {
     expect(CARD_ART_COVERAGE).toEqual({
       slots: 480,
-      withArt: 264,
-      withFront: 238,
+      withArt: 265,
+      withFront: 239,
       backOnly: 26,
-      missing: 216,
-      files: 269,
+      missing: 215,
+      files: 270,
     });
     const recomputed = { withFront: 0, backOnly: 0 };
     for (const art of Object.values(CARD_ART)) {
@@ -187,6 +188,16 @@ describe('card art in the database — the overlay fills only null artwork', () 
     const angel = db.items.get(FLAMINGO_NO_ART)!;
     expect(angel.artwork.front).toBeNull();
     expect(angel.artwork.back).toBeNull();
+  });
+
+  it('a newly found face shows once the slot has art (Malena Deep Red, Push Square)', () => {
+    const db = buildGameDatabase({ places });
+    const malena = db.items.get(MALENA_DEEP_RED)!;
+    expect(malena.artwork.front?.kind).toBe('bundled');
+    expect(malena.artwork.front?.url).toContain('assets/cards/jack-of-hearts-dancers/');
+    expect(malena.artwork.front?.url).toContain('malena--deep-red-front.jpg');
+    expect(malena.artwork.front?.sourceTitle).toBe('Push Square');
+    expect(malena.artwork.back).toBeNull();
   });
 });
 
