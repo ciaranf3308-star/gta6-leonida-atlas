@@ -4,9 +4,9 @@
  *
  * Bundled trading-card pictures: one record per image file, mapped
  * to its checklist slot by name + tier + set (never guessed — an
- * ambiguous image stays unmapped). Coverage 238 of
+ * ambiguous image stays unmapped). Coverage 254 of
  * 480 slots with a front face, 26 with a
- * back view only, 216 with no published picture
+ * back view only, 200 with no published picture
  * anywhere. Per-set coverage lives in
  * hidden_files/v0337-cardart/COVERAGE.md.
  *
@@ -50,6 +50,18 @@ export interface BundledCardArt {
 }
 
 export const CARD_ART_FILES: BundledCardArtFile[] = [
+  {
+    slotId: "card-checklist:americas-next-top-hooker:drake:silver",
+    view: "front",
+    url: "assets/cards/americas-next-top-hooker/americas-next-top-hooker--drake--silver-front.jpg",
+    imageUrl: "https://images.pushsquare.com/26217a4e1db2b/14-drake-card-location-3.900x.jpg",
+    sourceSite: "Push Square",
+    sourcePage: "https://www.pushsquare.com/guides/gta-6-americas-next-top-hooker-card-locations",
+    how: "pushsquare guide: image after \"looks like\" in the card section; variant matched by in-game card number and PowerPyx location",
+    note: "PS §14: island E/SE of Key Lento, tent + deck chair; in-game Card 14 Silver (GTADB/IGN/exputer agree Silver). Cropped to the card bounds for the album face (presentation crop of the gameplay photo; the card art itself is untouched — no stretch, recolour or clean-up).",
+    bytes: 19180,
+    sha256: "46dd3ad17a1df0257bd9ba6bf8537cd8211d8b2099a68619ea87fe0928a7f084",
+  },
   {
     slotId: "card-checklist:backyard-wrestling:axel-hughes:standard",
     view: "front",
@@ -423,6 +435,18 @@ export const CARD_ART_FILES: BundledCardArtFile[] = [
     sha256: "cf3e7140cff6050c2bbd98bfb5c8ec10cb4f42247581c5bfd4818c1c3a58e0a4",
   },
   {
+    slotId: "card-checklist:ed-comics-universe:right-wing:bronze",
+    view: "front",
+    url: "assets/cards/ed-comics-universe/ed-comics-universe--right-wing--bronze-front.jpg",
+    imageUrl: "https://images.pushsquare.com/1c2fb6918295f/34-right-wing-card-location-7.900x.jpg",
+    sourceSite: "Push Square",
+    sourcePage: "https://www.pushsquare.com/guides/gta-6-ed-comics-universe-card-locations",
+    how: "pushsquare guide: image after \"looks like\" in the card section; variant matched by in-game card number and PowerPyx location",
+    note: "PS §34: 247 Gas roof, Key Lento, next to slushy cup (PowerPyx); in-game Card 34 Bronze. ED Comics 'Right Wing' card, NOT the Right Wing: America's Hero set card. Cropped to the card bounds for the album face (presentation crop of the gameplay photo; the card art itself is untouched — no stretch, recolour or clean-up).",
+    bytes: 24296,
+    sha256: "364fb2d351169814bdb58454b8cbd08b44cf99acc2720a134e1a10fb7704745b",
+  },
+  {
     slotId: "card-checklist:ed-comics-universe:right-wing:gold",
     view: "front",
     url: "assets/cards/ed-comics-universe/ed-comics-universe--right-wing--gold-front.webp",
@@ -433,6 +457,18 @@ export const CARD_ART_FILES: BundledCardArtFile[] = [
     note: "The Right Wing (Gold) card from ED Comics Universe.",
     bytes: 12780,
     sha256: "2da35253353c5e37090af5c26cb60aa7591297d7f809f21289dc388844f66929",
+  },
+  {
+    slotId: "card-checklist:ed-comics-universe:side-effect:light-blue",
+    view: "front",
+    url: "assets/cards/ed-comics-universe/ed-comics-universe--side-effect--light-blue-front.jpg",
+    imageUrl: "https://images.pushsquare.com/0071cca1f36e4/10-side-effect-card-location-5.900x.jpg",
+    sourceSite: "Push Square",
+    sourcePage: "https://www.pushsquare.com/guides/gta-6-ed-comics-universe-card-locations",
+    how: "pushsquare guide: image after \"looks like\" in the card section; variant matched by in-game card number and PowerPyx location",
+    note: "PS §10: bedroom, Port Gellhorn trailer (PowerPyx); in-game Card 10 Blue — checklist 'Light Blue' = PowerPyx 'Blue'. Cropped to the card bounds for the album face (presentation crop of the gameplay photo; the card art itself is untouched — no stretch, recolour or clean-up).",
+    bytes: 24876,
+    sha256: "c9b80894282611dddaf3192cd7c3b12d4f5094da0b77981cee2eb52b775be7de",
   },
   {
     slotId: "card-checklist:ed-comics-universe:side-effect:orange",
@@ -591,6 +627,18 @@ export const CARD_ART_FILES: BundledCardArtFile[] = [
     sha256: "99652099e8145e8064bde46fb749082778029e7c31b9ae4c8c3b61dc3be48c40",
   },
   {
+    slotId: "card-checklist:liberty-city-penetrators:remy-herbert:bright-orange",
+    view: "front",
+    url: "assets/cards/liberty-city-penetrators/liberty-city-penetrators--remy-herbert--bright-orange-front.jpg",
+    imageUrl: "https://images.pushsquare.com/c141770c5d505/12-remy-herbert-card-location-5.900x.jpg",
+    sourceSite: "Push Square",
+    sourcePage: "https://www.pushsquare.com/guides/gta-6-liberty-city-penetrators-card-locations",
+    how: "pushsquare guide: image after \"looks like\" in the card section; variant matched by in-game card number and PowerPyx location",
+    note: "PS §12: basketball cage, Surfside Dr, Key Lento, by backpack (GTADB hub + thedailycheckpoint confirm Orange at that court); in-game Card 12 Bright Orange. Cropped to the card bounds for the album face (presentation crop of the gameplay photo; the card art itself is untouched — no stretch, recolour or clean-up).",
+    bytes: 27667,
+    sha256: "fa085356b3dd5897e83abc4eb9dbbc7f052c2914ad19ba608f6c746ccd3c21f5",
+  },
+  {
     slotId: "card-checklist:liberty-city-swingers:blake-balls:bronze",
     view: "front",
     url: "assets/cards/liberty-city-swingers/liberty-city-swingers--blake-balls--bronze-front.webp",
@@ -721,6 +769,18 @@ export const CARD_ART_FILES: BundledCardArtFile[] = [
     note: "The Ichiro Yamada (Bronze) card from Liberty City Swingers.",
     bytes: 15962,
     sha256: "6edbda23c23e612d188c2d0746815875f96d68bf2fe0b38c7babe558c85479c5",
+  },
+  {
+    slotId: "card-checklist:liberty-city-swingers:ichiro-yamada:silver",
+    view: "front",
+    url: "assets/cards/liberty-city-swingers/liberty-city-swingers--ichiro-yamada--silver-front.jpg",
+    imageUrl: "https://images.pushsquare.com/53fc410c90354/ichiro-yamada-card-location-7.900x.jpg",
+    sourceSite: "Push Square",
+    sourcePage: "https://www.pushsquare.com/guides/gta-6-liberty-city-swingers-card-locations",
+    how: "pushsquare guide: image after \"looks like\" in the card section; variant matched by in-game card number and PowerPyx location",
+    note: "PS §23: Port VC Terminal E baggage room, big wooden table (PowerPyx); in-game Card 23 Silver (GTADB/exputer/thegameswiki/showgamer/retrobroker confirm Silver). Cropped to the card bounds for the album face (presentation crop of the gameplay photo; the card art itself is untouched — no stretch, recolour or clean-up).",
+    bytes: 28116,
+    sha256: "b15e60c2e77b499140b1df9fb904d8a12aa479f7de2214ee3c8cd8b49d7d0626",
   },
   {
     slotId: "card-checklist:liberty-city-swingers:juan-carlos-garcia:standard",
@@ -1947,6 +2007,18 @@ export const CARD_ART_FILES: BundledCardArtFile[] = [
     sha256: "3ef4c4bf29ab09170469cc63128dd56b11808841bef10f82626879cf29cdd221",
   },
   {
+    slotId: "card-checklist:right-wing-americas-hero:immigrantasma:red",
+    view: "front",
+    url: "assets/cards/right-wing-americas-hero/right-wing-americas-hero--immigrantasma--red-front.jpg",
+    imageUrl: "https://images.pushsquare.com/cc72fbf069ce2/22-immigrantasma-card-location-5.900x.jpg",
+    sourceSite: "Push Square",
+    sourcePage: "https://www.pushsquare.com/guides/gta-6-right-wing-americas-hero-card-locations",
+    how: "pushsquare guide: image after \"looks like\" in the card section; variant matched by in-game card number and PowerPyx location",
+    note: "PS §22: Abismo Key toilets, on top of toilet (PowerPyx); in-game Card 22 Red. Cropped to the card bounds for the album face (presentation crop of the gameplay photo; the card art itself is untouched — no stretch, recolour or clean-up).",
+    bytes: 26203,
+    sha256: "63ecd45a7bf2944f7043d235d81da8fca13b71ccb9996e1636b069a47752868f",
+  },
+  {
     slotId: "card-checklist:right-wing-americas-hero:immigrantasma:white",
     view: "front",
     url: "assets/cards/right-wing-americas-hero/right-wing-americas-hero--immigrantasma--white-front.webp",
@@ -1959,6 +2031,30 @@ export const CARD_ART_FILES: BundledCardArtFile[] = [
     sha256: "6ed774a937f94c25a9777ef5733b6e8158a8f7a03d09158bdbe30577ece41f5c",
   },
   {
+    slotId: "card-checklist:right-wing-americas-hero:president-blunt:blue",
+    view: "front",
+    url: "assets/cards/right-wing-americas-hero/right-wing-americas-hero--president-blunt--blue-front.jpg",
+    imageUrl: "https://images.pushsquare.com/a207ee6d5fded/9-president-blunt-card-location-5.900x.jpg",
+    sourceSite: "Push Square",
+    sourcePage: "https://www.pushsquare.com/guides/gta-6-right-wing-americas-hero-card-locations",
+    how: "pushsquare guide: image after \"looks like\" in the card section; variant matched by in-game card number and PowerPyx location",
+    note: "PS §9: orange sofa, Old Post Rd bunker; in-game Card 9 Blue. Cropped to the card bounds for the album face (presentation crop of the gameplay photo; the card art itself is untouched — no stretch, recolour or clean-up).",
+    bytes: 35348,
+    sha256: "59532474d94f541a98676e1e3e82f138afcba23a8645b6f7153f54788cafabb0",
+  },
+  {
+    slotId: "card-checklist:right-wing-americas-hero:president-blunt:red",
+    view: "front",
+    url: "assets/cards/right-wing-americas-hero/right-wing-americas-hero--president-blunt--red-front.jpg",
+    imageUrl: "https://images.pushsquare.com/c51ba9013923d/7-president-blunt-red-card-location-7.900x.jpg",
+    sourceSite: "Push Square",
+    sourcePage: "https://www.pushsquare.com/guides/gta-6-right-wing-americas-hero-card-locations",
+    how: "pushsquare guide: image after \"looks like\" in the card section; variant matched by in-game card number and PowerPyx location",
+    note: "PS §7: I-404 billboard, Port Gellhorn; in-game Card 7 Red. Cropped to the card bounds for the album face (presentation crop of the gameplay photo; the card art itself is untouched — no stretch, recolour or clean-up).",
+    bytes: 29095,
+    sha256: "aa91b25cd6609d98f8e4de0b35129bdd63ab55981f7083a2e0c5e6142a5c5f32",
+  },
+  {
     slotId: "card-checklist:right-wing-americas-hero:right-wing-vs-left-wing:red",
     view: "front",
     url: "assets/cards/right-wing-americas-hero/right-wing-americas-hero--right-wing-vs-left-wing--red-front.webp",
@@ -1969,6 +2065,18 @@ export const CARD_ART_FILES: BundledCardArtFile[] = [
     note: "The Right Wing vs Left Wing (Red) card from Right Wing: America's Hero.",
     bytes: 9150,
     sha256: "968fcd7be5fdecbe5ec5b8974b99f19fd7d409b754910924c1f98fc95252c17c",
+  },
+  {
+    slotId: "card-checklist:right-wing-americas-hero:right-wing:white",
+    view: "front",
+    url: "assets/cards/right-wing-americas-hero/right-wing-americas-hero--right-wing--white-front.jpg",
+    imageUrl: "https://images.pushsquare.com/b39ec04960834/right-wing-2.900x.jpg",
+    sourceSite: "Push Square",
+    sourcePage: "https://www.pushsquare.com/guides/gta-6-right-wing-americas-hero-card-locations",
+    how: "pushsquare guide: image after \"looks like\" in the card section; variant matched by in-game card number and PowerPyx location",
+    note: "PS §5: bulletin board, Redshaw's Gas & General Store, Mount Kalaga (PowerPyx); in-game Card 5 White. No pickup toast visible in-frame; face, name and stats fully legible. Cropped to the card bounds for the album face (presentation crop of the gameplay photo; the card art itself is untouched — no stretch, recolour or clean-up).",
+    bytes: 19420,
+    sha256: "0071bdcfa7e8065c4a54d1a5cef957d825e031e324e94e4be85b2ccd05b142b8",
   },
   {
     slotId: "card-checklist:right-wing-americas-hero:the-educated-woman:blue",
@@ -2089,6 +2197,18 @@ export const CARD_ART_FILES: BundledCardArtFile[] = [
     note: "The Death of Swallow (Purple) card from The Legends of Ratface.",
     bytes: 12370,
     sha256: "23a6c5d643aab73030a4f20cf28154bae7e32bd6e44cbb1c768c85b281ae699b",
+  },
+  {
+    slotId: "card-checklist:the-legends-of-ratface:diddler:blue",
+    view: "front",
+    url: "assets/cards/the-legends-of-ratface/the-legends-of-ratface--diddler--blue-front.jpg",
+    imageUrl: "https://images.pushsquare.com/054f84132bf38/6-diddler-card-location-5.900x.jpg",
+    sourceSite: "Push Square",
+    sourcePage: "https://www.pushsquare.com/guides/gta-6-the-legends-of-ratface-card-locations",
+    how: "pushsquare guide: image after \"looks like\" in the card section; variant matched by in-game card number and PowerPyx location",
+    note: "PS §6: locker beneath bleachers, Aqua Stadium, Gloriana Key (PowerPyx); in-game Card 6 Blue. Cropped to the card bounds for the album face (presentation crop of the gameplay photo; the card art itself is untouched — no stretch, recolour or clean-up).",
+    bytes: 15441,
+    sha256: "9ea2b2b66e05d7b50f894f18f622e81bb038906a4c0f8e2a303f677172337eac",
   },
   {
     slotId: "card-checklist:the-legends-of-ratface:diddler:maroon",
@@ -2329,6 +2449,18 @@ export const CARD_ART_FILES: BundledCardArtFile[] = [
     note: "The The Ratster (Maroon) card from The Legends of Ratface.",
     bytes: 12484,
     sha256: "28b23c429a249a8276aa883f5b94a5bcb596c6321c08e6d5e5fea667c5a73c0a",
+  },
+  {
+    slotId: "card-checklist:the-legends-of-ratface:the-ratster:purple",
+    view: "front",
+    url: "assets/cards/the-legends-of-ratface/the-legends-of-ratface--the-ratster--purple-front.jpg",
+    imageUrl: "https://images.pushsquare.com/12de891cc3a72/the-ratster-6.900x.jpg",
+    sourceSite: "Push Square",
+    sourcePage: "https://www.pushsquare.com/guides/gta-6-the-legends-of-ratface-card-locations",
+    how: "pushsquare guide: image after \"looks like\" in the card section; variant matched by in-game card number and PowerPyx location",
+    note: "PS §19: rail at top of Buckskin Swamp lookout tower (PowerPyx); in-game Card 19 Purple. Cropped to the card bounds for the album face (presentation crop of the gameplay photo; the card art itself is untouched — no stretch, recolour or clean-up).",
+    bytes: 22962,
+    sha256: "f6a0f1facaac1c2d1d14a07c4424d4af4d98358cdf7bb6a803d24fa9b89c91e8",
   },
   {
     slotId: "card-checklist:the-legends-of-ratface:todd:blue",
@@ -2725,6 +2857,66 @@ export const CARD_ART_FILES: BundledCardArtFile[] = [
     note: "The Sue Prettyman card from Vice City Club de Fútbol, held up at pickup.",
     bytes: 9726,
     sha256: "7ad4bf126d7b8959075ea42c36bc4e4b35bcb0d60b3b7a98f697ca98c1c7c5c7",
+  },
+  {
+    slotId: "card-checklist:vice-city-flamingos:angel-cienfuegos:pink",
+    view: "front",
+    url: "assets/cards/vice-city-flamingos/vice-city-flamingos--angel-cienfuegos--pink-front.jpg",
+    imageUrl: "https://images.pushsquare.com/317785a7e239c/8-angel-cienfuegos-card-location-5.900x.jpg",
+    sourceSite: "Push Square",
+    sourcePage: "https://www.pushsquare.com/guides/gta-6-vice-city-flamingos-card-locations",
+    how: "pushsquare guide: image after \"looks like\" in the card section; variant matched by in-game card number and PowerPyx location",
+    note: "PS §8: Abismo Key restroom fence (PowerPyx/GTADB location); in-game Card 8 Pink. Cropped to the card bounds for the album face (presentation crop of the gameplay photo; the card art itself is untouched — no stretch, recolour or clean-up).",
+    bytes: 11713,
+    sha256: "90f4f8378381062855b9f2f908ffef11ec8660ccaac3cef3d449684923deadf0",
+  },
+  {
+    slotId: "card-checklist:vice-city-flamingos:charlie-spears:standard",
+    view: "front",
+    url: "assets/cards/vice-city-flamingos/vice-city-flamingos--charlie-spears--standard-front.webp",
+    imageUrl: "https://thedailycheckpoint.com/wp-content/uploads/2026/11/charlie-spears-standard-gemini.webp",
+    sourceSite: "thedailycheckpoint",
+    sourcePage: "https://thedailycheckpoint.com/gta-6-collectible-card-locations/",
+    how: "thedailycheckpoint Vol. 1: captioned in-game inspection capture of the Charlie Spears Standard card front (GTADB); full-frame face, no crop",
+    note: "thedailycheckpoint Vol. 1: 'Charlie Spears Standard card front, Vice City Flamingos, in-game inspection capture' — captioned 'In-game capture: GTADB'. Full-frame portrait face (1248x1856), no crop. NOT a Panini physical design.",
+    bytes: 405606,
+    sha256: "ac0704b4ec06ddaa47cd0d6d62225d38f7c3ffd60d1eb8cd190e0e406ae66fe9",
+  },
+  {
+    slotId: "card-checklist:vice-city-flamingos:jude-flores:standard",
+    view: "front",
+    url: "assets/cards/vice-city-flamingos/vice-city-flamingos--jude-flores--standard-front.jpg",
+    imageUrl: "https://images.pushsquare.com/e03c7644738ef/2-jude-flores-card-location-5.900x.jpg",
+    sourceSite: "Push Square",
+    sourcePage: "https://www.pushsquare.com/guides/gta-6-vice-city-flamingos-card-locations",
+    how: "pushsquare guide: image after \"looks like\" in the card section; variant matched by in-game card number and PowerPyx location",
+    note: "PS §2; in-game Card 2 Standard. Cropped to the card bounds for the album face (presentation crop of the gameplay photo; the card art itself is untouched — no stretch, recolour or clean-up).",
+    bytes: 19148,
+    sha256: "b6b3886a85d00a8f59b73b98fa31d4521dd2ed4bcabe206b54e965e15e019bac",
+  },
+  {
+    slotId: "card-checklist:vice-city-flamingos:julian-cruz:bronze",
+    view: "front",
+    url: "assets/cards/vice-city-flamingos/vice-city-flamingos--julian-cruz--bronze-front.jpg",
+    imageUrl: "https://images.pushsquare.com/7e48ec2d36eb0/16-julian-cruz-card-location-5.900x.jpg",
+    sourceSite: "Push Square",
+    sourcePage: "https://www.pushsquare.com/guides/gta-6-vice-city-flamingos-card-locations",
+    how: "pushsquare guide: image after \"looks like\" in the card section; variant matched by in-game card number and PowerPyx location",
+    note: "PS §16: red/white mobile home bookshelf, Port Gellhorn (PowerPyx); in-game Card 16 Bronze. Cropped to the card bounds for the album face (presentation crop of the gameplay photo; the card art itself is untouched — no stretch, recolour or clean-up).",
+    bytes: 22763,
+    sha256: "24d96209cc1e23710b37727f97f70ae2ec2a99f9a6059f04dcfb3bcc39bdeeff",
+  },
+  {
+    slotId: "card-checklist:vice-city-flamingos:sammy-woodsworth:standard",
+    view: "front",
+    url: "assets/cards/vice-city-flamingos/vice-city-flamingos--sammy-woodsworth--standard-front.jpg",
+    imageUrl: "https://images.pushsquare.com/fe8ee7fe3c684/1-sammy-woodsworth-card-location-5.900x.jpg",
+    sourceSite: "Push Square",
+    sourcePage: "https://www.pushsquare.com/guides/gta-6-vice-city-flamingos-card-locations",
+    how: "pushsquare guide: image after \"looks like\" in the card section; variant matched by in-game card number and PowerPyx location",
+    note: "PS §1 ('This is what it looks like'); in-game Card 1 Standard. Cropped to the card bounds for the album face (presentation crop of the gameplay photo; the card art itself is untouched — no stretch, recolour or clean-up).",
+    bytes: 27517,
+    sha256: "9bd4aa31b7147e24e4ff8e85e6bbf15ac7be7f5e56ca2f5f0908d81aa4cedd88",
   },
   {
     slotId: "card-checklist:vice-city-manatees:ali-zeidan:standard",
@@ -3282,6 +3474,13 @@ export const CARD_ART_FILES: BundledCardArtFile[] = [
 
 /** Per-slot bundled art, keyed by checklist slot id. */
 export const CARD_ART: Readonly<Record<string, BundledCardArt>> = {
+  "card-checklist:americas-next-top-hooker:drake:silver": { front: {
+      kind: 'bundled',
+      url: "assets/cards/americas-next-top-hooker/americas-next-top-hooker--drake--silver-front.jpg",
+      sourceTitle: "Push Square",
+      sourceUrl: "https://www.pushsquare.com/guides/gta-6-americas-next-top-hooker-card-locations",
+      license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
+    }, back: null },
   "card-checklist:backyard-wrestling:axel-hughes:standard": { front: {
       kind: 'bundled',
       url: "assets/cards/backyard-wrestling/backyard-wrestling--axel-hughes--standard-front.webp",
@@ -3497,11 +3696,25 @@ export const CARD_ART: Readonly<Record<string, BundledCardArt>> = {
       sourceUrl: "https://meowdb.com/gta6/collectibles/cards",
       license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
     }, back: null },
+  "card-checklist:ed-comics-universe:right-wing:bronze": { front: {
+      kind: 'bundled',
+      url: "assets/cards/ed-comics-universe/ed-comics-universe--right-wing--bronze-front.jpg",
+      sourceTitle: "Push Square",
+      sourceUrl: "https://www.pushsquare.com/guides/gta-6-ed-comics-universe-card-locations",
+      license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
+    }, back: null },
   "card-checklist:ed-comics-universe:right-wing:gold": { front: {
       kind: 'bundled',
       url: "assets/cards/ed-comics-universe/ed-comics-universe--right-wing--gold-front.webp",
       sourceTitle: "NiaMeowDB",
       sourceUrl: "https://meowdb.com/gta6/collectibles/cards",
+      license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
+    }, back: null },
+  "card-checklist:ed-comics-universe:side-effect:light-blue": { front: {
+      kind: 'bundled',
+      url: "assets/cards/ed-comics-universe/ed-comics-universe--side-effect--light-blue-front.jpg",
+      sourceTitle: "Push Square",
+      sourceUrl: "https://www.pushsquare.com/guides/gta-6-ed-comics-universe-card-locations",
       license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
     }, back: null },
   "card-checklist:ed-comics-universe:side-effect:orange": { front: {
@@ -3595,6 +3808,13 @@ export const CARD_ART: Readonly<Record<string, BundledCardArt>> = {
       sourceUrl: "https://gtadb.net/articles/gta-6-collectible-cards-locations-guide/",
       license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
     }, back: null },
+  "card-checklist:liberty-city-penetrators:remy-herbert:bright-orange": { front: {
+      kind: 'bundled',
+      url: "assets/cards/liberty-city-penetrators/liberty-city-penetrators--remy-herbert--bright-orange-front.jpg",
+      sourceTitle: "Push Square",
+      sourceUrl: "https://www.pushsquare.com/guides/gta-6-liberty-city-penetrators-card-locations",
+      license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
+    }, back: null },
   "card-checklist:liberty-city-swingers:blake-balls:bronze": { front: {
       kind: 'bundled',
       url: "assets/cards/liberty-city-swingers/liberty-city-swingers--blake-balls--bronze-front.webp",
@@ -3670,6 +3890,13 @@ export const CARD_ART: Readonly<Record<string, BundledCardArt>> = {
       url: "assets/cards/liberty-city-swingers/liberty-city-swingers--ichiro-yamada--bronze-front.webp",
       sourceTitle: "NiaMeowDB",
       sourceUrl: "https://meowdb.com/gta6/collectibles/cards",
+      license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
+    }, back: null },
+  "card-checklist:liberty-city-swingers:ichiro-yamada:silver": { front: {
+      kind: 'bundled',
+      url: "assets/cards/liberty-city-swingers/liberty-city-swingers--ichiro-yamada--silver-front.jpg",
+      sourceTitle: "Push Square",
+      sourceUrl: "https://www.pushsquare.com/guides/gta-6-liberty-city-swingers-card-locations",
       license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
     }, back: null },
   "card-checklist:liberty-city-swingers:juan-carlos-garcia:standard": { front: null, back: {
@@ -4384,6 +4611,13 @@ export const CARD_ART: Readonly<Record<string, BundledCardArt>> = {
       sourceUrl: "https://meowdb.com/gta6/collectibles/cards",
       license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
     }, back: null },
+  "card-checklist:right-wing-americas-hero:immigrantasma:red": { front: {
+      kind: 'bundled',
+      url: "assets/cards/right-wing-americas-hero/right-wing-americas-hero--immigrantasma--red-front.jpg",
+      sourceTitle: "Push Square",
+      sourceUrl: "https://www.pushsquare.com/guides/gta-6-right-wing-americas-hero-card-locations",
+      license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
+    }, back: null },
   "card-checklist:right-wing-americas-hero:immigrantasma:white": { front: {
       kind: 'bundled',
       url: "assets/cards/right-wing-americas-hero/right-wing-americas-hero--immigrantasma--white-front.webp",
@@ -4391,11 +4625,32 @@ export const CARD_ART: Readonly<Record<string, BundledCardArt>> = {
       sourceUrl: "https://meowdb.com/gta6/collectibles/cards",
       license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
     }, back: null },
+  "card-checklist:right-wing-americas-hero:president-blunt:blue": { front: {
+      kind: 'bundled',
+      url: "assets/cards/right-wing-americas-hero/right-wing-americas-hero--president-blunt--blue-front.jpg",
+      sourceTitle: "Push Square",
+      sourceUrl: "https://www.pushsquare.com/guides/gta-6-right-wing-americas-hero-card-locations",
+      license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
+    }, back: null },
+  "card-checklist:right-wing-americas-hero:president-blunt:red": { front: {
+      kind: 'bundled',
+      url: "assets/cards/right-wing-americas-hero/right-wing-americas-hero--president-blunt--red-front.jpg",
+      sourceTitle: "Push Square",
+      sourceUrl: "https://www.pushsquare.com/guides/gta-6-right-wing-americas-hero-card-locations",
+      license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
+    }, back: null },
   "card-checklist:right-wing-americas-hero:right-wing-vs-left-wing:red": { front: {
       kind: 'bundled',
       url: "assets/cards/right-wing-americas-hero/right-wing-americas-hero--right-wing-vs-left-wing--red-front.webp",
       sourceTitle: "NiaMeowDB",
       sourceUrl: "https://meowdb.com/gta6/collectibles/cards",
+      license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
+    }, back: null },
+  "card-checklist:right-wing-americas-hero:right-wing:white": { front: {
+      kind: 'bundled',
+      url: "assets/cards/right-wing-americas-hero/right-wing-americas-hero--right-wing--white-front.jpg",
+      sourceTitle: "Push Square",
+      sourceUrl: "https://www.pushsquare.com/guides/gta-6-right-wing-americas-hero-card-locations",
       license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
     }, back: null },
   "card-checklist:right-wing-americas-hero:the-educated-woman:blue": { front: {
@@ -4466,6 +4721,13 @@ export const CARD_ART: Readonly<Record<string, BundledCardArt>> = {
       url: "assets/cards/the-legends-of-ratface/the-legends-of-ratface--death-of-swallow--purple-front.webp",
       sourceTitle: "NiaMeowDB",
       sourceUrl: "https://meowdb.com/gta6/collectibles/cards",
+      license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
+    }, back: null },
+  "card-checklist:the-legends-of-ratface:diddler:blue": { front: {
+      kind: 'bundled',
+      url: "assets/cards/the-legends-of-ratface/the-legends-of-ratface--diddler--blue-front.jpg",
+      sourceTitle: "Push Square",
+      sourceUrl: "https://www.pushsquare.com/guides/gta-6-the-legends-of-ratface-card-locations",
       license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
     }, back: null },
   "card-checklist:the-legends-of-ratface:diddler:maroon": { front: {
@@ -4606,6 +4868,13 @@ export const CARD_ART: Readonly<Record<string, BundledCardArt>> = {
       url: "assets/cards/the-legends-of-ratface/the-legends-of-ratface--the-ratster--maroon-front.webp",
       sourceTitle: "NiaMeowDB",
       sourceUrl: "https://meowdb.com/gta6/collectibles/cards",
+      license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
+    }, back: null },
+  "card-checklist:the-legends-of-ratface:the-ratster:purple": { front: {
+      kind: 'bundled',
+      url: "assets/cards/the-legends-of-ratface/the-legends-of-ratface--the-ratster--purple-front.jpg",
+      sourceTitle: "Push Square",
+      sourceUrl: "https://www.pushsquare.com/guides/gta-6-the-legends-of-ratface-card-locations",
       license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
     }, back: null },
   "card-checklist:the-legends-of-ratface:todd:blue": { front: {
@@ -4837,6 +5106,41 @@ export const CARD_ART: Readonly<Record<string, BundledCardArt>> = {
       url: "assets/cards/vice-city-club-de-futbol/vice-city-club-de-futbol--sue-prettyman--standard-front.webp",
       sourceTitle: "NiaMeowDB",
       sourceUrl: "https://meowdb.com/gta6/collectibles/cards",
+      license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
+    }, back: null },
+  "card-checklist:vice-city-flamingos:angel-cienfuegos:pink": { front: {
+      kind: 'bundled',
+      url: "assets/cards/vice-city-flamingos/vice-city-flamingos--angel-cienfuegos--pink-front.jpg",
+      sourceTitle: "Push Square",
+      sourceUrl: "https://www.pushsquare.com/guides/gta-6-vice-city-flamingos-card-locations",
+      license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
+    }, back: null },
+  "card-checklist:vice-city-flamingos:charlie-spears:standard": { front: {
+      kind: 'bundled',
+      url: "assets/cards/vice-city-flamingos/vice-city-flamingos--charlie-spears--standard-front.webp",
+      sourceTitle: "thedailycheckpoint",
+      sourceUrl: "https://thedailycheckpoint.com/gta-6-collectible-card-locations/",
+      license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
+    }, back: null },
+  "card-checklist:vice-city-flamingos:jude-flores:standard": { front: {
+      kind: 'bundled',
+      url: "assets/cards/vice-city-flamingos/vice-city-flamingos--jude-flores--standard-front.jpg",
+      sourceTitle: "Push Square",
+      sourceUrl: "https://www.pushsquare.com/guides/gta-6-vice-city-flamingos-card-locations",
+      license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
+    }, back: null },
+  "card-checklist:vice-city-flamingos:julian-cruz:bronze": { front: {
+      kind: 'bundled',
+      url: "assets/cards/vice-city-flamingos/vice-city-flamingos--julian-cruz--bronze-front.jpg",
+      sourceTitle: "Push Square",
+      sourceUrl: "https://www.pushsquare.com/guides/gta-6-vice-city-flamingos-card-locations",
+      license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
+    }, back: null },
+  "card-checklist:vice-city-flamingos:sammy-woodsworth:standard": { front: {
+      kind: 'bundled',
+      url: "assets/cards/vice-city-flamingos/vice-city-flamingos--sammy-woodsworth--standard-front.jpg",
+      sourceTitle: "Push Square",
+      sourceUrl: "https://www.pushsquare.com/guides/gta-6-vice-city-flamingos-card-locations",
       license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
     }, back: null },
   "card-checklist:vice-city-manatees:ali-zeidan:standard": { front: {
@@ -5164,9 +5468,9 @@ export const CARD_ART: Readonly<Record<string, BundledCardArt>> = {
 
 export const CARD_ART_COVERAGE = {
   "slots": 480,
-  "withArt": 264,
-  "withFront": 238,
+  "withArt": 280,
+  "withFront": 254,
   "backOnly": 26,
-  "missing": 216,
-  "files": 269
+  "missing": 200,
+  "files": 285
 };
