@@ -1,17 +1,21 @@
 /**
- * Bundled other-collectibles art (v0.34.0) — mapping, provenance,
+ * Bundled other-collectibles art (v0.34.0, extended v0.34.3) — mapping, provenance,
  * coverage, the game-db overlay, the album silhouette line and the
  * per-kind empty-state copy.
  *
- * The 17 non-card collectibles (1 watch, 10 meditations, 5 magazines,
- * 1 WAiNK scan) each get one bundled picture from a published guide
- * shot. The art is Rockstar-owned gameplay screenshots bundled under
- * the owner's explicit override — never "licensed", never "verified".
+ * The 53 non-card collectibles (17 guide loot items: 1 watch, 10
+ * meditations, 5 magazines, 1 WAiNK scan; plus the 36 Loot Map watch
+ * pins) — 44 carry a bundled picture from a published guide shot.
+ * The art is Rockstar-owned gameplay screenshots bundled under the
+ * owner's explicit override — never "licensed", never "verified".
  * These tests pin that honesty in: every record carries its source +
  * image URL, every license line says so, and no two items share one
- * image. The watch shot shows Lucia at the table with the WATCH
- * prompt visible — the watch itself is small in frame; that is the
- * best published shot, bundled as-is, and the manifest note says so.
+ * image. The Kingpin watch shot shows Lucia at the table with the
+ * WATCH prompt visible — the watch itself is small in frame; that is
+ * the best published shot, bundled as-is, and the manifest note says
+ * so. The 9 watch pins with no published picture anywhere checked
+ * stay the honest empty silhouette, and the 3 model-match pins
+ * (003, 034, 035) say so in their notes.
  */
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -64,6 +68,51 @@ const WATCH = 'loot:guide-kingpin-watch';
 const MEDITATION = 'loot:guide-meditation-jasons-house';
 const MAGAZINE = 'loot:guide-high-rollerz';
 const SCAN = 'loot:guide-wonder-whale-scan';
+// The 27 Loot Map watch pins with a bundled PowerPyx pickup shot
+// (v0.34.3). The other 9 watch pins have no published picture
+// anywhere checked and stay unmapped on purpose.
+const WATCH_PINS = [
+  'collectible:fbrito-luxury-watch-001',
+  'collectible:fbrito-luxury-watch-003',
+  'collectible:fbrito-luxury-watch-004',
+  'collectible:fbrito-luxury-watch-005',
+  'collectible:fbrito-luxury-watch-008',
+  'collectible:fbrito-luxury-watch-009',
+  'collectible:fbrito-luxury-watch-010',
+  'collectible:fbrito-luxury-watch-013',
+  'collectible:fbrito-luxury-watch-016',
+  'collectible:fbrito-luxury-watch-017',
+  'collectible:fbrito-luxury-watch-018',
+  'collectible:fbrito-luxury-watch-019',
+  'collectible:fbrito-luxury-watch-021',
+  'collectible:fbrito-luxury-watch-022',
+  'collectible:fbrito-luxury-watch-023',
+  'collectible:fbrito-luxury-watch-024',
+  'collectible:fbrito-luxury-watch-027',
+  'collectible:fbrito-luxury-watch-028',
+  'collectible:fbrito-luxury-watch-029',
+  'collectible:fbrito-luxury-watch-030',
+  'collectible:fbrito-luxury-watch-031',
+  'collectible:fbrito-luxury-watch-032',
+  'collectible:fbrito-luxury-watch-033',
+  'collectible:fbrito-luxury-watch-034',
+  'collectible:fbrito-luxury-watch-035',
+  'collectible:fbrito-luxury-watch-036',
+  'collectible:fbrito-luxury-watch-038',
+];
+// The 9 watch pins with no published picture anywhere checked
+// (COVERAGE.md records the sources checked for each).
+const MISSING_WATCH_PINS = [
+  'collectible:fbrito-luxury-watch-002',
+  'collectible:fbrito-luxury-watch-007',
+  'collectible:fbrito-luxury-watch-011',
+  'collectible:fbrito-luxury-watch-012',
+  'collectible:fbrito-luxury-watch-014',
+  'collectible:fbrito-luxury-watch-015',
+  'collectible:fbrito-luxury-watch-020',
+  'collectible:fbrito-luxury-watch-025',
+  'collectible:gtatown-safe-luxury-watch-inside',
+];
 const EXPECTED_IDS = [
   WATCH,
   'loot:guide-meditation-jasons-house',
@@ -82,10 +131,11 @@ const EXPECTED_IDS = [
   'loot:guide-rx-men',
   'loot:guide-starlet-motel-book',
   SCAN,
+  ...WATCH_PINS,
 ];
 
 describe('other-collectibles art mapping — every file maps to exactly one real loot item', () => {
-  it('all 17 items are the expected non-card loot ids', () => {
+  it('all 44 items are the expected non-card loot ids', () => {
     expect(OTHER_COLLECTIBLES_ART_FILES.map((f) => f.itemId).sort()).toEqual(
       [...EXPECTED_IDS].sort(),
     );
@@ -161,6 +211,31 @@ describe('other-collectibles art provenance — source + image URL + honesty on 
     expect(watch.note).toContain('best published shot');
   });
 
+  it('the three model-match watch pins say so in their notes', () => {
+    for (const itemId of [
+      'collectible:fbrito-luxury-watch-003',
+      'collectible:fbrito-luxury-watch-034',
+      'collectible:fbrito-luxury-watch-035',
+    ]) {
+      const file = OTHER_COLLECTIBLES_ART_FILES.find((f) => f.itemId === itemId)!;
+      expect(file.how, itemId).toBe('model-pickup');
+      expect(file.note, itemId).toContain('Model match, not the pin');
+      expect(file.note, itemId).toContain('Same model');
+      expect(file.note, itemId).toContain('different');
+    }
+  });
+
+  it('the nine picture-less watch pins are the expected ones, and stay unmapped', () => {
+    for (const itemId of MISSING_WATCH_PINS) {
+      expect(OTHER_COLLECTIBLES_ART[itemId], itemId).toBeUndefined();
+      expect(
+        OTHER_COLLECTIBLES_ART_FILES.some((f) => f.itemId === itemId),
+        itemId,
+      ).toBe(false);
+    }
+    expect(MISSING_WATCH_PINS).toHaveLength(9);
+  });
+
   it('the generated file is exactly the manifest (the takedown rebuilds it from there)', () => {
     expect(OTHER_COLLECTIBLES_ART_FILES).toHaveLength(manifest.resolved.length);
     const byKey = new Map<string, (typeof manifest.resolved)[number]>(
@@ -190,14 +265,14 @@ describe('other-collectibles art provenance — source + image URL + honesty on 
 });
 
 describe('other-collectibles art coverage — the honest counts', () => {
-  it('17 front / 0 back-only / 0 missing of 17, 17 files, 17 items', () => {
+  it('44 front / 0 back-only / 9 missing of 53, 44 files, 44 items', () => {
     expect(OTHER_COLLECTIBLES_ART_COVERAGE).toEqual({
-      items: 17,
-      withArt: 17,
-      withFront: 17,
+      items: 53,
+      withArt: 44,
+      withFront: 44,
       backOnly: 0,
-      missing: 0,
-      files: 17,
+      missing: 9,
+      files: 44,
     });
     const recomputed = { withFront: 0, backOnly: 0 };
     for (const art of Object.values(OTHER_COLLECTIBLES_ART)) {
@@ -220,7 +295,7 @@ describe('other-collectibles art coverage — the honest counts', () => {
 });
 
 describe('other-collectibles art in the database — the overlay fills only null artwork', () => {
-  it('all 17 items carry bundled artwork from the map', () => {
+  it('all 44 items carry bundled artwork from the map', () => {
     const db = buildGameDatabase({ places });
     for (const itemId of EXPECTED_IDS) {
       const item = db.items.get(itemId)!;
@@ -237,6 +312,26 @@ describe('other-collectibles art in the database — the overlay fills only null
     const watch = db.items.get(WATCH)!;
     expect(watch.artwork.front?.url).toContain('kingpin-watch--front.jpg');
     expect(watch.artwork.front?.sourceTitle).toBe('PowerPyx');
+  });
+
+  it('a Loot Map watch pin carries its pickup shot', () => {
+    const db = buildGameDatabase({ places });
+    const pin = db.items.get('collectible:fbrito-luxury-watch-038')!;
+    expect(pin, '038').toBeDefined();
+    expect(pin.kind, '038').toBe('watch');
+    expect(pin.artwork.front?.kind, '038').toBe('bundled');
+    expect(pin.artwork.front?.url, '038').toContain('watch-038-novak-laurent-alcazar--front.jpg');
+    expect(pin.artwork.front?.sourceTitle, '038').toBe('PowerPyx');
+    expect(pin.artwork.back, '038').toBeNull();
+  });
+
+  it('a picture-less watch pin carries no bundled art', () => {
+    const db = buildGameDatabase({ places });
+    const pin = db.items.get('collectible:fbrito-luxury-watch-002')!;
+    expect(pin, '002').toBeDefined();
+    expect(pin.kind, '002').toBe('watch');
+    expect(pin.artwork.front, '002').toBeNull();
+    expect(pin.artwork.back, '002').toBeNull();
   });
 
   it('the scan carries its Push Square sculpture shot', () => {
@@ -273,6 +368,31 @@ describe('other-collectibles art in the album — the silhouette line holds for 
     expect(art.kind).toBe('bundled');
     if (art.kind !== 'bundled') return;
     expect(art.url).toContain('meditation-jasons-house--front.jpg');
+  });
+
+  it('albumArtwork returns bundled art for a collected Loot Map watch pin', () => {
+    const db = buildGameDatabase({ places });
+    const pin = db.items.get('collectible:fbrito-luxury-watch-038')!;
+    const art = albumArtwork(pin, true, null);
+    expect(art.kind).toBe('bundled');
+    if (art.kind !== 'bundled') return;
+    expect(art.url).toContain('watch-038-novak-laurent-alcazar--front.jpg');
+    expect(art.backOnly).toBe(false);
+    expect(art.backUrl).toBeNull();
+  });
+
+  it('albumArtwork returns a silhouette for an uncollected watch pin, even with bundled art', () => {
+    const db = buildGameDatabase({ places });
+    const pin = db.items.get('collectible:fbrito-luxury-watch-038')!;
+    expect(pin.artwork.front?.kind).toBe('bundled');
+    expect(albumArtwork(pin, false, null)).toEqual({ kind: 'silhouette' });
+  });
+
+  it('albumArtwork returns the honest empty slot for a collected picture-less watch pin', () => {
+    const db = buildGameDatabase({ places });
+    const pin = db.items.get('collectible:fbrito-luxury-watch-002')!;
+    expect(pin.artwork.front).toBeNull();
+    expect(albumArtwork(pin, true, null)).toEqual({ kind: 'empty' });
   });
 
   it("the player's own photo still beats bundled art for a watch", () => {

@@ -15,12 +15,12 @@
  *     map game-db.ts overlays onto a loot (non-card) item whose own
  *     artwork is null,
  *   - OTHER_COLLECTIBLES_ART_COVERAGE: the honest counts (with art /
- *     missing of the 17 non-card collectibles).
+ *     missing of the 53 non-card collectibles).
  *
  * This is deliberately a SEPARATE manifest + builder from the card
  * art lane (scripts/build-card-art.mjs): the card builder hardcodes
  * TOTAL_SLOTS=480 and derives card coverage from it, so mixing these
- * 17 non-cards in would corrupt those counts.
+ * 53 non-cards in would corrupt those counts.
  *
  * Provenance note (standing): the art is Rockstar-owned gameplay
  * screenshots bundled in this personal app under the owner's
@@ -37,17 +37,19 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST_PATH = resolve(repoRoot, 'scripts', 'other-collectibles-art-manifest.json');
 const OUT_PATH = resolve(repoRoot, 'src', 'data', 'other-collectibles-art.generated.ts');
 
-// The non-card collectibles: 1 watch, 10 meditations, 5 magazines,
-// 1 WAiNK scan (lootPlaceToItem in src/domain/game-db.ts). The album's
-// own tests assert that number. This builder counts the art side only
-// and derives "missing" from it.
-const TOTAL_ITEMS = 17;
+// The non-card collectibles: 17 guide loot items (1 watch, 10
+// meditations, 5 magazines, 1 WAiNK scan — lootPlaceToItem in
+// src/domain/game-db.ts) + the 36 Loot Map watch pins
+// (collectible:fbrito-luxury-watch-* and the gtatown safe watch).
+// The album's own tests assert that number. This builder counts the
+// art side only and derives "missing" from it.
+const TOTAL_ITEMS = 53;
 
 const manifest = JSON.parse(readFileSync(MANIFEST_PATH, 'utf8'));
 const resolved = manifest.resolved ?? [];
 // An empty resolved list is valid: a full takedown (--all --yes) leaves
 // the other collectibles with no bundled art at all, and the generated
-// file must say so (empty OTHER_COLLECTIBLES_ART, all 17 items missing)
+// file must say so (empty OTHER_COLLECTIBLES_ART, all 53 items missing)
 // rather than failing.
 
 const esc = (s) => JSON.stringify(s);
@@ -93,32 +95,43 @@ const header = `/**
  * GENERATED — do not edit by hand. Rebuild with:
  *   node scripts/build-other-collectibles-art.mjs
  *
- * Bundled pictures for the 17 non-card collectibles (1 watch,
- * 10 meditations, 5 magazines, 1 WAiNK scan): one record per image
- * file, mapped to its loot item id (never guessed — an ambiguous
- * image stays unmapped). Coverage ${coverage.withFront} of
+ * Bundled pictures for the 53 non-card collectibles (17 guide loot
+ * items: 1 watch, 10 meditations, 5 magazines, 1 WAiNK scan; plus
+ * the 36 Loot Map watch pins): one record per image file, mapped to
+ * its loot item id (never guessed — an ambiguous image stays
+ * unmapped). Coverage ${coverage.withFront} of
  * ${TOTAL_ITEMS} items with a front picture, ${coverage.backOnly} with
  * a back view only, ${coverage.missing} with no published picture
  * anywhere. Per-item coverage lives in
  * hidden_files/other-collectibles-art/COVERAGE.md.
  *
  * Sources: PowerPyx (powerpyx.com — Hit Kingpin Bowling walkthrough,
- * all-meditation-spot-locations, all-magazines-books-comics-locations)
- * and Push Square (pushsquare.com — Key Lento collectibles guide).
- * Every record carries its source site, its source page URL and the
- * image's own URL. The pictures are Rockstar-owned gameplay
- * screenshots bundled in this personal app under the owner's
- * explicit override (2026-11-30) — the ArtworkRef.license on every
- * record says so plainly. They are never "licensed" and never
- * "verified". Takedown:
+ * all-meditation-spot-locations, all-magazines-books-comics-locations,
+ * all-luxury-watches-locations) and Push Square (pushsquare.com —
+ * Key Lento collectibles guide). Every record carries its source
+ * site, its source page URL and the image's own URL. The pictures
+ * are Rockstar-owned gameplay screenshots bundled in this personal
+ * app under the owner's explicit override (2026-11-30) — the
+ * ArtworkRef.license on every record says so plainly. They are never
+ * "licensed" and never "verified". Takedown:
  * scripts/remove-other-collectibles-art.mjs (--ids or --all --yes).
  * No AI-generated pictures anywhere: an item with no published
  * picture stays the honest empty silhouette in the album.
  *
- * The watch shot shows Lucia at the table with the WATCH prompt
- * visible — the watch itself is small in frame. That is the best
- * published shot of the pickup; it is bundled as-is, and the
+ * The Kingpin watch shot shows Lucia at the table with the WATCH
+ * prompt visible — the watch itself is small in frame. That is the
+ * best published shot of the pickup; it is bundled as-is, and the
  * manifest note says so.
+ *
+ * Watch pins: 27 of the 36 Loot Map watches carry a PowerPyx
+ * luxury-watches pickup shot. 24 are the pin's own placement; 3 are
+ * model matches (003, 034, 035 — same watch model, different
+ * placement, and the manifest note says so on each). 9 pins have no
+ * published picture anywhere checked (002, 007, 011, 012, 014, 015,
+ * 020, 025 and the gtatown safe watch) — they stay the honest empty
+ * silhouette, and COVERAGE.md records what was checked. No two pins
+ * share one image: a model whose only published shot already sits
+ * on another pin stays unmapped on this one.
  *
  * The art is lazy-loaded per album view (the <img> loads only when
  * its item renders) and is NOT in the service-worker offline core.

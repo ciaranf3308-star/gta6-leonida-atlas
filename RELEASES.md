@@ -2,6 +2,15 @@
 
 Release history, newest first.
 
+## v0.34.3 — 2026-12-01
+
+**Released: Watches — 27 of the 36 picture-less watches now have pictures.**
+
+- The Loot Map watch pins finally have pictures: 27 of the 36 carry a bundled PowerPyx luxury-watches pickup shot — the watch's own placement in 24 cases, the same watch model from another placement in 3 (003, 034, 035, and the note says so on each). The other 9 have no published picture anywhere checked, and stay the honest empty silhouette. A collected watch now shows its picture in its row and its detail; uncollected ones still show only the silhouette.
+- What changed, counted: 27 bundled pictures, 2,269,029 bytes of full-size 1920×1080 originals (no crop, no recolour), all from PowerPyx's all-luxury-watches-locations guide — every entry's pickup shot viewed full-size, every bundled image URL verified 200. Coverage is now 44 front / 0 back-only / 9 missing of 53 non-card collectibles (the 17 guide items + the 36 watch pins). The manifest, builder, generated file, static check, tests and docs all moved from 17 to 53 items together; the takedown script is unchanged and still works per item id. No two pins share one image: a model whose only published shot already sits on another pin stays unmapped on this one.
+- The nine with no picture, each with its reason (COVERAGE.md has the full table and the sources checked): 002 Capri (model unidentified everywhere), 007 Key Lento and 014 Capri (Quantum — the only published Quantum shots sit on 023 and 024), 011 Key Lento (model unidentified; the one Quantum claim conflicts with leonidakit), 012 Rialto Islands (Ashure Chrono is a verified real model, but no published pickup picture of it exists anywhere — image search returns only merch and promo art), 015 Belpoint (Ashore — five published shots, all on other pins), 020 Little Cuba (the Novak cart-room watch, model unnamed anywhere), 025 Rockridge (model unidentified), and the gtatown safe watch in Capri (model inferred Quantum via the VR Gamer random-event co-location with pin 014). fbrito's own screenshots are 320×180 — too small to bundle; they were used only as scene confirmation.
+- Known issues, carried over and named: the crowns (smash-n-grabs) are still held for the opportunity model. 18 food places have no kind. The Rialto pile is 8 overlapping pairs. Tap-to-tick is still ~5 seconds under load. Settings is still unreachable from the Map tab. The keyed Ask path still needs your OpenAI key on your phone — the sandbox has no key, so those steps are tool-level verified and on-device owed. The 27 watch shots are whole 16:9 originals, so they letterbox in the 5:7 album face by design (a bad crop is worse than a letterbox). Several watch pins share one name in the list (three 'Luxury Watch (safe)', four 'Luxury Watch: Crowex Ambassador') — the rows are identical text and only Show on map tells them apart.
+
 ## v0.34.2 — 2026-12-01
 
 **Released: Map cleanup — the decorative clouds are gone.**

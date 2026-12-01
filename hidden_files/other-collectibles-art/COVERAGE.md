@@ -1,6 +1,85 @@
-# Other-collectibles art — coverage + provenance (v0.34.0 lane, v0.34.1 crop)
+# Other-collectibles art — coverage + provenance (v0.34.0 lane, v0.34.1 crop, v0.34.3 watches)
 
-## v0.34.1 crop (this lane)
+## v0.34.3 watches (this lane)
+
+The 36 Loot Map watch pins (`collectible:fbrito-luxury-watch-*` +
+`collectible:gtatown-safe-luxury-watch-inside`) now join the 17
+guide loot items: 53 non-card collectibles in all. **27 of the 36
+carry a bundled picture** — all from PowerPyx's
+all-luxury-watches-locations guide, all full-size 1920×1080
+originals (guide text shows 300×169 thumbnails; the full file is
+the same URL minus `-300x169`, verified 200 for every bundled
+number), no crop, no recolour, per the lane brief. 2,269,029 bytes
+for the 27; the lane total is now 4,060,911 bytes over 44 files.
+
+**Match standard.** A shot showing the pin's exact model —
+confirmed by the on-screen "+ <model>" text and/or the guide's
+section heading — is a picture of that watch, even when the
+guide's placement differs from the pin's placement; the manifest
+note says so on each of the 3 model matches (003, 034, 035).
+Placement matches are preferred where identifiable: 24 of the 27
+are the pin's own placement (several confirmed against fbrito's
+own 320×180 screenshots of the same scene — 023, 027, 031 — and
+against the guide's zoomed map panels). **No two pins share one
+image** (the lane's own test pins this): a model whose only
+published shot already sits on another pin stays unmapped on this
+one — that is why 007, 014, 015 and the gtatown safe watch are
+empty even though their models have pictures elsewhere. One shot
+per pin, one file per pin.
+
+**What was checked for the 9 empty pins** (each searched, not
+assumed): PowerPyx luxury-watches guide (all 29 entries, all 114
+thumbnails viewed, all 29 pickup shots viewed full-size),
+fbrito's own screenshots + descriptions, leonidakit styles page,
+gtavibes, showgamer, vicepulse, gamesfuze, GTABase 36 locations,
+afleurdenet Capri list, GTA6Info wiki, gtatown safe page, and
+image search ("GTA 6 Ashure Chrono watch" — only merch/product
+photos and promo art, no in-game pickup shot).
+
+| Pin | Model | PowerPyx # | Match | What the picture shows |
+| --- | --- | ---: | :---: | --- |
+| 001 Catalan Key | Novak Laurent Argonaut | #13 | placement | Balcony pickup after jumping in from the roof; on-screen "+ Novak Laurent Argonaut" |
+| 003 Waning Sands | B&G Ark Royal Ashore | #9 | model | Southside Trap House kitchen pickup (Jason) — same model, different house; no Waning Sands pickup is published |
+| 004 Tallaloko | Crowex Ambassador "Sprunk" | #29 | placement | Forest Fern Cabin pickup |
+| 005 Balsero | Crowex Octane "Midas" | #18 | placement* | Carrier Warehouse pickup — placed by elimination (only Midas placement; only Balsero pin left after 019) |
+| 008 Crosstown | Crowex Ambassador "Breakfast" | #20 | placement | Marbelle safe pickup |
+| 009 Capri | Novak Laurent Argonaut | #5 | placement | Capri master-bedroom pickup |
+| 010 Rialto Islands | Crowex Octane "Kaleidoscope" | #23 | placement | Casanova Island red-chair pickup |
+| 013 Rialto Islands | Crowex Ambassador (Variant) | #21 | placement* | Vice-Dale pickup — placed by elimination among the four Ambassador shots |
+| 016 Capri | B&G Royal Ashore | #6 | placement | Capri upstairs bedroom, bedside table |
+| 017 Ocean Beach South | Crowex Submerge "Ratface" | #25 | placement | Penthouse pickup |
+| 018 Little Cuba | Novak Laurent Argonaut (Variant) | #19 | placement* | Safe in the cabinet of the triangular house (gamesfuze's two-watch house; this is the safe one) |
+| 019 Balsero | B&G Ark Royal Ashore (Variant) | #16 | placement* | Saber Shipping industrial rail-lot pickup |
+| 021 Watson Bay Airport | Crowex Octane "Elite" | #3 | placement | Palmer Fishing Warehouse pickup |
+| 022 Port Vice City | Crowex Submerge | #17 | placement* | Domestobot storage room, "△ WATCH" prompt on the shelf; GTABase titles this pin "Crowex Submerge (Domestobot)" |
+| 023 Watson Bay | B&G Ark Royal Quantum | #2 | placement | Watson Bay Safehouse pickup; fbrito's own screenshot shows the same scene (monitors) |
+| 024 Leaf Links | B&G Ark Royal Quantum (Variant) | #24 | placement* | Leaf Links garage pickup — placed by elimination among the two Quantum shots |
+| 027 Capri | Crowex Ambassador | #7 | placement | Capri TV-stand pickup; fbrito's own screenshot shows the same scene |
+| 028 Ambrosia | B&G Ark Royal Ashore (Variant) | #27 | placement* | Ambrosia pickup — discrepancy: fbrito says "safe", the shot shows a dresser pickup |
+| 029 Little Cuba | Crowex Ambassador | #14 | placement | Casa Guardia pickup |
+| 030 Ocean Beach East | B&G Ark Royal Ashore (Silver) | #26 | placement | Follow-the-dog beach pickup |
+| 031 Vice City Intl Airport | B&G Ark Royal Ashore (Black Ceramic) | #11 | placement | Airport lost+found pickup; fbrito's own screenshot is a wardrobe close-up of the same watch |
+| 032 Southside | Novak Laurent Argonaut (Jason) | #10 | placement | Jason's house, Kamar Devon — genuinely blurry, but on-screen "+ Novak Laurent Argonaut" and "Luxury Watches 11/34" confirm it; bundled as-is |
+| 033 Vice City Intl Airport | Crowex Octane "Plutus" | #12 | placement | Purple-house pickup |
+| 034 Ocean Beach South | Novak Laurent Haute Grandeur | #15 | model | Nightstand-safe pickup — same model, different spot; the pin is the rooftop-terrace couch (fbrito's own screenshot shows the terrace with fire pit and the same on-screen model text, proving a different placement) |
+| 035 Capri | B&G Royal Ashore Chrono | #4 | model | Ravella Dr bedroom-table pickup — same model, different spot; the pin is the wall safe between bedrooms |
+| 036 Belpoint | B&G Ark Royal Ashore (Lucia) | #8 | placement | Sunken yacht safe pickup, wall safe + cash, on-screen "+ B&G Ark Royal Ashore" |
+| 038 Key Lento | Novak Laurent Alcazar | #1 | placement | Party-house pickup |
+
+\* "placement*" = placed by elimination among the guide's shots for
+that model, not by a direct scene match — the manifest note records
+the elimination on each.
+
+**Unchosen PowerPyx shots** (viewed, not bundled): #22 (B&G Ark
+Royal Ashore Chrono Variant — its placement is not a pin, and 035
+already has the Chrono shot #4) and #28 (Crowex Octane "Orca" —
+no pin is an Orca; the Kingpin watch already has its picture).
+
+**Not bundled — too small:** fbrito's own screenshots are 320×180
+webp, too small to bundle; they were used only as scene
+confirmation (023, 027, 031, 034) and never as the bundled file.
+
+## v0.34.1 crop (earlier lane)
 
 All 17 files were 16:9 (1920×1080 or 1280×720, aspect 1.78) — the
 v0.34.0 report's "four" was wrong; the audit for this lane
@@ -65,15 +144,14 @@ plus its source site, source page URL and the image's own URL.
 Takedown is `scripts/remove-other-collectibles-art.mjs` (--ids or
 --all --yes).
 
-## Coverage — 17 front / 0 back-only / 0 missing of 17
+## Coverage — 44 front / 0 back-only / 9 missing of 53
 
-17 files bundled, 1,791,882 bytes total (v0.34.0 shipped 1,352,807
+44 files bundled, 4,060,911 bytes total (v0.34.0 shipped 1,352,807
 bytes of original JPEGs; v0.34.1 re-encoded the 9 cropped files at
-quality 92, which is why the total grew while the pixel counts
-shrank — no upscaling, no downscaling was needed). A collected item
-shows its picture; an item with nothing stays the honest empty
-silhouette, and uncollected items never show art, even when the item
-has it.
+quality 92; v0.34.3 added 27 watch originals, 2,269,029 bytes — no
+upscaling, no downscaling was needed). A collected item shows its
+picture; an item with nothing stays the honest empty silhouette,
+and uncollected items never show art, even when the item has it.
 
 | Item | Kind | Source | What the picture shows |
 | --- | --- | --- | --- |
@@ -97,12 +175,14 @@ has it.
 
 ## Sources
 
-- **PowerPyx** (`powerpyx.com`, 16 files): Hit Kingpin Bowling
+- **PowerPyx** (`powerpyx.com`, 43 files): Hit Kingpin Bowling
   walkthrough (watch pickup shot), all-meditation-spot-locations
   (10 in-world spot shots — the character at the mat with the
   MEDITATE prompt visible, never the map shots), all-magazines-books-
   comics-locations (5 held-up reading shots with the cover/title
-  legible). The guide text only exposes 300×169 thumbnails, but the
+  legible), all-luxury-watches-locations (27 pickup shots — 24 the
+  pin's own placement, 3 model matches; see the v0.34.3 table
+  above). The guide text only exposes 300×169 thumbnails, but the
   full 1920×1080 files exist at the same URL minus the `-300x169`
   suffix; all staged PowerPyx files are the full-size originals.
   The guide's file numbering is shuffled (water wheel = spot-7,
@@ -121,8 +201,22 @@ sha256, confirmation note) lives in `research.json` next to this file.
 
 ## Zero-coverage list
 
-Empty. All 17 non-card collectibles have a published picture: 17 of
-17. There is no zero-coverage item in this lane.
+9 of 53. All 9 are Loot Map watch pins with no published picture
+anywhere checked (sources listed under "v0.34.3 watches" above).
+They stay the honest empty silhouette — "No published picture for
+this watch yet" — and the empty-state copy never calls them cards.
+
+| Pin | Why no picture |
+| --- | --- |
+| 002 Capri | 2nd-floor bedroom, right side table — model unidentified in every source checked; afleurdenet calls it "Unnamed watch" |
+| 007 Key Lento | VR gamer's house safe — model is Quantum, but the only published Quantum pickup shots already sit on pins 023 (#2) and 024 (#24); no two pins share one image |
+| 011 Key Lento | Apartment bedroom — model unidentified; showgamer's Dolphin Dr Quantum claim is single-source and conflicts with leonidakit's Watson Bay Safehouse placement |
+| 012 Rialto Islands | Ashure Chrono — the model is verified real (vicecityhustle "VERIFIED", game-checklists, wikigtavi, poe2db) but no published pickup picture of it exists anywhere checked; image search returns only merch/product photos and promo art |
+| 014 Capri | VR gamer's house safe — model is Quantum (co-located with the gtatown safe, same VR Gamer random event); the only published Quantum shots sit on 023 and 024 |
+| 015 Belpoint | B&G Ark Royal Ashore, house safe — the model has five published shots, all placed on other pins (016, 019, 028, 036, 003); no Belpoint-safe Ashore pickup is published |
+| 020 Little Cuba | Novak cart-room watch in the triangular house (gamesfuze's two-watch house) — "Novak" only, model unnamed anywhere; the safe watch in the same house is pin 018 |
+| 025 Rockridge | Safe, two-men room — model unidentified in every source checked |
+| gtatown safe, Capri | Safe in the entrance hallway — model inferred Quantum via the VR Gamer random-event co-location with fbrito pin 014 (positions differ ~211u); the only published Quantum shots sit on 023 and 024 |
 
 ## Presentation rules (enforced in code)
 
@@ -138,15 +232,19 @@ Empty. All 17 non-card collectibles have a published picture: 17 of
   spot...", "...magazine...", "...scan..."), and the detail alt text,
   the "open" label and the "No spot published" line use the same word.
 - Photos are shown as-is (gameplay shots: hand, background, prompts).
-  No stretch, no recolour, no "clean up". 9 of the 17 carry a
-  presentation crop to the subject bounds (v0.34.1, per-file table at
-  the top of this file) so they fill the 5:7 album face instead of
-  letterboxing; the other 8 are shown whole (`object-fit: contain`),
-  never cropped to a window that would misrepresent the shot — the
-  watch shot is bundled as-is even though the watch is small in
-  frame; the manifest note says so. The crop is recorded on each
-  affected record's note, and the bytes/sha256 in the manifest are
-  the cropped files'.
+  No stretch, no recolour, no "clean up". 9 of the 17 v0.34.0 files
+  carry a presentation crop to the subject bounds (v0.34.1, per-file
+  table in the v0.34.1 section) so they fill the 5:7 album face
+  instead of letterboxing; the other 8 are shown whole
+  (`object-fit: contain`), never cropped to a window that would
+  misrepresent the shot — the Kingpin watch shot is bundled as-is
+  even though the watch is small in frame; the manifest note says
+  so. The crop is recorded on each affected record's note, and the
+  bytes/sha256 in the manifest are the cropped files'. The 27
+  v0.34.3 watch files are whole 16:9 originals with no crop at all
+  (lane brief: original files, no crop/recolour) — they letterbox
+  in the 5:7 face by design, like the 8 uncropped v0.34.0 files; a
+  bad crop is worse than a letterbox.
 - The art is lazy-loaded per album view and is NOT in the
   service-worker offline core (see `scripts/finalize-build.mjs` —
   the core list is explicit and other-collectibles art is not in it).
@@ -161,12 +259,13 @@ Empty. All 17 non-card collectibles have a published picture: 17 of
   rebuilds.
 - `scripts/build-other-collectibles-art.mjs` — manifest → generated
   file. Separate from the card builder on purpose: the card builder
-  hardcodes TOTAL_SLOTS=480, and mixing these 17 non-cards in would
+  hardcodes TOTAL_SLOTS=480, and mixing these 53 non-cards in would
   corrupt the card counts.
 - `scripts/remove-other-collectibles-art.mjs` — takedown (--ids /
   --all --yes).
 - `scripts/check-other-collectibles-art.mjs` — static check: manifest
-  ↔ generated file ↔ files on disk (bytes + sha256), 17/17.
+  ↔ generated file ↔ files on disk (bytes + sha256), 44/53 (9
+  picture-less watch pins expected missing).
 - `hidden_files/other-collectibles-art/research.json` — the per-item
   research (source site/page/image URL, bytes, sha256, confirmation
   note).
@@ -176,7 +275,11 @@ Empty. All 17 non-card collectibles have a published picture: 17 of
 - `hidden_files/other-collectibles-art/staged/` — the 17 staged
   finals as downloaded (not committed — the bundled copies under
   `public/assets/other-collectibles/` are the shipped artifacts, and
-  the manifest records their bytes + sha256).
+  the manifest records their bytes + sha256). The 27 watch originals
+  are not duplicated here: the bundled files ARE the full-size
+  originals (no crop), and the pre-staging downloads live in the
+  lane's /tmp/watches/full/ set with the contact sheets and the
+  fbrito confirmation screenshots.
 - `hidden_files/other-collectibles-art/COVERAGE.md` — this file.
 - `hidden_files/other-collectibles-art/tools/crop-wide.mjs` — the
   v0.34.1 crop tool (subject bounds measured from the source images,

@@ -11,6 +11,22 @@ export interface LeonidaAtlasRelease {
 /** Retained public history starts at v0.5.0; the newest release stays first. */
 export const LEONIDA_ATLAS_RELEASES: readonly LeonidaAtlasRelease[] = [
   {
+    version: "v0.34.3",
+    date: "2026-12-01",
+    title: "Watches — 27 of the 36 picture-less watches now have pictures",
+    summary:
+      "The Loot Map watch pins finally have pictures: 27 of the 36 carry a bundled PowerPyx luxury-watches pickup shot — the watch's own placement in 24 cases, the same watch model from another placement in 3 (003, 034, 035, and the note says so on each). The other 9 have no published picture anywhere checked, and stay the honest empty silhouette. A collected watch now shows its picture in its row and its detail; uncollected ones still show only the silhouette.",
+    status: "public",
+    highlights: [
+      "What changed, counted: 27 bundled pictures, 2,269,029 bytes of full-size 1920×1080 originals (no crop, no recolour), all from PowerPyx's all-luxury-watches-locations guide — every entry's pickup shot viewed full-size, every bundled image URL verified 200. Coverage is now 44 front / 0 back-only / 9 missing of 53 non-card collectibles (the 17 guide items + the 36 watch pins). The manifest, builder, generated file, static check, tests and docs all moved from 17 to 53 items together; the takedown script is unchanged and still works per item id. No two pins share one image: a model whose only published shot already sits on another pin stays unmapped on this one.",
+      "The nine with no picture, each with its reason (COVERAGE.md has the full table and the sources checked): 002 Capri (model unidentified everywhere), 007 Key Lento and 014 Capri (Quantum — the only published Quantum shots sit on 023 and 024), 011 Key Lento (model unidentified; the one Quantum claim conflicts with leonidakit), 012 Rialto Islands (Ashure Chrono is a verified real model, but no published pickup picture of it exists anywhere — image search returns only merch and promo art), 015 Belpoint (Ashore — five published shots, all on other pins), 020 Little Cuba (the Novak cart-room watch, model unnamed anywhere), 025 Rockridge (model unidentified), and the gtatown safe watch in Capri (model inferred Quantum via the VR Gamer random-event co-location with pin 014). fbrito's own screenshots are 320×180 — too small to bundle; they were used only as scene confirmation.",
+      "Known issues, carried over and named: the crowns (smash-n-grabs) are still held for the opportunity model. 18 food places have no kind. The Rialto pile is 8 overlapping pairs. Tap-to-tick is still ~5 seconds under load. Settings is still unreachable from the Map tab. The keyed Ask path still needs your OpenAI key on your phone — the sandbox has no key, so those steps are tool-level verified and on-device owed. The 27 watch shots are whole 16:9 originals, so they letterbox in the 5:7 album face by design (a bad crop is worse than a letterbox). Several watch pins share one name in the list (three 'Luxury Watch (safe)', four 'Luxury Watch: Crowex Ambassador') — the rows are identical text and only Show on map tells them apart.",
+    ],
+    verification: [
+      "Verification on the lane branch, walked on a 390px phone viewport (Chromium DPR 2) against the production build, offline core 42 files: tsc --noEmit clean; eslint 0 errors (4 pre-existing warnings in untouched scripts); vitest 1668/1668 over 144 files in one clean run; other-collectibles-art static check 44/53 bundled, all files on disk with recorded bytes + sha256, all referenced; watches probe 88/88 (every bundled pin's detail shows its own pickup shot loaded, no 'card' copy on any watch detail, 0 overflow, 0 console errors; pin 002 shows the honest empty copy with no img). Screenshots looked at: all 27 watch details plus the 002 empty detail and the uncollected Watches group, on three contact sheets — every picture renders, duplicate-name pins show their own different shots (023 monitors vs 024 garage, 027 TV stand vs 029 Casa Guardia). Grade 8/10 (sandbox) — the 27 finally have pictures and the copy is per-kind, but the shots letterbox by design, duplicate-named rows are indistinguishable in the list, and the doubled COLLECTIONS title, the Amber/Emma place lines and the ~5s tap-to-tick are still there, and the crowns are still held.",
+    ],
+  },
+  {
     version: "v0.34.2",
     date: "2026-12-01",
     title: "Map cleanup — the decorative clouds are gone",
