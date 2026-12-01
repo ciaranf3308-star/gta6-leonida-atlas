@@ -29,6 +29,8 @@
     "build:basemap": "node scripts/build-leonida-atlas-basemap.mjs",
     "build:clean": "bash scripts/build-from-clean.sh",
     "tiles:check": "python3 scripts/grade-tiles.py --check",
+    "ship": "node scripts/ship-deploy.mjs",
+    "ship:check": "node scripts/ship-deploy.mjs --check-only",
     "test:fork": "node scripts/test-fork.mjs"
   },
   "dependencies": {
