@@ -338,6 +338,15 @@
   margin: 8px 0;
 }
 
+/* Standouts section counts ("281 standouts · N driven · N
+ * registered") — a plain wrapping line, not the summary's nowrap
+ * count: at 390px it must wrap, never overflow. */
+.vehicle-standout-counts {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+
 .vehicle-thumb {
   flex-shrink: 0;
   width: 88px;

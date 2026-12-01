@@ -57,9 +57,8 @@ import { AddToMapSection } from '../library/AddToMapSection';
 import { ScreenshotMatchPanel } from '../album/ScreenshotMatchPanel';
 import type { AlbumScreenshotPreset } from '../album/ScreenshotMatchPanel';
 import { VehicleHub } from './Vehicles';
-import { vehicleCounts } from './vehicles';
+import { isVehicleItemId, vehicleCounts, type HubVehicle } from './vehicles';
 import type { PersonalItemState } from '../../domain/album';
-import type { Vehicle } from '../../data/vehicles.generated';
 
 function formatFoundDate(at: string): string {
   const date = new Date(at);
@@ -501,9 +500,10 @@ export function Collections({
   const [error, setError] = useState('');
   const [photos, setPhotos] = useState<ReadonlyMap<string, string>>(new Map());
   const [notes, setNotes] = useState<ReadonlyMap<string, string>>(new Map());
-  // Vehicle Hub (v0.34.4): the player's Driven / Registered marks,
-  // keyed by vehicle id. PersonalItemState rows, never completion
-  // records — the card counts cannot move from here.
+  // Vehicle Hub (v0.34.4 base models + Standouts phase 2): the
+  // player's Driven / Registered marks, keyed by vehicle id.
+  // PersonalItemState rows, never completion records — the card
+  // counts cannot move from here.
   const [vehicleStates, setVehicleStates] = useState<
     ReadonlyMap<string, PersonalItemState>
   >(new Map());
@@ -530,7 +530,7 @@ export function Collections({
       const vehicles = new Map<string, PersonalItemState>();
       for (const state of states) {
         if (state.note) next.set(state.itemId, state.note);
-        if (state.itemId.startsWith('vehicle:')) vehicles.set(state.itemId, state);
+        if (isVehicleItemId(state.itemId)) vehicles.set(state.itemId, state);
       }
       setNotes(next);
       setVehicleStates(vehicles);
@@ -603,7 +603,7 @@ export function Collections({
 
   /** A vehicle photo is a photo-only attach: no card match runs for
    * it, and the panel says so (photoOnly preset). */
-  function openVehiclePhoto(vehicle: Vehicle) {
+  function openVehiclePhoto(vehicle: HubVehicle) {
     openScreenshotMatch({
       itemId: vehicle.id,
       kind: 'card-front',

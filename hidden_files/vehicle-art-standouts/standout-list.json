@@ -1,0 +1,1969 @@
+[
+ {
+  "slug": "1010-cheetah",
+  "name": "1010 Cheetah",
+  "group": "Ultra-Luxe",
+  "maker": "grotti",
+  "image": "media/vehicles/game/1010-cheetah.webp"
+ },
+ {
+  "slug": "andrew-nodes-thrax",
+  "name": "Andrew Node's Thrax",
+  "group": "Ultra-Luxe",
+  "maker": "truffade",
+  "image": "media/vehicles/game/andrew-nodes-thrax.webp"
+ },
+ {
+  "slug": "atlantic-volatus",
+  "name": "Atlantic Volatus",
+  "group": "Ultra-Luxe",
+  "maker": "buckingham",
+  "image": "media/vehicles/game/atlantic-volatus.webp"
+ },
+ {
+  "slug": "avalanche-supervolito",
+  "name": "Avalanche Supervolito",
+  "group": "Ultra-Luxe",
+  "maker": null,
+  "image": "media/vehicles/game/avalanche-supervolito.webp"
+ },
+ {
+  "slug": "cellerica-shamal",
+  "name": "Cellerica Shamal",
+  "group": "Ultra-Luxe",
+  "maker": "buckingham",
+  "image": "media/vehicles/game/cellerica-shamal.webp"
+ },
+ {
+  "slug": "dantes-vitello",
+  "name": "Dante's Vitello",
+  "group": "Ultra-Luxe",
+  "maker": "pegassi",
+  "image": "media/vehicles/game/dantes-vitello.webp"
+ },
+ {
+  "slug": "diamond-jubilee",
+  "name": "Diamond Jubilee",
+  "group": "Ultra-Luxe",
+  "maker": "buckingham",
+  "image": "media/vehicles/game/diamond-jubilee.webp"
+ },
+ {
+  "slug": "dolce-vita-rsx",
+  "name": "Dolce Vita RSX",
+  "group": "Ultra-Luxe",
+  "maker": "grotti",
+  "image": "media/vehicles/game/dolce-vita-rsx.webp"
+ },
+ {
+  "slug": "dragonfly-volatus",
+  "name": "Dragonfly Volatus",
+  "group": "Ultra-Luxe",
+  "maker": "buckingham",
+  "image": "media/vehicles/game/dragonfly-volatus.webp"
+ },
+ {
+  "slug": "piccia-dragon-gate-furia",
+  "name": "Dragon Gate Furia",
+  "group": "Ultra-Luxe",
+  "maker": "piccia",
+  "image": "media/vehicles/game/piccia-dragon-gate-furia.webp"
+ },
+ {
+  "slug": "fatstaks-dubsta",
+  "name": "Fatstaks Dubsta",
+  "group": "Ultra-Luxe",
+  "maker": "benefactor",
+  "image": "media/vehicles/game/fatstaks-dubsta.webp"
+ },
+ {
+  "slug": "gentrifier-comet",
+  "name": "Gentrifier Comet",
+  "group": "Ultra-Luxe",
+  "maker": "pfister",
+  "image": "media/vehicles/game/gentrifier-comet.webp"
+ },
+ {
+  "slug": "honeycomb-emerus",
+  "name": "Honeycomb Emerus",
+  "group": "Ultra-Luxe",
+  "maker": "progen",
+  "image": "media/vehicles/game/honeycomb-emerus.webp"
+ },
+ {
+  "slug": "mosaic-dibnah",
+  "name": "Mosaic Dibnah",
+  "group": "Ultra-Luxe",
+  "maker": "calder",
+  "image": "media/vehicles/game/mosaic-dibnah.webp"
+ },
+ {
+  "slug": "purple-drank-emerus",
+  "name": "Purple Drank Emerus",
+  "group": "Ultra-Luxe",
+  "maker": "progen",
+  "image": "media/vehicles/game/purple-drank-emerus.webp"
+ },
+ {
+  "slug": "rauls-tempesta",
+  "name": "Raul's Tempesta",
+  "group": "Ultra-Luxe",
+  "maker": "pegassi",
+  "image": "media/vehicles/game/rauls-tempesta.webp"
+ },
+ {
+  "slug": "royal-ruby-emerus",
+  "name": "Royal Ruby Emerus",
+  "group": "Ultra-Luxe",
+  "maker": "progen",
+  "image": "media/vehicles/game/royal-ruby-emerus.webp"
+ },
+ {
+  "slug": "bareback-cypher",
+  "name": "Bareback Cypher",
+  "group": "Street Racer",
+  "maker": "ubermacht",
+  "image": "media/vehicles/game/bareback-cypher.webp"
+ },
+ {
+  "slug": "black-widow-emerus",
+  "name": "Black Widow Emerus",
+  "group": "Street Racer",
+  "maker": "progen",
+  "image": "media/vehicles/game/black-widow-emerus.webp"
+ },
+ {
+  "slug": "bloodless-jugular",
+  "name": "Bloodless Jugular",
+  "group": "Street Racer",
+  "maker": "ocelot",
+  "image": "media/vehicles/game/bloodless-jugular.webp"
+ },
+ {
+  "slug": "chameleon-elegy",
+  "name": "Chameleon Elegy",
+  "group": "Street Racer",
+  "maker": "annis",
+  "image": "media/vehicles/game/chameleon-elegy.webp"
+ },
+ {
+  "slug": "drifter-elegy",
+  "name": "Drifter Elegy",
+  "group": "Street Racer",
+  "maker": "annis",
+  "image": "media/vehicles/game/drifter-elegy.webp"
+ },
+ {
+  "slug": "hornet-growler",
+  "name": "Hornet Growler",
+  "group": "Street Racer",
+  "maker": "pfister",
+  "image": "media/vehicles/game/hornet-growler.webp"
+ },
+ {
+  "slug": "kinetic-dominator",
+  "name": "Kinetic Dominator",
+  "group": "Street Racer",
+  "maker": "vapid",
+  "image": "media/vehicles/game/kinetic-dominator.webp"
+ },
+ {
+  "slug": "lagoon-schafter",
+  "name": "Lagoon Schafter",
+  "group": "Street Racer",
+  "maker": "benefactor",
+  "image": "media/vehicles/game/lagoon-schafter.webp"
+ },
+ {
+  "slug": "mojito-tempesta",
+  "name": "Mojito Tempesta",
+  "group": "Street Racer",
+  "maker": "pegassi",
+  "image": "media/vehicles/game/mojito-tempesta.webp"
+ },
+ {
+  "slug": "moses-sultan",
+  "name": "Moses' Sultan",
+  "group": "Street Racer",
+  "maker": "emperor",
+  "image": "media/vehicles/game/moses-sultan.webp"
+ },
+ {
+  "slug": "nightlight-schafter",
+  "name": "Nightlight Schafter",
+  "group": "Street Racer",
+  "maker": "benefactor",
+  "image": "media/vehicles/game/nightlight-schafter.webp"
+ },
+ {
+  "slug": "pixel-elegy",
+  "name": "Pixel Elegy",
+  "group": "Street Racer",
+  "maker": "annis",
+  "image": "media/vehicles/game/pixel-elegy.webp"
+ },
+ {
+  "slug": "twinstripe-vigero",
+  "name": "Twinstripe Vigero",
+  "group": "Street Racer",
+  "maker": "declasse",
+  "image": "media/vehicles/game/twinstripe-vigero.webp"
+ },
+ {
+  "slug": "tsunami-zorrusso",
+  "name": "Tsunami Zorrusso",
+  "group": "Street Racer",
+  "maker": "granforma",
+  "image": "media/vehicles/game/tsunami-zorrusso.webp"
+ },
+ {
+  "slug": "vice-vinyl-coquette",
+  "name": "Vice Vinyl Coquette",
+  "group": "Street Racer",
+  "maker": "invetero",
+  "image": "media/vehicles/game/vice-vinyl-coquette.webp"
+ },
+ {
+  "slug": "yagos-elegy",
+  "name": "Yago's Elegy",
+  "group": "Street Racer",
+  "maker": "annis",
+  "image": "media/vehicles/game/yagos-elegy.webp"
+ },
+ {
+  "slug": "murica-dominator",
+  "name": "Murica Dominator",
+  "group": "Stock Car",
+  "maker": "vapid",
+  "image": "media/vehicles/game/murica-dominator.webp"
+ },
+ {
+  "slug": "battler-picador",
+  "name": "Battler Picador",
+  "group": "Stock Car",
+  "maker": "declasse",
+  "image": "media/vehicles/game/battler-picador.webp"
+ },
+ {
+  "slug": "blue-drake-penumbra",
+  "name": "Blue Drake Penumbra",
+  "group": "Stock Car",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/blue-drake-penumbra.webp"
+ },
+ {
+  "slug": "burning-cypher",
+  "name": "Burning Cypher",
+  "group": "Stock Car",
+  "maker": "ubermacht",
+  "image": "media/vehicles/game/burning-cypher.webp"
+ },
+ {
+  "slug": "darkling-dominator",
+  "name": "Darkling Dominator",
+  "group": "Stock Car",
+  "maker": "vapid",
+  "image": "media/vehicles/game/darkling-dominator.webp"
+ },
+ {
+  "slug": "seaspray-emerus",
+  "name": "Seaspray Emerus",
+  "group": "Stock Car",
+  "maker": "progen",
+  "image": "media/vehicles/game/seaspray-emerus.webp"
+ },
+ {
+  "slug": "status-rsx",
+  "name": "Status RSX",
+  "group": "Stock Car",
+  "maker": "grotti",
+  "image": "media/vehicles/game/status-rsx.webp"
+ },
+ {
+  "slug": "burnished-alvino",
+  "name": "Burnished Alvino",
+  "group": "Race Bikes",
+  "maker": "principe",
+  "image": "media/vehicles/game/burnished-alvino.webp"
+ },
+ {
+  "slug": "crushed-velvet-double-t",
+  "name": "Crushed Velvet Double-T",
+  "group": "Race Bikes",
+  "maker": "dinka",
+  "image": "media/vehicles/game/crushed-velvet-double-t.webp"
+ },
+ {
+  "slug": "emilios-lectro",
+  "name": "Emilio's Lectro",
+  "group": "Race Bikes",
+  "maker": "principe",
+  "image": "media/vehicles/game/emilios-lectro.webp"
+ },
+ {
+  "slug": "maibatsu-highwayman-sanchez",
+  "name": "Highwayman Sanchez",
+  "group": "Race Bikes",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/maibatsu-highwayman-sanchez.webp"
+ },
+ {
+  "slug": "kds-sfb-1000",
+  "name": "KD's SFB 1000",
+  "group": "Race Bikes",
+  "maker": "nagasaki",
+  "image": "media/vehicles/game/kds-sfb-1000.webp"
+ },
+ {
+  "slug": "memorial-sanchez",
+  "name": "Memorial Sanchez",
+  "group": "Race Bikes",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/memorial-sanchez.webp"
+ },
+ {
+  "slug": "pacific-manchez",
+  "name": "Pacific Manchez",
+  "group": "Race Bikes",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/pacific-manchez.webp"
+ },
+ {
+  "slug": "pharaoh-sanchez",
+  "name": "Pharaoh Sanchez",
+  "group": "Race Bikes",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/pharaoh-sanchez.webp"
+ },
+ {
+  "slug": "royal-sanchez",
+  "name": "Royal Sanchez",
+  "group": "Race Bikes",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/royal-sanchez.webp"
+ },
+ {
+  "slug": "smokescreen-carbon-rs",
+  "name": "Smokescreen Carbon RS",
+  "group": "Race Bikes",
+  "maker": "nagasaki",
+  "image": "media/vehicles/game/smokescreen-carbon-rs.webp"
+ },
+ {
+  "slug": "apocalypse-stallion",
+  "name": "Apocalypse Stallion",
+  "group": "Demolition Derby",
+  "maker": "classique",
+  "image": "media/vehicles/game/apocalypse-stallion.webp"
+ },
+ {
+  "slug": "cheshire-rebel",
+  "name": "Cheshire Rebel",
+  "group": "Demolition Derby",
+  "maker": "karin",
+  "image": "media/vehicles/game/cheshire-rebel.webp"
+ },
+ {
+  "slug": "getaway-grouse",
+  "name": "Getaway Grouse",
+  "group": "Demolition Derby",
+  "maker": "willard",
+  "image": "media/vehicles/game/getaway-grouse.webp"
+ },
+ {
+  "slug": "gravekeeper-walton",
+  "name": "Gravekeeper Walton",
+  "group": "Demolition Derby",
+  "maker": "declasse",
+  "image": "media/vehicles/game/gravekeeper-walton.webp"
+ },
+ {
+  "slug": "thirsty-grouse",
+  "name": "Thirsty Grouse",
+  "group": "Demolition Derby",
+  "maker": "willard",
+  "image": "media/vehicles/game/thirsty-grouse.webp"
+ },
+ {
+  "slug": "trash-rebel",
+  "name": "Trash Rebel",
+  "group": "Demolition Derby",
+  "maker": "karin",
+  "image": "media/vehicles/game/trash-rebel.webp"
+ },
+ {
+  "slug": "love-buggy-outlaw",
+  "name": "Love Buggy Outlaw",
+  "group": "Mudder",
+  "maker": "mer-can",
+  "image": "media/vehicles/game/love-buggy-outlaw.webp"
+ },
+ {
+  "slug": "mud-crasher-rancher",
+  "name": "Mud Crasher Rancher",
+  "group": "Mudder",
+  "maker": "declasse",
+  "image": "media/vehicles/game/mud-crasher-rancher.webp"
+ },
+ {
+  "slug": "sunset-sanchez",
+  "name": "Sunset Sanchez",
+  "group": "Mudder",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/sunset-sanchez.webp"
+ },
+ {
+  "slug": "tormentor-street-blazer",
+  "name": "Tormentor Street Blazer",
+  "group": "Mudder",
+  "maker": "nagasaki",
+  "image": "media/vehicles/game/tormentor-street-blazer.webp"
+ },
+ {
+  "slug": "venomous-marshall",
+  "name": "Venomous Marshall",
+  "group": "Mudder",
+  "maker": "vapid",
+  "image": "media/vehicles/game/venomous-marshall.webp"
+ },
+ {
+  "slug": "blue-silk-walton",
+  "name": "Blue Silk Walton",
+  "group": "Donks",
+  "maker": "declasse",
+  "image": "media/vehicles/game/blue-silk-walton.webp"
+ },
+ {
+  "slug": "bourbon-windsor",
+  "name": "Bourbon Windsor",
+  "group": "Donks",
+  "maker": "buckingham",
+  "image": "media/vehicles/game/bourbon-windsor.webp"
+ },
+ {
+  "slug": "charred-toros",
+  "name": "Charred Toros",
+  "group": "Donks",
+  "maker": "pegassi",
+  "image": "media/vehicles/game/charred-toros.webp"
+ },
+ {
+  "slug": "peppermint-stanier",
+  "name": "Peppermint Stanier",
+  "group": "Donks",
+  "maker": "vapid",
+  "image": "media/vehicles/game/peppermint-stanier.webp"
+ },
+ {
+  "slug": "pink-gin-tulip",
+  "name": "Pink Gin Tulip",
+  "group": "Donks",
+  "maker": "declasse",
+  "image": "media/vehicles/game/pink-gin-tulip.webp"
+ },
+ {
+  "slug": "cereza-manana",
+  "name": "Cereza Manana",
+  "group": "Lowriders",
+  "maker": "albany",
+  "image": "media/vehicles/game/cereza-manana.webp"
+ },
+ {
+  "slug": "seafoam-picador",
+  "name": "Seafoam Picador",
+  "group": "Lowriders",
+  "maker": "declasse",
+  "image": "media/vehicles/game/seafoam-picador.webp"
+ },
+ {
+  "slug": "sunrise-emperor",
+  "name": "Sunrise Emperor",
+  "group": "Lowriders",
+  "maker": "albany",
+  "image": "media/vehicles/game/sunrise-emperor.webp"
+ },
+ {
+  "slug": "teniente-manana",
+  "name": "Teniente Manana",
+  "group": "Lowriders",
+  "maker": "albany",
+  "image": "media/vehicles/game/teniente-manana.webp"
+ },
+ {
+  "slug": "verdant-buccaneer",
+  "name": "Verdant Buccaneer",
+  "group": "Lowriders",
+  "maker": "albany",
+  "image": "media/vehicles/game/verdant-buccaneer.webp"
+ },
+ {
+  "slug": "blazing-mallard",
+  "name": "Blazing Mallard",
+  "group": "Hot Rods",
+  "maker": "lapwing",
+  "image": "media/vehicles/game/blazing-mallard.webp"
+ },
+ {
+  "slug": "blood-fever-sovereign",
+  "name": "Blood Fever Sovereign",
+  "group": "Hot Rods",
+  "maker": "western",
+  "image": "media/vehicles/game/blood-fever-sovereign.webp"
+ },
+ {
+  "slug": "brimstone-golfer",
+  "name": "Brimstone Golfer",
+  "group": "Hot Rods",
+  "maker": "vapid",
+  "image": "media/vehicles/game/brimstone-golfer.webp"
+ },
+ {
+  "slug": "broken-oak-bobcat",
+  "name": "Broken Oak Bobcat",
+  "group": "Hot Rods",
+  "maker": "declasse",
+  "image": "media/vehicles/game/broken-oak-bobcat.webp"
+ },
+ {
+  "slug": "caliente-picador",
+  "name": "Caliente Picador",
+  "group": "Hot Rods",
+  "maker": "declasse",
+  "image": "media/vehicles/game/caliente-picador.webp"
+ },
+ {
+  "slug": "oxygen-zombie-bobber",
+  "name": "Oxygen Zombie Bobber",
+  "group": "Hot Rods",
+  "maker": "western",
+  "image": "media/vehicles/game/oxygen-zombie-bobber.webp"
+ },
+ {
+  "slug": "rampant-stallion",
+  "name": "Rampant Stallion",
+  "group": "Hot Rods",
+  "maker": "classique",
+  "image": "media/vehicles/game/rampant-stallion.webp"
+ },
+ {
+  "slug": "red-hot-hustler",
+  "name": "Red Hot Hustler",
+  "group": "Hot Rods",
+  "maker": "vapid",
+  "image": "media/vehicles/game/red-hot-hustler.webp"
+ },
+ {
+  "slug": "rocket-slamvan",
+  "name": "Rocket Slamvan",
+  "group": "Hot Rods",
+  "maker": "vapid",
+  "image": "media/vehicles/game/rocket-slamvan.webp"
+ },
+ {
+  "slug": "turbo-ruiner",
+  "name": "Turbo Ruiner",
+  "group": "Hot Rods",
+  "maker": "imponte",
+  "image": "media/vehicles/game/turbo-ruiner.webp"
+ },
+ {
+  "slug": "anarchist-dominator",
+  "name": "Anarchist Dominator",
+  "group": "Ripped & Shredded",
+  "maker": "vapid",
+  "image": "media/vehicles/game/anarchist-dominator.webp"
+ },
+ {
+  "slug": "blazin-phoenix",
+  "name": "Blazin' Phoenix",
+  "group": "Ripped & Shredded",
+  "maker": "imponte",
+  "image": "media/vehicles/game/blazin-phoenix.webp"
+ },
+ {
+  "slug": "bloodbath-phoenix",
+  "name": "Bloodbath Phoenix",
+  "group": "Ripped & Shredded",
+  "maker": "imponte",
+  "image": "media/vehicles/game/bloodbath-phoenix.webp"
+ },
+ {
+  "slug": "bullion-gauntlet",
+  "name": "Bullion Gauntlet",
+  "group": "Ripped & Shredded",
+  "maker": "bravado",
+  "image": "media/vehicles/game/bullion-gauntlet.webp"
+ },
+ {
+  "slug": "cherry-bomb-chino",
+  "name": "Cherry Bomb Chino",
+  "group": "Ripped & Shredded",
+  "maker": "dundreary",
+  "image": "media/vehicles/game/cherry-bomb-chino.webp"
+ },
+ {
+  "slug": "citrus-ganado",
+  "name": "Citrus Ganado",
+  "group": "Ripped & Shredded",
+  "maker": "vapid",
+  "image": "media/vehicles/game/citrus-ganado.webp"
+ },
+ {
+  "slug": "devils-rope-gauntlet",
+  "name": "Devil's Rope Gauntlet",
+  "group": "Ripped & Shredded",
+  "maker": "bravado",
+  "image": "media/vehicles/game/devils-rope-gauntlet.webp"
+ },
+ {
+  "slug": "emancipator-stallion",
+  "name": "Emancipator Stallion",
+  "group": "Ripped & Shredded",
+  "maker": "classique",
+  "image": "media/vehicles/game/emancipator-stallion.webp"
+ },
+ {
+  "slug": "firebug-dominator",
+  "name": "Firebug Dominator",
+  "group": "Ripped & Shredded",
+  "maker": "vapid",
+  "image": "media/vehicles/game/firebug-dominator.webp"
+ },
+ {
+  "slug": "marthas-vamos",
+  "name": "Martha's Vamos",
+  "group": "Ripped & Shredded",
+  "maker": "declasse",
+  "image": "media/vehicles/game/marthas-vamos.webp"
+ },
+ {
+  "slug": "revenant-gauntlet",
+  "name": "Revenant Gauntlet",
+  "group": "Ripped & Shredded",
+  "maker": "bravado",
+  "image": "media/vehicles/game/revenant-gauntlet.webp"
+ },
+ {
+  "slug": "soaring-phoenix",
+  "name": "Soaring Phoenix",
+  "group": "Ripped & Shredded",
+  "maker": "imponte",
+  "image": "media/vehicles/game/soaring-phoenix.webp"
+ },
+ {
+  "slug": "applesauce-bobcat",
+  "name": "Applesauce Bobcat",
+  "group": "Retro",
+  "maker": "declasse",
+  "image": "media/vehicles/game/applesauce-bobcat.webp"
+ },
+ {
+  "slug": "beast-chino",
+  "name": "Beast Chino",
+  "group": "Retro",
+  "maker": "dundreary",
+  "image": "media/vehicles/game/beast-chino.webp"
+ },
+ {
+  "slug": "class-act-comet",
+  "name": "Class Act Comet",
+  "group": "Retro",
+  "maker": "pfister",
+  "image": "media/vehicles/game/class-act-comet.webp"
+ },
+ {
+  "slug": "dogfight-fcr",
+  "name": "Dogfight FCR",
+  "group": "Retro",
+  "maker": "ubermacht",
+  "image": "media/vehicles/game/dogfight-fcr.webp"
+ },
+ {
+  "slug": "gradys-slamvan",
+  "name": "Grady's Slamvan",
+  "group": "Retro",
+  "maker": "vapid",
+  "image": "media/vehicles/game/gradys-slamvan.webp"
+ },
+ {
+  "slug": "holdout-sungrazer",
+  "name": "Holdout Sungrazer",
+  "group": "Retro",
+  "maker": "sirius",
+  "image": "media/vehicles/game/holdout-sungrazer.webp"
+ },
+ {
+  "slug": "kyles-mallard",
+  "name": "Kyle's Mallard",
+  "group": "Retro",
+  "maker": "lapwing",
+  "image": "media/vehicles/game/kyles-mallard.webp"
+ },
+ {
+  "slug": "magma-cliffhanger",
+  "name": "Magma Cliffhanger",
+  "group": "Retro",
+  "maker": "western",
+  "image": "media/vehicles/game/magma-cliffhanger.webp"
+ },
+ {
+  "slug": "meteor-duster",
+  "name": "Meteor Duster",
+  "group": "Retro",
+  "maker": "bottcher",
+  "image": "media/vehicles/game/meteor-duster.webp"
+ },
+ {
+  "slug": "obsidian-sovereign",
+  "name": "Obsidian Sovereign",
+  "group": "Retro",
+  "maker": "western",
+  "image": "media/vehicles/game/obsidian-sovereign.webp"
+ },
+ {
+  "slug": "oubliette-coquette",
+  "name": "Oubliette Coquette",
+  "group": "Retro",
+  "maker": "invetero",
+  "image": "media/vehicles/game/oubliette-coquette.webp"
+ },
+ {
+  "slug": "peacock-sovereign",
+  "name": "Peacock Sovereign",
+  "group": "Retro",
+  "maker": "western",
+  "image": "media/vehicles/game/peacock-sovereign.webp"
+ },
+ {
+  "slug": "rauls-coquette-classic",
+  "name": "Raul's Coquette Classic",
+  "group": "Retro",
+  "maker": "invetero",
+  "image": "media/vehicles/game/rauls-coquette-classic.webp"
+ },
+ {
+  "slug": "sals-chino",
+  "name": "Sal's Chino",
+  "group": "Retro",
+  "maker": "dundreary",
+  "image": "media/vehicles/game/sals-chino.webp"
+ },
+ {
+  "slug": "silver-bullet-mallard",
+  "name": "Silver Bullet Mallard",
+  "group": "Retro",
+  "maker": "lapwing",
+  "image": "media/vehicles/game/silver-bullet-mallard.webp"
+ },
+ {
+  "slug": "spiderweb-coquette",
+  "name": "Spiderweb Coquette",
+  "group": "Retro",
+  "maker": "invetero",
+  "image": "media/vehicles/game/spiderweb-coquette.webp"
+ },
+ {
+  "slug": "springtime-sungrazer",
+  "name": "Springtime Sungrazer",
+  "group": "Retro",
+  "maker": "sirius",
+  "image": "media/vehicles/game/springtime-sungrazer.webp"
+ },
+ {
+  "slug": "stolen-valor-300-h",
+  "name": "Stolen Valor 300-H",
+  "group": "Retro",
+  "maker": "lapwing",
+  "image": "media/vehicles/game/stolen-valor-300-h.webp"
+ },
+ {
+  "slug": "blood-moon-bandito",
+  "name": "Blood Moon Bandito",
+  "group": "All-Terrain",
+  "maker": "bf",
+  "image": "media/vehicles/game/blood-moon-bandito.webp"
+ },
+ {
+  "slug": "brets-rebel",
+  "name": "Bret's Rebel",
+  "group": "All-Terrain",
+  "maker": "karin",
+  "image": "media/vehicles/game/brets-rebel.webp"
+ },
+ {
+  "slug": "chrome-street-blazer",
+  "name": "Chrome Street Blazer",
+  "group": "All-Terrain",
+  "maker": "nagasaki",
+  "image": "media/vehicles/game/chrome-street-blazer.webp"
+ },
+ {
+  "slug": "cultivator-sandking",
+  "name": "Cultivator Sandking",
+  "group": "All-Terrain",
+  "maker": "vapid",
+  "image": "media/vehicles/game/cultivator-sandking.webp"
+ },
+ {
+  "slug": "dirt-rocket-zombie-bobber",
+  "name": "Dirt Rocket Zombie Bobber",
+  "group": "All-Terrain",
+  "maker": "western",
+  "image": "media/vehicles/game/dirt-rocket-zombie-bobber.webp"
+ },
+ {
+  "slug": "flipside-enduro",
+  "name": "Flipside Enduro",
+  "group": "All-Terrain",
+  "maker": "dinka",
+  "image": "media/vehicles/game/flipside-enduro.webp"
+ },
+ {
+  "slug": "black-moth-kamacho",
+  "name": "Black Moth Kamacho",
+  "group": "All-Terrain",
+  "maker": "canis",
+  "image": "media/vehicles/game/black-moth-kamacho.webp"
+ },
+ {
+  "slug": "gunrunner-kamacho",
+  "name": "Gunrunner Kamacho",
+  "group": "All-Terrain",
+  "maker": "canis",
+  "image": "media/vehicles/game/gunrunner-kamacho.webp"
+ },
+ {
+  "slug": "mountain-yosemite",
+  "name": "Mountain Yosemite",
+  "group": "All-Terrain",
+  "maker": "declasse",
+  "image": "media/vehicles/game/mountain-yosemite.webp"
+ },
+ {
+  "slug": "muckspreader-bandito",
+  "name": "Muckspreader Bandito",
+  "group": "All-Terrain",
+  "maker": "bf",
+  "image": "media/vehicles/game/muckspreader-bandito.webp"
+ },
+ {
+  "slug": "nancys-crawler",
+  "name": "Nancy's Crawler",
+  "group": "All-Terrain",
+  "maker": "canis",
+  "image": "media/vehicles/game/nancys-crawler.webp"
+ },
+ {
+  "slug": "sandblasted-cliffhanger",
+  "name": "Sandblasted Cliffhanger",
+  "group": "All-Terrain",
+  "maker": "western",
+  "image": "media/vehicles/game/sandblasted-cliffhanger.webp"
+ },
+ {
+  "slug": "sludge-wraith-injection",
+  "name": "Sludge Wraith Injection",
+  "group": "All-Terrain",
+  "maker": "bf",
+  "image": "media/vehicles/game/sludge-wraith-injection.webp"
+ },
+ {
+  "slug": "smuggler-caracara",
+  "name": "Smuggler Caracara",
+  "group": "All-Terrain",
+  "maker": "vapid",
+  "image": "media/vehicles/game/smuggler-caracara.webp"
+ },
+ {
+  "slug": "tactical-caddy",
+  "name": "Tactical Caddy",
+  "group": "All-Terrain",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/tactical-caddy.webp"
+ },
+ {
+  "slug": "thicc-esskey",
+  "name": "Thicc Esskey",
+  "group": "All-Terrain",
+  "maker": "principe",
+  "image": "media/vehicles/game/thicc-esskey.webp"
+ },
+ {
+  "slug": "driveshaft-journey",
+  "name": "DriveShaft Journey",
+  "group": "DriveShaft Famous",
+  "maker": "osprey",
+  "image": "media/vehicles/game/driveshaft-journey.webp"
+ },
+ {
+  "slug": "driveshaft-marshall",
+  "name": "DriveShaft Marshall",
+  "group": "DriveShaft Famous",
+  "maker": "vapid",
+  "image": "media/vehicles/game/driveshaft-marshall.webp"
+ },
+ {
+  "slug": "driveshaft-devanity",
+  "name": "DriveShaft Devanity",
+  "group": "DriveShaft Famous",
+  "maker": "albany",
+  "image": "media/vehicles/game/driveshaft-devanity.webp"
+ },
+ {
+  "slug": "driveshaft-banshee",
+  "name": "DriveShaft Banshee",
+  "group": "DriveShaft Famous",
+  "maker": "bravado",
+  "image": "media/vehicles/game/driveshaft-banshee.webp"
+ },
+ {
+  "slug": "driveshaft-sovereign",
+  "name": "DriveShaft Sovereign",
+  "group": "DriveShaft Famous",
+  "maker": "western",
+  "image": "media/vehicles/game/driveshaft-sovereign.webp"
+ },
+ {
+  "slug": "driveshaft-youga",
+  "name": "DriveShaft Youga",
+  "group": "DriveShaft Famous",
+  "maker": "bravado",
+  "image": "media/vehicles/game/driveshaft-youga.webp"
+ },
+ {
+  "slug": "driveshaft-gauntlet",
+  "name": "DriveShaft Gauntlet",
+  "group": "DriveShaft Famous",
+  "maker": "bravado",
+  "image": "media/vehicles/game/driveshaft-gauntlet.webp"
+ },
+ {
+  "slug": "driveshaft-hustler",
+  "name": "DriveShaft Hustler",
+  "group": "DriveShaft Famous",
+  "maker": "vapid",
+  "image": "media/vehicles/game/driveshaft-hustler.webp"
+ },
+ {
+  "slug": "monarch-avarus",
+  "name": "Monarch Avarus",
+  "group": "Chopper",
+  "maker": "lcc",
+  "image": "media/vehicles/game/monarch-avarus.webp"
+ },
+ {
+  "slug": "cultist-nightblade",
+  "name": "Cultist Nightblade",
+  "group": "Chopper",
+  "maker": "western",
+  "image": "media/vehicles/game/cultist-nightblade.webp"
+ },
+ {
+  "slug": "emerald-zombie-bobber",
+  "name": "Emerald Zombie Bobber",
+  "group": "Chopper",
+  "maker": "western",
+  "image": "media/vehicles/game/emerald-zombie-bobber.webp"
+ },
+ {
+  "slug": "final-chapter-avarus",
+  "name": "Final Chapter Avarus",
+  "group": "Chopper",
+  "maker": "lcc",
+  "image": "media/vehicles/game/final-chapter-avarus.webp"
+ },
+ {
+  "slug": "hellraiser-avarus",
+  "name": "Hellraiser Avarus",
+  "group": "Chopper",
+  "maker": "lcc",
+  "image": "media/vehicles/game/hellraiser-avarus.webp"
+ },
+ {
+  "slug": "midnight-sun-avarus",
+  "name": "Midnight Sun Avarus",
+  "group": "Chopper",
+  "maker": "lcc",
+  "image": "media/vehicles/game/midnight-sun-avarus.webp"
+ },
+ {
+  "slug": "searing-zombie-bobber",
+  "name": "Searing Zombie Bobber",
+  "group": "Chopper",
+  "maker": "western",
+  "image": "media/vehicles/game/searing-zombie-bobber.webp"
+ },
+ {
+  "slug": "cherry-popper-boxville",
+  "name": "Cherry Popper Boxville",
+  "group": "Topper",
+  "maker": "brute",
+  "image": "media/vehicles/game/cherry-popper-boxville.webp"
+ },
+ {
+  "slug": "cousin-carlos-akane",
+  "name": "Cousin Carlo's Akane",
+  "group": "Topper",
+  "maker": "declasse",
+  "image": "media/vehicles/game/cousin-carlos-akane.webp"
+ },
+ {
+  "slug": "fruit-outlet-walton",
+  "name": "Fruit Outlet Walton",
+  "group": "Topper",
+  "maker": "declasse",
+  "image": "media/vehicles/game/fruit-outlet-walton.webp"
+ },
+ {
+  "slug": "red-apple-orchard-rancher",
+  "name": "Red Apple Orchard Rancher",
+  "group": "Topper",
+  "maker": "declasse",
+  "image": "media/vehicles/game/red-apple-orchard-rancher.webp"
+ },
+ {
+  "slug": "shrimp-and-save-shifter",
+  "name": "Shrimp and Save Shifter",
+  "group": "Topper",
+  "maker": "vapid",
+  "image": "media/vehicles/game/shrimp-and-save-shifter.webp"
+ },
+ {
+  "slug": "smush-ganado",
+  "name": "Smush! Ganado",
+  "group": "Topper",
+  "maker": "vapid",
+  "image": "media/vehicles/game/smush-ganado.webp"
+ },
+ {
+  "slug": "ambergris-torlan",
+  "name": "Ambergris Torlan",
+  "group": "Blinged Up",
+  "maker": "calder",
+  "image": "media/vehicles/game/ambergris-torlan.webp"
+ },
+ {
+  "slug": "big-shot-baller-std",
+  "name": "Big Shot Baller-STD",
+  "group": "Blinged Up",
+  "maker": "gallivanter",
+  "image": "media/vehicles/game/big-shot-baller-std.webp"
+ },
+ {
+  "slug": "booty-fcr-1000",
+  "name": "Booty FCR 1000",
+  "group": "Blinged Up",
+  "maker": "ubermacht",
+  "image": "media/vehicles/game/booty-fcr-1000.webp"
+ },
+ {
+  "slug": "freddies-dubsta",
+  "name": "Freddie's Dubsta",
+  "group": "Blinged Up",
+  "maker": "benefactor",
+  "image": "media/vehicles/game/freddies-dubsta.webp"
+ },
+ {
+  "slug": "buttermilk-comet-retro",
+  "name": "Buttermilk Comet Retro",
+  "group": "Blinged Up",
+  "maker": "pfister",
+  "image": "media/vehicles/game/buttermilk-comet-retro.webp"
+ },
+ {
+  "slug": "gilded-dubsta",
+  "name": "Gilded Dubsta",
+  "group": "Blinged Up",
+  "maker": "benefactor",
+  "image": "media/vehicles/game/gilded-dubsta.webp"
+ },
+ {
+  "slug": "glamor-caddy",
+  "name": "Glamor Caddy",
+  "group": "Blinged Up",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/glamor-caddy.webp"
+ },
+ {
+  "slug": "gold-rope-infernus",
+  "name": "Gold Rope Infernus",
+  "group": "Blinged Up",
+  "maker": "pegassi",
+  "image": "media/vehicles/game/gold-rope-infernus.webp"
+ },
+ {
+  "slug": "gold-rush-tempesta",
+  "name": "Gold Rush Tempesta",
+  "group": "Blinged Up",
+  "maker": "pegassi",
+  "image": "media/vehicles/game/gold-rush-tempesta.webp"
+ },
+ {
+  "slug": "gold-scarab-windsor",
+  "name": "Gold Scarab Windsor",
+  "group": "Blinged Up",
+  "maker": "buckingham",
+  "image": "media/vehicles/game/gold-scarab-windsor.webp"
+ },
+ {
+  "slug": "lustrous-toros",
+  "name": "Lustrous Toros",
+  "group": "Blinged Up",
+  "maker": "pegassi",
+  "image": "media/vehicles/game/lustrous-toros.webp"
+ },
+ {
+  "slug": "nugget-boomazoom",
+  "name": "Nugget Boomazoom",
+  "group": "Blinged Up",
+  "maker": null,
+  "image": "media/vehicles/game/nugget-boomazoom.webp"
+ },
+ {
+  "slug": "pink-sunset-baller",
+  "name": "Pink Sunset Baller",
+  "group": "Blinged Up",
+  "maker": "gallivanter",
+  "image": "media/vehicles/game/pink-sunset-baller.webp"
+ },
+ {
+  "slug": "queen-bee-paragon",
+  "name": "Queen Bee Paragon",
+  "group": "Blinged Up",
+  "maker": "ascot",
+  "image": "media/vehicles/game/queen-bee-paragon.webp"
+ },
+ {
+  "slug": "red-queen-dubsta",
+  "name": "Red Queen Dubsta",
+  "group": "Blinged Up",
+  "maker": "benefactor",
+  "image": "media/vehicles/game/red-queen-dubsta.webp"
+ },
+ {
+  "slug": "azalea-street-blazer",
+  "name": "Azalea Street Blazer",
+  "group": "Girlypop",
+  "maker": "nagasaki",
+  "image": "media/vehicles/game/azalea-street-blazer.webp"
+ },
+ {
+  "slug": "beach-candy-bobcat",
+  "name": "Beach Candy Bobcat",
+  "group": "Girlypop",
+  "maker": "declasse",
+  "image": "media/vehicles/game/beach-candy-bobcat.webp"
+ },
+ {
+  "slug": "bubblegum-growler",
+  "name": "Bubblegum Growler",
+  "group": "Girlypop",
+  "maker": "pfister",
+  "image": "media/vehicles/game/bubblegum-growler.webp"
+ },
+ {
+  "slug": "cotton-candy-devanity",
+  "name": "Cotton Candy Devanity",
+  "group": "Girlypop",
+  "maker": "albany",
+  "image": "media/vehicles/game/cotton-candy-devanity.webp"
+ },
+ {
+  "slug": "gilf-windsor",
+  "name": "GILF Windsor",
+  "group": "Girlypop",
+  "maker": "buckingham",
+  "image": "media/vehicles/game/gilf-windsor.webp"
+ },
+ {
+  "slug": "glitterbomb-apoc",
+  "name": "Glitterbomb APOC",
+  "group": "Girlypop",
+  "maker": "ubermacht",
+  "image": "media/vehicles/game/glitterbomb-apoc.webp"
+ },
+ {
+  "slug": "lipgloss-vitello",
+  "name": "Lipgloss Vitello",
+  "group": "Girlypop",
+  "maker": "pegassi",
+  "image": "media/vehicles/game/lipgloss-vitello.webp"
+ },
+ {
+  "slug": "ocean-pearl-cb69",
+  "name": "Ocean Pearl CB69",
+  "group": "Girlypop",
+  "maker": null,
+  "image": "media/vehicles/game/ocean-pearl-cb69.webp"
+ },
+ {
+  "slug": "party-girl-penumbra",
+  "name": "Party Girl Penumbra",
+  "group": "Girlypop",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/party-girl-penumbra.webp"
+ },
+ {
+  "slug": "pink-champagne-caddy",
+  "name": "Pink Champagne Caddy",
+  "group": "Girlypop",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/pink-champagne-caddy.webp"
+ },
+ {
+  "slug": "pink-licorice-astron",
+  "name": "Pink Licorice Astron",
+  "group": "Girlypop",
+  "maker": "pfister",
+  "image": "media/vehicles/game/pink-licorice-astron.webp"
+ },
+ {
+  "slug": "princess-jubilee",
+  "name": "Princess Jubilee",
+  "group": "Girlypop",
+  "maker": "buckingham",
+  "image": "media/vehicles/game/princess-jubilee.webp"
+ },
+ {
+  "slug": "pussycat-mammatus",
+  "name": "Pussycat Mammatus",
+  "group": "Girlypop",
+  "maker": "lapwing",
+  "image": "media/vehicles/game/pussycat-mammatus.webp"
+ },
+ {
+  "slug": "seashell-boomazoom",
+  "name": "Seashell Boomazoom",
+  "group": "Girlypop",
+  "maker": null,
+  "image": "media/vehicles/game/seashell-boomazoom.webp"
+ },
+ {
+  "slug": "shes-all-that-blista",
+  "name": "She's All That Blista",
+  "group": "Girlypop",
+  "maker": "dinka",
+  "image": "media/vehicles/game/shes-all-that-blista.webp"
+ },
+ {
+  "slug": "vanessas-growler",
+  "name": "Vanessa's Growler",
+  "group": "Girlypop",
+  "maker": "pfister",
+  "image": "media/vehicles/game/vanessas-growler.webp"
+ },
+ {
+  "slug": "1776-phantom",
+  "name": "1776 Phantom",
+  "group": "Patriot",
+  "maker": "jobuilt",
+  "image": "media/vehicles/game/1776-phantom.webp"
+ },
+ {
+  "slug": "allegiance-dorado",
+  "name": "Allegiance Dorado",
+  "group": "Patriot",
+  "maker": "bravado",
+  "image": "media/vehicles/game/allegiance-dorado.webp"
+ },
+ {
+  "slug": "beer-buggy-bandito",
+  "name": "Beer Buggy Bandito",
+  "group": "Patriot",
+  "maker": "bf",
+  "image": "media/vehicles/game/beer-buggy-bandito.webp"
+ },
+ {
+  "slug": "beer-monster-marshall",
+  "name": "Beer Monster Marshall",
+  "group": "Patriot",
+  "maker": "vapid",
+  "image": "media/vehicles/game/beer-monster-marshall.webp"
+ },
+ {
+  "slug": "henshaw-rhode",
+  "name": "Henshaw Rhode",
+  "group": "Patriot",
+  "maker": "rugger",
+  "image": "media/vehicles/game/henshaw-rhode.webp"
+ },
+ {
+  "slug": "independence-boomazoom",
+  "name": "Independence Boomazoom",
+  "group": "Patriot",
+  "maker": null,
+  "image": "media/vehicles/game/independence-boomazoom.webp"
+ },
+ {
+  "slug": "old-glory-caracara",
+  "name": "Old Glory Caracara",
+  "group": "Patriot",
+  "maker": "vapid",
+  "image": "media/vehicles/game/old-glory-caracara.webp"
+ },
+ {
+  "slug": "revolutionary-azure",
+  "name": "Revolutionary Azure",
+  "group": "Patriot",
+  "maker": "seashark",
+  "image": "media/vehicles/game/revolutionary-azure.webp"
+ },
+ {
+  "slug": "sweet-land-caddy",
+  "name": "Sweet Land Caddy",
+  "group": "Patriot",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/sweet-land-caddy.webp"
+ },
+ {
+  "slug": "shining-sea-squalo",
+  "name": "Shining Sea Squalo",
+  "group": "Patriot",
+  "maker": "shitzu",
+  "image": "media/vehicles/game/shining-sea-squalo.webp"
+ },
+ {
+  "slug": "truth-and-justice-caracara",
+  "name": "Truth & Justice Caracara",
+  "group": "Patriot",
+  "maker": "vapid",
+  "image": "media/vehicles/game/truth-and-justice-caracara.webp"
+ },
+ {
+  "slug": "big-game-airboat",
+  "name": "Big Game Airboat",
+  "group": "Swamp Style",
+  "maker": null,
+  "image": "media/vehicles/game/big-game-airboat.webp"
+ },
+ {
+  "slug": "bogskimmer-sea-sparrow",
+  "name": "Bogskimmer Sea Sparrow",
+  "group": "Swamp Style",
+  "maker": "nagasaki",
+  "image": "media/vehicles/game/bogskimmer-sea-sparrow.webp"
+ },
+ {
+  "slug": "camo-caddy",
+  "name": "Camo Caddy",
+  "group": "Swamp Style",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/camo-caddy.webp"
+ },
+ {
+  "slug": "dr-sheehans-airboat",
+  "name": "Dr Sheehan's Airboat",
+  "group": "Swamp Style",
+  "maker": null,
+  "image": "media/vehicles/game/dr-sheehans-airboat.webp"
+ },
+ {
+  "slug": "gator-shack-bison",
+  "name": "Gator Shack Bison",
+  "group": "Swamp Style",
+  "maker": "bravado",
+  "image": "media/vehicles/game/gator-shack-bison.webp"
+ },
+ {
+  "slug": "kowaachobee-airboat",
+  "name": "Kowaachobee Airboat",
+  "group": "Swamp Style",
+  "maker": null,
+  "image": "media/vehicles/game/kowaachobee-airboat.webp"
+ },
+ {
+  "slug": "naughty-boy-airboat",
+  "name": "Naughty Boy Airboat",
+  "group": "Swamp Style",
+  "maker": null,
+  "image": "media/vehicles/game/naughty-boy-airboat.webp"
+ },
+ {
+  "slug": "spec-ops-boomazoom",
+  "name": "Spec Ops Boomazoom",
+  "group": "Swamp Style",
+  "maker": null,
+  "image": "media/vehicles/game/spec-ops-boomazoom.webp"
+ },
+ {
+  "slug": "swampy-sals-caddy",
+  "name": "Swampy Sal's Caddy",
+  "group": "Swamp Style",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/swampy-sals-caddy.webp"
+ },
+ {
+  "slug": "will-o-the-wisp-airboat",
+  "name": "Will O' The Wisp Airboat",
+  "group": "Swamp Style",
+  "maker": null,
+  "image": "media/vehicles/game/will-o-the-wisp-airboat.webp"
+ },
+ {
+  "slug": "beer-nuts-yosemite",
+  "name": "Beer Nuts Yosemite",
+  "group": "Leonida Man",
+  "maker": "declasse",
+  "image": "media/vehicles/game/beer-nuts-yosemite.webp"
+ },
+ {
+  "slug": "berserker-sanchez",
+  "name": "Berserker Sanchez",
+  "group": "Leonida Man",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/berserker-sanchez.webp"
+ },
+ {
+  "slug": "big-cat-furia",
+  "name": "Big Cat Furia",
+  "group": "Leonida Man",
+  "maker": "piccia",
+  "image": "media/vehicles/game/big-cat-furia.webp"
+ },
+ {
+  "slug": "black-dragon-mallard",
+  "name": "Black Dragon Mallard",
+  "group": "Leonida Man",
+  "maker": "lapwing",
+  "image": "media/vehicles/game/black-dragon-mallard.webp"
+ },
+ {
+  "slug": "black-dragon-maverick",
+  "name": "Black Dragon Maverick",
+  "group": "Leonida Man",
+  "maker": "buckingham",
+  "image": "media/vehicles/game/black-dragon-maverick.webp"
+ },
+ {
+  "slug": "busted-cheater-rebel",
+  "name": "Busted Cheater Rebel",
+  "group": "Leonida Man",
+  "maker": "karin",
+  "image": "media/vehicles/game/busted-cheater-rebel.webp"
+ },
+ {
+  "slug": "celebration-caddy",
+  "name": "Celebration Caddy",
+  "group": "Leonida Man",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/celebration-caddy.webp"
+ },
+ {
+  "slug": "cellerica-caddy",
+  "name": "Cellerica Caddy",
+  "group": "Leonida Man",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/cellerica-caddy.webp"
+ },
+ {
+  "slug": "donk-boomazoom",
+  "name": "Donk Boomazoom",
+  "group": "Leonida Man",
+  "maker": null,
+  "image": "media/vehicles/game/donk-boomazoom.webp"
+ },
+ {
+  "slug": "donk-caddy",
+  "name": "Donk Caddy",
+  "group": "Leonida Man",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/donk-caddy.webp"
+ },
+ {
+  "slug": "donk-verus",
+  "name": "Donk Verus",
+  "group": "Leonida Man",
+  "maker": "dinka",
+  "image": "media/vehicles/game/donk-verus.webp"
+ },
+ {
+  "slug": "diy-chavos",
+  "name": "DIY Chavos",
+  "group": "Leonida Man",
+  "maker": "dinka",
+  "image": "media/vehicles/game/diy-chavos.webp"
+ },
+ {
+  "slug": "erotic-journey",
+  "name": "Erotic Journey",
+  "group": "Leonida Man",
+  "maker": "osprey",
+  "image": "media/vehicles/game/erotic-journey.webp"
+ },
+ {
+  "slug": "flamingo-bobcat",
+  "name": "Flamingo Bobcat",
+  "group": "Leonida Man",
+  "maker": "declasse",
+  "image": "media/vehicles/game/flamingo-bobcat.webp"
+ },
+ {
+  "slug": "finns-reclaimer",
+  "name": "Finns Reclaimer",
+  "group": "Leonida Man",
+  "maker": "vapid",
+  "image": "media/vehicles/game/finns-reclaimer.webp"
+ },
+ {
+  "slug": "ghosts-exposed-parkland",
+  "name": "Ghosts Exposed Parkland",
+  "group": "Leonida Man",
+  "maker": "declasse",
+  "image": "media/vehicles/game/ghosts-exposed-parkland.webp"
+ },
+ {
+  "slug": "lowrider-boomazoom",
+  "name": "Lowrider Boomazoom",
+  "group": "Leonida Man",
+  "maker": null,
+  "image": "media/vehicles/game/lowrider-boomazoom.webp"
+ },
+ {
+  "slug": "lowrider-caddy",
+  "name": "Lowrider Caddy",
+  "group": "Leonida Man",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/lowrider-caddy.webp"
+ },
+ {
+  "slug": "monster-futo",
+  "name": "Monster Futo",
+  "group": "Leonida Man",
+  "maker": "karin",
+  "image": "media/vehicles/game/monster-futo.webp"
+ },
+ {
+  "slug": "myways-manchez",
+  "name": "MyWays Manchez",
+  "group": "Leonida Man",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/myways-manchez.webp"
+ },
+ {
+  "slug": "audacity-sanchez",
+  "name": "AudaCity Sanchez",
+  "group": "Leonida Man",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/audacity-sanchez.webp"
+ },
+ {
+  "slug": "audacity-sandking",
+  "name": "AudaCity Sandking",
+  "group": "Leonida Man",
+  "maker": "vapid",
+  "image": "media/vehicles/game/audacity-sandking.webp"
+ },
+ {
+  "slug": "partytime-caddy",
+  "name": "Partytime Caddy",
+  "group": "Leonida Man",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/partytime-caddy.webp"
+ },
+ {
+  "slug": "preachers-moocher",
+  "name": "Preacher's Moocher",
+  "group": "Leonida Man",
+  "maker": "willard",
+  "image": "media/vehicles/game/preachers-moocher.webp"
+ },
+ {
+  "slug": "punk-putter-caddy",
+  "name": "Punk Putter Caddy",
+  "group": "Leonida Man",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/punk-putter-caddy.webp"
+ },
+ {
+  "slug": "rudolph-tao",
+  "name": "Rudolph Tao",
+  "group": "Leonida Man",
+  "maker": "nagasaki",
+  "image": "media/vehicles/game/rudolph-tao.webp"
+ },
+ {
+  "slug": "speedy-boomazoom",
+  "name": "Speedy Boomazoom",
+  "group": "Leonida Man",
+  "maker": null,
+  "image": "media/vehicles/game/speedy-boomazoom.webp"
+ },
+ {
+  "slug": "truther-burrito",
+  "name": "Truther Burrito",
+  "group": "Leonida Man",
+  "maker": "declasse",
+  "image": "media/vehicles/game/truther-burrito.webp"
+ },
+ {
+  "slug": "westbound-azure",
+  "name": "Westbound Azure",
+  "group": "Leonida Man",
+  "maker": "seashark",
+  "image": "media/vehicles/game/westbound-azure.webp"
+ },
+ {
+  "slug": "yesteryear-boomazoom",
+  "name": "Yesteryear Boomazoom",
+  "group": "Leonida Man",
+  "maker": null,
+  "image": "media/vehicles/game/yesteryear-boomazoom.webp"
+ },
+ {
+  "slug": "ahol-blista",
+  "name": "Ahol Blista",
+  "group": "Fine Art",
+  "maker": "dinka",
+  "image": "media/vehicles/game/ahol-blista.webp"
+ },
+ {
+  "slug": "circles-of-hell-youga",
+  "name": "Circles of Hell Youga",
+  "group": "Fine Art",
+  "maker": "bravado",
+  "image": "media/vehicles/game/circles-of-hell-youga.webp"
+ },
+ {
+  "slug": "dot-matrix-dibnah",
+  "name": "Dot Matrix Dibnah",
+  "group": "Fine Art",
+  "maker": "calder",
+  "image": "media/vehicles/game/dot-matrix-dibnah.webp"
+ },
+ {
+  "slug": "elven-queen-youga",
+  "name": "Elven Queen Youga",
+  "group": "Fine Art",
+  "maker": "bravado",
+  "image": "media/vehicles/game/elven-queen-youga.webp"
+ },
+ {
+  "slug": "acid-youga",
+  "name": "Acid Youga",
+  "group": "Fine Art",
+  "maker": "bravado",
+  "image": "media/vehicles/game/acid-youga.webp"
+ },
+ {
+  "slug": "flower-child-woodland",
+  "name": "Flower Child Woodland",
+  "group": "Fine Art",
+  "maker": "schyster",
+  "image": "media/vehicles/game/flower-child-woodland.webp"
+ },
+ {
+  "slug": "flower-powered-rancher",
+  "name": "Flower Powered Rancher",
+  "group": "Fine Art",
+  "maker": "declasse",
+  "image": "media/vehicles/game/flower-powered-rancher.webp"
+ },
+ {
+  "slug": "hung-carbon-rs",
+  "name": "Hung Carbon RS",
+  "group": "Fine Art",
+  "maker": "nagasaki",
+  "image": "media/vehicles/game/hung-carbon-rs.webp"
+ },
+ {
+  "slug": "interdimensional-youga",
+  "name": "Interdimensional Youga",
+  "group": "Fine Art",
+  "maker": "bravado",
+  "image": "media/vehicles/game/interdimensional-youga.webp"
+ },
+ {
+  "slug": "king-of-swing-youga",
+  "name": "King of Swing Youga",
+  "group": "Fine Art",
+  "maker": "bravado",
+  "image": "media/vehicles/game/king-of-swing-youga.webp"
+ },
+ {
+  "slug": "pop-art-cypher",
+  "name": "Pop Art Cypher",
+  "group": "Fine Art",
+  "maker": "ubermacht",
+  "image": "media/vehicles/game/pop-art-cypher.webp"
+ },
+ {
+  "slug": "splattered-vitello",
+  "name": "Splattered Vitello",
+  "group": "Fine Art",
+  "maker": "pegassi",
+  "image": "media/vehicles/game/splattered-vitello.webp"
+ },
+ {
+  "slug": "street-art-squalo",
+  "name": "Street Art Squalo",
+  "group": "Fine Art",
+  "maker": "shitzu",
+  "image": "media/vehicles/game/street-art-squalo.webp"
+ },
+ {
+  "slug": "tap-tap-walton",
+  "name": "Tap-Tap Walton",
+  "group": "Fine Art",
+  "maker": "declasse",
+  "image": "media/vehicles/game/tap-tap-walton.webp"
+ },
+ {
+  "slug": "third-eye-youga",
+  "name": "Third Eye Youga",
+  "group": "Fine Art",
+  "maker": "bravado",
+  "image": "media/vehicles/game/third-eye-youga.webp"
+ },
+ {
+  "slug": "trippin-picador",
+  "name": "Trippin' Picador",
+  "group": "Fine Art",
+  "maker": "declasse",
+  "image": "media/vehicles/game/trippin-picador.webp"
+ },
+ {
+  "slug": "tropic-dawn-youga",
+  "name": "Tropic Dawn Youga",
+  "group": "Fine Art",
+  "maker": "bravado",
+  "image": "media/vehicles/game/tropic-dawn-youga.webp"
+ },
+ {
+  "slug": "alpha-bison",
+  "name": "Alpha Bison",
+  "group": "Law & Order",
+  "maker": "bravado",
+  "image": "media/vehicles/game/alpha-bison.webp"
+ },
+ {
+  "slug": "cold-case-l35p",
+  "name": "Cold Case L35P",
+  "group": "Law & Order",
+  "maker": null,
+  "image": "media/vehicles/game/cold-case-l35p.webp"
+ },
+ {
+  "slug": "enforcer-coquette",
+  "name": "Enforcer Coquette",
+  "group": "Law & Order",
+  "maker": "invetero",
+  "image": "media/vehicles/game/enforcer-coquette.webp"
+ },
+ {
+  "slug": "lacewing-maverick",
+  "name": "Lacewing Maverick",
+  "group": "Law & Order",
+  "maker": null,
+  "image": "media/vehicles/game/lacewing-maverick.webp"
+ },
+ {
+  "slug": "valiant-tempesta",
+  "name": "Valiant Tempesta",
+  "group": "Law & Order",
+  "maker": "pegassi",
+  "image": "media/vehicles/game/valiant-tempesta.webp"
+ },
+ {
+  "slug": "booty-bang-cavalcade",
+  "name": "Booty Bang Cavalcade",
+  "group": "Clout Chaser",
+  "maker": "albany",
+  "image": "media/vehicles/game/booty-bang-cavalcade.webp"
+ },
+ {
+  "slug": "booty-bang-nimbus",
+  "name": "Booty Bang Nimbus",
+  "group": "Clout Chaser",
+  "maker": "lapwing",
+  "image": "media/vehicles/game/booty-bang-nimbus.webp"
+ },
+ {
+  "slug": "copperheads-gauntlet",
+  "name": "Copperheads Gauntlet",
+  "group": "Clout Chaser",
+  "maker": "bravado",
+  "image": "media/vehicles/game/copperheads-gauntlet.webp"
+ },
+ {
+  "slug": "dwnplys-schutzen",
+  "name": "DWNPLY's Schutzen",
+  "group": "Clout Chaser",
+  "maker": "benefactor",
+  "image": "media/vehicles/game/dwnplys-schutzen.webp"
+ },
+ {
+  "slug": "jackals-caracara",
+  "name": "Jackals Caracara",
+  "group": "Clout Chaser",
+  "maker": "vapid",
+  "image": "media/vehicles/game/jackals-caracara.webp"
+ },
+ {
+  "slug": "jackals-sanchez",
+  "name": "Jackals Sanchez",
+  "group": "Clout Chaser",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/jackals-sanchez.webp"
+ },
+ {
+  "slug": "narcos-cavalcade",
+  "name": "Narcos Cavalcade",
+  "group": "Clout Chaser",
+  "maker": "albany",
+  "image": "media/vehicles/game/narcos-cavalcade.webp"
+ },
+ {
+  "slug": "rainbow-ripple-l20s",
+  "name": "Rainbow Ripple L20S",
+  "group": "Clout Chaser",
+  "maker": "lure-predator",
+  "image": "media/vehicles/game/rainbow-ripple-l20s.webp"
+ },
+ {
+  "slug": "candyman-scorcher",
+  "name": "Candyman Scorcher",
+  "group": "Pedal Power",
+  "maker": "del-perro",
+  "image": "media/vehicles/game/candyman-scorcher.webp"
+ },
+ {
+  "slug": "ghost-cruiser",
+  "name": "Ghost Cruiser",
+  "group": "Pedal Power",
+  "maker": "walter",
+  "image": "media/vehicles/game/ghost-cruiser.webp"
+ },
+ {
+  "slug": "glacier-erode",
+  "name": "Glacier Erode",
+  "group": "Pedal Power",
+  "maker": "del-perro",
+  "image": "media/vehicles/game/glacier-erode.webp"
+ },
+ {
+  "slug": "immortal-bmx",
+  "name": "Immortal BMX",
+  "group": "Pedal Power",
+  "maker": "tuff",
+  "image": "media/vehicles/game/immortal-bmx.webp"
+ },
+ {
+  "slug": "midsummer-erode",
+  "name": "Midsummer Erode",
+  "group": "Pedal Power",
+  "maker": "del-perro",
+  "image": "media/vehicles/game/midsummer-erode.webp"
+ },
+ {
+  "slug": "millionaire-bmx",
+  "name": "Millionaire BMX",
+  "group": "Pedal Power",
+  "maker": "tuff",
+  "image": "media/vehicles/game/millionaire-bmx.webp"
+ },
+ {
+  "slug": "bugstars-burrito",
+  "name": "Bugstars Burrito",
+  "group": "Throwback",
+  "maker": "declasse",
+  "image": "media/vehicles/game/bugstars-burrito.webp"
+ },
+ {
+  "slug": "cuban-hermes",
+  "name": "Cuban Hermes",
+  "group": "Throwback",
+  "maker": "albany",
+  "image": "media/vehicles/game/cuban-hermes.webp"
+ },
+ {
+  "slug": "love-fist-shamal",
+  "name": "Love Fist Shamal",
+  "group": "Throwback",
+  "maker": "buckingham",
+  "image": "media/vehicles/game/love-fist-shamal.webp"
+ },
+ {
+  "slug": "love-fist-youga",
+  "name": "Love Fist Youga",
+  "group": "Throwback",
+  "maker": "bravado",
+  "image": "media/vehicles/game/love-fist-youga.webp"
+ },
+ {
+  "slug": "malibu-zombie-bobber",
+  "name": "Malibu Zombie Bobber",
+  "group": "Throwback",
+  "maker": "western",
+  "image": "media/vehicles/game/malibu-zombie-bobber.webp"
+ },
+ {
+  "slug": "venturas-blvd-elegy",
+  "name": "Venturas BLVD Elegy",
+  "group": "Street Racer",
+  "maker": "annis",
+  "image": "media/vehicles/game/venturas-blvd-elegy.webp"
+ },
+ {
+  "slug": "typhoon-squalo",
+  "name": "Typhoon Squalo",
+  "group": "Ultra-Luxe",
+  "maker": "shitzu",
+  "image": "media/vehicles/game/typhoon-squalo.webp"
+ },
+ {
+  "slug": "preziosa-cheetah",
+  "name": "Preziosa Cheetah",
+  "group": "Ultra-Luxe",
+  "maker": "grotti",
+  "image": "media/vehicles/game/preziosa-cheetah.webp"
+ },
+ {
+  "slug": "tropical-manchez",
+  "name": "Tropical Manchez",
+  "group": "Race Bikes",
+  "maker": "maibatsu",
+  "image": "media/vehicles/game/tropical-manchez.webp"
+ },
+ {
+  "slug": "wymans-67-dominator-buggy",
+  "name": "Wyman's '67 Dominator Buggy",
+  "group": "Mudder",
+  "maker": null,
+  "image": "media/vehicles/game/wymans-67-dominator-buggy.webp"
+ },
+ {
+  "slug": "axanthic-transgressor",
+  "name": "Axanthic Transgressor",
+  "group": "Ripped & Shredded",
+  "maker": null,
+  "image": "media/vehicles/game/axanthic-transgressor.webp"
+ },
+ {
+  "slug": "endurance-mamba-gt",
+  "name": "Endurance Mamba GT",
+  "group": "Retro",
+  "maker": "declasse",
+  "image": "media/vehicles/game/endurance-mamba-gt.webp"
+ },
+ {
+  "slug": "revival-kit-car",
+  "name": "Revival Kit Car",
+  "group": "Retro",
+  "maker": "reynolds",
+  "image": "media/vehicles/game/revival-kit-car.webp"
+ },
+ {
+  "slug": "survivor-riata",
+  "name": "Survivor Riata",
+  "group": "All-Terrain",
+  "maker": "vapid",
+  "image": "media/vehicles/game/survivor-riata.webp"
+ },
+ {
+  "slug": "born-free-deviant",
+  "name": "Born Free Deviant",
+  "group": "Patriot",
+  "maker": "schyster",
+  "image": "media/vehicles/game/born-free-deviant.webp"
+ }
+]
