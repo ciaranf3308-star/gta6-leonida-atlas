@@ -123,15 +123,19 @@ const header = `/**
  * best published shot of the pickup; it is bundled as-is, and the
  * manifest note says so.
  *
- * Watch pins: 27 of the 36 Loot Map watches carry a PowerPyx
- * luxury-watches pickup shot. 24 are the pin's own placement; 3 are
+ * Watch pins: 31 of the 36 Loot Map watches carry a PowerPyx
+ * luxury-watches pickup shot. 24 are the pin's own placement; 7 are
  * model matches (003, 034, 035 — same watch model, different
- * placement, and the manifest note says so on each). 9 pins have no
- * published picture anywhere checked (002, 007, 011, 012, 014, 015,
- * 020, 025 and the gtatown safe watch) — they stay the honest empty
- * silhouette, and COVERAGE.md records what was checked. No two pins
- * share one image: a model whose only published shot already sits
- * on another pin stays unmapped on this one.
+ * placement — plus 007, 014, 015 and the gtatown safe watch, added
+ * v0.34.4 under the owner's "all images for all collectables"
+ * scope: the same model shot shared across pins, and the manifest
+ * note says so on each). 5 pins have no published picture anywhere
+ * checked (002, 011, 012, 020, 025) — they stay the honest empty
+ * silhouette, and COVERAGE.md records what was checked. A shared
+ * image is allowed ONLY as a model match: every record sharing an
+ * imageUrl must carry how 'model-pickup' and a note starting
+ * 'Model match, not the pin' — an un-noted share is a failure
+ * (see tests/unit/other-collectibles-art.test.ts).
  *
  * The art is lazy-loaded per album view (the <img> loads only when
  * its item renders) and is NOT in the service-worker offline core.

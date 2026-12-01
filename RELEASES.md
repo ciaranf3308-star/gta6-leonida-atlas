@@ -2,6 +2,15 @@
 
 Release history, newest first.
 
+## v0.34.4 — 2026-12-01
+
+**Released: Watches — 4 more pictures by model match, 31 of 36.**
+
+- Four more Loot Map watch pins get pictures by sharing a shot of their exact model: 007 and 014 (both plain-Quantum VR Gamer house safes) and the gtatown safe (inferred Quantum) show 023's Watson Bay Safehouse Quantum pickup, and 015 (Belpoint house safe) shows 036's Belpoint sunken-yacht Ashore pickup. 31 of the 36 watches now have pictures; the 5 left have no published picture anywhere checked and stay the honest empty silhouette.
+- What changed, counted: 4 more pins with pictures, 0 new files downloaded — the 4 reuse two shots already bundled for v0.34.3 (023's Quantum file on 007/014/gtatown-safe, 036's Ashore file on 015), so the distinct files stay 46 (4,060,911 bytes) while the manifest holds 48 records. Coverage is now 48 front / 0 back-only / 5 missing of 53 non-card collectibles. The old 'no two pins share one image' rule is dead by the owner's call ('all images for all collectables', 2026-12-01): a shared image is allowed ONLY as a noted model match — every sharing record carries how 'model-pickup' and a note starting 'Model match, not the pin', and the shared group has exactly one placement record.
+- Why these shots: the three Quantum pins are all plain Quantum (no Variant qualifier anywhere — fbrito names 014 plain 'B&G Ark Royal Quantum'), so 023's standard Quantum shot (#2, on-screen '+ B&G Ark Royal Quantum') is the closest published match, not 024's Quantum Variant shot. 007 and 014 are indistinguishable on model — both plain-Quantum VR Gamer house safes — and their notes say so. The gtatown safe's Quantum is only inferred (VR Gamer random-event co-location with 014, positions differ ~211u) and its note says so plainly instead of presenting the model as certain. For 015, 036's Ashore (Lucia) yacht-safe shot is the closest published plain-Ashore shot in Belpoint (the pins sit ~1u apart; the other plain-Ashore shot, #9, is Jason at the Southside Trap House), and the note says the pin's own character is unknown — the (Lucia) is the shot's, not the pin's.
+- Known issues, carried over and named: the crowns (smash-n-grabs) are still held for the opportunity model. 18 food places have no kind. The Rialto pile is 8 overlapping pairs. Tap-to-tick is still ~5 seconds under load. Settings is still unreachable from the Map tab. The keyed Ask path still needs your OpenAI key on your phone — the sandbox has no key, so those steps are tool-level verified and on-device owed. The 31 watch shots are whole 16:9 originals, so they letterbox in the 5:7 album face by design (a bad crop is worse than a letterbox). Several watch pins share one name in the list — and now four pins share 023's shot, so 007, 014 and the gtatown safe show the same picture with different notes; only the note and Show on map tell them apart.
+
 ## v0.34.3 — 2026-12-01
 
 **Released: Watches — 27 of the 36 picture-less watches now have pictures.**

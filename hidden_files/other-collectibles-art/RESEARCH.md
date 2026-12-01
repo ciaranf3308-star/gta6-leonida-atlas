@@ -1,9 +1,9 @@
-# Other collectibles art — research (2026-12-01, watches added v0.34.3)
+# Other collectibles art — research (2026-12-01, watches added v0.34.3, 4 more v0.34.4)
 
-**44 of 53 found.** All 17 guide loot items have a visually confirmed
+**48 of 53 found.** All 17 guide loot items have a visually confirmed
 published picture, all from the first source named for them — no
 second-source hunting was needed. Of the 36 Loot Map watch pins,
-27 have a bundled picture (all PowerPyx luxury-watches guide); 9
+31 have a bundled picture (all PowerPyx luxury-watches guide); 5
 have no published picture anywhere checked and are recorded below,
 not assumed.
 
@@ -65,9 +65,9 @@ close-up (location-86 and location-88), not the shared rack shot.
 | --- | --- | --- |
 | Wonder Whale sculpture scan | Push Square, Key Lento guide | The giant illuminated Wonder Whale sculpture at night outside the Sand Crab Cafe, with the "THE WONDER WHALE" location label. Push Square's second shot for the scan is only a map. |
 
-## Watches — Loot Map pins (27/36)
+## Watches — Loot Map pins (31/36)
 
-All 27 from the PowerPyx all-luxury-watches-locations guide
+All 31 from the PowerPyx all-luxury-watches-locations guide
 (29 entries; every entry's 3–5 images viewed as thumbnails, and
 every entry's pickup shot — the LAST image in HTML order per entry
 — downloaded full-size 1920×1080 and viewed). The pickup numbers:
@@ -80,10 +80,15 @@ minus `-300x169` (all 27 bundled URLs verified 200).
 Match standard: a shot showing the pin's exact model (on-screen
 "+ <model>" text and/or the guide's section heading) is a picture
 of that watch even when the guide's placement differs from the
-pin's placement — the manifest note says so on the 3 model matches
-(003, 034, 035). Placement matches preferred where identifiable.
-No two pins share one image: a model whose only published shot
-already sits on another pin stays unmapped on this one.
+pin's placement — the manifest note says so on the 7 model matches
+(003, 034, 035, 007, 014, 015, gtatown-safe). Placement matches
+preferred where identifiable. Sharing (v0.34.4, owner's "all images
+for all collectables" scope, 2026-12-01 ~18:07): one image file may
+serve several pins when it shows each pin's exact model, and every
+sharing record carries a model-match note — the old "no two pins
+share one image" rule is dead by the user's call. The 4 v0.34.4
+pins reuse 023's Quantum shot (007, 014, gtatown-safe) and 036's
+Ashore shot (015); no new files were downloaded.
 
 | Pin | PowerPyx # | Match | Picture |
 | --- | ---: | :---: | --- |
@@ -91,10 +96,13 @@ already sits on another pin stays unmapped on this one.
 | 003 Waning Sands | #9 | model | Ashore kitchen pickup, Southside Trap House (Jason) |
 | 004 Tallaloko | #29 | placement | Ambassador "Sprunk", Forest Fern Cabin |
 | 005 Balsero | #18 | placement* | Octane "Midas", Carrier Warehouse |
+| 007 Key Lento | #2 | model | Quantum, Watson Bay Safehouse pickup — same shot as 023; the pin is the VR Gamer house safe. 007 and 014 are indistinguishable on model (both plain-Quantum VR Gamer house safes) |
 | 008 Crosstown | #20 | placement | Ambassador "Breakfast", Marbelle safe |
 | 009 Capri | #5 | placement | Argonaut, Capri master bedroom |
 | 010 Rialto Islands | #23 | placement | Octane "Kaleidoscope", Casanova Island red chair |
 | 013 Rialto Islands | #21 | placement* | Ambassador (Variant), Vice-Dale |
+| 014 Capri | #2 | model | Quantum, Watson Bay Safehouse pickup — same shot as 023; the pin is the VR gamer's house safe. fbrito's own screenshot shows the safe scene but no readable model text |
+| 015 Belpoint | #8 | model | Ashore (Lucia), sunken yacht safe — same shot as 036; the pin is the Belpoint house safe, about a unit away on the map. The pin's own character is unknown; the (Lucia) is the shot's |
 | 016 Capri | #6 | placement | Royal Ashore, Capri upstairs bedroom, bedside table |
 | 017 Ocean Beach South | #25 | placement | Submerge "Ratface", penthouse |
 | 018 Little Cuba | #19 | placement* | Argonaut (Variant), safe in the cabinet of the triangular house |
@@ -114,11 +122,12 @@ already sits on another pin stays unmapped on this one.
 | 035 Capri | #4 | model | Royal Ashore Chrono, Ravella Dr bedroom-table pickup; the pin is the wall safe between bedrooms |
 | 036 Belpoint | #8 | placement | Ashore (Lucia), sunken yacht safe, wall safe + cash |
 | 038 Key Lento | #1 | placement | Novak Laurent Alcazar, party house |
+| gtatown safe, Capri | #2 | model | Quantum, Watson Bay Safehouse pickup — same shot as 023; the model is only inferred Quantum via the VR Gamer co-location with 014 |
 
 \* placement by elimination among the guide's shots for that model —
 the manifest note records the elimination on each.
 
-### Watches — no published picture (9/36)
+### Watches — no published picture (5/36)
 
 Sources checked for each: PowerPyx luxury-watches guide (all 29
 entries), fbrito screenshots + descriptions, leonidakit styles page,
@@ -129,14 +138,10 @@ search.
 | Pin | Why |
 | --- | --- |
 | 002 Capri | Model unidentified everywhere; afleurdenet: "Unnamed watch" |
-| 007 Key Lento | Quantum — only published Quantum shots sit on 023 and 024 |
 | 011 Key Lento | Model unidentified; showgamer's Dolphin Dr Quantum claim is single-source and conflicts with leonidakit |
 | 012 Rialto Islands | Ashure Chrono is a verified real model, but no published pickup picture exists anywhere checked |
-| 014 Capri | Quantum (VR gamer's house safe, co-located with the gtatown safe) — only published Quantum shots sit on 023 and 024 |
-| 015 Belpoint | Ashore, house safe — five published Ashore shots exist, all on other pins |
 | 020 Little Cuba | Novak cart-room watch — model unnamed anywhere; the same house's safe watch is pin 018 |
 | 025 Rockridge | Model unidentified everywhere |
-| gtatown safe, Capri | Model inferred Quantum via VR Gamer random-event co-location with pin 014 — only published Quantum shots sit on 023 and 024 |
 
 ### Watches — unchosen PowerPyx shots
 
@@ -174,7 +179,7 @@ search.
 ## Files
 
 - `research.json` — per-item provenance (source site/page/image URL,
-  bytes, sha256, confirmation note); 53 items, 44 found, 9 not found
+  bytes, sha256, confirmation note); 53 items, 48 found, 5 not found
 - `staged/` — 17 staged finals, named
   `<itemId>--<view>.jpg` (original `.jpg` format kept, no conversion)
 - `staged/_candidates/` — the other downloaded shots from the same

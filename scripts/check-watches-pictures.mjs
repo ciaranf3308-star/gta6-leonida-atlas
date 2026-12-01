@@ -1,15 +1,20 @@
-// Watches pictures probe (v0.34.3) — the 27 bundled Loot Map watch
+// Watches pictures probe (v0.34.3, extended v0.34.4) — the 31 bundled Loot Map watch
 // pictures at 390px DPR 2, against the production build on port 4330:
 //   node scripts/serve-dist.mjs 4330   (in another shell first)
 //   node scripts/check-watches-pictures.mjs
 //
 // Fresh profile on every run. Watches group -> collect each of the
-// 27 bundled pins -> its detail shows its own pickup shot (loaded,
+// 31 bundled pins -> its detail shows its pickup shot (loaded,
 // no "card" copy, no overflow); the picture-less pin 002 -> its
 // detail shows the honest empty copy and no <img> at all. Every
 // shown picture must have loaded, with no console errors and no
 // horizontal overflow. Screenshots land under the probe-out dir
-// (watches-pictures/demos/).
+// (watches-pictures/demos/). The 4 v0.34.4 model matches (007, 014,
+// 015, gtatown-safe) show the shared shot of their model in the
+// detail — the probe asserts the shared file loads; the model-match
+// note lives on each record in the manifest/generated file (the
+// detail UI shows only the picture, no note text — same as the
+// v0.34.3 model matches 003/034/035) and is asserted in the unit test.
 import { launch, bodyText, clickTab, waitForText } from './harness.mjs';
 import { rmSync, mkdirSync, readFileSync } from 'node:fs';
 import { join, resolve, dirname, basename } from 'node:path';
@@ -28,9 +33,14 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const manifest = JSON.parse(
   readFileSync(resolve(repoRoot, 'scripts', 'other-collectibles-art-manifest.json'), 'utf8'),
 );
-// The 27 bundled Loot Map watch pins, in pin order.
+// The 31 bundled Loot Map watch pins, in pin order.
 const PINS = manifest.resolved
-  .filter((r) => r.kind === 'watch' && r.itemId.startsWith('collectible:fbrito-luxury-watch-'))
+  .filter(
+    (r) =>
+      r.kind === 'watch' &&
+      (r.itemId.startsWith('collectible:fbrito-luxury-watch-') ||
+        r.itemId === 'collectible:gtatown-safe-luxury-watch-inside'),
+  )
   .sort((a, b) => a.itemId.localeCompare(b.itemId));
 
 const results = [];
@@ -115,6 +125,8 @@ await laneShot('watches-00-group-uncollected');
 // "Luxury Watch (safe)": 008=0, 018=1;
 // "Luxury Watch: B&G Ark Royal Quantum": 023=0, 024=1;
 // "Luxury Watch: Crowex Ambassador": 004=0, 027=1, 029=2; all others 0.
+// (014's name is "B&G Ark Royal Quantum" — no "Luxury Watch:" prefix —
+// so it is NOT in 023/024's same-name group; 015 and 007 are unique too.)
 const SAME_NAME_INDEX = {
   '016': 1,
   '018': 1,
@@ -123,7 +135,10 @@ const SAME_NAME_INDEX = {
   '029': 2,
 };
 for (const pin of PINS) {
-  const nnn = pin.itemId.split('-').pop();
+  const nnn =
+    pin.itemId === 'collectible:gtatown-safe-luxury-watch-inside'
+      ? 'gtatown-safe'
+      : pin.itemId.split('-').pop();
   const file = basename(pin.localFile);
   group = await watchesGroup();
   await collectAndOpenDetail(group, pin.title, SAME_NAME_INDEX[nnn] ?? 0);

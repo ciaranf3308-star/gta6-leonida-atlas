@@ -66,8 +66,16 @@ for (const itemId of wanted) {
   manifest.removed = manifest.removed ?? [];
   for (const entry of hits) {
     manifest.removed.push({ ...entry, removedAt, reason });
+    // A shared file stays on disk while another resolved record
+    // still points at it (v0.34.4 model matches share one file
+    // across pins); delete it only when nothing references it.
+    const stillUsed = manifest.resolved.some((r) => r.localFile === entry.localFile);
     const file = resolve(repoRoot, entry.localFile);
-    if (existsSync(file)) rmSync(file);
+    if (stillUsed) {
+      console.log(`kept on disk (still used by another pin): ${entry.localFile}`);
+    } else if (existsSync(file)) {
+      rmSync(file);
+    }
     moved.push(entry);
   }
 }

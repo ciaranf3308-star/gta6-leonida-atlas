@@ -6,9 +6,9 @@
  * items: 1 watch, 10 meditations, 5 magazines, 1 WAiNK scan; plus
  * the 36 Loot Map watch pins): one record per image file, mapped to
  * its loot item id (never guessed — an ambiguous image stays
- * unmapped). Coverage 44 of
+ * unmapped). Coverage 48 of
  * 53 items with a front picture, 0 with
- * a back view only, 9 with no published picture
+ * a back view only, 5 with no published picture
  * anywhere. Per-item coverage lives in
  * hidden_files/other-collectibles-art/COVERAGE.md.
  *
@@ -30,15 +30,19 @@
  * best published shot of the pickup; it is bundled as-is, and the
  * manifest note says so.
  *
- * Watch pins: 27 of the 36 Loot Map watches carry a PowerPyx
- * luxury-watches pickup shot. 24 are the pin's own placement; 3 are
+ * Watch pins: 31 of the 36 Loot Map watches carry a PowerPyx
+ * luxury-watches pickup shot. 24 are the pin's own placement; 7 are
  * model matches (003, 034, 035 — same watch model, different
- * placement, and the manifest note says so on each). 9 pins have no
- * published picture anywhere checked (002, 007, 011, 012, 014, 015,
- * 020, 025 and the gtatown safe watch) — they stay the honest empty
- * silhouette, and COVERAGE.md records what was checked. No two pins
- * share one image: a model whose only published shot already sits
- * on another pin stays unmapped on this one.
+ * placement — plus 007, 014, 015 and the gtatown safe watch, added
+ * v0.34.4 under the owner's "all images for all collectables"
+ * scope: the same model shot shared across pins, and the manifest
+ * note says so on each). 5 pins have no published picture anywhere
+ * checked (002, 011, 012, 020, 025) — they stay the honest empty
+ * silhouette, and COVERAGE.md records what was checked. A shared
+ * image is allowed ONLY as a model match: every record sharing an
+ * imageUrl must carry how 'model-pickup' and a note starting
+ * 'Model match, not the pin' — an un-noted share is a failure
+ * (see tests/unit/other-collectibles-art.test.ts).
  *
  * The art is lazy-loaded per album view (the <img> loads only when
  * its item renders) and is NOT in the service-worker offline core.
@@ -127,6 +131,20 @@ export const OTHER_COLLECTIBLES_ART_FILES: BundledOtherCollectiblesArtFile[] = [
     sha256: "6587de6d1e29c84fa25c80ea2f7837e17fb80f948f2ce5b681d39da61371ee95",
   },
   {
+    itemId: "collectible:fbrito-luxury-watch-007",
+    kind: "watch",
+    title: "Luxury Watch (VR Gamer house safe)",
+    view: "front",
+    url: "assets/other-collectibles/watch-023-bg-ark-royal-quantum--front.jpg",
+    imageUrl: "https://www.powerpyx.com/wp-content/uploads/gta-6-luxury-watches-07.jpg",
+    sourceSite: "PowerPyx",
+    sourcePage: "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+    how: "model-pickup",
+    note: "Model match, not the pin's placement: PowerPyx guide #2 (B&G Ark Royal Quantum), Watson Bay Safehouse pickup — the same model as this pin's VR Gamer house safe in Key Lento. Same model — on-screen '+ B&G Ark Royal Quantum' — different house. No Key Lento VR-gamer pickup picture is published. Pins 007 and 014 are indistinguishable on model: both are plain-Quantum VR Gamer house safes, so both show this same shot.",
+    bytes: 100149,
+    sha256: "e70c43bb656522b55d22c1ec718794fde48447b7aeec0839d141f01c63d50b1e",
+  },
+  {
     itemId: "collectible:fbrito-luxury-watch-008",
     kind: "watch",
     title: "Luxury Watch (safe)",
@@ -181,6 +199,34 @@ export const OTHER_COLLECTIBLES_ART_FILES: BundledOtherCollectiblesArtFile[] = [
     note: "PowerPyx guide #21 (Crowex Ambassador Variant), placed by elimination among the four Ambassador shots: the guide's #21 placement is Vice-Dale and this pin is Rialto Islands; the other three Ambassador shots sit on their own placements (027 Capri, 029 Casa Guardia, 004 Tallaloko).",
     bytes: 77846,
     sha256: "69984c1b3e27951cbcbaca7d4169b568c31d96e112cee471762283210b61509c",
+  },
+  {
+    itemId: "collectible:fbrito-luxury-watch-014",
+    kind: "watch",
+    title: "B&G Ark Royal Quantum",
+    view: "front",
+    url: "assets/other-collectibles/watch-023-bg-ark-royal-quantum--front.jpg",
+    imageUrl: "https://www.powerpyx.com/wp-content/uploads/gta-6-luxury-watches-07.jpg",
+    sourceSite: "PowerPyx",
+    sourcePage: "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+    how: "model-pickup",
+    note: "Model match, not the pin's placement: PowerPyx guide #2 (B&G Ark Royal Quantum), Watson Bay Safehouse pickup — the same model fbrito names for this pin's VR gamer's house safe in Capri. Same model — on-screen '+ B&G Ark Royal Quantum' — different house. fbrito's own screenshot of this safe (320×180) shows the safe scene but no readable model text. No Capri VR-gamer pickup picture is published. Indistinguishable from pin 007 on model: both are plain-Quantum VR Gamer house safes, so both show this same shot.",
+    bytes: 100149,
+    sha256: "e70c43bb656522b55d22c1ec718794fde48447b7aeec0839d141f01c63d50b1e",
+  },
+  {
+    itemId: "collectible:fbrito-luxury-watch-015",
+    kind: "watch",
+    title: "B&G Ark Royal Ashore",
+    view: "front",
+    url: "assets/other-collectibles/watch-036-bg-ark-royal-ashore--front.jpg",
+    imageUrl: "https://www.powerpyx.com/wp-content/uploads/gta-6-luxury-watches-33.jpg",
+    sourceSite: "PowerPyx",
+    sourcePage: "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+    how: "model-pickup",
+    note: "Model match, not the pin's placement: PowerPyx guide #8 (B&G Ark Royal Ashore, Lucia), sunken yacht safe in Belpoint — the same model as this pin's Belpoint house safe. Same model — on-screen '+ B&G Ark Royal Ashore' — different safe, in the same district (the two pins sit about a unit apart on the map). No Belpoint-safe Ashore pickup is published. The pin's own character is unknown — the (Lucia) is the shot's, not the pin's; the yacht shot is the closest published plain-Ashore shot in Belpoint (the other plain-Ashore shot, #9, is Jason at the Southside Trap House).",
+    bytes: 61897,
+    sha256: "88df1d540f18760460d10550a80862dff4689bf4590ac9ab23c836f6a266630d",
   },
   {
     itemId: "collectible:fbrito-luxury-watch-016",
@@ -447,6 +493,20 @@ export const OTHER_COLLECTIBLES_ART_FILES: BundledOtherCollectiblesArtFile[] = [
     note: "PowerPyx guide #1 (Novak Laurent Alcazar), party house, Key Lento — the pin's own placement.",
     bytes: 83539,
     sha256: "f27942dc37d25a54ecff50c5a09c73d0f424e46a8ea6f9d475e3ac857d514d7f",
+  },
+  {
+    itemId: "collectible:gtatown-safe-luxury-watch-inside",
+    kind: "watch",
+    title: "Safe (luxury watch inside)",
+    view: "front",
+    url: "assets/other-collectibles/watch-023-bg-ark-royal-quantum--front.jpg",
+    imageUrl: "https://www.powerpyx.com/wp-content/uploads/gta-6-luxury-watches-07.jpg",
+    sourceSite: "PowerPyx",
+    sourcePage: "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+    how: "model-pickup",
+    note: "Model match, not the pin's placement — and the model itself is only inferred: PowerPyx guide #2 (B&G Ark Royal Quantum), Watson Bay Safehouse pickup. Same model — on-screen '+ B&G Ark Royal Quantum' — different house. This safe's watch is inferred Quantum only via the VR Gamer random-event co-location with fbrito pin 014 (positions differ ~211u); no pickup picture of this safe's watch is published.",
+    bytes: 100149,
+    sha256: "e70c43bb656522b55d22c1ec718794fde48447b7aeec0839d141f01c63d50b1e",
   },
   {
     itemId: "loot:guide-high-rollerz",
@@ -718,6 +778,13 @@ export const OTHER_COLLECTIBLES_ART: Readonly<Record<string, BundledOtherCollect
       sourceUrl: "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
       license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
     }, back: null },
+  "collectible:fbrito-luxury-watch-007": { front: {
+      kind: 'bundled',
+      url: "assets/other-collectibles/watch-023-bg-ark-royal-quantum--front.jpg",
+      sourceTitle: "PowerPyx",
+      sourceUrl: "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+      license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
+    }, back: null },
   "collectible:fbrito-luxury-watch-008": { front: {
       kind: 'bundled',
       url: "assets/other-collectibles/watch-008-crowex-ambassador-breakfast--front.jpg",
@@ -742,6 +809,20 @@ export const OTHER_COLLECTIBLES_ART: Readonly<Record<string, BundledOtherCollect
   "collectible:fbrito-luxury-watch-013": { front: {
       kind: 'bundled',
       url: "assets/other-collectibles/watch-013-crowex-ambassador--front.jpg",
+      sourceTitle: "PowerPyx",
+      sourceUrl: "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+      license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
+    }, back: null },
+  "collectible:fbrito-luxury-watch-014": { front: {
+      kind: 'bundled',
+      url: "assets/other-collectibles/watch-023-bg-ark-royal-quantum--front.jpg",
+      sourceTitle: "PowerPyx",
+      sourceUrl: "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+      license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
+    }, back: null },
+  "collectible:fbrito-luxury-watch-015": { front: {
+      kind: 'bundled',
+      url: "assets/other-collectibles/watch-036-bg-ark-royal-ashore--front.jpg",
       sourceTitle: "PowerPyx",
       sourceUrl: "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
       license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
@@ -879,6 +960,13 @@ export const OTHER_COLLECTIBLES_ART: Readonly<Record<string, BundledOtherCollect
       sourceUrl: "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
       license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
     }, back: null },
+  "collectible:gtatown-safe-luxury-watch-inside": { front: {
+      kind: 'bundled',
+      url: "assets/other-collectibles/watch-023-bg-ark-royal-quantum--front.jpg",
+      sourceTitle: "PowerPyx",
+      sourceUrl: "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+      license: "Rockstar-owned gameplay screenshot, bundled in this personal app under the owner override; not licensed, not verified",
+    }, back: null },
   "loot:guide-high-rollerz": { front: {
       kind: 'bundled',
       url: "assets/other-collectibles/high-rollerz--front.jpg",
@@ -1002,9 +1090,9 @@ export const OTHER_COLLECTIBLES_ART: Readonly<Record<string, BundledOtherCollect
 
 export const OTHER_COLLECTIBLES_ART_COVERAGE = {
   "items": 53,
-  "withArt": 44,
-  "withFront": 44,
+  "withArt": 48,
+  "withFront": 48,
   "backOnly": 0,
-  "missing": 9,
-  "files": 44
+  "missing": 5,
+  "files": 48
 };

@@ -1,6 +1,49 @@
-# Other-collectibles art — coverage + provenance (v0.34.0 lane, v0.34.1 crop, v0.34.3 watches)
+# Other-collectibles art — coverage + provenance (v0.34.0 lane, v0.34.1 crop, v0.34.3 watches, v0.34.4 model matches)
 
-## v0.34.3 watches (this lane)
+## v0.34.4 watches (this lane)
+
+Four more Loot Map watch pins get pictures by sharing a shot of
+their exact model — the owner's scope change of 2026-12-01 ~18:07
+("all images for all collectables and all vehicles, I'm not asking
+again") loosened the v0.34.3 no-sharing rule. **31 of the 36 now
+carry a bundled picture; 5 stay empty** (002, 011, 012, 020, 025 —
+no published picture anywhere). No new files were downloaded: the
+4 pins reuse two files already bundled for v0.34.3, so the distinct
+files stay 46 (4,060,911 bytes) while the manifest now holds 48
+records (record-counted total 4,423,255 bytes — the same two files
+counted once per pin that shows them).
+
+**The new rule.** A shared image is allowed ONLY as a model match:
+every record sharing an imageUrl carries how `model-pickup` and a
+note starting "Model match, not the pin" — and the shared group has
+exactly one placement record. Both the static check
+(`scripts/check-other-collectibles-art.mjs`) and the unit test
+(`tests/unit/other-collectibles-art.test.ts`, "an image is shared
+across pins ONLY as a noted model match") enforce it, and the
+static check was negative-tested live: flipping a shared record's
+`how` to `pickup`, and stripping a shared record's model-match
+note, each fail the check. The takedown script
+(`scripts/remove-other-collectibles-art.mjs`) no longer deletes a
+file another resolved record still points at.
+
+| Pin | Model | Shared shot | What the note says |
+| --- | --- | --- | --- |
+| 007 Key Lento | B&G Ark Royal Quantum | 023's #2 (Watson Bay Safehouse) | Same model, different house; no Key Lento VR-gamer pickup published. 007 and 014 are indistinguishable on model — both plain-Quantum VR Gamer house safes, so both show this shot |
+| 014 Capri | B&G Ark Royal Quantum | 023's #2 | Same model fbrito names for the pin; fbrito's own screenshot shows the safe scene but no readable model text. Indistinguishable from 007 on model |
+| 015 Belpoint | B&G Ark Royal Ashore | 036's #8 (Ashore, Lucia), sunken yacht safe | Same model, different safe, same district (pins ~1u apart). The pin's own character is unknown — the (Lucia) is the shot's, not the pin's; the other plain-Ashore shot (#9, Jason) is the Southside Trap House |
+| gtatown safe, Capri | Quantum (inferred) | 023's #2 | Same model — but the model itself is only inferred, via the VR Gamer random-event co-location with 014 (positions differ ~211u); no pickup picture of this safe's watch is published |
+
+Why 023's shot and not 024's for the three Quantum pins: 024's
+#24 is the Quantum **Variant**; 007, 014 and the gtatown safe all
+carry the plain Quantum (no Variant qualifier anywhere — fbrito
+names 014 plain "B&G Ark Royal Quantum"), so the standard Quantum
+shot (#2, on-screen "+ B&G Ark Royal Quantum") is the closest
+published match. Why 036's shot for 015: of the two plain-Ashore
+shots, #8 is in Belpoint (the sunken yacht safe, ~1u from 015's
+house safe) while #9 is Jason at the Southside Trap House; the
+Belpoint shot is the closest on both model and place.
+
+## v0.34.3 watches
 
 The 36 Loot Map watch pins (`collectible:fbrito-luxury-watch-*` +
 `collectible:gtatown-safe-luxury-watch-inside`) now join the 17
@@ -25,7 +68,9 @@ image** (the lane's own test pins this): a model whose only
 published shot already sits on another pin stays unmapped on this
 one — that is why 007, 014, 015 and the gtatown safe watch are
 empty even though their models have pictures elsewhere. One shot
-per pin, one file per pin.
+per pin, one file per pin. *(Superseded in v0.34.4 by the owner's
+scope change — see the v0.34.4 section above: sharing is now
+allowed as a noted model match, and those 4 pins have pictures.)*
 
 **What was checked for the 9 empty pins** (each searched, not
 assumed): PowerPyx luxury-watches guide (all 29 entries, all 114
@@ -42,10 +87,13 @@ photos and promo art, no in-game pickup shot).
 | 003 Waning Sands | B&G Ark Royal Ashore | #9 | model | Southside Trap House kitchen pickup (Jason) — same model, different house; no Waning Sands pickup is published |
 | 004 Tallaloko | Crowex Ambassador "Sprunk" | #29 | placement | Forest Fern Cabin pickup |
 | 005 Balsero | Crowex Octane "Midas" | #18 | placement* | Carrier Warehouse pickup — placed by elimination (only Midas placement; only Balsero pin left after 019) |
+| 007 Key Lento | B&G Ark Royal Quantum | #2 | model | Watson Bay Safehouse pickup (023's shot) — same model, different house; no Key Lento VR-gamer pickup published; indistinguishable from 014 on model |
 | 008 Crosstown | Crowex Ambassador "Breakfast" | #20 | placement | Marbelle safe pickup |
 | 009 Capri | Novak Laurent Argonaut | #5 | placement | Capri master-bedroom pickup |
 | 010 Rialto Islands | Crowex Octane "Kaleidoscope" | #23 | placement | Casanova Island red-chair pickup |
 | 013 Rialto Islands | Crowex Ambassador (Variant) | #21 | placement* | Vice-Dale pickup — placed by elimination among the four Ambassador shots |
+| 014 Capri | B&G Ark Royal Quantum | #2 | model | Watson Bay Safehouse pickup (023's shot) — same model fbrito names for the pin; fbrito's own screenshot shows the safe scene but no readable model text; indistinguishable from 007 on model |
+| 015 Belpoint | B&G Ark Royal Ashore | #8 | model | Sunken yacht safe pickup (036's shot) — same model, different safe, same district; the pin's own character is unknown, the (Lucia) is the shot's |
 | 016 Capri | B&G Royal Ashore | #6 | placement | Capri upstairs bedroom, bedside table |
 | 017 Ocean Beach South | Crowex Submerge "Ratface" | #25 | placement | Penthouse pickup |
 | 018 Little Cuba | Novak Laurent Argonaut (Variant) | #19 | placement* | Safe in the cabinet of the triangular house (gamesfuze's two-watch house; this is the safe one) |
@@ -65,6 +113,7 @@ photos and promo art, no in-game pickup shot).
 | 035 Capri | B&G Royal Ashore Chrono | #4 | model | Ravella Dr bedroom-table pickup — same model, different spot; the pin is the wall safe between bedrooms |
 | 036 Belpoint | B&G Ark Royal Ashore (Lucia) | #8 | placement | Sunken yacht safe pickup, wall safe + cash, on-screen "+ B&G Ark Royal Ashore" |
 | 038 Key Lento | Novak Laurent Alcazar | #1 | placement | Party-house pickup |
+| gtatown safe, Capri | B&G Ark Royal Quantum (inferred) | #2 | model | Watson Bay Safehouse pickup (023's shot) — same model, but the model is only inferred via the VR Gamer co-location with 014; no pickup picture of this safe's watch is published |
 
 \* "placement*" = placed by elimination among the guide's shots for
 that model, not by a direct scene match — the manifest note records
@@ -144,14 +193,16 @@ plus its source site, source page URL and the image's own URL.
 Takedown is `scripts/remove-other-collectibles-art.mjs` (--ids or
 --all --yes).
 
-## Coverage — 44 front / 0 back-only / 9 missing of 53
+## Coverage — 48 front / 0 back-only / 5 missing of 53
 
-44 files bundled, 4,060,911 bytes total (v0.34.0 shipped 1,352,807
-bytes of original JPEGs; v0.34.1 re-encoded the 9 cropped files at
-quality 92; v0.34.3 added 27 watch originals, 2,269,029 bytes — no
-upscaling, no downscaling was needed). A collected item shows its
-picture; an item with nothing stays the honest empty silhouette,
-and uncollected items never show art, even when the item has it.
+48 records bundled over 46 distinct files, 4,060,911 distinct
+bytes (v0.34.0 shipped 1,352,807 bytes of original JPEGs; v0.34.1
+re-encoded the 9 cropped files at quality 92; v0.34.3 added 27
+watch originals, 2,269,029 bytes — no upscaling, no downscaling
+was needed; v0.34.4 added 4 records reusing 2 existing files, so
+no bytes were added). A collected item shows its picture; an item
+with nothing stays the honest empty silhouette, and uncollected
+items never show art, even when the item has it.
 
 | Item | Kind | Source | What the picture shows |
 | --- | --- | --- | --- |
@@ -181,8 +232,9 @@ and uncollected items never show art, even when the item has it.
   MEDITATE prompt visible, never the map shots), all-magazines-books-
   comics-locations (5 held-up reading shots with the cover/title
   legible), all-luxury-watches-locations (27 pickup shots — 24 the
-  pin's own placement, 3 model matches; see the v0.34.3 table
-  above). The guide text only exposes 300×169 thumbnails, but the
+  pin's own placement, 3 model matches; v0.34.4 shares two of those
+  shots onto 4 more pins as noted model matches, for 31 pins with
+  pictures; see the v0.34.3 and v0.34.4 tables above). The guide text only exposes 300×169 thumbnails, but the
   full 1920×1080 files exist at the same URL minus the `-300x169`
   suffix; all staged PowerPyx files are the full-size originals.
   The guide's file numbering is shuffled (water wheel = spot-7,
@@ -201,7 +253,7 @@ sha256, confirmation note) lives in `research.json` next to this file.
 
 ## Zero-coverage list
 
-9 of 53. All 9 are Loot Map watch pins with no published picture
+5 of 53. All 5 are Loot Map watch pins with no published picture
 anywhere checked (sources listed under "v0.34.3 watches" above).
 They stay the honest empty silhouette — "No published picture for
 this watch yet" — and the empty-state copy never calls them cards.
@@ -209,14 +261,10 @@ this watch yet" — and the empty-state copy never calls them cards.
 | Pin | Why no picture |
 | --- | --- |
 | 002 Capri | 2nd-floor bedroom, right side table — model unidentified in every source checked; afleurdenet calls it "Unnamed watch" |
-| 007 Key Lento | VR gamer's house safe — model is Quantum, but the only published Quantum pickup shots already sit on pins 023 (#2) and 024 (#24); no two pins share one image |
 | 011 Key Lento | Apartment bedroom — model unidentified; showgamer's Dolphin Dr Quantum claim is single-source and conflicts with leonidakit's Watson Bay Safehouse placement |
 | 012 Rialto Islands | Ashure Chrono — the model is verified real (vicecityhustle "VERIFIED", game-checklists, wikigtavi, poe2db) but no published pickup picture of it exists anywhere checked; image search returns only merch/product photos and promo art |
-| 014 Capri | VR gamer's house safe — model is Quantum (co-located with the gtatown safe, same VR Gamer random event); the only published Quantum shots sit on 023 and 024 |
-| 015 Belpoint | B&G Ark Royal Ashore, house safe — the model has five published shots, all placed on other pins (016, 019, 028, 036, 003); no Belpoint-safe Ashore pickup is published |
 | 020 Little Cuba | Novak cart-room watch in the triangular house (gamesfuze's two-watch house) — "Novak" only, model unnamed anywhere; the safe watch in the same house is pin 018 |
 | 025 Rockridge | Safe, two-men room — model unidentified in every source checked |
-| gtatown safe, Capri | Safe in the entrance hallway — model inferred Quantum via the VR Gamer random-event co-location with fbrito pin 014 (positions differ ~211u); the only published Quantum shots sit on 023 and 024 |
 
 ## Presentation rules (enforced in code)
 
@@ -264,8 +312,10 @@ this watch yet" — and the empty-state copy never calls them cards.
 - `scripts/remove-other-collectibles-art.mjs` — takedown (--ids /
   --all --yes).
 - `scripts/check-other-collectibles-art.mjs` — static check: manifest
-  ↔ generated file ↔ files on disk (bytes + sha256), 44/53 (9
-  picture-less watch pins expected missing).
+  ↔ generated file ↔ files on disk (bytes + sha256), 48/53 (5
+  picture-less watch pins expected missing), plus the sharing rule:
+  a shared imageUrl needs exactly one placement record and noted
+  model-match records.
 - `hidden_files/other-collectibles-art/research.json` — the per-item
   research (source site/page/image URL, bytes, sha256, confirmation
   note).

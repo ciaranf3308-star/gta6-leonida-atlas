@@ -318,6 +318,21 @@
       "format": "jpg"
     },
     {
+      "itemId": "collectible:fbrito-luxury-watch-007",
+      "kind": "watch",
+      "title": "Luxury Watch (VR Gamer house safe)",
+      "view": "front",
+      "sourceSite": "PowerPyx",
+      "sourcePage": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+      "imageUrl": "https://www.powerpyx.com/wp-content/uploads/gta-6-luxury-watches-07.jpg",
+      "localFile": "public/assets/other-collectibles/watch-023-bg-ark-royal-quantum--front.jpg",
+      "how": "model-pickup",
+      "note": "Model match, not the pin's placement: PowerPyx guide #2 (B&G Ark Royal Quantum), Watson Bay Safehouse pickup — the same model as this pin's VR Gamer house safe in Key Lento. Same model — on-screen '+ B&G Ark Royal Quantum' — different house. No Key Lento VR-gamer pickup picture is published. Pins 007 and 014 are indistinguishable on model: both are plain-Quantum VR Gamer house safes, so both show this same shot.",
+      "bytes": 100149,
+      "sha256": "e70c43bb656522b55d22c1ec718794fde48447b7aeec0839d141f01c63d50b1e",
+      "format": "jpg"
+    },
+    {
       "itemId": "collectible:fbrito-luxury-watch-008",
       "kind": "watch",
       "title": "Luxury Watch (safe)",
@@ -375,6 +390,36 @@
       "note": "PowerPyx guide #21 (Crowex Ambassador Variant), placed by elimination among the four Ambassador shots: the guide's #21 placement is Vice-Dale and this pin is Rialto Islands; the other three Ambassador shots sit on their own placements (027 Capri, 029 Casa Guardia, 004 Tallaloko).",
       "bytes": 77846,
       "sha256": "69984c1b3e27951cbcbaca7d4169b568c31d96e112cee471762283210b61509c",
+      "format": "jpg"
+    },
+    {
+      "itemId": "collectible:fbrito-luxury-watch-014",
+      "kind": "watch",
+      "title": "B&G Ark Royal Quantum",
+      "view": "front",
+      "sourceSite": "PowerPyx",
+      "sourcePage": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+      "imageUrl": "https://www.powerpyx.com/wp-content/uploads/gta-6-luxury-watches-07.jpg",
+      "localFile": "public/assets/other-collectibles/watch-023-bg-ark-royal-quantum--front.jpg",
+      "how": "model-pickup",
+      "note": "Model match, not the pin's placement: PowerPyx guide #2 (B&G Ark Royal Quantum), Watson Bay Safehouse pickup — the same model fbrito names for this pin's VR gamer's house safe in Capri. Same model — on-screen '+ B&G Ark Royal Quantum' — different house. fbrito's own screenshot of this safe (320×180) shows the safe scene but no readable model text. No Capri VR-gamer pickup picture is published. Indistinguishable from pin 007 on model: both are plain-Quantum VR Gamer house safes, so both show this same shot.",
+      "bytes": 100149,
+      "sha256": "e70c43bb656522b55d22c1ec718794fde48447b7aeec0839d141f01c63d50b1e",
+      "format": "jpg"
+    },
+    {
+      "itemId": "collectible:fbrito-luxury-watch-015",
+      "kind": "watch",
+      "title": "B&G Ark Royal Ashore",
+      "view": "front",
+      "sourceSite": "PowerPyx",
+      "sourcePage": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+      "imageUrl": "https://www.powerpyx.com/wp-content/uploads/gta-6-luxury-watches-33.jpg",
+      "localFile": "public/assets/other-collectibles/watch-036-bg-ark-royal-ashore--front.jpg",
+      "how": "model-pickup",
+      "note": "Model match, not the pin's placement: PowerPyx guide #8 (B&G Ark Royal Ashore, Lucia), sunken yacht safe in Belpoint — the same model as this pin's Belpoint house safe. Same model — on-screen '+ B&G Ark Royal Ashore' — different safe, in the same district (the two pins sit about a unit apart on the map). No Belpoint-safe Ashore pickup is published. The pin's own character is unknown — the (Lucia) is the shot's, not the pin's; the yacht shot is the closest published plain-Ashore shot in Belpoint (the other plain-Ashore shot, #9, is Jason at the Southside Trap House).",
+      "bytes": 61897,
+      "sha256": "88df1d540f18760460d10550a80862dff4689bf4590ac9ab23c836f6a266630d",
       "format": "jpg"
     },
     {
@@ -660,6 +705,21 @@
       "note": "PowerPyx guide #1 (Novak Laurent Alcazar), party house, Key Lento — the pin's own placement.",
       "bytes": 83539,
       "sha256": "f27942dc37d25a54ecff50c5a09c73d0f424e46a8ea6f9d475e3ac857d514d7f",
+      "format": "jpg"
+    },
+    {
+      "itemId": "collectible:gtatown-safe-luxury-watch-inside",
+      "kind": "watch",
+      "title": "Safe (luxury watch inside)",
+      "view": "front",
+      "sourceSite": "PowerPyx",
+      "sourcePage": "https://www.powerpyx.com/gta-6-all-luxury-watches-locations/",
+      "imageUrl": "https://www.powerpyx.com/wp-content/uploads/gta-6-luxury-watches-07.jpg",
+      "localFile": "public/assets/other-collectibles/watch-023-bg-ark-royal-quantum--front.jpg",
+      "how": "model-pickup",
+      "note": "Model match, not the pin's placement — and the model itself is only inferred: PowerPyx guide #2 (B&G Ark Royal Quantum), Watson Bay Safehouse pickup. Same model — on-screen '+ B&G Ark Royal Quantum' — different house. This safe's watch is inferred Quantum only via the VR Gamer random-event co-location with fbrito pin 014 (positions differ ~211u); no pickup picture of this safe's watch is published.",
+      "bytes": 100149,
+      "sha256": "e70c43bb656522b55d22c1ec718794fde48447b7aeec0839d141f01c63d50b1e",
       "format": "jpg"
     }
   ],

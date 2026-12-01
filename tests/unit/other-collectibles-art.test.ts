@@ -5,17 +5,21 @@
  *
  * The 53 non-card collectibles (17 guide loot items: 1 watch, 10
  * meditations, 5 magazines, 1 WAiNK scan; plus the 36 Loot Map watch
- * pins) — 44 carry a bundled picture from a published guide shot.
+ * pins) — 48 carry a bundled picture from a published guide shot.
  * The art is Rockstar-owned gameplay screenshots bundled under the
  * owner's explicit override — never "licensed", never "verified".
  * These tests pin that honesty in: every record carries its source +
- * image URL, every license line says so, and no two items share one
- * image. The Kingpin watch shot shows Lucia at the table with the
- * WATCH prompt visible — the watch itself is small in frame; that is
- * the best published shot, bundled as-is, and the manifest note says
- * so. The 9 watch pins with no published picture anywhere checked
- * stay the honest empty silhouette, and the 3 model-match pins
- * (003, 034, 035) say so in their notes.
+ * image URL, every license line says so, and an image is shared
+ * across pins ONLY as a noted model match (v0.34.4, owner's "all
+ * images for all collectables" scope — the old "no two pins share
+ * one image" rule is dead by the user's call; the test below encodes
+ * the new rule and still fails on an un-noted share). The Kingpin
+ * watch shot shows Lucia at the table with the WATCH prompt visible
+ * — the watch itself is small in frame; that is the best published
+ * shot, bundled as-is, and the manifest note says so. The 5 watch
+ * pins with no published picture anywhere checked stay the honest
+ * empty silhouette, and the 7 model-match pins (003, 034, 035, 007,
+ * 014, 015, gtatown-safe) say so in their notes.
  */
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -68,18 +72,23 @@ const WATCH = 'loot:guide-kingpin-watch';
 const MEDITATION = 'loot:guide-meditation-jasons-house';
 const MAGAZINE = 'loot:guide-high-rollerz';
 const SCAN = 'loot:guide-wonder-whale-scan';
-// The 27 Loot Map watch pins with a bundled PowerPyx pickup shot
-// (v0.34.3). The other 9 watch pins have no published picture
-// anywhere checked and stay unmapped on purpose.
+// The 31 Loot Map watch pins with a bundled PowerPyx pickup shot
+// (v0.34.3: 27; v0.34.4: +007, +014, +015, +gtatown-safe as noted
+// model matches sharing 023's and 036's shots). The other 5 watch
+// pins have no published picture anywhere checked and stay unmapped
+// on purpose.
 const WATCH_PINS = [
   'collectible:fbrito-luxury-watch-001',
   'collectible:fbrito-luxury-watch-003',
   'collectible:fbrito-luxury-watch-004',
   'collectible:fbrito-luxury-watch-005',
+  'collectible:fbrito-luxury-watch-007',
   'collectible:fbrito-luxury-watch-008',
   'collectible:fbrito-luxury-watch-009',
   'collectible:fbrito-luxury-watch-010',
   'collectible:fbrito-luxury-watch-013',
+  'collectible:fbrito-luxury-watch-014',
+  'collectible:fbrito-luxury-watch-015',
   'collectible:fbrito-luxury-watch-016',
   'collectible:fbrito-luxury-watch-017',
   'collectible:fbrito-luxury-watch-018',
@@ -99,19 +108,16 @@ const WATCH_PINS = [
   'collectible:fbrito-luxury-watch-035',
   'collectible:fbrito-luxury-watch-036',
   'collectible:fbrito-luxury-watch-038',
+  'collectible:gtatown-safe-luxury-watch-inside',
 ];
-// The 9 watch pins with no published picture anywhere checked
+// The 5 watch pins with no published picture anywhere checked
 // (COVERAGE.md records the sources checked for each).
 const MISSING_WATCH_PINS = [
   'collectible:fbrito-luxury-watch-002',
-  'collectible:fbrito-luxury-watch-007',
   'collectible:fbrito-luxury-watch-011',
   'collectible:fbrito-luxury-watch-012',
-  'collectible:fbrito-luxury-watch-014',
-  'collectible:fbrito-luxury-watch-015',
   'collectible:fbrito-luxury-watch-020',
   'collectible:fbrito-luxury-watch-025',
-  'collectible:gtatown-safe-luxury-watch-inside',
 ];
 const EXPECTED_IDS = [
   WATCH,
@@ -135,7 +141,7 @@ const EXPECTED_IDS = [
 ];
 
 describe('other-collectibles art mapping — every file maps to exactly one real loot item', () => {
-  it('all 44 items are the expected non-card loot ids', () => {
+  it('all 48 items are the expected non-card loot ids', () => {
     expect(OTHER_COLLECTIBLES_ART_FILES.map((f) => f.itemId).sort()).toEqual(
       [...EXPECTED_IDS].sort(),
     );
@@ -152,13 +158,56 @@ describe('other-collectibles art mapping — every file maps to exactly one real
     }
   });
 
-  it('no two items share one image', () => {
-    const byUrl = new Map<string, string>();
+  it('an image is shared across pins ONLY as a noted model match', () => {
+    // v0.34.4 rule (owner's "all images for all collectables"
+    // scope): the old "no two pins share one image" rule is dead.
+    // A shared imageUrl must have exactly one placement record and
+    // every other record sharing it must be how 'model-pickup' with
+    // a note starting 'Model match, not the pin' — an un-noted share
+    // fails this test. The static check
+    // (scripts/check-other-collectibles-art.mjs) pins the same rule
+    // from the manifest's side, with a live negative test.
+    const byUrl = new Map<string, typeof OTHER_COLLECTIBLES_ART_FILES>();
     for (const file of OTHER_COLLECTIBLES_ART_FILES) {
-      const prev = byUrl.get(file.imageUrl);
-      expect(prev, `${file.imageUrl} on ${prev} and ${file.itemId}`).toBeUndefined();
-      byUrl.set(file.imageUrl, file.itemId);
+      if (!byUrl.has(file.imageUrl)) byUrl.set(file.imageUrl, []);
+      byUrl.get(file.imageUrl)!.push(file);
     }
+    const shared = [...byUrl.entries()].filter(([, files]) => files.length > 1);
+    expect(shared.map(([url]) => url).sort()).toEqual([
+      'https://www.powerpyx.com/wp-content/uploads/gta-6-luxury-watches-07.jpg',
+      'https://www.powerpyx.com/wp-content/uploads/gta-6-luxury-watches-33.jpg',
+    ]);
+    for (const [url, files] of shared) {
+      const placement = files.filter((f) => f.how !== 'model-pickup');
+      expect(placement, `${url} placement records`).toHaveLength(1);
+      for (const file of files) {
+        if (file === placement[0]) continue;
+        expect(file.how, `${file.itemId} shares ${url}`).toBe('model-pickup');
+        expect(file.note, file.itemId).toContain('Model match, not the pin');
+        expect(file.note, file.itemId).toContain('Same model');
+        expect(file.note, file.itemId).toContain('different');
+      }
+    }
+    // The exact sharing groups: 023's Quantum shot on 007/014/
+    // gtatown-safe too; 036's Ashore shot on 015 too.
+    const quantum = byUrl
+      .get('https://www.powerpyx.com/wp-content/uploads/gta-6-luxury-watches-07.jpg')!
+      .map((f) => f.itemId)
+      .sort();
+    expect(quantum).toEqual([
+      'collectible:fbrito-luxury-watch-007',
+      'collectible:fbrito-luxury-watch-014',
+      'collectible:fbrito-luxury-watch-023',
+      'collectible:gtatown-safe-luxury-watch-inside',
+    ]);
+    const ashore = byUrl
+      .get('https://www.powerpyx.com/wp-content/uploads/gta-6-luxury-watches-33.jpg')!
+      .map((f) => f.itemId)
+      .sort();
+    expect(ashore).toEqual([
+      'collectible:fbrito-luxury-watch-015',
+      'collectible:fbrito-luxury-watch-036',
+    ]);
   });
 
   it('no item takes two fronts or two backs', () => {
@@ -211,11 +260,15 @@ describe('other-collectibles art provenance — source + image URL + honesty on 
     expect(watch.note).toContain('best published shot');
   });
 
-  it('the three model-match watch pins say so in their notes', () => {
+  it('the seven model-match watch pins say so in their notes', () => {
     for (const itemId of [
       'collectible:fbrito-luxury-watch-003',
+      'collectible:fbrito-luxury-watch-007',
+      'collectible:fbrito-luxury-watch-014',
+      'collectible:fbrito-luxury-watch-015',
       'collectible:fbrito-luxury-watch-034',
       'collectible:fbrito-luxury-watch-035',
+      'collectible:gtatown-safe-luxury-watch-inside',
     ]) {
       const file = OTHER_COLLECTIBLES_ART_FILES.find((f) => f.itemId === itemId)!;
       expect(file.how, itemId).toBe('model-pickup');
@@ -225,7 +278,28 @@ describe('other-collectibles art provenance — source + image URL + honesty on 
     }
   });
 
-  it('the nine picture-less watch pins are the expected ones, and stay unmapped', () => {
+  it('the two indistinguishable Quantum pins say so in their notes', () => {
+    for (const itemId of [
+      'collectible:fbrito-luxury-watch-007',
+      'collectible:fbrito-luxury-watch-014',
+    ]) {
+      const file = OTHER_COLLECTIBLES_ART_FILES.find((f) => f.itemId === itemId)!;
+      expect(file.note.toLowerCase(), itemId).toContain('indistinguishable');
+    }
+    // The gtatown safe's Quantum is inferred, not named — its note
+    // says so plainly instead of presenting the model as certain.
+    const safe = OTHER_COLLECTIBLES_ART_FILES.find(
+      (f) => f.itemId === 'collectible:gtatown-safe-luxury-watch-inside',
+    )!;
+    expect(safe.note).toContain('only inferred');
+    // 015's pin character is unknown — the (Lucia) is the shot's.
+    const belpoint = OTHER_COLLECTIBLES_ART_FILES.find(
+      (f) => f.itemId === 'collectible:fbrito-luxury-watch-015',
+    )!;
+    expect(belpoint.note).toContain("The pin's own character is unknown");
+  });
+
+  it('the five picture-less watch pins are the expected ones, and stay unmapped', () => {
     for (const itemId of MISSING_WATCH_PINS) {
       expect(OTHER_COLLECTIBLES_ART[itemId], itemId).toBeUndefined();
       expect(
@@ -233,7 +307,7 @@ describe('other-collectibles art provenance — source + image URL + honesty on 
         itemId,
       ).toBe(false);
     }
-    expect(MISSING_WATCH_PINS).toHaveLength(9);
+    expect(MISSING_WATCH_PINS).toHaveLength(5);
   });
 
   it('the generated file is exactly the manifest (the takedown rebuilds it from there)', () => {
@@ -265,14 +339,14 @@ describe('other-collectibles art provenance — source + image URL + honesty on 
 });
 
 describe('other-collectibles art coverage — the honest counts', () => {
-  it('44 front / 0 back-only / 9 missing of 53, 44 files, 44 items', () => {
+  it('48 front / 0 back-only / 5 missing of 53, 48 files, 48 items', () => {
     expect(OTHER_COLLECTIBLES_ART_COVERAGE).toEqual({
       items: 53,
-      withArt: 44,
-      withFront: 44,
+      withArt: 48,
+      withFront: 48,
       backOnly: 0,
-      missing: 9,
-      files: 44,
+      missing: 5,
+      files: 48,
     });
     const recomputed = { withFront: 0, backOnly: 0 };
     for (const art of Object.values(OTHER_COLLECTIBLES_ART)) {
@@ -295,7 +369,7 @@ describe('other-collectibles art coverage — the honest counts', () => {
 });
 
 describe('other-collectibles art in the database — the overlay fills only null artwork', () => {
-  it('all 44 items carry bundled artwork from the map', () => {
+  it('all 48 items carry bundled artwork from the map', () => {
     const db = buildGameDatabase({ places });
     for (const itemId of EXPECTED_IDS) {
       const item = db.items.get(itemId)!;
@@ -323,6 +397,22 @@ describe('other-collectibles art in the database — the overlay fills only null
     expect(pin.artwork.front?.url, '038').toContain('watch-038-novak-laurent-alcazar--front.jpg');
     expect(pin.artwork.front?.sourceTitle, '038').toBe('PowerPyx');
     expect(pin.artwork.back, '038').toBeNull();
+  });
+
+  it('a model-match pin shares its placement pin’s file', () => {
+    const db = buildGameDatabase({ places });
+    const quantum = db.items.get('collectible:fbrito-luxury-watch-007')!;
+    expect(quantum.artwork.front?.url).toContain(
+      'watch-023-bg-ark-royal-quantum--front.jpg',
+    );
+    const gtatown = db.items.get('collectible:gtatown-safe-luxury-watch-inside')!;
+    expect(gtatown.artwork.front?.url).toContain(
+      'watch-023-bg-ark-royal-quantum--front.jpg',
+    );
+    const belpoint = db.items.get('collectible:fbrito-luxury-watch-015')!;
+    expect(belpoint.artwork.front?.url).toContain(
+      'watch-036-bg-ark-royal-ashore--front.jpg',
+    );
   });
 
   it('a picture-less watch pin carries no bundled art', () => {
