@@ -1,3 +1,4 @@
+/* global document, window */
 // Independent verification probe for v0.34.1 (worker 2) — cropped wide
 // non-card collectible pictures. Serves dist/ on 4330 first:
 //   node scripts/serve-dist.mjs 4330   (in another shell first)

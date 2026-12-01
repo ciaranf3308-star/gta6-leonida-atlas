@@ -135,14 +135,14 @@ describe('card art provenance — source + image URL + honesty on every record',
 });
 
 describe('card art coverage — the honest counts', () => {
-  it('239 front / 26 back-only / 215 missing of 480, 270 files, 265 slots', () => {
+  it('266 front / 21 back-only / 193 missing of 480, 297 files, 287 slots', () => {
     expect(CARD_ART_COVERAGE).toEqual({
       slots: 480,
-      withArt: 265,
-      withFront: 239,
-      backOnly: 26,
-      missing: 215,
-      files: 270,
+      withArt: 287,
+      withFront: 266,
+      backOnly: 21,
+      missing: 193,
+      files: 297,
     });
     const recomputed = { withFront: 0, backOnly: 0 };
     for (const art of Object.values(CARD_ART)) {
@@ -155,11 +155,23 @@ describe('card art coverage — the honest counts', () => {
     expect(CARD_ART_FILES).toHaveLength(CARD_ART_COVERAGE.files);
   });
 
-  it('the zero-coverage sets stay honestly empty (Flamingos, ANTH)', () => {
-    for (const slotId of Object.keys(CARD_ART)) {
-      expect(slotId.startsWith('card-checklist:vice-city-flamingos:'), slotId).toBe(false);
-      expect(slotId.startsWith('card-checklist:americas-next-top-hooker:'), slotId).toBe(false);
+  it('the unconfirmed faces stay honestly empty (Fornicator, Robbie Stine Gold, Angel Silver)', () => {
+    // The gta-nexus lane could not confirm these variants from the face itself
+    // (see hidden_files/cards-gta-nexus/COVERAGE.md §NOT bundled), so they
+    // stay missing rather than taking an elimination guess. Flamingos and
+    // ANTH are no longer zero-coverage sets — this lane gave them their
+    // first fronts — so the empty check now names slots, not sets.
+    const stillMissing = [
+      'card-checklist:ed-comics-universe:fornicator:light-blue',
+      'card-checklist:liberty-city-wrath:robbie-stine:gold',
+      'card-checklist:vice-city-flamingos:angel-cienfuegos:silver',
+    ];
+    for (const slotId of stillMissing) {
+      expect(CARD_ART[slotId], slotId).toBeUndefined();
     }
+    // And the two formerly-zero sets do have fronts now.
+    expect(CARD_ART['card-checklist:vice-city-flamingos:elias-delgado:light-blue']?.front?.kind).toBe('bundled');
+    expect(CARD_ART['card-checklist:americas-next-top-hooker:bambi:standard']?.front?.kind).toBe('bundled');
   });
 });
 

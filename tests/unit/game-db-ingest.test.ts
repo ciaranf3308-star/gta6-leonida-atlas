@@ -238,8 +238,9 @@ describe('game-db ingest — the 480-slot checklist becomes 597 items (26 Nov 20
     // meditations, 5 magazines, 1 scan). v0.34.3: +27 Loot Map watch
     // pins. v0.34.4: +4 more watch pins as noted model matches.
     // Wider-collectibles lane: +44 distinct Magazines/books/comics
-    // items — 357 in all.
-    expect(withArt).toHaveLength(265 + 92);
+    // items — 357 in all. cards-gta-nexus lane: +27 front faces, 5 of
+    // them back-only slots, so card slots with art 265 → 287 — 379.
+    expect(withArt).toHaveLength(287 + 92);
     for (const item of withArt) {
       const cardArt = CARD_ART[item.id];
       const otherArt = OTHER_COLLECTIBLES_ART[item.id];
