@@ -21,7 +21,7 @@
  * again. Undo for a mark lives on the card (uncheck); undo for a
  * "Not here" report lives on the card it concerns.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import './collections.css';
 import '../album/album.css';
@@ -480,6 +480,19 @@ export function Collections({
     resetSignalRef.current = resetSignal;
     setSelectedId(null);
   }, [resetSignal]);
+  // A detail opens at the top: the list's scrollTop survives the
+  // branch swap (the .sidebar-content scroller is the parent, not the
+  // swapped child), clamped to the detail's shorter max — at 390x780
+  // that hid the top ~39% of the picture behind the sticky header on
+  // first open. Reset before paint so the picture is whole from the
+  // first frame. Going back touches nothing: no list position is saved
+  // or restored, today or after this change.
+  const sectionRef = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    if (!selectedId) return;
+    const scroller = sectionRef.current?.closest('.sidebar-content');
+    if (scroller instanceof HTMLElement) scroller.scrollTop = 0;
+  }, [selectedId]);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [photos, setPhotos] = useState<ReadonlyMap<string, string>>(new Map());
@@ -580,7 +593,7 @@ export function Collections({
 
   if (selectedItem) {
     return (
-      <section className="collections" aria-label="Collections">
+      <section className="collections" aria-label="Collections" ref={sectionRef}>
         <CardDetail
           key={selectedItem.id}
           item={selectedItem}
