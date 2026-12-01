@@ -15,12 +15,12 @@
  *     map game-db.ts overlays onto a loot (non-card) item whose own
  *     artwork is null,
  *   - OTHER_COLLECTIBLES_ART_COVERAGE: the honest counts (with art /
- *     missing of the 53 non-card collectibles).
+ *     missing of the 115 non-card collectibles).
  *
  * This is deliberately a SEPARATE manifest + builder from the card
  * art lane (scripts/build-card-art.mjs): the card builder hardcodes
  * TOTAL_SLOTS=480 and derives card coverage from it, so mixing these
- * 53 non-cards in would corrupt those counts.
+ * 115 non-cards in would corrupt those counts.
  *
  * Provenance note (standing): the art is Rockstar-owned gameplay
  * screenshots bundled in this personal app under the owner's
@@ -37,13 +37,20 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST_PATH = resolve(repoRoot, 'scripts', 'other-collectibles-art-manifest.json');
 const OUT_PATH = resolve(repoRoot, 'src', 'data', 'other-collectibles-art.generated.ts');
 
-// The non-card collectibles: 17 guide loot items (1 watch, 10
-// meditations, 5 magazines, 1 WAiNK scan — lootPlaceToItem in
-// src/domain/game-db.ts) + the 36 Loot Map watch pins
-// (collectible:fbrito-luxury-watch-* and the gtatown safe watch).
-// The album's own tests assert that number. This builder counts the
-// art side only and derives "missing" from it.
-const TOTAL_ITEMS = 53;
+// The non-card collectibles in scope: the original 17 (1 watch,
+// 10 meditations, 5 magazines, 1 WAiNK scan — lootPlaceToItem in
+// src/domain/game-db.ts) PLUS the 36 Loot Map watch pins
+// (collectible:fbrito-luxury-watch-* and the gtatown safe watch)
+// PLUS the 62 distinct Magazines/books/comics items from the
+// fbrito import (20 readable titles, 7 book swaps, 14 magazine
+// tattoos, 20 style magazines, 1 scrapbook — see
+// hidden_files/other-collectibles-art/COVERAGE.md for the row-by-row
+// classification: 62 owning pins, 62 covered-by-tier repeat spots,
+// 3 not distinct items). The 17 originals are shared by both
+// framings, so the union is 17 + 36 + 62 = 115. The album's own
+// tests assert that number. This builder counts the art side only
+// and derives "missing" from it.
+const TOTAL_ITEMS = 115;
 
 const manifest = JSON.parse(readFileSync(MANIFEST_PATH, 'utf8'));
 const resolved = manifest.resolved ?? [];
@@ -95,9 +102,10 @@ const header = `/**
  * GENERATED — do not edit by hand. Rebuild with:
  *   node scripts/build-other-collectibles-art.mjs
  *
- * Bundled pictures for the 53 non-card collectibles (17 guide loot
- * items: 1 watch, 10 meditations, 5 magazines, 1 WAiNK scan; plus
- * the 36 Loot Map watch pins): one record per image file, mapped to
+ * Bundled pictures for the 115 non-card collectibles (the original
+ * 17: 1 watch, 10 meditations, 5 magazines, 1 WAiNK scan; plus the
+ * 36 Loot Map watch pins; plus the 62 distinct Magazines/books/comics
+ * items from the fbrito import): one record per image file, mapped to
  * its loot item id (never guessed — an ambiguous image stays
  * unmapped). Coverage ${coverage.withFront} of
  * ${TOTAL_ITEMS} items with a front picture, ${coverage.backOnly} with
@@ -107,8 +115,12 @@ const header = `/**
  *
  * Sources: PowerPyx (powerpyx.com — Hit Kingpin Bowling walkthrough,
  * all-meditation-spot-locations, all-magazines-books-comics-locations,
- * all-luxury-watches-locations) and Push Square (pushsquare.com —
- * Key Lento collectibles guide). Every record carries its source
+ * all-luxury-watches-locations, all-book-swap-locations,
+ * all-magazine-tattoos-locations), Push Square (pushsquare.com —
+ * Key Lento collectibles guide), VicePulse (vicepulse.games —
+ * community map screenshots for the Square Goatee and Dazzle style
+ * magazines) and Middle East Gamer (middleeastgamer.com — Bonnie
+ * and Clyde easter egg, scrapbook). Every record carries its source
  * site, its source page URL and the image's own URL. The pictures
  * are Rockstar-owned gameplay screenshots bundled in this personal
  * app under the owner's explicit override (2026-11-30) — the

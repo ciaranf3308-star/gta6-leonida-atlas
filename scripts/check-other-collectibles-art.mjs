@@ -8,9 +8,10 @@
  * agree: every manifest record has a file on disk under
  * public/assets/other-collectibles/ with the recorded bytes + sha256,
  * every generated file record matches its manifest record, and the
- * coverage is the honest one: 48 of the 53 non-card items with art,
- * 5 missing — the 5 watch pins with no published picture anywhere
- * checked (002, 011, 012, 020, 025).
+ * coverage is the honest one: 92 of the 115 non-card items with art,
+ * 23 missing — the 5 watch pins with no published picture anywhere
+ * checked (002, 011, 012, 020, 025) plus the 18 unpicturable style
+ * magazines (see hidden_files/other-collectibles-art/COVERAGE.md).
  * Sharing rule (v0.34.4, owner's "all images for all collectables"
  * scope): an image may be shared across pins ONLY as a model match —
  * every record sharing an imageUrl must carry how 'model-pickup'
@@ -64,10 +65,10 @@ else {
   console.log(
     `coverage: ${coverage[1]} items with art / ${coverage[2]} front / ${coverage[3]} back-only / ${coverage[4]} missing`,
   );
-  if (Number(coverage[4]) !== 5)
-    failures.push(`missing items: ${coverage[4]} (expected 5 — the five picture-less watch pins)`);
-  if (Number(coverage[1]) !== 48)
-    failures.push(`expected 48 items with art, got ${coverage[1]}`);
+  if (Number(coverage[4]) !== 23)
+    failures.push(`missing items: ${coverage[4]} (expected 23 — the five picture-less watch pins + the 18 unpicturable style magazines)`);
+  if (Number(coverage[1]) !== 92)
+    failures.push(`expected 92 items with art, got ${coverage[1]}`);
 }
 // Sharing rule (v0.34.4): an imageUrl shared across records is
 // allowed ONLY when every record sharing it is a noted model match.
@@ -105,4 +106,4 @@ if (failures.length > 0) {
   for (const f of failures) console.error(`- ${f}`);
   process.exit(1);
 }
-console.log('OTHER-COLLECTIBLES-ART CHECK PASSED — 48/53 bundled (5 picture-less watch pins), all files on disk, all referenced.');
+console.log('OTHER-COLLECTIBLES-ART CHECK PASSED — 92/115 bundled (5 picture-less watch pins + 18 unpicturable style magazines), all files on disk, all referenced.');
