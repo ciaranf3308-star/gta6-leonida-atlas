@@ -40,17 +40,27 @@ export interface AlbumScreenshotPreset {
   setId?: string;
   itemId?: string;
   kind?: ScreenshotKind;
+  /** Photo-only attach (Vehicle Hub, v0.34.3): no card match runs —
+   * the photo is simply saved as this item's own picture. */
+  photoOnly?: boolean;
+  /** Plain name shown in the saved note when the item is not a
+   * checklist card (a vehicle), so the note never says "that card". */
+  itemLabel?: string;
 }
 
 function presetToState(preset: AlbumScreenshotPreset | null): {
   kind: ScreenshotKind;
   setId: string;
   itemId: string;
+  photoOnly: boolean;
+  itemLabel: string;
 } {
   return {
     kind: preset?.kind ?? 'card-front',
     setId: preset?.setId ?? '',
     itemId: preset?.itemId ?? '',
+    photoOnly: preset?.photoOnly ?? false,
+    itemLabel: preset?.itemLabel ?? '',
   };
 }
 
@@ -75,6 +85,8 @@ export function ScreenshotMatchPanel({
   const [kind, setKind] = useState<ScreenshotKind>('card-front');
   const [setId, setSetId] = useState('');
   const [itemId, setItemId] = useState('');
+  const [photoOnly, setPhotoOnly] = useState(false);
+  const [itemLabel, setItemLabel] = useState('');
   const [hasKey, setHasKey] = useState(false);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [savedId, setSavedId] = useState<string | null>(null);
@@ -94,6 +106,8 @@ export function ScreenshotMatchPanel({
     setKind(initial.kind);
     setSetId(initial.setId);
     setItemId(initial.itemId);
+    setPhotoOnly(initial.photoOnly);
+    setItemLabel(initial.itemLabel);
     setHasKey(getAskApiKey().length > 0);
     setPreviewUrl(null);
     setSavedId(null);
@@ -146,7 +160,11 @@ export function ScreenshotMatchPanel({
       return null;
     }
     setSavedId(saved.screenshot.id);
-    if (kind === 'card-front' && itemId) {
+    if (photoOnly) {
+      setSavedNote(
+        `Saved as your photo for ${itemLabel || 'this vehicle'} — it now shows as the vehicle's picture in the hub.`,
+      );
+    } else if (kind === 'card-front' && itemId) {
       setSavedNote(
         `Saved as your photo for ${targetItem?.name ?? 'that card'} — it now shows as the card's face in the album.`,
       );
@@ -281,48 +299,52 @@ export function ScreenshotMatchPanel({
     <section className="screenshot-match" aria-label="Add from screenshot">
       <h3>Add from screenshot</h3>
       <p className="panel-intro">
-        Upload a photo of a card, or of the in-game collection screen. The photo is sent to the
-        AI provider under your own OpenAI key for the one match call, stored on this device only,
-        and never in a backup. Nothing is marked found until you confirm it below.
+        {photoOnly
+          ? `Upload a photo of ${itemLabel || 'this vehicle'}. It is stored on this device only and shows as the vehicle's picture in the hub — it is never in a backup, and no match runs for it.`
+          : 'Upload a photo of a card, or of the in-game collection screen. The photo is sent to the AI provider under your own OpenAI key for the one match call, stored on this device only, and never in a backup. Nothing is marked found until you confirm it below.'}
       </p>
-      {!hasKey && (
+      {!hasKey && !photoOnly && (
         <p className="screenshot-match-nokey" role="note">
           Matching needs your OpenAI key — add it in Settings, under Ask Nylah. Without it, no
           match can run and no result will be invented. You can still save the photo on this
           device as the card&apos;s own photo.
         </p>
       )}
-      <div className="screenshot-match-kind" role="group" aria-label="Screenshot kind">
-        <label>
-          <input
-            type="radio"
-            name="screenshot-kind"
-            checked={kind === 'card-front'}
-            onChange={() => setKind('card-front')}
-          />
-          Card front — one card
-        </label>
-        <label>
-          <input
-            type="radio"
-            name="screenshot-kind"
-            checked={kind === 'collection-screen'}
-            onChange={() => setKind('collection-screen')}
-          />
-          Collection screen — several cards
-        </label>
-      </div>
-      <label className="screenshot-match-set">
-        Set (optional — narrows the match)
-        <select value={setId} onChange={(event) => setSetId(event.target.value)}>
-          <option value="">Any set</option>
-          {sets.map((set) => (
-            <option key={set.id} value={set.id}>
-              {set.name}
-            </option>
-          ))}
-        </select>
-      </label>
+      {!photoOnly && (
+        <>
+          <div className="screenshot-match-kind" role="group" aria-label="Screenshot kind">
+            <label>
+              <input
+                type="radio"
+                name="screenshot-kind"
+                checked={kind === 'card-front'}
+                onChange={() => setKind('card-front')}
+              />
+              Card front — one card
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="screenshot-kind"
+                checked={kind === 'collection-screen'}
+                onChange={() => setKind('collection-screen')}
+              />
+              Collection screen — several cards
+            </label>
+          </div>
+          <label className="screenshot-match-set">
+            Set (optional — narrows the match)
+            <select value={setId} onChange={(event) => setSetId(event.target.value)}>
+              <option value="">Any set</option>
+              {sets.map((set) => (
+                <option key={set.id} value={set.id}>
+                  {set.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        </>
+      )}
       {targetItem && (
         <p className="screenshot-match-target">
           For card: {targetItem.name}
@@ -342,7 +364,7 @@ export function ScreenshotMatchPanel({
         <button type="button" className="button" onClick={() => fileRef.current?.click()}>
           Choose photo
         </button>
-        {previewUrl && (
+        {previewUrl && !photoOnly && (
           <button
             type="button"
             className="button"
@@ -352,14 +374,14 @@ export function ScreenshotMatchPanel({
             {busy ? 'Matching…' : 'Match this screenshot'}
           </button>
         )}
-        {previewUrl && !hasKey && (
+        {previewUrl && (!hasKey || photoOnly) && (
           <button
             type="button"
             className="button"
             disabled={busy}
             onClick={() => void savePhotoOnly()}
           >
-            Save photo only
+            {photoOnly ? 'Save photo' : 'Save photo only'}
           </button>
         )}
         <button type="button" className="text-button" onClick={onClose}>
@@ -492,7 +514,8 @@ export function ScreenshotMatchPanel({
       )}
       <p className="screenshot-match-local">
         Photos stay on this device. Deleting the app deletes them. They are never in a backup —
-        after a restore, re-add any photo you want as a card face.
+        after a restore, re-add any photo you want{' '}
+        {photoOnly ? 'as a vehicle picture.' : 'as a card face.'}
       </p>
     </section>
   );

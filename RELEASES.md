@@ -2,6 +2,15 @@
 
 Release history, newest first.
 
+## v0.34.3 — 2026-12-01
+
+**Released: Vehicle Hub — the 277-vehicle catalogue, Driven and Registered.**
+
+- Vehicles are now a top-level section inside Collections, beside Sets and Other collectibles — not a fourth bottom-nav tab. The hub lists all 277 base models from the in-game Progress > Vehicles screen (Cars 157, Bikes 29, Watercraft 28, Aircraft 16, Service 47), with category chips and Cars sub-class chips (Sedans, Muscle, SUVs, Coupes, Pickups, Vans, Sports, Supercars, Off-Road). The header reads "277 vehicles · N driven · N registered", live.
+- Every vehicle shows its picture always — a browsable catalogue, not a spoiler set, so there is no silhouette gate: the player's own photo beats the bundled shot, bundled beats the honest empty slot. All 277 bundled pictures are the gameta.gg studio renders (512×256 webp, 5.8 MiB total), lazy-loaded, and kept out of the service-worker offline core. A vehicle detail shows the picture, the name, and where to find it in the catalogue's own plain words — never a guessed pin.
+- Driven and Registered are one tap each in the vehicle detail and fully independent: neither auto-ticks the other, and neither touches the card completion counts. Both are PersonalItemState marks (drivenAt / registeredAt), so they survive restart and backup restore like a sale or a note. Registered means you own it — registered in-game at Moses or a Pay 'n' Spray, sitting in one of your garage slots. Driven is a personal mark with no in-game counterpart. The 30 models the catalogue marks non-registerable show "Can't be registered in-game" instead of a working Registered toggle — the write path rejects it too.
+- Known issues, carried over and named: the crowns (smash-n-grabs) are still held for the opportunity model. 18 food places have no kind. The Rialto pile is 8 overlapping pairs. Tap-to-tick is still ~5 seconds under load. Settings is still unreachable from the Map tab. The keyed Ask path still needs your OpenAI key on your phone — the sandbox has no key, so those steps are tool-level verified and on-device owed. Standout one-off variants (281) are phase 2, not in this hub; base models carry no map pin yet.
+
 ## v0.34.2 — 2026-12-01
 
 **Released: Map cleanup — the decorative clouds are gone.**

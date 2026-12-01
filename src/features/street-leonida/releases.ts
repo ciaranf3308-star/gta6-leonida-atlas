@@ -11,6 +11,22 @@ export interface LeonidaAtlasRelease {
 /** Retained public history starts at v0.5.0; the newest release stays first. */
 export const LEONIDA_ATLAS_RELEASES: readonly LeonidaAtlasRelease[] = [
   {
+    version: "v0.34.3",
+    date: "2026-12-01",
+    title: "Vehicle Hub — the 277-vehicle catalogue, Driven and Registered",
+    summary:
+      "Vehicles are a top-level section inside Collections now: all 277 base models from the in-game Progress > Vehicles screen, each with its picture always visible, its name, and where to find it in plain words — plus one-tap Driven and Registered marks that are fully independent of each other and of the card counts.",
+    status: "public",
+    highlights: [
+      "What changed, counted: 277 base models (Cars 157, Bikes 29, Watercraft 28, Aircraft 16, Service 47) with category chips and Cars sub-class chips (Sedans, Muscle, SUVs, Coupes, Pickups, Vans, Sports, Supercars, Off-Road). The hub header reads '277 vehicles · N driven · N registered', live. Every vehicle shows its picture always — player photo beats bundled, bundled beats the honest empty slot, no silhouette gate: the 277 bundled pictures are the gameta.gg studio renders (512×256 webp, 5.8 MiB total), lazy-loaded in the list, eager in the detail, and kept out of the service-worker offline core (finalize-build.mjs precaches only js/css/woff2, unchanged). A vehicle detail shows the picture, the name, where to find it in the catalogue's own plain words (never a guessed pin), registration cost and sell value where published.",
+      "Driven and Registered are PersonalItemState marks (drivenAt / registeredAt), never CompletionRecords — the '480 cards · N found' headline cannot move from here, and the two marks are fully independent with no auto-tick. Both survive restart and backup restore (parsePersonalItemState whitelists both fields). Registered means you own it — registered in-game at Moses or a Pay 'n' Spray, sitting in one of your garage slots. Driven is a personal mark with no in-game counterpart. The 30 models the catalogue marks non-registerable show 'Can't be registered in-game' instead of a working Registered toggle, and the write path rejects the mark too. A player's own photo attaches photo-only from the vehicle detail (no card match runs for it) and beats the bundled shot.",
+      "Known issues, carried over and named: the crowns (smash-n-grabs) are still held for the opportunity model. 18 food places have no kind. The Rialto pile is 8 overlapping pairs. Tap-to-tick is still ~5 seconds under load. Settings is still unreachable from the Map tab. The keyed Ask path still needs your OpenAI key on your phone — the sandbox has no key, so those steps are tool-level verified and on-device owed. Standout one-off variants (281) are phase 2, not in this hub; base models carry no map pin yet.",
+    ],
+    verification: [
+      "Verification on the vehicle-hub branch: tsc --noEmit clean; eslint 0 errors (4 pre-existing warnings in untouched scripts, the same baseline as v0.34.2); vitest 1676/1676 over 145 files in one clean run (15 new vehicle-hub tests); one-command production build green with ATLAS_BASE_PATH=/gta6-leonida-atlas/ and the graded-tile symlink in place (31,527 graded tiles + ocean.jpg, dist 192,944,530 bytes, offline core 42 files — the 277 vehicle pictures are not in it); phone probe at 390px on the built dist, 19/19: hub opens from Collections, all 157 car thumbs load, Bikes + Muscle chips filter, Buffalo detail shows its picture in view with the plain-text where-to-find and both toggles, Driven and Registered each move the header counts and both survive a restart, the Reynolds Kit Car shows 'Can't be registered in-game' with no Registered toggle, 0 console errors, 0px overflow. Screenshots looked at: the hub, the Buffalo detail, the counts, the Kit Car detail, the after-restart hub.",
+    ],
+  },
+  {
     version: "v0.34.2",
     date: "2026-12-01",
     title: "Map cleanup — the decorative clouds are gone",
