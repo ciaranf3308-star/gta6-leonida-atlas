@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { catalogueFromSnapshot } from '../../src/data/catalogue';
 import { CARD_ART } from '../../src/data/card-art.generated';
+import { OTHER_COLLECTIBLES_ART } from '../../src/data/other-collectibles-art.generated';
 import { COLLECTABLE_SETS } from '../../src/data/collectables';
 import {
   buildGameDatabase,
@@ -214,8 +215,9 @@ describe('game-db ingest — the 480-slot checklist becomes 597 items (26 Nov 20
     // A9 on 2026-11-30 ("Yes, scrape and bundle them anyway") for
     // Rockstar-owned gameplay screenshots in this personal app — so the
     // guard now pins WHAT the art may be, not that it is absent: only
-    // kind 'bundled', only the slots CARD_ART names, every license line
-    // honest (Rockstar-owned, not licensed, not verified). No 'official'
+    // kind 'bundled', only the items CARD_ART or
+    // OTHER_COLLECTIBLES_ART name, every license line honest
+    // (Rockstar-owned, not licensed, not verified). No 'official'
     // art, no AI illustration and no invented face may ever appear here.
     const db = buildFullDb();
     for (const item of db.items.values()) {
@@ -231,11 +233,17 @@ describe('game-db ingest — the 480-slot checklist becomes 597 items (26 Nov 20
     const withArt = [...db.items.values()].filter(
       (item) => item.artwork.front !== null || item.artwork.back !== null,
     );
-    expect(withArt).toHaveLength(264);
+    // v0.33.7: 264 card slots. v0.34.0: +17 non-card loot items (1
+    // watch, 10 meditations, 5 magazines, 1 scan) — 281 in all.
+    expect(withArt).toHaveLength(264 + 17);
     for (const item of withArt) {
-      expect(CARD_ART[item.id]).toBeDefined();
-      expect(item.artwork.front?.url ?? null).toBe(CARD_ART[item.id]?.front?.url ?? null);
-      expect(item.artwork.back?.url ?? null).toBe(CARD_ART[item.id]?.back?.url ?? null);
+      const cardArt = CARD_ART[item.id];
+      const otherArt = OTHER_COLLECTIBLES_ART[item.id];
+      expect(cardArt ?? otherArt).toBeDefined();
+      expect(cardArt && otherArt).toBeUndefined();
+      const source = cardArt ?? otherArt;
+      expect(item.artwork.front?.url ?? null).toBe(source?.front?.url ?? null);
+      expect(item.artwork.back?.url ?? null).toBe(source?.back?.url ?? null);
     }
   });
 

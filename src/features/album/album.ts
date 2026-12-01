@@ -68,12 +68,15 @@ export type AlbumArtwork =
  *   the silhouette until it is collected.
  * - Collected + the player's own photo: the photo, labelled as theirs.
  * - Collected + no photo + bundled art: the bundled picture — the
- *   front where one exists, else the back, labelled "Back of card".
- *   Bundled art is a Rockstar-owned gameplay screenshot from a
- *   community guide, bundled under the owner's override; it is never
- *   presented as licensed or verified (the record's license says so).
+ *   front where one exists, else the back, labelled "Back of card"
+ *   for a card (the item's own word for other kinds). Bundled art
+ *   is a Rockstar-owned gameplay screenshot from a community guide,
+ *   bundled under the owner's override; it is never presented as
+ *   licensed or verified (the record's license says so).
  * - Collected + no photo + no bundled art: the honest empty slot —
- *   "No published picture for this card yet". No fake face is ever
+ *   "No published picture for this item yet" (the item's own word
+ *   for the kind — watch, meditation spot, magazine, scan — via
+ *   emptyArtworkCopy in the Collections view). No fake face is ever
  *   generated: no AI illustration may decorate a card front, so this
  *   function has no such branch.
  */

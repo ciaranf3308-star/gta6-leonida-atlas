@@ -151,3 +151,51 @@ export function canReportPin(db: GameDatabase, item: CollectibleItem): boolean {
   const host = db.locations.get(item.locationId);
   return host?.tags.includes('fbrito-import') ?? false;
 }
+
+/**
+ * The plain word for one item, used wherever the UI would otherwise
+ * say "card" for something that is not one — a watch, a meditation
+ * spot, a magazine, a scan. Cards keep "card".
+ */
+export function kindNoun(item: CollectibleItem): string {
+  switch (item.kind) {
+    case 'trading-card':
+      return 'card';
+    case 'watch':
+      return 'watch';
+    case 'meditation':
+      return 'meditation spot';
+    case 'magazine':
+      return 'magazine';
+    case 'waink-scan':
+    case 'vehicle-scan':
+      return 'scan';
+    case 'flamingo':
+      return 'flamingo';
+    case 'underwater':
+      return 'underwater discovery';
+    case 'earbuds':
+      return 'earbuds';
+    case 'animal':
+      return 'animal';
+    case 'other':
+    default:
+      return 'item';
+  }
+}
+
+/** The empty-picture slot, in the item's own words — a watch is never
+ * called a card. "No published picture for this watch yet" /
+ * "Add your own photo of the watch instead." */
+export function emptyArtworkCopy(item: CollectibleItem): { title: string; hint: string } {
+  const noun = kindNoun(item);
+  return {
+    title: `No published picture for this ${noun} yet`,
+    hint: `Add your own photo of the ${noun} instead.`,
+  };
+}
+
+/** The no-location line, in the item's own words. */
+export function noSpotCopy(item: CollectibleItem): string {
+  return `No spot published for this ${kindNoun(item)} yet.`;
+}

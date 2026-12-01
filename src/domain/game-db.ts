@@ -41,6 +41,7 @@
  *   not dropped) still holds, and is what the selector test asserts.
  */
 import { CARD_ART } from '../data/card-art.generated';
+import { OTHER_COLLECTIBLES_ART } from '../data/other-collectibles-art.generated';
 import { CARD_CHECKLIST_ITEMS, type CardChecklistItem } from '../data/card-checklist.generated';
 import { COLLECTABLE_SETS, parseCardHostId } from '../data/collectables';
 import { COMPLETION_THRESHOLDS, completionThresholdById, overallCompletion } from '../data/completion';
@@ -718,7 +719,14 @@ function lootPlaceToItem(
     pickups: [],
     rarity: { tier: 'standard' },
     printedText: null,
-    artwork: { front: null, back: null },
+    // Bundled other-collectibles art (v0.34.0): the same overlay
+    // pattern as cards — a loot item's own artwork is null, so a
+    // bundled front fills it. An item with no bundled picture keeps
+    // nulls and the album shows the honest empty silhouette.
+    artwork: {
+      front: OTHER_COLLECTIBLES_ART[place.id]?.front ?? null,
+      back: OTHER_COLLECTIBLES_ART[place.id]?.back ?? null,
+    },
   };
 }
 

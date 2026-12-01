@@ -2,6 +2,16 @@
 
 Release history, newest first.
 
+## v0.34.0 — 2026-12-01
+
+**Released: Other collectibles — pictures for the watch, meditations, magazines and the whale.**
+
+- The 17 non-card collectibles finally have pictures: the Kingpin luxury watch, all 10 meditation spots, all 5 magazines/books/comics and the Wonder Whale sculpture scan — each a published guide shot, bundled like the card art. A collected watch, meditation, magazine or scan now shows its picture in its row and its detail; uncollected ones still show only the silhouette. The empty slot never calls a watch a card.
+- What changed, counted: 17 bundled pictures, 1,352,807 bytes total (original JPEGs, no conversion, no crop, no recolour): 1 watch (PowerPyx Hit Kingpin Bowling walkthrough), 10 meditations (PowerPyx meditation-spots guide — the in-world spot shot in every case), 5 magazines/books/comics (PowerPyx magazines guide — the held-up reading shot with the cover legible), 1 WAiNK scan (Push Square Key Lento guide — the illuminated Wonder Whale at night). Zero-coverage list is empty: 17 of 17. Separate manifest + builder + generated file, separate from the card lane on purpose — the card builder hardcodes TOTAL_SLOTS=480. Takedown is scripts/remove-other-collectibles-art.mjs (--ids / --all --yes).
+- The watch, named honestly: the shot shows Lucia at the table with the WATCH prompt visible — the watch itself is small in frame. That is the best published shot of the pickup (the guide's other shot is only a map), so it is bundled as-is, and the manifest note says so.
+- Copy fix that rode along: the detail empty state said "card" for everything. It now uses the item's own word — "No published picture for this watch yet" / "...meditation spot..." / "...magazine..." / "...scan..." — and so do the detail alt text, the "open" label, the "No spot published" line and the back badge/flip labels. A collected non-card row also shows its bundled picture now; an uncollected row keeps its kind glyph.
+- Known issues, carried over and named: the crowns (smash-n-grabs) are still held for the opportunity model. 18 food places have no kind. The Rialto pile is 8 overlapping pairs. Tap-to-tick is still ~5 seconds under load. Settings is still unreachable from the Map tab. The keyed Ask path still needs your OpenAI key on your phone — the sandbox has no key, so those steps are tool-level verified and on-device owed.
+
 ## v0.33.11 — 2026-12-01
 
 **Released: Collections — one flow, no footnotes.**

@@ -43,8 +43,11 @@ import {
   COLLECTION_FILTERS,
   canReportPin,
   collectionCounts,
+  emptyArtworkCopy,
   itemMatchesCollectionFilter,
+  kindNoun,
   locationTextForItem,
+  noSpotCopy,
   openReportForItem,
   type CollectionFilter,
 } from './collections';
@@ -119,6 +122,22 @@ function CardThumb({ item, db, photoUrl }: { item: CollectibleItem; db: GameData
       </span>
     );
   }
+  // A collected non-card item shows its bundled picture, like a card
+  // does — the watch, a meditation spot, a magazine, a scan. An
+  // uncollected one keeps its kind glyph; the picture is the reveal
+  // (albumArtwork already holds the silhouette line for it).
+  const artwork = albumArtwork(item, found, photoUrl);
+  if (artwork.kind === 'photo' || artwork.kind === 'bundled') {
+    return (
+      <img
+        className="collections-thumb-img"
+        src={artwork.url}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+      />
+    );
+  }
   const icon = KIND_ICONS[item.kind];
   const color = KIND_COLORS[item.kind] ?? '#5A6470';
   return (
@@ -151,7 +170,7 @@ function CardRow({
         type="button"
         className="collections-row-main"
         onClick={() => onOpen(item)}
-        aria-label={`${item.name}${item.variant ? ` (${item.variant})` : ''} — open card`}
+        aria-label={`${item.name}${item.variant ? ` (${item.variant})` : ''} — open ${kindNoun(item)}`}
       >
         <span className="collections-thumb">
           <CardThumb item={item} db={db} photoUrl={photoUrl} />
@@ -163,7 +182,7 @@ function CardRow({
             {found ? <span className="collections-row-found"> ✓</span> : null}
           </span>
           <span className="collections-location">
-            {location.place ?? 'No spot published for this card yet.'}
+            {location.place ?? noSpotCopy(item)}
           </span>
           {location.spot && <span className="collections-location-spot">{location.spot}</span>}
         </span>
@@ -271,7 +290,15 @@ function CardDetail({
             <span>VICEWIRE</span>
           </div>
         ) : artwork.kind === 'photo' ? (
-          <img className="album-photo" src={artwork.url} alt={`Your photo of the ${item.name} card`} />
+          <img
+            className="album-photo"
+            src={artwork.url}
+            alt={
+              item.kind === 'trading-card'
+                ? `Your photo of the ${item.name} card`
+                : `Your photo of the ${item.name}`
+            }
+          />
         ) : artwork.kind === 'bundled' ? (
           <figure className="album-bundled">
             {/* v0.34.0: the detail picture is the point of the screen —
@@ -281,12 +308,16 @@ function CardDetail({
             <img
               className="album-photo album-bundled-img"
               src={showBack && artwork.backUrl ? artwork.backUrl : artwork.url}
-              alt={`${item.name} card${artwork.backOnly || showBack ? ' — back view' : ''}`}
+              alt={
+                item.kind === 'trading-card'
+                  ? `${item.name} card${artwork.backOnly || showBack ? ' — back view' : ''}`
+                  : `${item.name}${artwork.backOnly || showBack ? ' — back view' : ''}`
+              }
               loading="eager"
             />
             {artwork.backOnly ? (
               <figcaption className="album-bundled-caption">
-                <span className="album-back-badge">Back of card</span>
+                <span className="album-back-badge">Back of {kindNoun(item)}</span>
               </figcaption>
             ) : artwork.backUrl ? (
               <figcaption className="album-bundled-caption">
@@ -295,15 +326,15 @@ function CardDetail({
                   className="text-button"
                   onClick={() => setShowBack((current) => !current)}
                 >
-                  {showBack ? 'Show front of card' : 'Show back of card'}
+                  {showBack ? `Show front of ${kindNoun(item)}` : `Show back of ${kindNoun(item)}`}
                 </button>
               </figcaption>
             ) : null}
           </figure>
         ) : (
           <div className="album-art-empty">
-            <span>No published picture for this card yet</span>
-            <small>Add your own photo of the card instead.</small>
+            <span>{emptyArtworkCopy(item).title}</span>
+            <small>{emptyArtworkCopy(item).hint}</small>
           </div>
         )}
       </div>
@@ -317,7 +348,7 @@ function CardDetail({
         </p>
       )}
       <p className="collections-location collections-detail-location">
-        {location.place ?? 'No spot published for this card yet.'}
+        {location.place ?? noSpotCopy(item)}
       </p>
       {location.spot && (
         <p className="collections-location-spot collections-detail-location">{location.spot}</p>
