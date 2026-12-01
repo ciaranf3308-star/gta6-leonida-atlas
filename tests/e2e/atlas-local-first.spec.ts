@@ -485,8 +485,8 @@ test('a personal marker can be edited, moved and deleted with its saved referenc
   // dialog's fields take >5s to appear (stalled compositor), and the
   // 5s toHaveValue default below is not enough on its own.
   await expect(editor).toBeVisible({ timeout: 15000 });
-  await expect(editor.getByLabel('Game X', { exact: true })).toHaveValue('-1000');
-  await expect(editor.getByLabel('Game Y', { exact: true })).toHaveValue('1200');
+  await expect(editor.getByLabel('Game X', { exact: true })).toHaveValue('-1000', { timeout: 15000 });
+  await expect(editor.getByLabel('Game Y', { exact: true })).toHaveValue('1200', { timeout: 15000 });
   await tap(page, editor.getByRole('button', { name: 'Cancel', exact: true }));
   await page.reload();
   await afterReload(page);
@@ -496,8 +496,8 @@ test('a personal marker can be edited, moved and deleted with its saved referenc
   await tap(page, details(page).getByRole('button', { name: 'Edit marker', exact: true }));
   editor = page.getByRole('dialog', { name: 'Edit my marker', exact: true });
   await expect(editor).toBeVisible({ timeout: 15000 });
-  await expect(editor.getByLabel('Game X', { exact: true })).toHaveValue('-1000');
-  await expect(editor.getByLabel('Game Y', { exact: true })).toHaveValue('1200');
+  await expect(editor.getByLabel('Game X', { exact: true })).toHaveValue('-1000', { timeout: 15000 });
+  await expect(editor.getByLabel('Game Y', { exact: true })).toHaveValue('1200', { timeout: 15000 });
   await tap(page, editor.getByRole('button', { name: 'Delete marker', exact: true }));
   await tap(page, editor.getByRole('button', { name: 'Confirm deletion', exact: true }));
   await expect(editor).not.toBeVisible();
@@ -520,6 +520,10 @@ test('a personal marker can be edited, moved and deleted with its saved referenc
 test('backup validation and preview preserve current data until a confirmed merge', async ({
   page,
 }, testInfo) => {
+  // createMarker + export + import + merge is a heavy flow; on a
+  // loaded box it runs past the 30s default on WebKit (the marker,
+  // offline and cross-tab tests already carry this 60s budget).
+  test.setTimeout(60_000);
   await openAtlas(page);
   await createMarker(page, 'Keep this marker');
   const original = await exportBackup(page, testInfo, 'original');
