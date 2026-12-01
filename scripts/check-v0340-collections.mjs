@@ -9,6 +9,16 @@
 //   reload persistence.
 // Screenshots land in hidden_files/v032-demos/shots (v0340-*.png).
 import { launch, shot, bodyText, clickTab, waitForText } from './harness.mjs';
+import { rmSync, mkdirSync } from 'node:fs';
+import { probeProfile } from './probe-out.mjs';
+
+// Fresh profile on every run: a previous run leaves Vicki collected,
+// so the header reads 1 found before any action and the "Mark as
+// collected" checkbox does not exist (same failure demo-f-album hit —
+// it wipes its profile at start too).
+const PROFILE = probeProfile('v0340-collections');
+rmSync(PROFILE, { recursive: true, force: true });
+mkdirSync(PROFILE, { recursive: true });
 
 const results = [];
 function check(step, ok, detail) {

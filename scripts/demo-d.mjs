@@ -11,7 +11,17 @@
 // unpinned) — L1676 is the nearest explorable Lummox County location
 // to the summit. Recorded as a data-gap finding, not a bug.
 import { launch, shot, bodyText, clickTab, closeDialog, waitForText } from './harness.mjs';
-import { readFileSync } from 'node:fs';
+import { readFileSync, rmSync, mkdirSync } from 'node:fs';
+import { probeProfile } from './probe-out.mjs';
+
+// Fresh profile on every run: the restore is a MERGE, so a previous
+// run's L1676 explore survives it — the log then reads 13 records
+// instead of 12 and "Mark as explored" is already done (disabled),
+// and the click times out. Same wipe-at-start as demo-f-album and
+// the v0340 probe.
+const PROFILE = probeProfile('demo-d');
+rmSync(PROFILE, { recursive: true, force: true });
+mkdirSync(PROFILE, { recursive: true });
 
 const SEED =
   '/home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v032-demos/seed-v3-backup.json';
