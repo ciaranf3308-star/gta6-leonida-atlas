@@ -1,0 +1,221 @@
+{
+  "results": [
+    {
+      "step": "app loads at subpath",
+      "ok": true,
+      "detail": "ViceWire — GTA VI Leonida Map"
+    },
+    {
+      "step": "no overflow on entry",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "collections header 0 found at start",
+      "ok": true,
+      "detail": "found=0"
+    },
+    {
+      "step": "no overflow on collections",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "Angel Cienfuegos (pink): silhouette while uncollected",
+      "ok": true,
+      "detail": "imgs=0 silhouette=1"
+    },
+    {
+      "step": "Angel Cienfuegos (pink): header count moves +1",
+      "ok": true,
+      "detail": "0 -> 1"
+    },
+    {
+      "step": "Angel Cienfuegos (pink): detail shows its OWN picture",
+      "ok": true,
+      "detail": "/gta6-leonida-atlas/assets/cards/vice-city-flamingos/vice-city-flamingos--angel-cienfuegos--pink-front.jpg loaded=true 279x401"
+    },
+    {
+      "step": "Angel Cienfuegos (pink): detail is not a silhouette",
+      "ok": true,
+      "detail": "silhouette count=0"
+    },
+    {
+      "step": "Angel Cienfuegos (pink): detail has no overflow",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "Vice City Flamingos: set count moved by 1",
+      "ok": true,
+      "detail": "0 / 24 found -> 1 / 24 found"
+    },
+    {
+      "step": "Drake (silver): silhouette while uncollected",
+      "ok": true,
+      "detail": "imgs=0 silhouette=1"
+    },
+    {
+      "step": "Drake (silver): header count moves +1",
+      "ok": true,
+      "detail": "1 -> 2"
+    },
+    {
+      "step": "Drake (silver): detail shows its OWN picture",
+      "ok": true,
+      "detail": "/gta6-leonida-atlas/assets/cards/americas-next-top-hooker/americas-next-top-hooker--drake--silver-front.jpg loaded=true 280x366"
+    },
+    {
+      "step": "Drake (silver): detail is not a silhouette",
+      "ok": true,
+      "detail": "silhouette count=0"
+    },
+    {
+      "step": "Drake (silver): detail has no overflow",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "America's Next Top Hooker: set count moved by 1",
+      "ok": true,
+      "detail": "0 / 24 found -> 1 / 24 found"
+    },
+    {
+      "step": "Funny Bones (orange): silhouette while uncollected",
+      "ok": true,
+      "detail": "imgs=0 silhouette=1"
+    },
+    {
+      "step": "Funny Bones (orange): header count moves +1",
+      "ok": true,
+      "detail": "2 -> 3"
+    },
+    {
+      "step": "Funny Bones (orange): detail shows its OWN picture",
+      "ok": true,
+      "detail": "/gta6-leonida-atlas/assets/cards/ed-comics-universe/ed-comics-universe--funny-bones--orange-front.webp loaded=true 439x720"
+    },
+    {
+      "step": "Funny Bones (orange): detail is not a silhouette",
+      "ok": true,
+      "detail": "silhouette count=0"
+    },
+    {
+      "step": "Funny Bones (orange): detail has no overflow",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "Ed Comics Universe: set count moved by 1",
+      "ok": true,
+      "detail": "0 / 36 found -> 1 / 36 found"
+    },
+    {
+      "step": "Rion Yapa (silver): silhouette while uncollected",
+      "ok": true,
+      "detail": "imgs=0 silhouette=1"
+    },
+    {
+      "step": "Rion Yapa (silver): header count moves +1",
+      "ok": true,
+      "detail": "3 -> 4"
+    },
+    {
+      "step": "Rion Yapa (silver): detail shows its OWN picture",
+      "ok": true,
+      "detail": "/gta6-leonida-atlas/assets/cards/liberty-city-penetrators/liberty-city-penetrators--rion-yapa--silver-front.webp loaded=true 320x180"
+    },
+    {
+      "step": "Rion Yapa (silver): detail is not a silhouette",
+      "ok": true,
+      "detail": "silhouette count=0"
+    },
+    {
+      "step": "Rion Yapa (silver): detail has no overflow",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "Dimitri Petrov (standard): silhouette while uncollected",
+      "ok": true,
+      "detail": "imgs=0 silhouette=1"
+    },
+    {
+      "step": "Dimitri Petrov (standard): header count moves +1",
+      "ok": true,
+      "detail": "4 -> 5"
+    },
+    {
+      "step": "Dimitri Petrov (standard): detail shows its OWN picture",
+      "ok": true,
+      "detail": "/gta6-leonida-atlas/assets/cards/liberty-city-penetrators/liberty-city-penetrators--dimitri-petrov--standard-front.webp loaded=true 123x161"
+    },
+    {
+      "step": "Dimitri Petrov (standard): detail is not a silhouette",
+      "ok": true,
+      "detail": "silhouette count=0"
+    },
+    {
+      "step": "Dimitri Petrov (standard): detail has no overflow",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "Liberty City Penetrators: set count moved by 2",
+      "ok": true,
+      "detail": "0 / 24 found -> 2 / 24 found"
+    },
+    {
+      "step": "header shows 5 found at end",
+      "ok": true,
+      "detail": "found=5"
+    },
+    {
+      "step": "no overflow on collections end",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "map tab renders",
+      "ok": true,
+      "detail": "map chrome present"
+    },
+    {
+      "step": "map tiles loaded (200s)",
+      "ok": true,
+      "detail": "588 tile responses OK"
+    },
+    {
+      "step": "map tiles: 0 failed",
+      "ok": true,
+      "detail": "none failed"
+    },
+    {
+      "step": "no overflow on map",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "step": "every shown thumb loaded",
+      "ok": true,
+      "detail": "all loaded"
+    },
+    {
+      "step": "no console errors (whole run)",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "step": "no failed requests (whole run)",
+      "ok": true,
+      "detail": "none"
+    }
+  ],
+  "tileReqs": {
+    "ok": 588,
+    "failed": 0,
+    "failedUrls": []
+  },
+  "errors": [],
+  "failedReqs": []
+}
