@@ -14,7 +14,7 @@
  *   - VEHICLE_ART: per-vehicle ArtworkRef (or null), the map the hub
  *     overlays onto a vehicle whose own artwork is null,
  *   - VEHICLE_ART_COVERAGE: the honest counts (with art / missing of
- *     the 277 base models).
+ *     the 558 vehicles: 277 base models + 281 Standouts).
  *
  * This is deliberately a SEPARATE manifest + builder from the card
  * art lane (scripts/build-card-art.mjs) and the other-collectibles
@@ -44,15 +44,20 @@ const MANIFEST_PATH = resolve(repoRoot, 'scripts', 'vehicle-art-manifest.json');
 const OUT_PATH = resolve(repoRoot, 'src', 'data', 'vehicle-art.generated.ts');
 
 // The 277 base models of the in-game Progress > Vehicles screen
-// (Cars 157, Bikes 29, Watercraft 28, Aircraft 16, Service 47).
-// Standouts (281) are phase 2 and have no bundled art in this lane.
-const TOTAL_ITEMS = 277;
+// (Cars 157, Bikes 29, Watercraft 28, Aircraft 16, Service 47)
+// plus the 281 Standout one-off variants in 25 themed groups
+// (phase 2, this lane): 558 vehicles with pictures in total.
+// The manifest's `kind` separates them: base records carry their
+// category ('cars', 'bikes', …), Standout records carry 'standout'.
+const TOTAL_BASE = 277;
+const TOTAL_STANDOUTS = 281;
+const TOTAL_ITEMS = TOTAL_BASE + TOTAL_STANDOUTS;
 
 const manifest = JSON.parse(readFileSync(MANIFEST_PATH, 'utf8'));
 const resolved = manifest.resolved ?? [];
 // An empty resolved list is valid: a full takedown (--all --yes) leaves
 // the vehicles with no bundled art at all, and the generated file must
-// say so (empty VEHICLE_ART, all 277 items missing) rather than failing.
+// say so (empty VEHICLE_ART, all 558 items missing) rather than failing.
 
 const esc = (s) => JSON.stringify(s);
 
@@ -77,11 +82,25 @@ for (const f of files) {
   byItem.set(f.itemId, ref);
 }
 
+const baseWithArt = [...byItem.keys()].filter((id) => id.startsWith('vehicle:')).length;
+const standoutWithArt = [...byItem.keys()].filter((id) =>
+  id.startsWith('standout:'),
+).length;
 const coverage = {
   items: TOTAL_ITEMS,
   withArt: byItem.size,
   missing: TOTAL_ITEMS - byItem.size,
   files: files.length,
+  base: {
+    items: TOTAL_BASE,
+    withArt: baseWithArt,
+    missing: TOTAL_BASE - baseWithArt,
+  },
+  standouts: {
+    items: TOTAL_STANDOUTS,
+    withArt: standoutWithArt,
+    missing: TOTAL_STANDOUTS - standoutWithArt,
+  },
 };
 
 const header = `/**
@@ -89,13 +108,17 @@ const header = `/**
  *   node scripts/build-vehicle-art.mjs
  *
  * Bundled pictures for the 277 base-model vehicles (Cars 157, Bikes
- * 29, Watercraft 28, Aircraft 16, Service 47): one record per image
- * file, mapped to its vehicle id (never guessed — the image is the
+ * 29, Watercraft 28, Aircraft 16, Service 47) plus the 281 Standout
+ * one-off variants in 25 themed groups: one record per image file,
+ * mapped to its vehicle id (never guessed — the image is the
  * per-vehicle page's own hero/og:image, with the page's alt text
  * naming the vehicle). Coverage ${coverage.withArt} of
  * ${TOTAL_ITEMS} vehicles with a picture, ${coverage.missing} with no
- * published picture anywhere. Per-vehicle coverage lives in
- * hidden_files/vehicle-art/COVERAGE.md.
+ * published picture anywhere (${coverage.base.withArt} of
+ * ${TOTAL_BASE} base models, ${coverage.standouts.withArt} of
+ * ${TOTAL_STANDOUTS} Standouts). Per-vehicle coverage lives in
+ * hidden_files/vehicle-art/COVERAGE.md (base) and
+ * hidden_files/vehicle-art-standouts/COVERAGE.md (Standouts).
  *
  * Source: gameta.gg (https://gameta.gg/gta6/vehicles/) — every record
  * carries its source site, its source page URL and the image's own
@@ -124,8 +147,11 @@ const header = `/**
  * vehicle renders) and is NOT in the service-worker offline core:
  * scripts/finalize-build.mjs precaches only js/css/woff2 plus named
  * files, so the webp files under public/assets/vehicles/ never land
- * in CORE. Total staged: 6,098,264 bytes for 277 files (same bytes
- * under hidden_files/vehicle-art/staged/, the pristine originals).
+ * in CORE. Total staged: ${files.reduce((sum, f) => sum + f.bytes, 0)} bytes for
+ * ${files.length} files (same bytes under
+ * hidden_files/vehicle-art/staged/ for base models and
+ * hidden_files/vehicle-art-standouts/staged/ for Standouts — the
+ * pristine originals).
  */
 import type { ArtworkRef } from '../domain/album';
 
@@ -191,6 +217,7 @@ export const VEHICLE_ART_COVERAGE = ${JSON.stringify(coverage, null, 2)};
 
 writeFileSync(OUT_PATH, out);
 console.log(
-  `wrote ${OUT_PATH}: ${files.length} files, ${byItem.size} vehicles, ` +
+  `wrote ${OUT_PATH}: ${files.length} files, ${byItem.size} vehicles ` +
+    `(${baseWithArt} base + ${standoutWithArt} standouts), ` +
     `${coverage.missing} missing of ${TOTAL_ITEMS}`,
 );

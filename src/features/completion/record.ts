@@ -43,6 +43,7 @@
  */
 import { loadCatalogue } from '../../data/catalogue';
 import { VEHICLES } from '../../data/vehicles.generated';
+import { STANDOUTS } from '../../data/standouts.generated';
 import { completionThresholdById } from '../../data/completion';
 import {
   atlasRepository,
@@ -764,7 +765,7 @@ export interface SetVehicleMarkResult {
 
 /**
  * Mark / unmark one vehicle Driven or Registered (Vehicle Hub,
- * v0.34.4). PersonalItemState only — it never writes a
+ * v0.34.4 base models + Standouts phase 2). PersonalItemState only — it never writes a
  * CompletionRecord, so the "480 cards · N found" headline cannot
  * move, and the two marks are fully independent: setting one never
  * touches the other, and neither auto-ticks. A model the catalogue
@@ -775,14 +776,20 @@ export interface SetVehicleMarkResult {
  * holding nothing (not sold, no note, neither mark) is deleted;
  * otherwise the row survives, so clearing one mark never drops the
  * other. Vehicles are not checklist items, so this validates
- * against the vehicle catalogue, not the GameDatabase.
+ * against the vehicle catalogues (base + Standouts), not the GameDatabase.
  */
 export async function setVehicleMark(
   input: { itemId: string; mark: 'driven' | 'registered'; on: boolean },
   deps: { repository?: AtlasDatabase } = {},
 ): Promise<SetVehicleMarkResult> {
   const repository = deps.repository ?? atlasRepository;
-  const vehicle = VEHICLES.find((candidate) => candidate.id === input.itemId);
+  // Base models and Standouts share one write path: the id prefix
+  // says which catalogue holds it, and the non-registerable guard
+  // reads whichever record it finds (a Standout's registerable is
+  // its page fact where the page states one, else its base model).
+  const vehicle =
+    VEHICLES.find((candidate) => candidate.id === input.itemId) ??
+    STANDOUTS.find((candidate) => candidate.id === input.itemId);
   if (!vehicle) {
     return {
       ok: false,

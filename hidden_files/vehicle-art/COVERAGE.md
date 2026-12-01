@@ -193,3 +193,12 @@ Sports Car (and is not registerable — see below).
   need an in-game check; the Taxi's Vapid maker is secondary-source
   only; the 28 sellValue nulls are page-true but a WAiNK scan could
   still show a sell figure for some of them.
+
+## Phase 2 — Standouts (2026-12-01, branch `standouts-pictures`)
+
+The 281 Standout variants are covered in
+`hidden_files/vehicle-art-standouts/COVERAGE.md` (same pipeline,
+same manifest, same takedown script; coverage extended to 558 in
+`src/data/vehicle-art.generated.ts`). Standout pictures come from
+the same source (gameta.gg per-variant pages) and the same
+provenance + takedown basis as the base pictures above.

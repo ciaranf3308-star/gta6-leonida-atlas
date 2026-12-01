@@ -4,18 +4,24 @@ import { AtlasDatabase } from '../../src/db/repository';
 import { parseBackupV4, parsePersonalItemState } from '../../src/db/backup';
 import { setVehicleMark } from '../../src/features/completion/record';
 import { VEHICLES, type Vehicle } from '../../src/data/vehicles.generated';
+import { STANDOUTS, STANDOUT_TOTAL } from '../../src/data/standouts.generated';
 import {
   CAR_SUBCLASSES,
+  STANDOUT_GROUPS,
   VEHICLE_TOTAL,
+  filterStandouts,
   filterVehicles,
   isVehicleDriven,
   isVehicleRegistered,
+  standoutCounts,
   vehicleArtwork,
   vehicleCounts,
 } from '../../src/features/collections/vehicles';
 
 const drivenVehicle = VEHICLES.find((vehicle) => vehicle.registerable)!;
 const nonRegisterable = VEHICLES.find((vehicle) => !vehicle.registerable)!;
+const drivenStandout = STANDOUTS.find((standout) => standout.registerable)!;
+const nonRegisterableStandout = STANDOUTS.find((standout) => !standout.registerable)!;
 
 describe('Vehicle Hub catalogue (v0.34.4)', () => {
   it('holds 277 base models in the published category split', () => {
@@ -165,6 +171,182 @@ describe('parsePersonalItemState — drivenAt / registeredAt (v0.34.4)', () => {
         registeredAt: '2026-12-01T11:00:00.000Z',
       },
     ]);
+  });
+});
+
+describe('Standout catalogue (phase 2)', () => {
+  it('holds 281 variants in the 25 published themed groups', () => {
+    expect(STANDOUT_TOTAL).toBe(281);
+    expect(STANDOUTS).toHaveLength(281);
+    expect(STANDOUT_GROUPS.map((option) => option.id)).toEqual([
+      'Ultra-Luxe',
+      'Street Racer',
+      'Stock Car',
+      'Race Bikes',
+      'Demolition Derby',
+      'Mudder',
+      'Donks',
+      'Lowriders',
+      'Hot Rods',
+      'Ripped & Shredded',
+      'Retro',
+      'All-Terrain',
+      'DriveShaft Famous',
+      'Chopper',
+      'Topper',
+      'Blinged Up',
+      'Girlypop',
+      'Patriot',
+      'Swamp Style',
+      'Leonida Man',
+      'Fine Art',
+      'Law & Order',
+      'Clout Chaser',
+      'Pedal Power',
+      'Throwback',
+    ]);
+    const expected: Record<string, number> = {
+      'Ultra-Luxe': 19,
+      'Street Racer': 17,
+      'Stock Car': 7,
+      'Race Bikes': 11,
+      'Demolition Derby': 6,
+      Mudder: 6,
+      Donks: 5,
+      Lowriders: 5,
+      'Hot Rods': 10,
+      'Ripped & Shredded': 13,
+      Retro: 20,
+      'All-Terrain': 17,
+      'DriveShaft Famous': 8,
+      Chopper: 7,
+      Topper: 6,
+      'Blinged Up': 15,
+      Girlypop: 16,
+      Patriot: 12,
+      'Swamp Style': 10,
+      'Leonida Man': 30,
+      'Fine Art': 17,
+      'Law & Order': 5,
+      'Clout Chaser': 8,
+      'Pedal Power': 6,
+      Throwback: 5,
+    };
+    for (const [group, count] of Object.entries(expected)) {
+      expect(filterStandouts(group)).toHaveLength(count);
+    }
+    expect(filterStandouts(null)).toHaveLength(281);
+  });
+
+  it('links every Standout to a base model that exists', () => {
+    const baseIds = new Set(VEHICLES.map((vehicle) => vehicle.id));
+    for (const standout of STANDOUTS) {
+      expect(standout.baseModelId).not.toBeNull();
+      expect(baseIds.has(standout.baseModelId!)).toBe(true);
+      expect(standout.whereToFind.length).toBeGreaterThan(0);
+      expect(standout.parkedSpots === null || standout.parkedSpots >= 1).toBe(true);
+    }
+    expect(new Set(STANDOUTS.map((standout) => standout.id)).size).toBe(281);
+  });
+
+  it('marks 266 Standouts registerable and 15 not (page-stated)', () => {
+    expect(STANDOUTS.filter((standout) => standout.registerable)).toHaveLength(266);
+    expect(STANDOUTS.filter((standout) => !standout.registerable)).toHaveLength(15);
+    // Every non-registerable Standout is a variant of a
+    // non-registerable base — the page fact and the base agree.
+    const baseById = new Map(VEHICLES.map((vehicle) => [vehicle.id, vehicle]));
+    for (const standout of STANDOUTS.filter((item) => !item.registerable)) {
+      expect(baseById.get(standout.baseModelId!)!.registerable).toBe(false);
+    }
+  });
+
+  it('counts Standout marks separately from base-model marks', () => {
+    expect(
+      standoutCounts([
+        { itemId: drivenStandout.id, soldAt: null, drivenAt: '2026-12-01T10:00:00.000Z' },
+        { itemId: drivenVehicle.id, soldAt: null, drivenAt: '2026-12-01T10:00:00.000Z' },
+        { itemId: nonRegisterableStandout.id, soldAt: null, registeredAt: '2026-12-01T10:00:00.000Z' },
+      ]),
+    ).toEqual({ driven: 1, registered: 1 });
+    // And the base counts never move from a Standout row.
+    expect(
+      vehicleCounts([
+        { itemId: drivenStandout.id, soldAt: null, drivenAt: '2026-12-01T10:00:00.000Z' },
+        { itemId: drivenStandout.id, soldAt: null, registeredAt: '2026-12-01T10:00:00.000Z' },
+      ]),
+    ).toEqual({ driven: 0, registered: 0 });
+    expect(standoutCounts([])).toEqual({ driven: 0, registered: 0 });
+  });
+
+  it('shows the Standout picture always: photo beats bundled, bundled beats empty', () => {
+    const bundled = vehicleArtwork(drivenStandout, null);
+    expect(bundled.kind).toBe('bundled');
+    if (bundled.kind === 'bundled') {
+      expect(bundled.url).toContain('assets/vehicles/');
+      expect(bundled.url).toContain(drivenStandout.id.replace('standout:', ''));
+    }
+    expect(vehicleArtwork(drivenStandout, 'blob:player-photo')).toEqual({
+      kind: 'photo',
+      url: 'blob:player-photo',
+    });
+    const noArt = { ...drivenStandout, id: 'standout:no-such-variant' };
+    expect(vehicleArtwork(noArt, null)).toEqual({ kind: 'empty' });
+  });
+});
+
+describe('setVehicleMark — Standouts (phase 2)', () => {
+  let db: AtlasDatabase;
+  beforeEach(() => {
+    db = new AtlasDatabase(`standout-test-${crypto.randomUUID()}`);
+  });
+  afterEach(async () => {
+    await db.delete();
+  });
+  const deps = () => ({ repository: db });
+
+  it('marks Driven + Registered on a Standout, independently, surviving a reopen', async () => {
+    const driven = await setVehicleMark(
+      { itemId: drivenStandout.id, mark: 'driven', on: true },
+      deps(),
+    );
+    expect(driven.ok).toBe(true);
+    expect(isVehicleDriven(driven.state)).toBe(true);
+    const registered = await setVehicleMark(
+      { itemId: drivenStandout.id, mark: 'registered', on: true },
+      deps(),
+    );
+    expect(registered.ok).toBe(true);
+    expect(isVehicleRegistered(registered.state)).toBe(true);
+    db.close();
+    await db.open();
+    const reloaded = await db.getPersonalItemState(drivenStandout.id);
+    expect(reloaded?.drivenAt).not.toBeNull();
+    expect(reloaded?.registeredAt).not.toBeNull();
+  });
+
+  it('refuses Registered on a non-registerable Standout and writes nothing', async () => {
+    const result = await setVehicleMark(
+      { itemId: nonRegisterableStandout.id, mark: 'registered', on: true },
+      deps(),
+    );
+    expect(result.ok).toBe(false);
+    expect(result.code).toBe('validation');
+    expect(await db.getPersonalItemState(nonRegisterableStandout.id)).toBeUndefined();
+    const driven = await setVehicleMark(
+      { itemId: nonRegisterableStandout.id, mark: 'driven', on: true },
+      deps(),
+    );
+    expect(driven.ok).toBe(true);
+  });
+
+  it('refuses an unknown Standout id and writes nothing', async () => {
+    const result = await setVehicleMark(
+      { itemId: 'standout:no-such-variant', mark: 'driven', on: true },
+      deps(),
+    );
+    expect(result.ok).toBe(false);
+    expect(result.code).toBe('validation');
+    expect(await db.loadPersonalItemStates()).toEqual([]);
   });
 });
 
