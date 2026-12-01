@@ -115,8 +115,33 @@ runs on manual dispatch / weekly (`.github/workflows/tiles.yml`).
 ## Deploy
 
 Deploys go to GitHub Pages via the `gh-pages` branch from a
-verified local build (`dist/` rsynced into the `gh-pages`
-worktree). `main` is never deployed from this fork.
+verified local build. Deploy with the ship script — never hand-roll the
+rsync — from the ship worktree, after building with the subpath base:
+
+```sh
+ATLAS_BASE_PATH=/gta6-leonida-atlas/ pnpm build
+node scripts/ship-deploy.mjs --version vX.Y.Z --message "what changed"
+```
+
+The script rsyncs `dist/` into the `gh-pages` worktree (`~/workspace/
+gh-pages-worktree`), commits + pushes, then verifies live. It guards the
+two ship failures from 2026-12-01: it refuses a build whose `index.html`
+lacks the `/gta6-leonida-atlas/` base path (v0.34.2 shipped with base `/`
+and no fresh load could run JS), and it refuses a `dist/` without exactly
+31,528 graded tiles. It retains every hashed asset referenced by any
+`index.html` in gh-pages history (a cached shell four versions old was
+proven live on a real device, so N-1/N-2 retention is not enough):
+before rsync it snapshots the full-history set from gh-pages git history,
+after rsync it restores anything deleted, byte-exact and hash-verified.
+The post-deploy check curls the served shell's own asset URLs as a
+browser resolves them, the previous shells' entry bundles (all must still
+be 200), and the tile count. `main` is never deployed from this fork.
+
+Verify a live deploy without deploying anything:
+
+```sh
+node scripts/ship-deploy.mjs --check-only
+```
 
 ## Releases
 
