@@ -8,11 +8,14 @@
  * agree: every manifest record has a file on disk under
  * public/assets/other-collectibles/ with the recorded bytes + sha256,
  * every generated file record matches its manifest record, and all
- * 17 non-card items are covered (0 missing). This is the static half
- * of the card-art probe (scripts/check-v0337-cardart.mjs covers the
- * browser half for cards); the browser proof for these 17 is the
- * collections probe, which collects a watch and a meditation and
- * checks their pictures load.
+ * 79 in-scope non-card items are accounted for (61 with art, 18 with
+ * no published picture anywhere — the 18 unpicturable style
+ * magazines; see hidden_files/other-collectibles-art/COVERAGE.md).
+ * This is the static half of the card-art probe
+ * (scripts/check-v0337-cardart.mjs covers the browser half for
+ * cards); the browser proof for these items is the collections
+ * probe, which collects a watch and a meditation and checks their
+ * pictures load.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -55,12 +58,12 @@ else {
   console.log(
     `coverage: ${coverage[1]} items with art / ${coverage[2]} front / ${coverage[3]} back-only / ${coverage[4]} missing`,
   );
-  if (Number(coverage[4]) !== 0) failures.push(`missing items: ${coverage[4]}`);
-  if (Number(coverage[1]) !== 17) failures.push(`expected 17 items with art, got ${coverage[1]}`);
+  if (Number(coverage[4]) !== 18) failures.push(`missing items: ${coverage[4]} (expected 18)`);
+  if (Number(coverage[1]) !== 61) failures.push(`expected 61 items with art, got ${coverage[1]}`);
 }
 if (failures.length > 0) {
   console.error('OTHER-COLLECTIBLES-ART CHECK FAILED:');
   for (const f of failures) console.error(`- ${f}`);
   process.exit(1);
 }
-console.log('OTHER-COLLECTIBLES-ART CHECK PASSED — 17/17 bundled, all files on disk, all referenced.');
+console.log('OTHER-COLLECTIBLES-ART CHECK PASSED — 61/79 bundled, 18 honestly missing, all files on disk, all referenced.');

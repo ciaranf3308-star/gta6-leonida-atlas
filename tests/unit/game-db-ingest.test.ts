@@ -234,8 +234,9 @@ describe('game-db ingest — the 480-slot checklist becomes 597 items (26 Nov 20
       (item) => item.artwork.front !== null || item.artwork.back !== null,
     );
     // v0.33.7: 264 card slots. v0.34.0: +17 non-card loot items (1
-    // watch, 10 meditations, 5 magazines, 1 scan) — 281 in all.
-    expect(withArt).toHaveLength(264 + 17);
+    // watch, 10 meditations, 5 magazines, 1 scan). Wider-collectibles
+    // lane: +44 distinct Magazines/books/comics items — 325 in all.
+    expect(withArt).toHaveLength(264 + 61);
     for (const item of withArt) {
       const cardArt = CARD_ART[item.id];
       const otherArt = OTHER_COLLECTIBLES_ART[item.id];

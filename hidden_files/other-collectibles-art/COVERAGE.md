@@ -1,6 +1,307 @@
 # Other-collectibles art — coverage + provenance (v0.34.0 lane, v0.34.1 crop)
 
+## Wider-collectibles lane (2026-12-01) — Magazines/books/comics, row by row
+
+Scope: the Magazines/books/comics group (127 fbrito pins + 5 loot
+magazines = 132 rows). The 5 loot magazines were already pictured in
+v0.34.0; this lane classifies the 127 fbrito pins, row by row.
+
+**The classification.** PowerPyx's magazines guide establishes the
+ground truth: 27 unique Magazines/Books/Comics titles, "multiple
+spots to find and read most items, and they only need to be read
+once to count toward completion". The fbrito "1/2/3" numbers are
+spot/issue numbers for the same title, NOT distinct checklist items.
+A **distinct item** is a distinct in-game readable title / style /
+tattoo design / book. One bundled file per distinct item, mapped to
+ONE owning pin (the lowest-numbered pin for that item — the
+guide-spot matching proved unreliable, so the owning pin is by
+number, not by guide spot). Repeat-spot pins of the same item are
+**covered-by-tier**: recorded here and in `research.json`, no
+duplicate picture bundled. Aggregate rack pins are NOT distinct
+items.
+
+**Arithmetic — 127 pins = 62 distinct owning pins + 62
+covered-by-tier pins + 3 not-distinct items.** TOTAL_ITEMS is now
+79 (17 original + 62). Coverage after this lane: **61 with art /
+61 front / 0 back-only / 18 missing of 79, 61 files** (5,036,205
+bytes total). The 18 missing are ALL style magazines with no usable
+published picture anywhere (see below).
+
+**This lane does NO crop** — every file is the published original,
+bundled as-is (all PowerPyx files are full-size 1920×1080). The
+v0.34.1 crop is a separate presentation step. The 2 VicePulse files
+arrived as `.webp` and were converted to `.jpg` (format only, PIL
+quality 95) because the test requires `.jpg`; `research.json`
+records the staged `.webp` originals' bytes + sha256, the manifest
+records the converted `.jpg`.
+
+### The 44 newly pictured items (one owning pin each)
+
+#### 20 readable titles — PowerPyx held-up cover (last image of each guide section)
+
+| Item | Owning pin | What the picture shows |
+| --- | --- | --- |
+| Orca | magazine-035 | Held-up cover: ORCA — A Whole Different Animal, Robert Gray & Travis Cole, "100,000+ copies sold" |
+| Dicked Down in Deep Space | magazine-039 | Held-up cover: DICKED DOWN IN DEEP SPACE: AN ALIEN LOVE SAGA, Benjamin Williams, UFO cover |
+| ¡BOMBAZO! | magazine-011 | Held-up cover: issue 2342, ¡AMOR CIEGO!, 247 – Hamlet rack |
+| Body Copy | magazine-010 | Held-up cover: issue 79, Beast Mode / Pump Action America, 247 – Hamlet rack |
+| Law & Litigation | magazine-065 | Held-up cover: Law & Litigation In Leonida, 4th ed., Patrick Swifte |
+| Two Pricks in the Bush | magazine-057 | Held-up cover: Tiffany Pussoir, pink cover |
+| Driveshaft | magazine-004 | Held-up cover: issue 193, The Deviant, yellow car, Xero Food Mart – Southside rack |
+| PÊCHE | magazine-016 | Held-up cover: issue 69, Trisha Cortez cover |
+| Passion B.C. | magazine-056 | Held-up cover: PASSION B.C., Eloise Vermeulen |
+| Ratface | magazine-105 | Held-up cover: issue 1, Vermin Vigilante, ED Comics $1.25 #496 March, Ron Stop 'N' Snack – Little Cuba rack |
+| Ashes of Glory | magazine-040 | Held-up cover: ASHES OF GLORY, Jacob Jordan Alexander |
+| Lights, Camera, Affirmative Action | magazine-061 | Held-up cover: LIGHTS, CAMERA, AFFIRMATIVE ACTION, Camila Fuentes |
+| Children of Wizard Wang | book-swap-009 | Held-up cover: CHILDREN OF WIZARD WANG, Brenton Marshall, Dr Froogal |
+| Lethal By Design | magazine-041 | Held-up cover: LETHAL BY DESIGN, Tom Everett, A Liberty City Memoir, pistol-blueprint cover |
+| Endowed | magazine-007 | Held-up cover: issue 27, The Investment Issue |
+| 11:59 | magazine-002 | Held-up cover: issue 137, Survivalist Culture, Eager Beaver Express rack |
+| Foiled | magazine-008 | Held-up cover: issue 329, America's Most Abducted Man, Skunk Ape, Eager Beaver rack |
+| Manly Gaze | magazine-003 | Held-up cover: issue 36, Legally for Ladies! July 1982, barn loft |
+| The Cowboy's Prayer | magazine-030 | Held-up cover: THE COWBOY'S PRAYER IS TO DIE YOUNG, Elijah G. Rubens, 50¢, Jacob's Tavern |
+| Trigger Happy | magazine-001 | Held-up cover: issue 99, #1 Firearms Magazine in America, Bad Bitch Edition |
+
+Every pick was visually confirmed from a contact sheet — never
+trusted numbering alone. Section pattern throughout the guide: maps
+→ spot/rack shot → held-up cover. All shots carry the POWERPYX.COM
+watermark (same as the v0.34.0 files, bundled as-is).
+
+#### 7 book swaps — PowerPyx held-up book (last image of each swap section)
+
+| Swap | Owning pin | What the picture shows |
+| --- | --- | --- |
+| #1 The Wizard's Ruin: Loud Clap of the Night | book-swap-006 | Held-up book: THE WIZARD'S RUIN, Pick Your Path: Fantasy, H. C. Griggs, Watson Bay box |
+| #2 Killer Prom | book-swap-010 | Held-up book: KILLER PROM, Pick Your Path: Horror, frog box, Key Lento |
+| #3 Thighlander: A Tale of True Scotsmen | book-swap-005 | Held-up book: THIGHLANDER, Pick Your Path: Romance, Southside box |
+| #4 Goodnight, Dollface, Goodnight | book-swap-003 | Held-up book: GOODNIGHT, DOLLFACE, GOODNIGHT, Pick Your Path: Mystery, lighthouse box, Vespucci Island |
+| #5 Outback Gas Junkie | book-swap-002 | Held-up book: OUTBACK GAS JUNKIE, Pick Your Path: Survival, mushroom box, Waning Sands |
+| #6 Humanity vs Space | book-swap-001 | Held-up book: HUMANITY VS SPACE, Pick Your Path: Sci-Fi, boat box, Ambrosia |
+| #7 Badlands Revenge: Ride Like Hell | book-swap-004 | Held-up book: BADLANDS REVENGE, Pick Your Path: Western, coffin box, Capri |
+
+The fbrito titles are generic "Book Swap N", scrambled vs PowerPyx;
+the mapping is by PowerPyx swap number ↔ fbrito pin position/region.
+book-swap-007 was already held as a duplicate of book-swap-010
+(Killer Prom, 6.1u).
+
+#### 14 magazine tattoos — PowerPyx studio shot of the unlocked design
+
+The tattoos guide publishes NO held-up shot of the magazine itself;
+its pattern is maps → spot shot (Lucia scanning, "Magazine Tattoos
+N/17" + "TATTOOS / \<name\>" toast) → studio shots of the unlocked
+design. The bundled picture is the **last image in display order**
+(the studio shot), uniform with the magazines rule. `how` =
+"tattoo". Each manifest note names the second design for two-design
+items and states the guide publishes no held-up shot of the magazine
+itself.
+
+| Tattoo | Owning pin | What the picture shows |
+| --- | --- | --- |
+| #1 Freedom Raft | magazine-050 | THE FREEDOM RAFT $565, right arm, Jason |
+| #2 Backyard Wrestler Belt & Luchadora | magazine-051 | LUCHADORA $1,580, left arm, Lucia (belt $2,270 torso also unlocked) |
+| #3 Humanatee & Seductive Mermaid | magazine-064 | SEDUCTIVE MERMAID $2,130, back left leg, Jason (Humanatee $2,135 also unlocked) |
+| #4 Vice City Monster Sculpture | magazine-111 | VICE CITY MONSTER SCULPTURE $2,360, right arm, Jason; spot shot shows the magazine by a broken chair under the Neptune Rises bridge |
+| #5 Tower Tarot & High Priestess | magazine-086 | THE HIGH PRIESTESS TAROT $1,350, back left leg, Jason (Tower Tarot $1,350 also unlocked); spot: Hoffman Observatory mattress |
+| #7 Tee'd Off Dino | magazine-047 | TEE'D OFF DINO $1,190, torso, Lucia; spot: Dino Golf stone tables |
+| #8 Bridge to Enlightenment | magazine-062 | THE BRIDGE TO ENLIGHTENMENT $1,315, left arm, Jason; spot: homeless camp under the wooden bridge, yellow tent |
+| #9 Circle of Hell Skull | magazine-042 | CIRCLES OF HELL SKULL $410, head & neck, Lucia |
+| #10 Home Sweet Home | magazine-031 | HOME STREET HOME $1,710, right arm, Jason; spot: trailer, Butternut Road |
+| #11 Glide or Die Hovercraft | magazine-044 | GLIDE OR DIE HOVERCRAFT $780, torso, Lucia; spot: deck chairs at the crashed hovercraft, Borrachero Sound island |
+| #12 Beached Cargo | magazine-073 | BEACHED CARGO $1,540, right leg, Jason; spot: blue container, Wreck of the Meerwunder |
+| #13 Wandering Cowboy & Cowgirl | magazine-096 | WANDERING COWGIRL $1,110, right arm, Lucia (Cowboy $1,110 also unlocked); spot: Bonanza church |
+| #16 Graffiti Point | magazine-055 | GRAFFITI POINT $1,655, right arm, Lucia; spot: fire-watch tower quarters, Mount Kalaga |
+| #17 Even Death & One Life, One Love | magazine-066 | EVEN DEATH CAN'T PART US $1,710, back right leg, Jason (One Life, One Love $1,710 also unlocked); spot: red tent, Lover's Rock |
+
+Three tattoo designs have NO fbrito pin at all (out of scope, noted
+here): #6 Men From Mars & Women From Venus (Ambrosia, Spaceship
+House yard), #14 Zombie Deer (Grayson, foreclosed Benson office),
+#15 Fairyland Forest Gnome (SR-73 S-curve, abandoned trailer roof).
+
+#### 2 style magazines — VicePulse community screenshots
+
+| Item | Owning pin | What the picture shows |
+| --- | --- | --- |
+| Square Goatee (Jason) | magazine-034 | Jason from behind in the trailer; the magazine lies on the bed, bearded-man cover visible. Best published shot of the pickup. Cross-confirmed by the space4games style-guide hero, which shows the SAME trailer bedroom (same dresser, laundry basket, green bedspread) with Lucia and the same magazine on the bed + WAiNK alert. The hero is NOT separately bundled (same magazine). |
+| Dazzle (Lucia hairstyle) | magazine-053 | The Dazzle magazine lying on the round ottoman at the Capri spot (3rd floor); magazine small in frame, glossy cover + barcode visible — best published shot found. Which hairstyle it unlocks is unknown. |
+
+#### 1 scrapbook — Middle East Gamer
+
+| Item | Owning pin | What the picture shows |
+| --- | --- | --- |
+| Martha and Lyle's Scrapbook | magazine-110 | The open scrapbook held in hands: "LEONIDA LOVEBIRDS STRIKE AGAIN" newspaper cutting with Martha and Lyle photos, taped photo on the right page, heart doodle. (Bonnie & Clyde easter egg — the scrapbook in the trunk of Martha's Vamos in the abandoned shed, Bonanza.) |
+
+### The 62 covered-by-tier pins (no duplicate picture bundled)
+
+Repeat spots of an already-pictured item. The owning pin carries the
+picture; these rows show the per-kind empty copy until and unless the
+parent chooses alternative (B) below.
+
+| Covered under | Sibling pins (same item, another spot) |
+| --- | --- |
+| Orca (035) | 045 |
+| Dicked Down in Deep Space (039) | 090, 100, 104, book-swap-008 ("An Alien Love Saga" — see decision below) |
+| ¡BOMBAZO! (011) | 017, 023, 094 |
+| Body Copy (010) | 019, 026 |
+| Law & Litigation (065) | 088 |
+| Two Pricks in the Bush (057) | 095, 099 |
+| Driveshaft (004) | 013, 015, 093, 102, 070 ("DriveShaft: The Deviant") |
+| PÊCHE (016) | 022, 025, 098, 084 ("Pêche #69") |
+| Passion B.C. (056) | 058, 092, 097 |
+| Ashes of Glory (040) | 075, 081, 106, 112, 114 ("Book: Ashes of Glory") |
+| Lights Camera Affirmative Action (061) | 079, 108 |
+| Lethal By Design (041) | 109 |
+| Endowed (007) | 009, 012 |
+| 11:59 (002) | 021, 037, 087 ("11:59: Survivalist Culture") |
+| Foiled (008) | 024, 038, 048, 077 ("Foiled #329") |
+| The Cowboy's Prayer (030) | 054, 067, 069, 107 |
+| Trigger Happy (001) | 006, 029 |
+| High Rollerz (loot, pictured v0.34.0) | 014, 018, 020, 113 |
+| Off the Hook (loot, pictured v0.34.0) | 005, 028, 068 |
+| Remote Strike (loot, pictured v0.34.0) | 032, 046, 076 |
+| Help Me Help You (loot, pictured v0.34.0) | 072 |
+| Bridge to Enlightenment (062) | 078 (same camp — see decision below) |
+| Pop Star (style-007) | 033 (second spot — see decision below) |
+| Dazzle (053) | 083 (second spot, Port Gellhorn pool) |
+
+### The 3 not-distinct items (not items at all)
+
+| Pin | Why it is not a distinct item |
+| --- | --- |
+| magazine-063 "Magazine rack: 247 – Hamlet" | Aggregate rack holding ¡BOMBAZO!, Special Friends Force and Body Copy — the titles are the items, the rack is not. |
+| magazine-103 "Magazines (Emerald Springs 24/7)" | Aggregate rack holding two unknown magazines. |
+| comics-002 "Un Extraño Rescate" | NOT a comic — the Alien Rescue easter egg (South Point Airfield underground lab, code 2341, alien freed). No readable comic exists. VicePulse image shows the bunker control room, 1280×720. |
+
+### The 18 missing styles (no usable published picture anywhere)
+
+PowerPyx publishes no style-magazine guide. space4games has exactly
+one hero image (reused for 034 above — the same trailer bedroom).
+GTABase is a list with no photos. wikigtavi is a map with no photos.
+game-checklists / gta6bugs are tables. Every VicePulse entry with an
+image was checked (20 staged webp files): most are 320×180 location
+thumbnails where the magazine is not discernible.
+
+| Style | Pin | Sources checked, why nothing is bundleable |
+| --- | --- | --- |
+| Mutton Chops | style-001 | VicePulse 320×180 thumbnail, magazine not discernible; no other published shot |
+| Cat Eyes (Orange Neon & Purple) | style-002 | VicePulse 320×180 thumbnail, magazine not discernible; no other published shot |
+| Smokey Blue | style-003 | VicePulse 320×180 thumbnail, magazine not discernible; no other published shot |
+| Pixie Cut | style-004 | No VicePulse image (404 both URL patterns); no other published shot |
+| Lumberjack | style-005 | No VicePulse image (404 both URL patterns); no other published shot |
+| Rose Buzz Cut | style-006 | VicePulse image is a photograph of a TV screen, not a game shot of the magazine |
+| Pop Star | style-007 | No VicePulse image (404 both URL patterns); no other published shot |
+| Red Braided Cornrows | magazine-036 | No VicePulse image; wikigtavi map only (#86: on the circular building, Waink-scannable) |
+| Sunset Blush | magazine-049 | No VicePulse image; wikigtavi map only (#80: atop the bed, Waink-scannable) |
+| Beard Style (unnamed) | magazine-052 | No VicePulse image; which beard style it unlocks is unresolved (see decision below) |
+| Cowboy Horseshoe Mustache | magazine-059 | No VicePulse image; no published photograph anywhere |
+| Tiger Eyes / Pout | magazine-060 | No VicePulse image; no published photograph anywhere |
+| Diamond Adorned Pink Cat Eye | magazine-071 | No VicePulse image; identified by elimination (only Belville Lucia make-up style) |
+| Black Ear Web Buzz Cut | magazine-074 | No VicePulse image; no published photograph anywhere |
+| Light Blonde Wavy Spikes | magazine-080 | VicePulse 320×180 thumbnail, magazine not discernible; no other published shot |
+| Gothic Garnet | magazine-082 | VicePulse 320×180 thumbnail, magazine not discernible; no other published shot |
+| Floral Bun | magazine-085 | VicePulse 320×180 thumbnail, magazine not discernible; no other published shot |
+| Van Dyke | magazine-089 | No VicePulse image for this spot; the duplicate spot's image (magazine-091, same shopping centre) shows a person by a fence with no magazine visible |
+
+6 Lucia styles and several Jason styles have NO fbrito row at all
+(High Bun & MyMy Clip, Lilac-Brown 90s Beachy Waves, 80s Pop
+Shimmer, Rose High Twin Buns, Spiky Bun & Framing, Green & Red
+Shards, Hipster Mustache, Rainbow Leopard, Blonde-Brown Side Part
+Curtains, Platinum Undercut Mullet) — out of scope for this lane,
+noted here so the gap is visible.
+
+### Decisions taken on ambiguous rows
+
+- **magazine-062 vs magazine-078 (Bridge to Enlightenment).**
+  GameSpot's tattoos guide: "As you approach the wooden bridge,
+  exit your vehicle and look underneath it. You'll see several tents
+  for the homeless. The item is near the yellow tent." The Bridge to
+  Enlightenment magazine IS under the bridge by the yellow tent —
+  062 and 078 are the same magazine at the same camp (~26u apart).
+  Owning pin 062 (lowest-numbered), 078 covered-by-tier.
+- **magazine-033 (Abismo Key) vs style-007 (Pop Star).** VicePulse
+  page for 033: "Outside the staff-only door, next to a chair. Scan
+  it to unlock a make-up style for Lucia" — matches space4games'
+  Pop Star location exactly ("beside the chair by the staff
+  entrance"); GTABase lists TWO Pop Star entries (#1 staff-only door
+  chair, #2 back-of-house chair). Covered-by-tier as a second Pop
+  Star spot (owning pin style-007), with the uncertainty recorded:
+  if a future guide names a distinct Abismo Key style, re-open.
+- **book-swap-008 ("Book: An Alien Love Saga").** Full title is
+  "Dicked Down in Deep Space: An Alien Love Saga" by Benjamin
+  Williams (gta6map.net wiki; the held-up Dicked Down cover carries
+  the subtitle). It sits ~13u from magazine-090 "Book: Dicked Down
+  in Deep Space" — same physical book, duplicate spot. Covered
+  under Dicked Down (owning pin 039).
+- **magazine-041 (Lethal by Design) vs magazine-026 (Body Copy 1).**
+  ~16u apart on the same Key Lento rack; gtatown calls both
+  "magazine-body-copy-1". The held-up shots prove two different
+  books (Body Copy issue 79; Lethal By Design by Tom Everett) in
+  Jason's house — both titles kept; Body Copy owning pin 010,
+  Lethal owning pin 041.
+- **magazine-052 "Beard Style" (Key Lento).** VicePulse: "On the
+  bed: read it to unlock a new beard style" (wikigtavi #71 same).
+  Which beard style is UNRESOLVED — the only unplaced Jason beard
+  style is Hipster Mustache (Tequesta per space4games), which does
+  not fit Key Lento, and 034 is already Square Goatee ("Inside the
+  trailer, on the bed"). Distinct item, style name unknown, no
+  published picture → stays empty.
+- **gtatown cross-ref slugs are nearest-neighbour, NOT identity.**
+  `scripts/fbrito-collectibles-manifest.json` maps fbrito 130 ↔
+  gtatown 94 with ≤10u agreement on 83, ≤100u on 18 — e.g.
+  magazine-065 "Law & Litigation" → gtUrl "magazine-bombazo-2",
+  magazine-072 "Help Me Help You" → "magazine-foiled-2",
+  magazine-040 "Ashes of Glory" → "magazine-off-the-hook-1". They
+  were NOT used to re-label pins.
+- **2 PowerPyx titles have no row in the app** (out of scope):
+  Special Friends Force (#7) and The Johnsons (#22). wikigtavi-only
+  titles with no fbrito pin: "The Fornicator, ED Comics", "Are You
+  Manifesting?", "The Johnsons Halloween Special".
+
+### Alternative (B) — flagged for the parent, NOT taken
+
+Decision (A), above — one owning pin per distinct item, siblings
+covered-by-tier — is what the task text defines, and the watches
+lane set the same precedent. Under (A), **83 of the 127 rows still
+show the per-kind empty copy** (62 repeat spots + 18 missing styles
++ 3 not-distinct). Alternative (B): share the owning pin's file
+across ALL pins of the same title, so every repeat spot shows the
+picture (21 rows would stay empty: 18 styles + 3 not-distinct). A
+held-up cover genuinely depicts the title, so (B) is defensible
+under the task's sharing clause ("unless the image genuinely
+depicts both, record the reason") — but it needs the test's "no two
+items share one image" assertion and the check script revisited, and
+it changes what "covered-by-tier" means. The user's words were "all
+images for all collectables" — if he wants every row pictured, (B)
+is the follow-up. This lane ships (A) as instructed.
+
+### Sources (this lane)
+
+- **PowerPyx** (`powerpyx.com`, 41 files): all-magazines-books-
+  comics-locations (20 held-up covers), all-book-swap-locations
+  (7 held-up books), all-magazine-tattoos-locations (14 studio
+  shots of the unlocked designs). Full-size 1920×1080 originals
+  (guide thumbnails are 300×169; the full files exist at the same
+  URL minus the `-300x169` suffix). Two swap files were transient
+  404s on first fetch and 200 on direct retry — same URLs, same
+  files.
+- **VicePulse** (`vicepulse.games`, 2 files): community map
+  screenshots for magazine-034 (960×720) and magazine-053
+  (320×180). Two URL patterns exist
+  (`/images/leonida/gta6-<id>.webp` and
+  `/images/leonida/<id>.webp`); the no-prefix retries recovered
+  034, 044, 042, 031 and comics-002. Most VicePulse images are
+  320×180 location thumbnails where the magazine is not
+  discernible — checked, not bundled (see the missing table; the
+  checked alternatives are noted in `research.json`).
+- **Middle East Gamer** (`middleeastgamer.com`, 1 file): Bonnie and
+  Clyde easter egg guide, image 4 — the open scrapbook, 1600×900.
+
+Full per-item provenance (source site, source page, image URL, bytes,
+sha256, confirmation note) lives in `research.json` next to this
+file; the 18 not-found style records are there too (`found: false`,
+note naming the sources checked).
+
 ## v0.34.1 crop (this lane)
+
 
 All 17 files were 16:9 (1920×1080 or 1280×720, aspect 1.78) — the
 v0.34.0 report's "four" was wrong; the audit for this lane
@@ -65,15 +366,19 @@ plus its source site, source page URL and the image's own URL.
 Takedown is `scripts/remove-other-collectibles-art.mjs` (--ids or
 --all --yes).
 
-## Coverage — 17 front / 0 back-only / 0 missing of 17
+## Coverage — 61 front / 0 back-only / 18 missing of 79
 
-17 files bundled, 1,791,882 bytes total (v0.34.0 shipped 1,352,807
-bytes of original JPEGs; v0.34.1 re-encoded the 9 cropped files at
-quality 92, which is why the total grew while the pixel counts
-shrank — no upscaling, no downscaling was needed). A collected item
-shows its picture; an item with nothing stays the honest empty
-silhouette, and uncollected items never show art, even when the item
-has it.
+61 files bundled, 5,036,205 bytes total. The v0.34.0/v0.34.1
+history: 17 files, 1,791,882 bytes (v0.34.0 shipped 1,352,807 bytes
+of original JPEGs; v0.34.1 re-encoded the 9 cropped files at quality
+92, which is why the total grew while the pixel counts shrank — no
+upscaling, no downscaling was needed). The wider-collectibles lane
+(2026-12-01, section at the top of this file) added 44 files for the
+62 distinct Magazines/books/comics items; the 18 missing are the
+style magazines with no usable published picture anywhere. A
+collected item shows its picture; an item with nothing stays the
+honest empty silhouette, and uncollected items never show art, even
+when the item has it.
 
 | Item | Kind | Source | What the picture shows |
 | --- | --- | --- | --- |
@@ -97,13 +402,15 @@ has it.
 
 ## Sources
 
-- **PowerPyx** (`powerpyx.com`, 16 files): Hit Kingpin Bowling
+- **PowerPyx** (`powerpyx.com`, 57 files): Hit Kingpin Bowling
   walkthrough (watch pickup shot), all-meditation-spot-locations
   (10 in-world spot shots — the character at the mat with the
   MEDITATE prompt visible, never the map shots), all-magazines-books-
   comics-locations (5 held-up reading shots with the cover/title
-  legible). The guide text only exposes 300×169 thumbnails, but the
-  full 1920×1080 files exist at the same URL minus the `-300x169`
+  legible, plus 20 more held-up covers, 7 held-up book-swap books
+  and 14 tattoo studio shots from the wider-collectibles lane). The
+  guide text only exposes 300×169 thumbnails, but the full
+  1920×1080 files exist at the same URL minus the `-300x169`
   suffix; all staged PowerPyx files are the full-size originals.
   The guide's file numbering is shuffled (water wheel = spot-7,
   jutting cliff = spot-5, waterfall = spot-6); the mapping is by the
@@ -115,14 +422,33 @@ has it.
   guide (Wonder Whale sculpture at night). The guide's second shot
   for the scan is only a map. The image URL was recovered from the
   guide's page HTML (`surfside-dr-collectibles-4.large.jpg`).
+- **VicePulse** (`vicepulse.games`, 2 files): community map
+  screenshots for the Square Goatee (magazine-034, 960×720) and
+  Dazzle (magazine-053, 320×180) style magazines — see the lane
+  section at the top of this file.
+- **Middle East Gamer** (`middleeastgamer.com`, 1 file): Bonnie and
+  Clyde easter egg guide — the open Martha and Lyle scrapbook
+  (magazine-110), 1600×900.
 
 Full per-item provenance (source site, source page, image URL, bytes,
 sha256, confirmation note) lives in `research.json` next to this file.
 
 ## Zero-coverage list
 
-Empty. All 17 non-card collectibles have a published picture: 17 of
-17. There is no zero-coverage item in this lane.
+18 items, ALL style magazines with no usable published picture
+anywhere (see the lane section at the top of this file for the
+per-row sources checked): Mutton Chops (style-001), Cat Eyes
+(style-002), Smokey Blue (style-003), Pixie Cut (style-004),
+Lumberjack (style-005), Rose Buzz Cut (style-006), Pop Star
+(style-007), Red Braided Cornrows (magazine-036), Sunset Blush
+(magazine-049), Beard Style, unnamed (magazine-052), Cowboy
+Horseshoe Mustache (magazine-059), Tiger Eyes / Pout
+(magazine-060), Diamond Adorned Pink Cat Eye (magazine-071), Black
+Ear Web Buzz Cut (magazine-074), Light Blonde Wavy Spikes
+(magazine-080), Gothic Garnet (magazine-082), Floral Bun
+(magazine-085), Van Dyke (magazine-089). They stay the honest empty
+silhouette with the per-kind copy "No published picture for this
+magazine yet".
 
 ## Presentation rules (enforced in code)
 
@@ -161,25 +487,48 @@ Empty. All 17 non-card collectibles have a published picture: 17 of
   rebuilds.
 - `scripts/build-other-collectibles-art.mjs` — manifest → generated
   file. Separate from the card builder on purpose: the card builder
-  hardcodes TOTAL_SLOTS=480, and mixing these 17 non-cards in would
+  hardcodes TOTAL_SLOTS=480, and mixing these 79 non-cards in would
   corrupt the card counts.
 - `scripts/remove-other-collectibles-art.mjs` — takedown (--ids /
   --all --yes).
 - `scripts/check-other-collectibles-art.mjs` — static check: manifest
-  ↔ generated file ↔ files on disk (bytes + sha256), 17/17.
+  ↔ generated file ↔ files on disk (bytes + sha256), 61/79 bundled,
+  18 honestly missing.
 - `hidden_files/other-collectibles-art/research.json` — the per-item
   research (source site/page/image URL, bytes, sha256, confirmation
   note).
 - `hidden_files/other-collectibles-art/RESEARCH.md` — the research
   write-up (what each picture shows, the PowerPyx full-size note,
   the Push Square URL recovery, the unchosen candidates).
-- `hidden_files/other-collectibles-art/staged/` — the 17 staged
-  finals as downloaded (not committed — the bundled copies under
+- `hidden_files/other-collectibles-art/staged/` — the staged
+  originals as downloaded (not committed — the bundled copies under
   `public/assets/other-collectibles/` are the shipped artifacts, and
-  the manifest records their bytes + sha256).
+  the manifest records their bytes + sha256). 206 files: the 61
+  bundled originals plus the checked candidates that were NOT
+  bundled (VicePulse thumbnails, duplicate-spot shots, the
+  space4games hero) and the full PowerPyx guide sets the picks were
+  chosen from.
 - `hidden_files/other-collectibles-art/COVERAGE.md` — this file.
 - `hidden_files/other-collectibles-art/tools/crop-wide.mjs` — the
   v0.34.1 crop tool (subject bounds measured from the source images,
   3% margin, 0.4–0.95 aspect guard, idempotent). Adapted from the
   card lane's `hidden_files/v0337-cardart/tools/crop-wide.mjs`,
   which it does not modify.
+- `hidden_files/other-collectibles-art/tools/bundle-wider-collectibles.mjs`
+  — the wider-collectibles bundler: copies the 44 visually confirmed
+  picks from `staged/` into `public/assets/other-collectibles/`
+  (originals as-is; the 2 VicePulse `.webp` files converted to `.jpg`,
+  format only), appends the manifest records with bytes + sha256.
+- `hidden_files/other-collectibles-art/tools/download-candidates.sh`
+  — the wider-collectibles downloader (PowerPyx full-size originals,
+  VicePulse both URL patterns, Middle East Gamer scrapbook).
+- `hidden_files/other-collectibles-art/tools/contact-sheets.py` —
+  builds the 24 visual-confirmation contact sheets in `sheets/`
+  (PIL; ImageMagick is not installed in this sandbox).
+- `hidden_files/other-collectibles-art/tools/update-research-json.py`
+  — appends the lane's 44 found + 18 not-found records to
+  `research.json` (staged bytes/sha256; pin titles read from the
+  pins file; pick mapping parsed from the bundler).
+- `scripts/check-wider-collectibles.mjs` — the phone probe for this
+  lane (390px, port 4340): one pictured item per kind + one
+  covered-by-tier repeat spot + one missing style, 25 checks.

@@ -15,12 +15,12 @@
  *     map game-db.ts overlays onto a loot (non-card) item whose own
  *     artwork is null,
  *   - OTHER_COLLECTIBLES_ART_COVERAGE: the honest counts (with art /
- *     missing of the 17 non-card collectibles).
+ *     missing of the 79 in-scope non-card collectibles).
  *
  * This is deliberately a SEPARATE manifest + builder from the card
  * art lane (scripts/build-card-art.mjs): the card builder hardcodes
  * TOTAL_SLOTS=480 and derives card coverage from it, so mixing these
- * 17 non-cards in would corrupt those counts.
+ * non-cards in would corrupt those counts.
  *
  * Provenance note (standing): the art is Rockstar-owned gameplay
  * screenshots bundled in this personal app under the owner's
@@ -37,11 +37,16 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST_PATH = resolve(repoRoot, 'scripts', 'other-collectibles-art-manifest.json');
 const OUT_PATH = resolve(repoRoot, 'src', 'data', 'other-collectibles-art.generated.ts');
 
-// The non-card collectibles: 1 watch, 10 meditations, 5 magazines,
-// 1 WAiNK scan (lootPlaceToItem in src/domain/game-db.ts). The album's
-// own tests assert that number. This builder counts the art side only
-// and derives "missing" from it.
-const TOTAL_ITEMS = 17;
+// The non-card collectibles in scope: the original 17 (1 watch,
+// 10 meditations, 5 magazines, 1 WAiNK scan — lootPlaceToItem in
+// src/domain/game-db.ts) PLUS the 62 distinct Magazines/books/comics
+// items from the fbrito import (20 readable titles, 7 book swaps,
+// 14 magazine tattoos, 20 style magazines, 1 scrapbook — see
+// hidden_files/other-collectibles-art/COVERAGE.md for the row-by-row
+// classification: 62 owning pins, 62 covered-by-tier repeat spots,
+// 3 not distinct items). The album's own tests assert that number.
+// This builder counts the art side only and derives "missing" from it.
+const TOTAL_ITEMS = 79;
 
 const manifest = JSON.parse(readFileSync(MANIFEST_PATH, 'utf8'));
 const resolved = manifest.resolved ?? [];
@@ -93,18 +98,24 @@ const header = `/**
  * GENERATED — do not edit by hand. Rebuild with:
  *   node scripts/build-other-collectibles-art.mjs
  *
- * Bundled pictures for the 17 non-card collectibles (1 watch,
- * 10 meditations, 5 magazines, 1 WAiNK scan): one record per image
- * file, mapped to its loot item id (never guessed — an ambiguous
- * image stays unmapped). Coverage ${coverage.withFront} of
+ * Bundled pictures for the 79 in-scope non-card collectibles (the
+ * original 17: 1 watch, 10 meditations, 5 magazines, 1 WAiNK scan;
+ * plus the 62 distinct Magazines/books/comics items from the fbrito
+ * import): one record per image file, mapped to its loot item id
+ * (never guessed — an ambiguous image stays unmapped). Coverage
+ * ${coverage.withFront} of
  * ${TOTAL_ITEMS} items with a front picture, ${coverage.backOnly} with
  * a back view only, ${coverage.missing} with no published picture
  * anywhere. Per-item coverage lives in
  * hidden_files/other-collectibles-art/COVERAGE.md.
  *
  * Sources: PowerPyx (powerpyx.com — Hit Kingpin Bowling walkthrough,
- * all-meditation-spot-locations, all-magazines-books-comics-locations)
- * and Push Square (pushsquare.com — Key Lento collectibles guide).
+ * all-meditation-spot-locations, all-magazines-books-comics-locations,
+ * all-book-swap-locations, all-magazine-tattoos-locations),
+ * Push Square (pushsquare.com — Key Lento collectibles guide),
+ * VicePulse (vicepulse.games — community map screenshots for the
+ * Square Goatee and Dazzle style magazines) and Middle East Gamer
+ * (middleeastgamer.com — Bonnie and Clyde easter egg, scrapbook).
  * Every record carries its source site, its source page URL and the
  * image's own URL. The pictures are Rockstar-owned gameplay
  * screenshots bundled in this personal app under the owner's
