@@ -990,10 +990,14 @@ export function parsePersonalItemState(
     (typeof soldPrice !== 'number' || !Number.isFinite(soldPrice) || soldPrice < 0)
   )
     invalid(`${path}.soldPrice`, 'must be a number of 0 or more');
+  const note = item.note;
+  if (note !== undefined && (typeof note !== 'string' || note.length > 500))
+    invalid(`${path}.note`, 'must be text of 500 characters or fewer');
   return {
     itemId: parseId(item.itemId, `${path}.itemId`),
     soldAt,
     ...(soldPrice === undefined ? {} : { soldPrice }),
+    ...(note === undefined ? {} : { note }),
   };
 }
 

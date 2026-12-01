@@ -1,10 +1,14 @@
 /**
- * Pin verify UI (v0.33 Lane D, step 7b) — the fix log in Collections.
+ * Pin verify (v0.33 Lane D, step 7b; v0.34.0: the fix log is gone).
  *
- * The Journal renders a "Reported pins" section (newest first) with
- * the date, the card + tier, the fbrito record, and what happened:
- * Open / Resolved / Withdrawn — with Undo on open reports and
- * Report again on withdrawn ones. No reports, no section.
+ * The old Journal rendered a "Reported pins" section (newest first)
+ * with the date, the card + tier, the fbrito record, and what
+ * happened: Open / Resolved / Withdrawn — with Undo on open reports
+ * and Report again on withdrawn ones. That list is deleted. The
+ * undo now lives ON the card it concerns: an open report shows
+ * "Pin reported — tap to undo" in that card's detail, and nowhere
+ * else. A withdrawn report restores the pin, so the card shows
+ * "Not here" again; a re-pinned card shows neither.
  *
  * The PlaceDetails "Not here" button itself is NOT unit-rendered:
  * PlaceDetails pulls Leaflet at module load, which needs `window`,
@@ -23,7 +27,8 @@ import { describe, expect, it } from 'vitest';
 import { catalogueFromSnapshot } from '../../src/data/catalogue';
 import { buildGameDatabase, type PinReport } from '../../src/domain/game-db';
 import type { PersonalMatch } from '../../src/domain/album';
-import { Journal } from '../../src/features/completion/Journal';
+import { Collections } from '../../src/features/collections/Collections';
+import { openReportForItem } from '../../src/features/collections/collections';
 import { fbritoLinkForPin, pinReportStatus } from '../../src/features/completion/pin-report';
 import type { Place } from '../../src/domain/types';
 
@@ -57,28 +62,49 @@ function openReport(itemId: string, pinId: string, reportedAt: string): PinRepor
   };
 }
 
-function journalMarkup(pinReports: PinReport[], matches: PersonalMatch[] = []): string {
+function collectionsMarkup(pinReports: PinReport[], matches: PersonalMatch[] = []): string {
   const db = buildGameDatabase({ places, pinReports, matches });
-  return renderToStaticMarkup(createElement(Journal, { db }));
+  return renderToStaticMarkup(createElement(Collections, { db }));
 }
 
-describe('Journal fix log — "Reported pins"', () => {
-  it('an open report shows the card, the date, the fbrito record and Undo', () => {
-    const markup = journalMarkup([
-      openReport(EMMA_SLOT, EMMA_PIN, '2026-11-28T16:00:00.000Z'),
-    ]);
-    expect(markup).toContain('Reported pins · 1');
-    expect(markup).toContain('Emma Croydon');
-    expect(markup).toContain('(silver)');
-    expect(markup).toContain('Open — pin dropped, research queued');
-    // formatFoundDate is locale-shaped (node test env: en-US).
-    expect(markup).toContain('Nov 28, 2026');
-    expect(markup).toContain(EMMA_FBRITO_ID);
-    expect(markup).toContain('Undo — pin was right');
-    expect(markup).not.toContain('Report again');
+function cardDetailMarkup(
+  pinReports: PinReport[],
+  slotId: string,
+  setId: string,
+  matches: PersonalMatch[] = [],
+): string {
+  const db = buildGameDatabase({ places, pinReports, matches });
+  return renderToStaticMarkup(
+    createElement(Collections, {
+      db,
+      initialOpenSetId: setId,
+      initialSelectedItemId: slotId,
+    }),
+  );
+}
+
+describe('Pin reports — undo lives on the card, not in a fix log (v0.34.0)', () => {
+  it('an open report shows "Pin reported — tap to undo" on that card, and no fix-log section anywhere', () => {
+    const markup = cardDetailMarkup(
+      [openReport(EMMA_SLOT, EMMA_PIN, '2026-11-28T16:00:00.000Z')],
+      EMMA_SLOT,
+      'vice-city-club-de-futbol',
+    );
+    expect(markup).toContain('Pin reported — tap to undo');
+    expect(markup).not.toContain('Not here');
+    expect(collectionsMarkup([openReport(EMMA_SLOT, EMMA_PIN, '2026-11-28T16:00:00.000Z')])).not.toContain(
+      'Reported pins',
+    );
+    // The report is open for exactly that card.
+    const db = buildGameDatabase({
+      places,
+      pinReports: [openReport(EMMA_SLOT, EMMA_PIN, '2026-11-28T16:00:00.000Z')],
+    });
+    expect(openReportForItem(db, EMMA_SLOT)?.id).toBe(`pinrep:test-${EMMA_SLOT}`);
+    expect(openReportForItem(db, BEVERLY_SLOT)).toBeUndefined();
   });
 
-  it('a withdrawn report shows "Withdrawn — pin restored" and Report again', () => {
+  it('a withdrawn report restores the pin, so the card shows "Not here" again', () => {
     const report = openReport(EMMA_SLOT, EMMA_PIN, '2026-11-28T16:00:00.000Z');
     const withdrawn: PinReport = { ...report, status: 'withdrawn' };
     const db = buildGameDatabase({ places, pinReports: [withdrawn] });
@@ -86,13 +112,13 @@ describe('Journal fix log — "Reported pins"', () => {
     expect(db.items.get(EMMA_SLOT)?.placement).toBe('pinned');
     expect(db.items.get(EMMA_SLOT)?.locationId).toBe(EMMA_PIN);
     expect(pinReportStatus(db, withdrawn)).toBe('withdrawn');
-    const markup = renderToStaticMarkup(createElement(Journal, { db }));
-    expect(markup).toContain('Withdrawn — pin restored');
-    expect(markup).toContain('Report again');
-    expect(markup).not.toContain('Undo — pin was right');
+    expect(openReportForItem(db, EMMA_SLOT)).toBeUndefined();
+    const markup = cardDetailMarkup([withdrawn], EMMA_SLOT, 'vice-city-club-de-futbol');
+    expect(markup).toContain('Not here');
+    expect(markup).not.toContain('Pin reported');
   });
 
-  it('a re-pinned card shows "Resolved — re-pinned" with no action', () => {
+  it('a re-pinned card shows neither "Not here" nor "Pin reported" — its pin is a host pin now', () => {
     const report = openReport(EMMA_SLOT, EMMA_PIN, '2026-11-28T16:00:00.000Z');
     const reportedDb = buildGameDatabase({ places, pinReports: [report] });
     const guideAreaId = reportedDb.items.get(EMMA_SLOT)!.areaId;
@@ -111,31 +137,31 @@ describe('Journal fix log — "Reported pins"', () => {
       confirmedAt: '2026-11-28T17:00:00.000Z',
       evidenceKind: 'approximate',
     };
-    const markup = journalMarkup([report], [match]);
-    expect(markup).toContain('Resolved — re-pinned');
-    expect(markup).not.toContain('Undo — pin was right');
-    expect(markup).not.toContain('Report again');
+    const markup = cardDetailMarkup([report], EMMA_SLOT, 'vice-city-club-de-futbol', [match]);
+    expect(markup).not.toContain('Pin reported');
+    expect(markup).not.toContain('Not here');
   });
 
-  it('newest first: two reports order by reported date', () => {
-    const markup = journalMarkup([
+  it('two open reports: each card carries its own undo — no shared list', () => {
+    const reports = [
       openReport(EMMA_SLOT, EMMA_PIN, '2026-11-28T16:00:00.000Z'),
       openReport(BEVERLY_SLOT, BEVERLY_PIN, '2026-11-28T18:00:00.000Z'),
-    ]);
-    expect(markup).toContain('Reported pins · 2');
-    // Both names also appear in their set rows above the fix log,
-    // so compare inside the fix-log section only.
-    const fixLog = markup.slice(markup.indexOf('Reported pins'));
-    expect(fixLog.indexOf('Beverly')).toBeLessThan(fixLog.indexOf('Emma Croydon'));
+    ];
+    const emma = cardDetailMarkup(reports, EMMA_SLOT, 'vice-city-club-de-futbol');
+    const beverly = cardDetailMarkup(reports, BEVERLY_SLOT, 'americas-next-top-hooker');
+    expect(emma).toContain('Pin reported — tap to undo');
+    expect(beverly).toContain('Pin reported — tap to undo');
+    expect(collectionsMarkup(reports)).not.toContain('Reported pins');
   });
 
   it('no reports, no fix-log section — no empty lecture', () => {
-    const markup = journalMarkup([]);
+    const markup = collectionsMarkup([]);
     expect(markup).not.toContain('Reported pins');
+    expect(markup).not.toContain('Pin reported');
   });
 });
 
-describe('"Not here" button inputs (PlaceDetails reads these)', () => {
+describe('"Not here" button inputs (the card detail reads these)', () => {
   it('the candidate pin carries fbrito-import, a host pin does not', () => {
     const pin = places.find((place) => place.id === EMMA_PIN);
     expect(pin?.tags).toContain('fbrito-import');

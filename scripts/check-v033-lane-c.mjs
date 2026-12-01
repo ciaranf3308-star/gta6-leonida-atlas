@@ -310,7 +310,7 @@ async function clickMapPin(prefix) {
 const sheetTitle = () =>
   page.evaluate(() => document.querySelector('.place-sheet h2')?.textContent ?? '');
 
-/** Collections → Delights → "Show on map". The journal row may
+/** Collections → Delights → "Show on map". The set may
  * already be expanded (its state survives a reload), so expand
  * only when the button is not visible. */
 async function enterDrive() {
@@ -320,7 +320,7 @@ async function enterDrive() {
     name: 'Show only the Delights Dancers cards on the map',
   });
   if (!(await showBtn.isVisible())) {
-    await page.locator('.journal-set summary', { hasText: 'Delights Dancers' }).click();
+    await page.locator('.collections-set summary', { hasText: 'Delights Dancers' }).click();
     await page.waitForTimeout(800);
   }
   await showBtn.click();
@@ -528,36 +528,32 @@ try {
   );
   await page.keyboard.press('Escape');
   await page.waitForTimeout(2500);
-  // Journal row (4/5) + album cover (5/5).
+  // Collections set row (4/5) + card detail (5/5).
   await page.getByRole('button', { name: 'Collections', exact: true }).click();
   await page.waitForTimeout(1200);
-  const journalRow = await page
-    .locator('.journal-set summary', { hasText: 'Delights Dancers' })
+  const setRow = await page
+    .locator('.collections-set summary', { hasText: 'Delights Dancers' })
     .innerText()
     .catch(() => '');
   check(
-    'count identity (4/5 journal row): "0 / 18 found"',
-    journalRow.includes('0 / 18 found'),
-    journalRow,
+    'count identity (4/5 collections set row): "0 / 18 found"',
+    setRow.includes('0 / 18 found'),
+    setRow,
   );
-  await page.getByRole('button', { name: 'Album', exact: true }).click();
-  await page.waitForTimeout(1500);
-  const albumCover = await page
-    .locator('.album-set', { hasText: 'Delights Dancers' })
-    .innerText()
-    .catch(() => '');
-  check(
-    'count identity (5/5 album cover): "0 / 18 found"',
-    albumCover.includes('0 / 18 found'),
-    albumCover.slice(0, 200),
-  );
-  // Scroll the cover into view so the shot shows the fifth
-  // surface, not just the album intro above it.
-  await page
-    .locator('.album-set', { hasText: 'Delights Dancers' })
-    .scrollIntoViewIfNeeded();
+  await page.locator('.collections-set summary', { hasText: 'Delights Dancers' }).click();
   await page.waitForTimeout(800);
-  await shot('06-count-identity-album');
+  await page.getByRole('button', { name: /Vicki.*open card/i }).first().click();
+  await page.waitForTimeout(900);
+  const detailSet = await page
+    .locator('.collections-detail-set')
+    .innerText()
+    .catch(() => '');
+  check(
+    'count identity (5/5 card detail set line): "0 / 18 found"',
+    detailSet.includes('0 / 18 found'),
+    detailSet,
+  );
+  await shot('06-count-identity-detail');
 
   // ---- (a3) exit the drive: previous layer state returns ---------------
   // The banner goes, the pre-drive layers and camera come back, and

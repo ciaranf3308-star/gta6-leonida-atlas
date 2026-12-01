@@ -156,18 +156,19 @@ for (const label of ['Accept', 'Got it', 'Continue']) {
 await measure('map-clean', 'main');
 await shot('map-clean');
 
-// 2. Pin sheet — via the journal row's "Show on map" (Find routes
-// card hits to their host; the row selects the pin itself).
+// 2. Pin sheet — via a card row's "Show on map" (the row opens the
+// card detail, which carries Show on map; the location reads on the
+// row itself in plain text — no "Show where to look" tap any more).
 await navTab('Collections');
 await page.waitForTimeout(1500);
-await page.locator('.journal-set summary', { hasText: 'Vice City Club De Fútbol' }).click();
+await page.locator('.collections-set summary', { hasText: 'Vice City Club De Fútbol' }).click();
 await page.waitForTimeout(800);
-const emmaRow = page.locator('.journal-row', {
+const emmaRow = page.locator('.collections-row', {
   has: page.locator('input[aria-label="Mark Emma Croydon (silver) as collected"]'),
 }).first();
-await emmaRow.locator('button:has-text("Show where to look")').click();
-await page.waitForTimeout(600);
-await emmaRow.locator('button:has-text("Show on map")').click();
+await emmaRow.locator('.collections-row-main').click();
+await page.waitForTimeout(800);
+await page.getByRole('button', { name: 'Show on map', exact: true }).first().click();
 await page.waitForSelector('.place-sheet', { timeout: 10000 });
 await page.waitForTimeout(800);
 await measure('pin-sheet', '.place-sheet');
@@ -175,23 +176,21 @@ await shot('pin-sheet');
 await page.keyboard.press('Escape').catch(() => {});
 await page.waitForTimeout(800);
 
-// 3. Collections — journal (List) then album.
+// 3. Collections — the list, then a card detail.
 await navTab('Collections');
 await page.waitForTimeout(1500);
-await measure('collections-journal', '.journal');
-await shot('collections-journal');
-await page.locator('.collections-view-switch button:has-text("Album")').click();
-await page.waitForTimeout(1200);
-await measure('collections-album', '.album');
-await shot('collections-album');
+await measure('collections-list', '.collections');
+await shot('collections-list');
+await page.locator('.collections-set summary', { hasText: 'Vice City Club De Fútbol' }).click();
+await page.waitForTimeout(800);
+await page.locator('.collections-row', {
+  has: page.locator('input[aria-label="Mark Emma Croydon (silver) as collected"]'),
+}).first().locator('.collections-row-main').click();
+await page.waitForTimeout(800);
+await measure('collections-detail', '.collections-detail');
+await shot('collections-detail');
 
-// 4. Progress.
-await navTab('Progress');
-await page.waitForTimeout(1200);
-await measure('progress', '.completion-panel');
-await shot('progress');
-
-// 5. Ask.
+// 4. Ask.
 await navTab('Ask');
 await page.waitForTimeout(1200);
 await measure('ask-panel', '.ask-panel');

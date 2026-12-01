@@ -4,14 +4,12 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { catalogueFromSnapshot } from '../../src/data/catalogue';
 import { COMPLETION_THRESHOLDS } from '../../src/data/completion';
+import { albumSlots, isSetComplete } from '../../src/features/album/album';
 import {
-  albumCounts,
-  albumSlots,
-  isSetComplete,
-  slotMatchesFilter,
-} from '../../src/features/album/album';
-import { Album } from '../../src/features/album/Album';
-import { Journal, journalCounts } from '../../src/features/completion/Journal';
+  collectionCounts,
+  itemMatchesCollectionFilter,
+} from '../../src/features/collections/collections';
+import { Collections } from '../../src/features/collections/Collections';
 import {
   buildGameDatabase,
   categoryProgress,
@@ -62,7 +60,7 @@ function delightsId(db: GameDatabase): string {
   return set.id;
 }
 
-describe('Lane D — collections + progress logic (v0.33)', () => {
+describe('Lane D — collections + progress logic (v0.33; v0.34.0: the dashboard is gone, the log math stays)', () => {
   it('one card moves the row and the overall % per card', () => {
     const base = buildFullDb();
     const harley = [...base.items.values()].find(
@@ -136,9 +134,9 @@ describe('Lane D — collections + progress logic (v0.33)', () => {
         collectedRecord(lootOther.id, 3),
       ],
     });
-    // All three are collected, so the journal/album found counts move —
+    // All three are collected, so the collections found count moves —
     // but the card-sets row does not: no extra ever counts toward a set.
-    expect(journalCounts(db).found).toBe(3);
+    expect(collectionCounts(db).found).toBe(3);
     expect(categoryProgress(db, 'card-sets').displayed).toBe(0);
     expect(completedSetCount(db)).toBe(0);
     // The loot-joined item counts once, toward its own kind's
@@ -151,9 +149,30 @@ describe('Lane D — collections + progress logic (v0.33)', () => {
     expect(overallProgress(db).found).toBe(1);
   });
 
-  it('journal reconciliation holds with the imported pins: 2535 = 480 + 62 + 55 + 1938', () => {
+  it('a looted break-in feeds no category — Smash \'n\' Grabs stays 0 (Ruling 1, amended)', () => {
+    const base = buildFullDb();
+    const breakIn = [...base.opportunities.values()].find((opp) => opp.kind === 'break-in')!;
+    expect(breakIn).toBeDefined();
+    const looted: CompletionRecord = {
+      id: 'rec:test-breakin',
+      target: { type: 'opportunity', id: breakIn.id },
+      verb: 'looted',
+      count: 1,
+      at: '2026-11-28T00:00:00.000Z',
+      source: 'user',
+    };
+    const db = buildFullDb({ records: [looted] });
+    // The loot lands in the log (the card shows Looted ×1) but no
+    // §4.2 category counts it — Smash 'n' Grabs is for smash
+    // opportunities, not break-ins.
+    expect(categoryProgress(db, 'smash-grabs').displayed).toBe(0);
+    expect(overallProgress(db).found).toBe(0);
+    expect(completedSetCount(db)).toBe(0);
+  });
+
+  it('collections reconciliation holds with the imported pins: 2535 = 480 + 62 + 55 + 1938', () => {
     const db = buildFullDb();
-    const counts = journalCounts(db);
+    const counts = collectionCounts(db);
     // 614 + 1,921 collectible pins = 2,535; the pins land in the
     // "other" bucket (17 + 1,921 = 1,938), slots and extras unchanged.
     expect(counts.all).toBe(2535);
@@ -179,9 +198,13 @@ describe('Lane D — collections + progress logic (v0.33)', () => {
     expect(progress.found).toBe(1);
     expect(progress.total).toBe(18);
     expect(setFoundLabel(db, setId)).toBe('1 / 18 found');
-    expect(albumCounts(db, new Set()).found).toBe(1);
-    expect(journalCounts(db).found).toBe(1);
+    expect(collectionCounts(db).found).toBe(1);
     expect(categoryProgress(db, 'card-sets').displayed).toBe(1);
+    // And the one place the player sees it — the set row in
+    // Collections — carries the same string.
+    const html = renderToStaticMarkup(createElement(Collections, { db }));
+    expect(html).toContain('1 / 18 found');
+    expect(html).not.toContain('1 / 18 cards');
   });
 
   it('the "not yet done" filter shows only what is left', () => {
@@ -190,42 +213,33 @@ describe('Lane D — collections + progress logic (v0.33)', () => {
     const db = buildFullDb({
       records: slots.slice(0, 5).map((slot, i) => collectedRecord(slot.id, i + 1)),
     });
-    const counts = albumCounts(db, new Set());
-    expect(counts.all).toBe(480);
+    const counts = collectionCounts(db);
+    expect(counts.all).toBe(2535);
     expect(counts.found).toBe(5);
-    expect(counts.remaining).toBe(475);
-    expect(counts.unpositioned).toBe(94); // 480 slots − 386 pinned
+    expect(counts.remaining).toBe(2530); // 2,535 rows − 5 found
+    expect(counts.unpositioned).toBe(211);
+    expect(counts.slots).toBe(480);
     const foundSlot = slots[0]!;
     const leftSlot = slots[5]!;
-    expect(slotMatchesFilter(foundSlot, true, false, 'remaining')).toBe(false);
-    expect(slotMatchesFilter(leftSlot, false, false, 'remaining')).toBe(true);
-    expect(slotMatchesFilter(foundSlot, true, false, 'found')).toBe(true);
-    expect(slotMatchesFilter(leftSlot, false, false, 'found')).toBe(false);
-    // The journal's remaining filter is the same idea at journal level.
-    // 2,535 rows − 5 found = 2,530 remaining.
-    expect(journalCounts(db).remaining).toBe(2535 - 5);
+    expect(itemMatchesCollectionFilter(foundSlot, true, 'remaining')).toBe(false);
+    expect(itemMatchesCollectionFilter(leftSlot, false, 'remaining')).toBe(true);
+    expect(itemMatchesCollectionFilter(foundSlot, true, 'found')).toBe(true);
+    expect(itemMatchesCollectionFilter(leftSlot, false, 'found')).toBe(false);
   });
 
-  it('the "not yet done" filter is exposed in the UI with counts, per set', () => {
+  it('the "not yet done" filter is exposed in the UI with counts', () => {
     const base = buildFullDb();
     const slots = albumSlots(base, delightsId(base));
     const db = buildFullDb({
       records: slots.slice(0, 5).map((slot, i) => collectedRecord(slot.id, i + 1)),
     });
-    // Album: Remaining shows the count and hides the 5 found Delights
+    // Remaining shows the count and hides the 5 found Delights
     // (Amber, Chip, Cleo, Crystal, Cyrus — the first five in set order).
-    const album = renderToStaticMarkup(
-      createElement(Album, { db, initialFilter: 'remaining' }),
+    const html = renderToStaticMarkup(
+      createElement(Collections, { db, initialFilter: 'remaining' }),
     );
-    expect(album).toContain('Remaining · 475');
-    expect(album).not.toContain('Amber');
-    expect(album).toContain('Harley');
-    // Journal: same filter, same 5 hidden, count over all 2535 rows.
-    const journal = renderToStaticMarkup(
-      createElement(Journal, { db, initialFilter: 'remaining' }),
-    );
-    expect(journal).toContain('Remaining · 2530');
-    expect(journal).not.toContain('Amber');
-    expect(journal).toContain('Harley');
+    expect(html).toContain('Remaining · 2530');
+    expect(html).not.toContain('Amber');
+    expect(html).toContain('Harley');
   });
 });

@@ -120,14 +120,20 @@ export function MatcherPanel({ db }: { db: GameDatabase | null }) {
 
   if (!db) return null;
 
+  // v0.34.0: this panel lives in Settings ("Card suggestions") — it
+  // never dominates Collections again. One quiet section: a suggestion
+  // is a card, a host, and the guide's direction in plain words.
+  // No percentages, no "proposed by", no reasoning essay, no source
+  // links — the direction quote is the substance, and the player
+  // judges it by the host name. A conflict still shows, as one plain
+  // sentence, because confirming a disputed host blind would be worse
+  // than the line itself.
   return (
-    <section className="matcher-panel" aria-label="Match the unplaced cards">
-      <h3>Match the unplaced cards</h3>
+    <section className="matcher-panel" aria-label="Card suggestions">
+      <h3>Card suggestions</h3>
       <p className="panel-intro">
-        {matches.length} matched · {review.length} waiting for review · {unmatched.length}{' '}
-        still unmatched. The matcher checks the guide direction against the map — exact host,
-        then chain and area, then street — and the AI only ever proposes from that list.
-        Nothing is placed until you confirm it.
+        {review.length} waiting · {matches.length} matched · {unmatched.length} still
+        unmatched. Nothing is placed until you confirm it.
       </p>
       <div className="matcher-actions">
         <button
@@ -169,8 +175,8 @@ export function MatcherPanel({ db }: { db: GameDatabase | null }) {
       )}
       {!getMatcherApiKey() && (
         <p className="help-text">
-          No OpenAI key saved — the deterministic passes run, the LLM pass stays off. Add a
-          key in Settings for the last-resort pass.
+          No OpenAI key saved — the last-resort pass stays off. Add a key above, under
+          Ask Nylah.
         </p>
       )}
       {pendingSlot && (
@@ -195,29 +201,10 @@ export function MatcherPanel({ db }: { db: GameDatabase | null }) {
                   {row.slot.name}
                   {row.slot.variant ? <small> · {row.slot.variant}</small> : null}
                 </strong>
-                <small>
-                  {row.hostName} — {row.areaCheck}
-                </small>
+                <small>{row.hostName}</small>
                 <small className="matcher-direction">“{row.direction}”</small>
-                {row.directionSourceTitle && (
-                  <small>
-                    Source:{' '}
-                    {row.directionSourceUrl ? (
-                      <a href={row.directionSourceUrl} target="_blank" rel="noreferrer">
-                        {row.directionSourceTitle}
-                      </a>
-                    ) : (
-                      row.directionSourceTitle
-                    )}
-                  </small>
-                )}
-                <small>
-                  {row.proposedBy === 'llm' ? 'Proposed by the AI' : 'Proposed deterministically'}
-                  {' · '}
-                  {Math.round(row.confidence * 100)}% sure · {row.reasoning}
-                </small>
                 {row.conflictNote && (
-                  <small className="matcher-conflict">Conflict: {row.conflictNote}</small>
+                  <small className="matcher-conflict">{row.conflictNote}</small>
                 )}
               </span>
               <span className="matcher-row-actions">

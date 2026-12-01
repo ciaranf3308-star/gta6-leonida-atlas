@@ -588,12 +588,20 @@ export default function App() {
       fitSetDriveBounds(setDrive.setId);
     }
   }, [selectedId, setDrive, fitSetDriveBounds]);
-  const goToTab = useCallback((tab: 'map' | 'collections' | 'progress' | 'ask') => {
+  // v0.34.0: re-tapping the Collections tab backs out of a card detail
+  // to the set list (the tab is the way home). The signal bumps only
+  // on a re-tap while already on Collections; Collections clears just
+  // the detail and keeps the open set + filter.
+  const [collectionsReset, setCollectionsReset] = useState(0);
+  const goToTab = useCallback((tab: 'map' | 'collections' | 'ask') => {
     if (tab === 'ask') {
       useMapStore.getState().select(null);
       useUiStore.getState().setAskOpen(true);
       useUiStore.getState().setNavTab('ask');
       return;
+    }
+    if (tab === 'collections' && useUiStore.getState().navTab === 'collections') {
+      setCollectionsReset((current) => current + 1);
     }
     useUiStore.getState().setAskOpen(false);
     useUiStore.getState().setNavTab(tab);
@@ -918,11 +926,11 @@ export default function App() {
         places={filtered}
         allPlaces={allPlaces}
         db={gameDb}
-        progress={progress}
         anyPublicLayerVisible={anyPublicLayerVisible}
         showingCount={showingCount}
         onSelect={select}
         onShowSetOnMap={startSetDrive}
+        collectionsReset={collectionsReset}
       />
       <section
         className={`map-workspace${setDrive ? ' has-drive' : ''}`}
@@ -1253,6 +1261,7 @@ export default function App() {
             onOpenAbout={goAbout}
             places={allPlaces}
             offline={offline}
+            db={gameDb}
           />
         )}
       </Suspense>

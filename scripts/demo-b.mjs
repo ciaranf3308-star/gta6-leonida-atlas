@@ -1,8 +1,11 @@
+/* global indexedDB */
 // Demo B — a building: break-in + loot (step-9 re-run).
 // Ruling 1 (amended): break-in looted records feed NO §4.2 category —
-// Smash 'n' Grabs correctly stays 0; verify the amended expectation.
+// Smash 'n' Grabs correctly stays 0; verify the amended expectation
+// (unit-pinned in lane-d-progress.test.ts now that the dashboard is
+// gone — v0.34.0).
 // Step-9 new: Undo button on the looted place card (B3 undo -> x1).
-// Fresh profile -> restore seed -> L1614 break-in -> loot x1 -> Progress
+// Fresh profile -> restore seed -> L1614 break-in -> loot x1 -> log
 // (amended) -> Ask (honest refusal) -> loot x2 -> Undo -> x1 -> restart
 // -> export -> wipe -> restore -> x1 persists with the compensating
 // record in the log.
@@ -40,17 +43,35 @@ async function restoreFile(page, path, shotName) {
   if (shotName) await shot(page, shotName);
 }
 
+async function readLogCount(page) {
+  return page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        const req = indexedDB.open('leonida-atlas');
+        req.onsuccess = () => {
+          const tx = req.result.transaction('completionRecords', 'readonly');
+          const all = tx.objectStore('completionRecords').getAll();
+          all.onsuccess = () => resolve((all.result || []).length);
+          all.onerror = () => resolve(-1);
+        };
+        req.onerror = () => resolve(-1);
+      }),
+  );
+}
+
 async function progressSnapshot(page) {
-  await clickTab(page, 'Progress');
-  await waitForText(page, /100% completion/);
-  await page.waitForTimeout(1500);
+  // v0.34.0: the Progress dashboard is gone. The log count comes
+  // from the app's Dexie table; the headline from the Collections
+  // header. (Ruling 1 — a break-in loot feeds no category — is
+  // pinned at unit level in lane-d-progress.test.ts now that its
+  // "Smash 'n' Grabs" row has no surface.)
+  const logCount = await readLogCount(page);
+  await clickTab(page, 'Collections');
+  await waitForText(page, /18 sets · 480 cards/);
   const t = await bodyText(page);
-  const lines = t.split('\n').map((s) => s.trim());
-  const smash = t.match(/Smash 'n' Grabs[\s\S]{0,200}?(\d+) \/ 34/)?.[0] ?? '?';
   return {
-    header: lines.find((l) => l.startsWith('100% completion')) ?? '?',
-    log: lines.find((l) => /records in the log/.test(l)) ?? '?',
-    smash,
+    header: (t.match(/\d+ sets · \d+ cards · \d+ found/) ?? ['?'])[0],
+    log: `${logCount} records in the log`,
     full: t,
   };
 }
@@ -81,8 +102,8 @@ let { ctx, page } = await launch('demo-b', 'B');
 await shot(page, 'b01-fresh-home');
 await restoreFile(page, SEED, 'b02-restore-seed');
 const p0 = await progressSnapshot(page);
-console.log('Progress BEFORE loot:', p0.header, '|', p0.log, '|', p0.smash);
-check('B1 restore seed — 12 records, 4 of 1,325', /12 records in the log/.test(p0.log) && /4 of 1,325/.test(p0.header), `${p0.header} | ${p0.log}`);
+console.log('Log BEFORE loot:', p0.header, '|', p0.log);
+check('B1 restore seed — 12 records in the log', /12 records in the log/.test(p0.log), `${p0.header} | ${p0.log}`);
 
 // B1: L1614 breakable-house candidate offers "Mark as looted", count 0.
 await openPlace(page, 'L1614', 'b08b-l1614-card');
@@ -104,14 +125,9 @@ await shot(page, 'b09-looted-x1');
 const card1 = await bodyText(page);
 check('B2 loot -> Looted ×1, button stays live', /Looted ×1/.test(card1) && /Mark as looted/.test(card1), 'card shows Looted ×1, repeatable');
 const p1 = await progressSnapshot(page);
-console.log('Progress AFTER loot:', p1.header, '|', p1.log, '|', p1.smash);
+console.log('Log AFTER loot:', p1.header, '|', p1.log);
 check('B2 log 12 -> 13 records', /13 records in the log/.test(p1.log), p1.log);
-check(
-  "B2 AMENDED (Ruling 1): Smash 'n' Grabs correctly stays 0 — break-in feeds no category",
-  /0 \/ 34/.test(p1.smash),
-  `Smash 'n' Grabs row: ${p1.smash.replace(/\n/g, ' ')}`,
-);
-await shot(page, 'b10-progress-after-x1');
+await shot(page, 'b10-log-after-x1');
 
 // B2 Ask: honest refusal, no proximity verdict.
 const askLooted = await askLast(page, 'what break-in houses have I looted in Capri?');
@@ -140,7 +156,7 @@ await shot(page, 'b12b-looted-undo-x1');
 const cardUndo = await bodyText(page);
 check('B3 Undo -> back to Looted ×1', /Looted ×1/.test(cardUndo) && !/Looted ×2/.test(cardUndo), 'compensating -1 record; net count 1');
 const pUndo = await progressSnapshot(page);
-console.log('Progress AFTER undo:', pUndo.log);
+console.log('Log AFTER undo:', pUndo.log);
 check('B3 log shows 15 records (12 + 2 loots + 1 undo)', /15 records in the log/.test(pUndo.log), pUndo.log);
 
 // B4: restart -> still x1.

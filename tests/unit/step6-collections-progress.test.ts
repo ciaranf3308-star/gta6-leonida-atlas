@@ -34,9 +34,8 @@ import {
   splitOverall,
 } from '../../src/features/completion/place-ids';
 import { useCompletionLogStore } from '../../src/features/completion/log-store';
-import { Journal, hintForItem } from '../../src/features/completion/Journal';
-import { CompletionPanel } from '../../src/features/completion/CompletionPanel';
-import { ProgressPanel } from '../../src/features/completion/ProgressPanel';
+import { Collections } from '../../src/features/collections/Collections';
+import { locationTextForItem } from '../../src/features/collections/collections';
 import { CollectionsPanel } from '../../src/app/Sidebar';
 import type { Place } from '../../src/domain/types';
 
@@ -95,37 +94,34 @@ afterEach(async () => {
   await repo.delete().catch(() => undefined);
 });
 
-describe('journal spoiler gating (DESIGN §3.5)', () => {
-  it('an unpinned row shows name, set and checkbox — no hint until its own tap', () => {
+describe('collections location in plain text (DESIGN §3.5; v0.34.0: opening a card IS the request)', () => {
+  it('an unpinned row shows name, set, checkbox and its location in plain text — no tap to reveal', () => {
     const db = buildFullDb();
-    const hinted = [...db.items.values()].filter(
-      (item) => item.spotDescription || item.areaLead,
+    const located = [...db.items.values()].filter(
+      (item) => item.placement !== 'pinned' && item.spotDescription && item.areaLead,
     );
-    expect(hinted.length).toBeGreaterThan(1);
-    const [first, second] = hinted as [
-      (typeof hinted)[number],
-      (typeof hinted)[number],
+    expect(located.length).toBeGreaterThan(1);
+    const [first, second] = located as [
+      (typeof located)[number],
+      (typeof located)[number],
     ];
-    // Pure gate first: nothing revealed, nothing returned.
-    expect(hintForItem(first, new Set())).toBeNull();
-    expect(hintForItem(first, new Set([first.id]))).toEqual({
-      areaLead: first.areaLead,
-      spotDescription: first.spotDescription,
+    // No gate any more: the location reads on the row itself — place
+    // line + spot line. The Journal's reveal-gate is deleted with it;
+    // locationTextForItem is the one producer now. (Ask's own
+    // levelled hintForItem in features/ask/tools.ts is untouched —
+    // that is the chat hint ladder, not this gate.)
+    expect(locationTextForItem(db, first)).toEqual({
+      place: first.areaLead,
+      spot: first.spotDescription,
     });
-    // Rendered: no hint text anywhere before any tap.
-    const closed = renderToStaticMarkup(createElement(Journal, { db }));
-    expect(closed).toContain('Show where to look');
-    expect(closed).not.toContain(first.spotDescription!);
-    expect(closed).not.toContain(second.spotDescription!);
-    // One tap reveals THAT item only — its set-mate stays hidden.
-    const revealed = renderToStaticMarkup(
-      createElement(Journal, { db, initialRevealedIds: [first.id] }),
-    );
-    expect(revealed).toContain(first.spotDescription!);
-    expect(revealed).not.toContain(second.spotDescription!);
-  }, 15000); // Renders the Journal over 2,535 rows (614 + 1,921 v0333-data pins); ~7s under suite contention, over the 5s default.
+    const html = renderToStaticMarkup(createElement(Collections, { db }));
+    expect(html).toContain(first.areaLead!);
+    expect(html).toContain(first.spotDescription!);
+    expect(html).toContain(second.areaLead!);
+    expect(html).not.toContain('Show where to look');
+  }, 15000); // Renders Collections over 2,535 rows (614 + 1,921 v0333-data pins); ~7s under suite contention, over the 5s default.
 
-  it('a collected row shows the found treatment — and no artwork, ever', () => {
+  it('a collected row shows the found treatment — and its picture, never hidden', () => {
     const vickiId = buildFullDb().legacyItemIds.get('card:vicki')!;
     const db = buildFullDb({
       records: [
@@ -139,7 +135,14 @@ describe('journal spoiler gating (DESIGN §3.5)', () => {
         },
       ],
     });
-    const html = renderToStaticMarkup(createElement(Journal, { db }));
+    const html = renderToStaticMarkup(
+      createElement(Collections, {
+        db,
+        onSelectPlace: () => {},
+        initialOpenSetId: 'delights-dancers',
+        initialSelectedItemId: vickiId,
+      }),
+    );
     expect(html).toContain('Vicki');
     expect(html).toContain('Collected ✓');
     // The found date renders from the record's `at` timestamp.
@@ -150,8 +153,11 @@ describe('journal spoiler gating (DESIGN §3.5)', () => {
         year: 'numeric',
       }),
     );
-    // No artwork anywhere: no image element, no external card link.
-    expect(html).not.toContain('<img');
+    // The picture is the point now: Vicki has bundled art, so her
+    // collected row and her detail both show it.
+    expect(html).toContain('<img');
+    expect(html).toContain('delights-dancers--vicki--standard-front.webp');
+    // No fbrito links anywhere in the flow any more.
     expect(html).not.toContain('fbrito');
     expect(html).not.toContain('gta6/?id=');
   });
@@ -170,94 +176,56 @@ describe('journal spoiler gating (DESIGN §3.5)', () => {
         },
       ],
     });
-    const all = renderToStaticMarkup(createElement(Journal, { db }));
+    const all = renderToStaticMarkup(createElement(Collections, { db }));
     expect(all).toContain('Delights Dancers');
     expect(all).toContain('Vice City Manatees');
     // Found filter: Vicki stays, an uncollected set-mate goes.
     const found = renderToStaticMarkup(
-      createElement(Journal, { db, initialFilter: 'found' }),
+      createElement(Collections, { db, initialFilter: 'found' }),
     );
     expect(found).toContain('Vicki');
     expect(found).not.toContain('Harley');
     expect(found).toContain('Delights Dancers');
     // Remaining filter: the reverse.
     const remaining = renderToStaticMarkup(
-      createElement(Journal, { db, initialFilter: 'remaining' }),
+      createElement(Collections, { db, initialFilter: 'remaining' }),
     );
     expect(remaining).toContain('Harley');
     expect(remaining).not.toContain('Vicki');
-    // Unpositioned filter: the set cover still renders.
+    // Unpositioned filter: the set cover still renders (with the
+    // "nothing matches" line — Delights is 18 pinned of 18).
     const unpositioned = renderToStaticMarkup(
-      createElement(Journal, { db, initialFilter: 'unpositioned' }),
+      createElement(Collections, { db, initialFilter: 'unpositioned' }),
     );
     expect(unpositioned).toContain('Delights Dancers');
-  }, 15000); // Renders the Journal over 2,535 rows (614 + 1,921 v0333-data pins); ~7s under suite contention, over the 5s default.
+  }, 15000); // Renders Collections over 2,535 rows (614 + 1,921 v0333-data pins); ~7s under suite contention, over the 5s default.
 
-  it('Collections holds the journal (not the old per-set layer list)', () => {
+  it('Collections holds the sets and cards (not the old per-set layer list)', () => {
     const html = renderToStaticMarkup(
       createElement(CollectionsPanel, { db: buildFullDb(), onSelect: () => {} }),
     );
     expect(html).toContain('Favorites');
-    expect(html).toContain('Trading cards');
     expect(html).toContain('Delights Dancers');
-    expect(html).toContain('Show where to look');
     expect(html).toContain('Add to the map');
+    expect(html).toContain('Your places');
     expect(html).not.toContain('100% completion');
+    expect(html).not.toContain('Show where to look');
     expect(html).not.toContain('verified pins so far');
   });
 });
 
-describe('Progress dashboard (DESIGN §4)', () => {
-  it('shows the three numbers with their bases labelled, never conflated', () => {
-    const vickiId = buildFullDb().legacyItemIds.get('card:vicki')!;
-    const db = buildFullDb({
-      records: [
-        {
-          id: 'rec:test-vicki',
-          target: { type: 'item', id: vickiId },
-          verb: 'collected',
-          count: 1,
-          at: time,
-          source: 'user',
-        },
-      ],
-      reconciliation: [reconciliationEntry('missions', 41)],
-    });
-    const html = renderToStaticMarkup(
-      createElement(ProgressPanel, { progress: [], db }),
-    );
-    expect(html).toContain('100% completion');
-    expect(html).toContain('Recorded');
-    expect(html).toContain('from your finds');
-    expect(html).toContain('Reconciled');
-    expect(html).toContain('from your in-game stats');
-    expect(html).toContain('Estimated');
-    expect(html).toContain('map estimate — not completion');
-    // One card moves the set row, not the overall total (card sets
-    // count complete sets toward the 15-set requirement).
-    expect(html).toContain('Delights Dancers');
-    // v0.33 D-5: Progress by set reads the shared selector now, so
-    // the row says "found" like every other set surface — same
-    // numbers, one wording.
-    expect(html).toContain('1 / 18 found');
-    expect(html).toContain('41 / 91');
-  });
-
-  it('carries the meditation 15-vs-11 gap as an honest note, not invented spots', () => {
-    const html = renderToStaticMarkup(
-      createElement(CompletionPanel, { db: buildFullDb() }),
-    );
-    expect(html).toContain('Meditation Spots');
-    expect(html).toContain('4 spots unaccounted for'); // 15 required - 11 listed (was 5: the 29 Nov 2026 import added 1 meditation pin)
-    expect(html).toContain('our data lists 11 meditation spots'); // 10 + 1 fbrito meditation pin (29 Nov 2026 import)
-  });
-
-  it('every category row carries a reconciliation input (in-game counter as source)', () => {
-    const html = renderToStaticMarkup(
-      createElement(CompletionPanel, { db: buildFullDb() }),
-    );
-    expect(html).toContain('In-game count for Main Story Missions');
-    expect(html).toContain('In-game count for Basketball Hoops');
+describe('completion data stays honest — no dashboard renders it (v0.34.0)', () => {
+  it('the meditation 15-vs-11 gap lives in the data, never as a footnote on a surface', () => {
+    const db = buildFullDb();
+    const view = categoryProgress(db, 'meditation');
+    expect(view.required).toBe(15);
+    const listed = [...db.items.values()].filter((item) => item.kind === 'meditation')
+      .length;
+    expect(listed).toBe(11); // 10 + 1 fbrito meditation pin (29 Nov 2026 import)
+    expect(view.required - listed).toBe(4); // 4 spots unaccounted for — carried in the data, not rendered
+    const html = renderToStaticMarkup(createElement(Collections, { db }));
+    expect(html).not.toContain('unaccounted for');
+    expect(html).not.toContain('our data lists');
   });
 });
 
@@ -383,7 +351,7 @@ describe('store replacement — the log feeds the map (selector level)', () => {
     );
     expect(explored.ok).toBe(true);
     expect(exploredPlaceIds(explored.db!).has(bankJob.locationId)).toBe(true);
-  }, 15000); // Renders the Journal over 2,535 rows (614 + 1,921 v0333-data pins); ~6s under suite contention, over the 5s default.
+  }, 15000); // ~6s under suite contention, over the 5s default.
 
   it('the log store load() runs the startup migration (step 2 handoff)', async () => {
     await repo.visited.put({ placeId: 'card:vicki', visitedAt: time });

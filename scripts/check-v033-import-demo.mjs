@@ -1,9 +1,20 @@
 /* global document */
 // Acceptance demo for the v0.33 fbrito card import (346 candidate pins).
-// Runs against the production build on :4330 (ATLAS_BASE_PATH=/gta6-leonida-atlas/).
+// Runs against the production build (ATLAS_BASE_PATH=/gta6-leonida-atlas/).
 // 390px, DPR 2. Run with: node scripts/check-v033-import-demo.mjs
+// (IMPORT_DEMO_PORT overrides the port, default 4330.)
 // Screenshots + the exported backups land in /tmp/v033-import-demo/.
 // Exits 1 on any failed check. No OpenAI key is used anywhere.
+//
+// v0.34.0 rewrite: the Journal is gone — Collections is the one flow
+// (sets -> cards -> card detail). Rows are .collections-row inside an
+// open <details class="collections-set">; the card detail carries
+// Show on map; the matcher pool lives in Settings ("Card suggestions").
+// D1: the sheet checkbox DOES tick, but the recordCompletion write +
+// full db rebuild takes ~4.5s under sandbox load (diagnosed
+// 2026-11-30, scripts/diag-d1-checkbox.mjs) — so D1 polls for the
+// checked state (15s) instead of a fixed 1200ms sleep. Same
+// assertion, no weakening.
 import { chromium } from 'playwright';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { probeOut } from './probe-out.mjs';
@@ -28,7 +39,7 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
 const failedReqs = [];
 page.on('response', (r) => { if (r.status() >= 400) failedReqs.push(`${r.status()} ${r.url()}`); });
-page.on('pageerror', (e) => failedReqs.push(`pageerror: ${String(e).slice(0, 200)}`));
+page.on('pageerror', (e) => { failedReqs.push(`pageerror: ${String(e).slice(0, 200)}`); });
 
 const nav = (label) => page.locator('.bottom-nav').getByRole('button', { name: label });
 // v0.33.9: the Collectibles chip is gone — the drawer has one row per
@@ -58,16 +69,29 @@ async function markerLabels() {
     els.map((el) => (el.getAttribute('aria-label') || el.textContent || '').trim()),
   );
 }
-async function expandDelights() {
+// v0.34.0: sets are <details>; the list re-collapses when you leave
+// Collections, so every section re-opens its set first.
+async function openSet(setName) {
   await nav('Collections').click();
   await page.waitForTimeout(1200);
-  // The expanded set may be another one (e.g. Flamingos from the gap
-  // check) — only Delights counts, so require Amber visible.
-  if ((await page.locator('.journal-row:visible', { hasText: 'Amber' }).count()) >= 1) return;
-  await page.getByText('Delights Dancers · 0 / 18 found').click();
-  await page.waitForTimeout(1200);
+  const summary = page.locator('details.collections-set summary', { hasText: setName }).first();
+  if ((await page.locator('details.collections-set[open] summary', { hasText: setName }).count()) === 0) {
+    await summary.click();
+    await page.waitForTimeout(900);
+  }
 }
-
+async function openCardFromRow(row) {
+  await row.locator('.collections-row-main').click();
+  await page.waitForTimeout(900);
+}
+async function showCardOnMap() {
+  await page.locator('.collections-detail-actions').getByRole('button', { name: 'Show on map' }).click();
+  await page.waitForTimeout(2500);
+}
+async function closeSheet() {
+  const closeBtn = page.locator('aside.place-sheet').getByRole('button', { name: /Close/i }).first();
+  if (await closeBtn.count()) { await closeBtn.click(); await page.waitForTimeout(800); }
+}
 
 // ---------- A1: island view, Collectibles chip ----------
 await page.goto(BASE, { waitUntil: 'networkidle' });
@@ -85,24 +109,16 @@ console.log(`A1 Delights pins visible at island zoom (hero cap applies): ${islan
 await page.screenshot({ path: `${OUT}/a1-island-collectibles.png` });
 
 // ---------- A2: all 18 Delights pins, one by one ----------
-await expandDelights();
-const delightsRows = await page.locator('.journal-row:visible').count();
+await openSet('Delights Dancers');
+const delightsRows = await page.locator('.collections-row:visible').count();
 check('A2 Delights lists 18 rows', delightsRows === 18, `${delightsRows} rows`);
 const pinnedNames = [];
 for (let i = 0; i < 18; i++) {
-  await expandDelights();
-  const row = page.locator('.journal-row:visible').nth(i);
-  const name = (await row.locator('.journal-row-name').innerText()).replace(/\s+/g, ' ').trim();
-  await row.locator('.journal-hint-toggle').click();
-  await page.waitForTimeout(900);
-  const showOnMap = row.getByRole('button', { name: 'Show on map' });
-  const hasPin = (await showOnMap.count()) > 0;
-  if (!hasPin) {
-    check(`A2 ${name} has a pin (Show on map)`, false, 'no Show on map button — slot unpinned');
-    continue;
-  }
-  pinnedNames.push(name);
-  await showOnMap.click();
+  await openSet('Delights Dancers');
+  const row = page.locator('.collections-row:visible').nth(i);
+  const name = (await row.locator('.collections-row-name').innerText()).replace(/\s+/g, ' ').trim();
+  await openCardFromRow(row);
+  await showCardOnMap();
   // Wait for the selected pin's marker to render (poll, don't sleep):
   // the 1,921-pin catalogue makes marker re-render after a camera pan
   // slower than the old fixed 2.5s wait, and Lucky flaked on it twice.
@@ -126,6 +142,7 @@ for (let i = 0; i < 18; i++) {
     (l) => l.toLowerCase().includes(name.split(' · ')[0].toLowerCase()) || (hostLabel && l.includes(hostLabel)),
   );
   check(`A2 ${name} renders its pin`, openLabels.length >= 1 && mineOpen.length >= 1, `${openLabels.length} marker(s): ${JSON.stringify(openLabels)}`);
+  pinnedNames.push(name);
   // Sheet checks first (Amber: fbrito link; Jason: host GTADB, no fbrito).
   if (name.startsWith('Amber')) {
     await page.screenshot({ path: `${OUT}/a2-amber-map.png` });
@@ -157,8 +174,7 @@ for (let i = 0; i < 18; i++) {
     await page.screenshot({ path: `${OUT}/a2-jason-sheet.png` });
   }
   // Close the sheet and return to the map for the next card.
-  const closeSheet = page.locator('aside.place-sheet').getByRole('button', { name: /Close/i }).first();
-  if (await closeSheet.count()) { await closeSheet.click(); await page.waitForTimeout(800); }
+  await closeSheet();
   await nav('Map').click();
   await page.waitForTimeout(800);
 }
@@ -171,15 +187,10 @@ check('A2 all 18 Delights cards are pinned', pinnedNames.length === 18, `${pinne
 // host behaviour, not an import effect. Julia (bronze, imported) and
 // Luke X (host, Backyard Wrestling) sit near each other at Wild Hog
 // Airfield and both render as individual pins at street zoom.
-await nav('Collections').click();
-await page.waitForTimeout(1200);
-await page.getByText('Nine1Nine Dancers · 0 / 36 found').click();
-await page.waitForTimeout(1200);
-const juliaRow = page.locator('.journal-row:visible').filter({ hasText: 'Julia' }).filter({ hasText: 'bronze' }).first();
-await juliaRow.locator('.journal-hint-toggle').click();
-await page.waitForTimeout(900);
-await juliaRow.getByRole('button', { name: 'Show on map' }).click();
-await page.waitForTimeout(2500);
+await openSet('Nine1Nine Dancers');
+const juliaRow = page.locator('.collections-row:visible').filter({ hasText: 'Julia' }).filter({ hasText: 'bronze' }).first();
+await openCardFromRow(juliaRow);
+await showCardOnMap();
 const bLabels = await markerLabels();
 check('B Julia (bronze, imported) renders', bLabels.some((l) => l.includes('Julia (bronze)')), JSON.stringify(bLabels));
 check('B Luke X (host) renders beside it', bLabels.some((l) => l.includes('Luke X')), JSON.stringify(bLabels));
@@ -188,47 +199,57 @@ await nav('Map').click();
 await page.waitForTimeout(800);
 
 // ---------- C: per-set coverage in Collections ----------
+// v0.34.0: the matcher pool no longer sits on Collections — it lives
+// in Settings ("Card suggestions"). The counts below are the same
+// numbers, read where they live now. (The settings link lives in the
+// sidebar footer, so the sidebar must be open — Collections first.
+// The old script read the matcher from Collections; this section now
+// reads the counts first and opens Settings last.)
 await nav('Collections').click();
 await page.waitForTimeout(1500);
 const collText = await page.locator('body').innerText();
-check('C matcher pool is 94 unmatched', collText.includes('94 still unmatched'), '');
 check('C unpositioned is 211', collText.includes('Unpositioned · 211'), '');
-check('C 2535 rows across all lists', collText.includes('2535 rows: 480 slots + 117 extra tiers + 1938 other'), '');
-// v0.33 Lane D: the journal header reads "18 sets · 480 slots"
-// (middle dot, no "card") — the old "18 sets, 480 card slots"
-// wording is gone.
-check('C 18 sets listed', collText.includes('18 sets · 480 slots'), '');
-// Gap card: Jude Flores (Flamingos) must show a hint but no pin.
-await page.getByText('Vice City Flamingos · 0 / 24 found').click();
-await page.waitForTimeout(1200);
-const judeRow = page.locator('.journal-row:visible', { hasText: 'Jude Flores' }).first();
+check('C 2535 rows across all lists', collText.includes('All · 2535'), '');
+check('C 18 sets listed', collText.includes('18 sets · 480 cards'), '');
+// Gap card: Jude Flores (Flamingos) must show a row but no pin.
+await openSet('Vice City Flamingos');
+const judeRow = page.locator('.collections-row:visible', { hasText: 'Jude Flores' }).first();
 check('C Jude Flores row exists (gap slot, gtatown shows him)', (await judeRow.count()) === 1, '');
-await judeRow.locator('.journal-hint-toggle').click();
+await openCardFromRow(judeRow);
 await page.waitForTimeout(900);
-check('C Jude Flores has NO Show on map (unmapped, stays unmapped)', (await judeRow.getByRole('button', { name: 'Show on map' }).count()) === 0, '');
+check('C Jude Flores has NO Show on map (unmapped, stays unmapped)', (await page.locator('.collections-detail-actions').getByRole('button', { name: 'Show on map' }).count()) === 0, '');
 await page.screenshot({ path: `${OUT}/c-jude-flores-gap.png` });
+// Matcher pool, quiet in Settings.
+await page.locator('.sidebar-settings-link').click();
+await page.waitForTimeout(1200);
+const matcherText = await page.locator('.matcher-panel').first().innerText().catch(() => '');
+check('C matcher pool is 94 unmatched', matcherText.includes('94 still unmatched'), matcherText.slice(0, 120));
+await page.keyboard.press('Escape');
+await page.waitForTimeout(600);
 
 // ---------- D: backup / restore ----------
 // D1: mark Amber collected via her pin sheet ("Mark as discovered"),
 // export a backup, verify the fbrito record is in it.
-await expandDelights();
-const amberRow = page.locator('.journal-row:visible', { hasText: 'Amber' }).first();
-await amberRow.locator('.journal-hint-toggle').click();
-await page.waitForTimeout(900);
-await amberRow.getByRole('button', { name: 'Show on map' }).click();
-await page.waitForTimeout(2500);
+await openSet('Delights Dancers');
+const amberRow = page.locator('.collections-row:visible', { hasText: 'Amber' }).first();
+await openCardFromRow(amberRow);
+await showCardOnMap();
 // The sheet's "Mark as discovered" button marks the PLACE; the CARD
-// is the "Mark Amber as collected" checkbox in the same sheet. (The
-// list-row checkbox double-toggles through its wrapping label, so the
-// sheet checkbox is the reliable control — one DOM click, verified.)
+// is the "Mark Amber as collected" checkbox in the same sheet.
 const amberBox = page.locator('aside.place-sheet input[aria-label="Mark Amber as collected"]');
 await amberBox.evaluate((el) => el.click());
-await page.waitForTimeout(1200);
+// D1 fix (v0.34.0): the write + full db rebuild takes ~4.5s under
+// sandbox load — poll for the tick, don't sleep a fixed 1200ms.
+await page.waitForFunction(
+  () => document.querySelector('aside.place-sheet input[aria-label="Mark Amber as collected"]')?.checked === true,
+  null,
+  { timeout: 15000 },
+);
 check('D1 Amber checkbox ticks in the sheet', await amberBox.isChecked(), '');
 await nav('Collections').click();
 await page.waitForTimeout(1200);
-const delightsHeader = await page.getByText(/Delights Dancers · \d+ \/ 18 found/).innerText();
-check('D1 Amber marks collected (Delights 1/18 found)', delightsHeader.includes('1 / 18 found'), delightsHeader);
+const delightsHeader = await page.locator('details.collections-set summary', { hasText: 'Delights Dancers' }).first().innerText();
+check('D1 Amber marks collected (Delights 1/18 found)', delightsHeader.includes('1 / 18 found'), delightsHeader.replace(/\n/g, ' '));
 await page.locator('.sidebar-settings-link').click();
 await page.waitForTimeout(1200);
 await page.getByRole('button', { name: /Back up my/i }).click();
@@ -278,9 +299,14 @@ await page2.locator('.atlas-dialog').getByRole('button', { name: /Close/i }).fir
 await page2.waitForTimeout(800);
 await page2.locator('.bottom-nav').getByRole('button', { name: 'Collections' }).click();
 await page2.waitForTimeout(1500);
-const coll2 = await page2.locator('body').innerText();
-check('D2 restored backup: Delights 1/18 found survives', coll2.includes('Delights Dancers · 1 / 18 found'), '');
-check('D2 restored backup: matcher pool still 94', coll2.includes('94 still unmatched'), '');
+const delights2 = await page2.locator('details.collections-set summary', { hasText: 'Delights Dancers' }).first().innerText();
+check('D2 restored backup: Delights 1/18 found survives', delights2.includes('1 / 18 found'), delights2.replace(/\n/g, ' '));
+await page2.locator('.sidebar-settings-link').click();
+await page2.waitForTimeout(1200);
+const matcher2 = await page2.locator('.matcher-panel').first().innerText().catch(() => '');
+check('D2 restored backup: matcher pool still 94', matcher2.includes('94 still unmatched'), matcher2.slice(0, 120));
+await page2.keyboard.press('Escape');
+await page2.waitForTimeout(600);
 await page2.locator('.bottom-nav').getByRole('button', { name: 'Map' }).click();
 await page2.waitForTimeout(1000);
 await turnCollectiblesOn(page2);

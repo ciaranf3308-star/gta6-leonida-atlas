@@ -1,34 +1,24 @@
 /**
- * The premium collection album (DESIGN-ADDENDUM §3) — pure selectors
+ * The collection selectors (DESIGN-ADDENDUM §3) — pure selectors
  * over the SAME CollectibleItem records and the SAME completion log
- * the journal reads. No second database, no second checklist: a set
- * cover, its 480 checklist slots, and the sold join are all derived
- * here from `GameDatabase` + `PersonalItemState` rows.
+ * the collections view reads. No second database, no second
+ * checklist: a set cover, its 480 checklist slots, and the sold join
+ * are all derived here from `GameDatabase` + `PersonalItemState` rows.
  *
  * The two hard lines (§3.3) are enforced in code, not just in the
  * component: `albumArtwork` returns a silhouette for every
  * uncollected card even when a photo URL is handed to it, and there
  * is no code path anywhere in this module that produces a generated
- * card face — the face is a real licensed artwork reference, the
+ * card face — the face is a bundled gameplay screenshot, the
  * player's own photo, or the honest empty slot.
  */
 import { setProgress, type CollectibleItem, type GameDatabase } from '../../domain/game-db';
 import type { PersonalItemState } from '../../domain/album';
 
-export type AlbumFilter = 'all' | 'found' | 'remaining' | 'unpositioned' | 'sold';
-
-export const ALBUM_FILTERS: { id: AlbumFilter; label: string }[] = [
-  { id: 'all', label: 'All' },
-  { id: 'found', label: 'Found' },
-  { id: 'remaining', label: 'Remaining' },
-  { id: 'unpositioned', label: 'Unpositioned' },
-  { id: 'sold', label: 'Sold' },
-];
-
 /** The 480 in-game checklist slots, in set order (the in-game
  * progress-menu order the player compares against). Non-slot
- * game-text variants are NOT slots and never appear here — the album
- * lists them under "Also in the game files", like the journal. */
+ * game-text variants are NOT slots and never appear here — the
+ * collections view lists them under "Also in the game files". */
 export function albumSlots(db: GameDatabase, setId: string): CollectibleItem[] {
   const set = db.sets.get(setId);
   if (!set) return [];
@@ -37,54 +27,11 @@ export function albumSlots(db: GameDatabase, setId: string): CollectibleItem[] {
     .filter((item): item is CollectibleItem => item !== undefined && item.checklistSlot);
 }
 
-/** Every checklist slot in the album, across all 18 sets. */
-export function allAlbumSlots(db: GameDatabase): CollectibleItem[] {
-  return [...db.sets.values()].flatMap((set) => albumSlots(db, set.id));
-}
-
 /** The sold join: item ids with a live sale (`soldAt` set). A row
  * with `soldAt: null` is an undone sale — the audit trail, not a
  * sold card. */
 export function soldIdsFromStates(states: readonly PersonalItemState[]): ReadonlySet<string> {
   return new Set(states.filter((state) => state.soldAt !== null).map((state) => state.itemId));
-}
-
-export function slotMatchesFilter(
-  item: CollectibleItem,
-  found: boolean,
-  sold: boolean,
-  filter: AlbumFilter,
-): boolean {
-  switch (filter) {
-    case 'found':
-      return found;
-    case 'remaining':
-      return !found;
-    case 'unpositioned':
-      return item.placement !== 'pinned';
-    case 'sold':
-      return sold;
-    case 'all':
-    default:
-      return true;
-  }
-}
-
-/** Filter counts over the 480 slots. `sold` counts collected cards
- * the player has sold — sold never moves a progress number (§3.4),
- * so it is a display count only. */
-export function albumCounts(
-  db: GameDatabase,
-  soldIds: ReadonlySet<string>,
-): Record<AlbumFilter, number> {
-  const slots = allAlbumSlots(db);
-  return {
-    all: slots.length,
-    found: slots.filter((item) => db.completedItemIds.has(item.id)).length,
-    remaining: slots.filter((item) => !db.completedItemIds.has(item.id)).length,
-    unpositioned: slots.filter((item) => item.placement !== 'pinned').length,
-    sold: slots.filter((item) => soldIds.has(item.id)).length,
-  };
 }
 
 /** A set counts complete when all its checklistSlot items are

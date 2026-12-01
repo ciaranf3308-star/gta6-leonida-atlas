@@ -29,9 +29,7 @@ import {
   setPinnedByCounty,
   setPinnedCount,
 } from '../../src/features/map/set-drive';
-import { Journal } from '../../src/features/completion/Journal';
-import { Album } from '../../src/features/album/Album';
-import { CompletionPanel } from '../../src/features/completion/CompletionPanel';
+import { Collections } from '../../src/features/collections/Collections';
 import { SetDriveBanner } from '../../src/features/map/SetDriveBanner';
 import type { Place } from '../../src/domain/types';
 
@@ -79,22 +77,29 @@ describe('v0.33 Lane C — D-5 count hygiene (one shared selector)', () => {
     ).toBe('3 / 18 found');
   });
 
-  it('journal row, album cover and Progress by set render the identical string', () => {
+  it('the collections set row and the drive banner render the identical string', () => {
     const db = dbWithCollected(VICKI);
-    const journal = renderToStaticMarkup(createElement(Journal, { db }));
-    const album = renderToStaticMarkup(createElement(Album, { db }));
-    const progress = renderToStaticMarkup(createElement(CompletionPanel, { db }));
+    const collections = renderToStaticMarkup(createElement(Collections, { db }));
+    const banner = renderToStaticMarkup(
+      createElement(SetDriveBanner, {
+        db,
+        places,
+        setId: 'delights-dancers',
+        hideFound: false,
+        onToggleHideFound: () => {},
+        onExit: () => {},
+      }),
+    );
     for (const [name, html] of [
-      ['journal', journal],
-      ['album', album],
-      ['progress', progress],
+      ['collections', collections],
+      ['banner', banner],
     ] as const) {
       expect(html, `${name} shows the shared label`).toContain('1 / 18 found');
       expect(html, `${name} never shows the old wording`).not.toContain('1 / 18 cards');
     }
-    // The journal header is slots, not found — "18 sets · 480 slots"
-    // is a different number and stays as it is (v0.33 Lane D text cut).
-    expect(journal).toContain('18 sets · 480 slots');
+    // The collections header is cards, not found — "18 sets · 480 cards
+    // · 1 found" is the header; the set row carries the x / y.
+    expect(collections).toContain('18 sets · 480 cards · 1 found');
   });
 
   it('unknown sets throw instead of inventing a count', () => {
@@ -119,7 +124,7 @@ describe('v0.33 Lane C — D-5 count hygiene (one shared selector)', () => {
       }),
     );
     // The pill carries "1 / 18 found" — the identical string the
-    // journal, album and Progress rows carry. The title is the set
+    // collections set row carries. The title is the set
     // name ONLY: the bar's 280px top row cannot fit name + count
     // + pill (measured 212px + 94px), so a count in the title
     // truncated to "0 …" beside the pill showing the same string.
@@ -144,26 +149,28 @@ describe('v0.33 Lane C — D-5 count hygiene (one shared selector)', () => {
     expect(banner).toContain('Show all');
   });
 
-  it('the journal set offers "Show on map" with its pinned count', () => {
+  it('the collections set offers "Show on map" with its pinned count', () => {
     const db = buildGameDatabase({ places });
-    const journal = renderToStaticMarkup(
-      createElement(Journal, { db, onShowSetOnMap: () => {} }),
+    const collections = renderToStaticMarkup(
+      createElement(Collections, {
+        db,
+        initialOpenSetId: 'delights-dancers',
+        onShowSetOnMap: () => {},
+      }),
     );
-    expect(journal).toContain('Show on map');
+    expect(collections).toContain('Show on map');
     // v0.33 ship: the fbrito import pinned all 18 Delights cards.
-    expect(journal).toContain('18 pinned of 18');
+    expect(collections).toContain('18 pinned of 18');
   });
 });
 
-// NOTE (v0.33 Lane C): the card dialog's own render — Mark found
-// button, FOUND stamp, Next-in-set footer — is NOT unit-tested
-// here. PlaceDetails pulls Leaflet at module load, which needs
-// `window`; the unit suite runs in the node environment and this
-// repo carries no jsdom / happy-dom devDependency, so importing it
-// in a unit test fails at load. The dialog behaviour is instead
-// asserted end-to-end by the Playwright probe
-// (scripts/check-v033-lane-c.mjs, demo b/c/d): click Mark found on
-// the card's own dialog, tick visible, footer jumps, unmark works.
+// NOTE (v0.33 Lane C, v0.34.0): the card detail's own render —
+// Mark found button, FOUND stamp, location in plain text — IS
+// unit-tested now: Collections is a plain React component (no
+// Leaflet at module load), so album.test.ts and lane-d-fix-log.test.ts
+// render the detail directly. The map-side behaviour (tap the pin,
+// footer jumps, unmark works) is asserted end-to-end by the
+// Playwright probe (scripts/check-v033-lane-c.mjs, demo b/c/d).
 // The pure logic underneath (itemForPlace, nextInSet, setFoundLabel)
 // is covered above.
 
@@ -301,10 +308,10 @@ describe('v0.33 Lane C — Next in set', () => {
     // v0.33 ship: Delights is 18 pinned of 18, so collecting all
     // pinned cards IS the whole set — that case lives in the test
     // below ("reads 'Set complete'"). The honest-remainder footer
-    // ("All pinned cards found — N still to find in the journal")
+    // ("All pinned cards found — N still to find in Collections")
     // needs a set with unpinned slots: Flamingos, 23 pinned of 24
     // (Jude Flores has no pin). Collecting its 23 pinned cards
-    // leaves exactly 1 to find in the journal.
+    // leaves exactly 1 to find in Collections.
     const db0 = buildGameDatabase({ places });
     const flamingosPinned = setDriveMembers(
       db0,
@@ -315,7 +322,7 @@ describe('v0.33 Lane C — Next in set', () => {
     const db = dbWithCollected(...flamingosPinned);
     expect(nextInSet(db, places, 'vice-city-flamingos', flamingosPinned[0]!)).toBeNull();
     expect(noNextInSetLabel(db, 'vice-city-flamingos')).toBe(
-      'All pinned cards found — 1 still to find in the journal',
+      'All pinned cards found — 1 still to find in Collections',
     );
   });
 

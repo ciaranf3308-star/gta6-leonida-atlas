@@ -1,8 +1,9 @@
 /* global document */
 // F runnable sub-step: upload a real photo via "Add your photo" on a
 // place card and confirm it attaches. (The screenshot-match PROPOSAL
-// itself — match_screenshot — has zero hits in src/tests and there is
-// no Album component, so Demo F as written is NOT RUNNABLE.)
+// itself — match_screenshot — is key-gated: with no OpenAI key in
+// this sandbox the match stays off by design, and demo-f-album.mjs
+// proves that honest no-key state.)
 import { launch, shot, bodyText } from './harness.mjs';
 import { writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';

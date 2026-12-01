@@ -1,9 +1,11 @@
+/* global indexedDB */
 /* global document, MouseEvent */
 // Step-9 small items, part 1 (runs on :4330 unless noted):
-//  F-persistence re-check (demo-f-album profile, :4338): the album
-//    still shows Vicki collected after the screenshot sheet closed.
-//  Recent activity list with dates + Undo from the list (fresh
-//    demo-small profile, seed restored, L1614 looted once).
+//  F-persistence re-check (demo-f-album profile, :4338): the card
+//    detail still shows Vicki collected after the screenshot sheet closed.
+//  Card-level Undo with dates (fresh demo-small profile, seed
+//    restored, L1614 looted once): the looted card carries its own
+//    Undo, which appends the compensating record.
 //  "Bigger hint" button present in Ask + click -> honest refusal.
 //  D3 personal-progress question refused honestly without a key.
 //  Hero breadcrumb + "Search for an area" clickable with the area
@@ -82,19 +84,22 @@ async function openPlace(page, id, shotName) {
   await page.goto('http://127.0.0.1:4338/gta6-leonida-atlas/', { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(2500);
   await clickTab(page, 'Collections');
-  await page.getByRole('button', { name: 'Album', exact: true }).first().click();
   await page.waitForTimeout(1000);
-  const delights = page.locator('details.album-set summary', { hasText: 'Delights Dancers' }).first();
+  // v0.34.0: no Album toggle — the sets are the view. Open Delights,
+  // open Vicki's card, and her detail shows the collected state.
+  const delights = page.locator('details.collections-set summary', { hasText: 'Delights Dancers' }).first();
   await delights.click();
   await page.waitForTimeout(900);
-  await shot(page, 'f18-album-delights-reopened');
+  await page.getByRole('button', { name: /Vicki.*open card/i }).first().click();
+  await page.waitForTimeout(900);
+  await shot(page, 'f18-collections-vicki-reopened');
   const t = await bodyText(page);
   // NOTE (lane 5): the detail below used to be a hardcoded label
   // ("Delights set re-opened: 1 found, Vicki Collected ✓") that
   // printed PASS-looking evidence even when the check FAILED — the
   // regexes are the measurement, so the detail now reports what
   // they actually found.
-  check('F-persist album still shows Vicki collected after sheet close', /1 found/.test(t) && /Collected ✓/.test(t), `"1 found"=${/1 found/.test(t)} "Collected ✓"=${/Collected ✓/.test(t)} (Delights set re-opened)`);
+  check('F-persist Vicki still collected after sheet close', /1 \/ 18 found/.test(t) && /Collected ✓/.test(t), `"1 / 18 found"=${/1 \/ 18 found/.test(t)} "Collected ✓"=${/Collected ✓/.test(t)} (Vicki detail re-opened)`);
   await ctx.close();
 }
 
@@ -103,52 +108,55 @@ let { ctx, page } = await launch('demo-small', 'S');
 await shot(page, 's01-fresh-home');
 await restoreFile(page, SEED);
 
-// Loot L1614 once, then check Recent activity on Progress.
+// Loot L1614 once, then undo it from the card itself.
+// v0.34.0: the Recent activity list is gone — the undo lives on the
+// card it concerns (PlaceDetails "Undo one looted …" on the loot
+// row). The log count comes from the app's Dexie table.
+async function readLogCount(page) {
+  return page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        const req = indexedDB.open('leonida-atlas');
+        req.onsuccess = () => {
+          const tx = req.result.transaction('completionRecords', 'readonly');
+          const all = tx.objectStore('completionRecords').getAll();
+          all.onsuccess = () => resolve((all.result || []).length);
+          all.onerror = () => resolve(-1);
+        };
+        req.onerror = () => resolve(-1);
+      }),
+  );
+}
 await openPlace(page, 'L1614');
 await page.getByRole('button', { name: /Mark as looted/i }).first().click();
 await waitForText(page, /Looted ×1/);
 await page.waitForTimeout(800);
-await clickTab(page, 'Progress');
-await waitForText(page, /100% completion/);
-await page.evaluate(() => {
-  document.querySelector('.record-list, [aria-label="Recent activity"]')?.scrollIntoView({ block: 'start' });
-});
-await page.waitForTimeout(900);
-await shot(page, 's02-recent-activity');
-const progText = await page.evaluate(() => document.body.innerText);
-// innerText reflects the CSS uppercase transform: the heading reads
-// "RECENT ACTIVITY".
-const recIdx = progText.indexOf('RECENT ACTIVITY');
-console.log('--- Recent activity section ---');
-console.log(progText.slice(recIdx, recIdx + 1200));
+await shot(page, 's02-looted-card');
+const cardText = await bodyText(page);
+const lootUndo = page.getByRole('button', { name: /^Undo one looted/i }).first();
+console.log('Undo buttons on the looted card:', await page.getByRole('button', { name: /^Undo one looted/i }).count());
 check(
-  'S1 Recent activity list renders with the looted record + a date',
-  recIdx >= 0 && /Looted/i.test(progText.slice(recIdx, recIdx + 1200)) && /Nov 26, 2026|2026/.test(progText.slice(recIdx, recIdx + 1200)),
-  'list present, newest loot row shown with a date',
+  'S1 looted card carries its own Undo button',
+  (await lootUndo.count()) > 0 && /Looted ×1/.test(cardText),
+  'card shows Looted ×1 with an Undo on the loot row',
 );
-const recUndo = page.locator('.record-list button', { hasText: /^Undo$/ }).first();
-console.log('Undo buttons in Recent activity:', await page.locator('.record-list button', { hasText: /^Undo$/ }).count());
-check('S2 Recent activity row carries an Undo button', (await recUndo.count()) > 0, 'Undo present on the newest row');
-if ((await recUndo.count()) > 0) {
+if ((await lootUndo.count()) > 0) {
   // v0.33 ship: the old check asserted the ABSOLUTE log count
   // ("14 records") — that number encodes one particular prior
   // history of the persistent demo-small profile (the seed carries
   // no completion log, so a restore never resets it; earlier runs
   // drift the count). What the Undo must do is append exactly one
   // compensating record, so assert the DELTA, not the absolute.
-  const beforeLine = progText.split('\n').find((l) => /records in the log/.test(l));
-  const beforeCount = Number((beforeLine ?? '').match(/(\d+) records in the log/)?.[1] ?? NaN);
-  await recUndo.click();
+  const beforeCount = await readLogCount(page);
+  await lootUndo.click();
   await page.waitForTimeout(1500);
-  await shot(page, 's03-recent-after-undo');
-  const afterUndo = await bodyText(page);
-  const logLine = afterUndo.split('\n').find((l) => /records in the log/.test(l));
-  const afterCount = Number((logLine ?? '').match(/(\d+) records in the log/)?.[1] ?? NaN);
-  console.log('log after list-undo:', logLine, `(was ${beforeCount})`);
-  check('S2 Undo from Recent activity appends the compensating record', afterCount === beforeCount + 1, `log: ${beforeCount} -> ${afterCount} records`);
+  await shot(page, 's03-card-after-undo');
+  const afterCount = await readLogCount(page);
+  console.log('log after card-undo:', afterCount, `(was ${beforeCount})`);
+  check('S2 Undo from the card appends the compensating record', afterCount === beforeCount + 1, `log: ${beforeCount} -> ${afterCount} records`);
   await openPlace(page, 'L1614', 's04-card-after-list-undo');
   const cardAfterUndo = await bodyText(page);
-  check('S2 card back to 0 loots after list Undo', !/Looted ×/.test(cardAfterUndo), 'card no longer shows Looted ×N');
+  check('S2 card back to 0 loots after card Undo', !/Looted ×/.test(cardAfterUndo), 'card no longer shows Looted ×N');
 }
 
 // ---------- Bigger hint button ----------

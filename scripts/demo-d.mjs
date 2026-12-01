@@ -1,8 +1,9 @@
+/* global indexedDB */
 // Demo D — a discovery (DESIGN §9).
 // Fresh profile -> restore seed v3 -> Map to Mount Kalaga -> explore the
 // nearest explorable location (L1676 Redshaw's Gas & General Store,
 // enterable interior, ~660 atlas units from the summit) -> assert pin
-// fades, Progress layer explored count +1, overall % UNCHANGED, Ask,
+// fades, log 12 -> 13, Collections header UNCHANGED, Ask,
 // restart, export -> wipe -> restore.
 // NOTE: no location actually inside Mount Kalaga National Park offers
 // "Mark as explored" (the 7 GTADB rows there have no enterable/leisure
@@ -51,37 +52,41 @@ async function restoreFile(page, path, shotName) {
   await closeDialog(page);
 }
 
+async function readLog(page) {
+  return page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        const req = indexedDB.open('leonida-atlas');
+        req.onsuccess = () => {
+          const tx = req.result.transaction('completionRecords', 'readonly');
+          const all = tx.objectStore('completionRecords').getAll();
+          all.onsuccess = () => resolve(all.result || []);
+          all.onerror = () => resolve([]);
+        };
+        req.onerror = () => resolve([]);
+      }),
+  );
+}
+
 async function progressSnapshot(page, minRecords = 0) {
-  await clickTab(page, 'Progress');
-  await waitForText(page, /100% completion/);
-  const snap = async () => {
-    const t = await bodyText(page);
-    const lines = t.split('\n').map((s) => s.trim());
-    return {
-      header: lines.find((l) => l.startsWith('100% completion')) ?? '?',
-      log: lines.find((l) => /records in the log/.test(l)) ?? '?',
-      exploredLines: lines.filter((l) => /explored/.test(l) && /of \d+ found/.test(l)),
-    };
-  };
-  if (minRecords > 0) {
-    for (let i = 0; i < 30; i++) {
-      const s = await snap();
-      const n = Number((s.log.match(/(\d+) records in the log/) ?? [])[1] ?? 0);
-      if (n >= minRecords) break;
-      await page.waitForTimeout(2000);
-    }
-  }
-  let stable = 0, prev = '';
-  for (let i = 0; i < 15; i++) {
-    const s = await snap();
-    const key = `${s.header}|${s.log}|${s.exploredLines.join(';')}`;
-    if (key === prev && s.header !== '?') { stable += 1; if (stable >= 2) break; } else stable = 0;
-    prev = key;
+  // v0.34.0: the Progress dashboard is gone. The log count comes
+  // from the app's own Dexie table (the same store the backup
+  // export reads); the headline that exploring must not move is now
+  // the Collections header ("18 sets · 480 cards · N found").
+  let records = await readLog(page);
+  for (let i = 0; i < 30 && records.length < minRecords; i++) {
     await page.waitForTimeout(2000);
+    records = await readLog(page);
   }
-  const s = await snap();
-  const full = await bodyText(page);
-  return { ...s, full };
+  await clickTab(page, 'Collections');
+  await waitForText(page, /18 sets · 480 cards/);
+  const text = await bodyText(page);
+  const header =
+    text
+      .split('\n')
+      .map((s) => s.trim())
+      .find((l) => /^\d+ sets · \d+ cards · \d+ found$/.test(l)) ?? '?';
+  return { header, log: `${records.length} records in the log`, logCount: records.length, records };
 }
 
 async function ask(page, question) {
@@ -109,16 +114,16 @@ let { ctx, page } = await launch('demo-d', 'D');
 await shot(page, 'd01-fresh-home');
 await restoreFile(page, SEED, 'd02-restore-seed');
 const p0 = await progressSnapshot(page, 12);
-console.log('Progress BEFORE explore:', JSON.stringify({ header: p0.header, log: p0.log, exploredLines: p0.exploredLines }));
-check('D1 restore seed — 12 records, 4 of 1,325', /12 records in the log/.test(p0.log) && /4 of 1,325/.test(p0.header), `${p0.header} | ${p0.log}`);
-await shot(page, 'd03-progress-before');
+console.log('Log BEFORE explore:', JSON.stringify({ header: p0.header, log: p0.log }));
+check('D1 restore seed — 12 records in the log, Collections header reads', /12 records in the log/.test(p0.log) && /18 sets · 480 cards · \d+ found/.test(p0.header), `${p0.header} | ${p0.log}`);
+await shot(page, 'd03-collections-before');
 
 // ---- Step 2: Map -> Mount Kalaga (deep link to the mountain) ----
 await openPlace(page, 'L530', 'd04-mount-kalaga-map');
 const l530 = await bodyText(page);
 console.log('--- L530 card text ---');
 console.log(l530.slice(0, 1500));
-check('D1 Mount Kalaga card opens (L530)', /Mount Kalaga/.test(l530), 'deep link ?place=L530; card shows the mountain');
+check('D1 Mount Kalaga card opens (L530)', /mount kalaga/i.test(l530), 'deep link ?place=L530; card shows the mountain');
 console.log('L530 offers "Mark as explored"?', /Mark as explored/.test(l530));
 
 // ---- Step 3: Redshaw's Gas & General Store (L1676) — the explore ----
@@ -136,21 +141,17 @@ console.log('--- L1676 card text (after) ---');
 console.log(after.slice(0, 2000));
 check('D2 card shows Explored state', /Explored/.test(after), 'card now shows Explored (see d06-redshaw-explored.png)');
 
-// ---- Step 4: Progress — layer explored +1, overall % UNCHANGED, log 13 ----
+// ---- Step 4: log 12 -> 13, Collections header UNCHANGED, record targets L1676 ----
 const p1 = await progressSnapshot(page, 13);
-console.log('Progress AFTER explore:', JSON.stringify({ header: p1.header, log: p1.log, exploredLines: p1.exploredLines }));
-check('D2 Progress log 12 -> 13 records', /13 records in the log/.test(p1.log), p1.log);
-check('D2 overall % UNCHANGED', p0.header === p1.header, `before: "${p0.header}" after: "${p1.header}"`);
-const exploredBefore = p0.exploredLines.join(' | ');
-const exploredAfter = p1.exploredLines.join(' | ');
-check('D2 Progress layer explored count +1', exploredBefore !== exploredAfter, `before: [${exploredBefore}] after: [${exploredAfter}]`);
-await shot(page, 'd07-progress-after');
-
-// Journal / Recorded section: does the explored record appear?
-const recIdx = p1.full.split('\n').findIndex((l) => l.trim() === 'Recorded');
-console.log('--- Recorded section ---');
-console.log(p1.full.split('\n').slice(recIdx, recIdx + 12).join('\n'));
-check('D2 Journal/Recorded lists the explored record', /Redshaw|explored/i.test(p1.full.split('\n').slice(recIdx, recIdx + 12).join(' ')), 'Recorded section (see log)');
+console.log('Log AFTER explore:', JSON.stringify({ header: p1.header, log: p1.log }));
+check('D2 log 12 -> 13 records', /13 records in the log/.test(p1.log), p1.log);
+check('D2 Collections header UNCHANGED (exploring moves no card count)', p0.header === p1.header, `before: "${p0.header}" after: "${p1.header}"`);
+check(
+  'D2 the explored record targets L1676',
+  p1.records.some((r) => r.verb === 'explored' && typeof r.target?.id === 'string' && r.target.id.includes('L1676')),
+  'log record verb=explored target includes L1676',
+);
+await shot(page, 'd07-collections-after');
 
 // ---- Step 5: pin fades — map centred on L1676 ----
 await openPlace(page, 'L1676');
@@ -164,7 +165,12 @@ const ask1 = await ask(page, 'where have I explored in Lummox County?');
 await shot(page, 'd09-ask-explored');
 console.log('--- ask: where explored in Lummox ---');
 console.log(ask1.slice(0, 2500));
-check('D3 Ask lists Redshaw as explored', /Redshaw/i.test(ask1), 'see d09-ask-explored.png');
+// D3 (v0.34.0): the keyless Ask REFUSES found/looted/explored
+// questions honestly (v0.33.3 finder-only) — the old expectation that
+// it lists Redshaw predates that rebuild and contradicts the refusal
+// demo-a A4 asserts for the same question class. The listing itself
+// needs a key, so it is on-device-owed.
+check('D3 Ask refuses explored-questions honestly without a key (Redshaw listing is keyed, on-device-owed)', /can't check that without your OpenAI key/i.test(ask1) && !/Redshaw/i.test(ask1), 'refuses honestly instead of guessing; the explored list needs a key');
 
 // ---- Step 7: restart ----
 await ctx.close();
@@ -173,7 +179,7 @@ await openPlace(page, 'L1676', 'd10-restart-redshaw');
 const r1 = await bodyText(page);
 check('D4 restart — still explored', /Explored/.test(r1), 'card still shows Explored after restart');
 const p2 = await progressSnapshot(page, 13);
-check('D4 restart — overall % unchanged', p2.header === p1.header, `after restart: "${p2.header}"`);
+check('D4 restart — Collections header unchanged', p2.header === p1.header, `after restart: "${p2.header}"`);
 
 // ---- Step 8: export -> wipe -> restore ----
 await openBackupDialog(page);
@@ -196,7 +202,7 @@ await openPlace(page, 'L1676', 'd13-restored-redshaw');
 const r2 = await bodyText(page);
 check('D5 restore — still explored', /Explored/.test(r2), 'card still shows Explored after wipe+restore');
 const p3 = await progressSnapshot(page, 13);
-check('D5 restore — overall % unchanged', p3.header === p1.header, `after restore: "${p3.header}"`);
+check('D5 restore — Collections header unchanged', p3.header === p1.header, `after restore: "${p3.header}"`);
 // Re-export to confirm the `at` timestamp is preserved.
 await openBackupDialog(page);
 const dl2 = page.waitForEvent('download', { timeout: 20000 });
