@@ -1,0 +1,163 @@
+{
+  "format": "leonida-atlas",
+  "version": 3,
+  "exportedAt": "2026-11-20T10:00:00.000Z",
+  "favorites": [
+    {
+      "placeId": "card:vicki",
+      "createdAt": "2026-11-20T10:00:00.000Z"
+    },
+    {
+      "placeId": "L629",
+      "createdAt": "2026-11-20T10:00:00.000Z"
+    },
+    {
+      "placeId": "custom:capri-gym",
+      "createdAt": "2026-11-20T10:00:00.000Z"
+    }
+  ],
+  "notes": [
+    {
+      "placeId": "L629",
+      "text": "Pool here",
+      "updatedAt": "2026-11-20T10:00:00.000Z"
+    },
+    {
+      "placeId": "custom:capri-gym",
+      "text": "Garage gear",
+      "updatedAt": "2026-11-20T10:00:00.000Z"
+    }
+  ],
+  "placeTags": [
+    {
+      "placeId": "L629",
+      "tags": [
+        "pool",
+        "nightlife"
+      ],
+      "updatedAt": "2026-11-20T10:00:00.000Z"
+    }
+  ],
+  "collections": [
+    {
+      "id": "favs",
+      "name": "Favs",
+      "placeIds": [
+        "card:vicki",
+        "L629",
+        "custom:capri-gym"
+      ],
+      "createdAt": "2026-11-20T10:00:00.000Z",
+      "updatedAt": "2026-11-20T10:00:00.000Z"
+    }
+  ],
+  "markers": [
+    {
+      "id": "custom:capri-gym",
+      "title": "Capri garage gym",
+      "description": "Gear in the garage",
+      "category": "my-markers",
+      "position": {
+        "x": 100,
+        "y": 200
+      },
+      "icon": "flag",
+      "kind": "workout",
+      "color": "#73cbbb",
+      "createdAt": "2026-11-20T10:00:00.000Z",
+      "updatedAt": "2026-11-20T10:00:00.000Z"
+    },
+    {
+      "id": "custom:breakable-house",
+      "title": "Breakable house",
+      "description": "Back door opens",
+      "category": "my-markers",
+      "position": {
+        "x": 110,
+        "y": 210
+      },
+      "icon": "pin",
+      "kind": "breakable",
+      "color": "#ff8a5c",
+      "createdAt": "2026-11-20T10:00:00.000Z",
+      "updatedAt": "2026-11-20T10:00:00.000Z"
+    }
+  ],
+  "visited": [
+    {
+      "placeId": "loot:guide-meditation-jasons-house",
+      "visitedAt": "2026-11-20T10:00:00.000Z"
+    },
+    {
+      "placeId": "loot:guide-job-bayside-lombank",
+      "visitedAt": "2026-11-20T10:00:00.000Z"
+    },
+    {
+      "placeId": "breakable:parlor-apartments",
+      "visitedAt": "2026-11-20T10:00:00.000Z"
+    },
+    {
+      "placeId": "L360",
+      "visitedAt": "2026-11-20T10:00:00.000Z"
+    },
+    {
+      "placeId": "L2380",
+      "visitedAt": "2026-11-20T10:00:00.000Z"
+    },
+    {
+      "placeId": "custom:breakable-house",
+      "visitedAt": "2026-11-20T10:00:00.000Z"
+    },
+    {
+      "placeId": "L629",
+      "visitedAt": "2026-11-20T10:00:00.000Z"
+    },
+    {
+      "placeId": "custom:capri-gym",
+      "visitedAt": "2026-11-20T10:00:00.000Z"
+    },
+    {
+      "placeId": "L99999",
+      "visitedAt": "2026-11-20T10:00:00.000Z"
+    },
+    {
+      "placeId": "custom:gone",
+      "visitedAt": "2026-11-20T10:00:00.000Z"
+    }
+  ],
+  "explored": [
+    {
+      "placeId": "L629",
+      "exploredAt": "2026-11-20T10:00:00.000Z"
+    },
+    {
+      "placeId": "L304",
+      "exploredAt": "2026-11-20T10:00:00.000Z"
+    }
+  ],
+  "preferences": {
+    "reducedMotion": true,
+    "showLabels": false,
+    "clusterMarkers": true
+  },
+  "aiCategories": [
+    {
+      "placeId": "L1",
+      "aiCategory": "house",
+      "confidence": 0.9,
+      "reason": "Imported suggestion.",
+      "model": "test",
+      "indexedAt": "2026-11-20T10:00:00.000Z",
+      "status": "suggested",
+      "source": "ai"
+    }
+  ],
+  "aiIndexJob": {
+    "status": "done",
+    "attemptedPlaceIds": [
+      "L1"
+    ],
+    "resolverVersion": 3,
+    "updatedAt": "2026-11-20T10:00:00.000Z"
+  }
+}

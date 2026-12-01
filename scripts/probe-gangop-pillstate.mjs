@@ -18,14 +18,14 @@
 // same update the v0.33.4 ship made to the regions count (18 -> 19).
 import { createRequire } from 'node:module';
 import { rmSync, mkdirSync } from 'node:fs';
-const require = createRequire('/home/hatch/workspace/gta6-leonida-atlas/package.json');
+import { probeOut, probeProfile } from './probe-out.mjs';
+const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
 const PORT = process.env.PORT ?? '4330';
 const BASE = `http://127.0.0.1:${PORT}/gta6-leonida-atlas/`;
-const SHOTS =
-  '/home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v032-demos/shots';
-const PROFILE = '/home/hatch/.v032-profiles/demo-gangop3';
+const SHOTS = probeOut('v032-demos/shots');
+const PROFILE = probeProfile('demo-gangop3');
 mkdirSync(SHOTS, { recursive: true });
 rmSync(PROFILE, { recursive: true, force: true });
 

@@ -17,9 +17,9 @@ import { chromium } from 'playwright';
 import http from 'node:http';
 import { createReadStream, existsSync, mkdirSync } from 'node:fs';
 import { extname, join } from 'node:path';
+import { probeOut } from './probe-out.mjs';
 
-const OUT =
-  '/home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v0334-ask-chat/';
+const OUT = probeOut('v0334-ask-chat');
 mkdirSync(OUT, { recursive: true });
 const DIST = new URL('../dist/', import.meta.url).pathname;
 const MIME = {

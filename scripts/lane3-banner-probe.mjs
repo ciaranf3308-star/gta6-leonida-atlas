@@ -1,7 +1,7 @@
 /* global document, window */
 // Lane 3 — "NOTHING SHOWING HERE" banner vs gang-op regions (v0.32 Finding 3).
 // 390px, DPR 2, Playwright Chromium, fresh profile `demo-gangop-lane3` (wiped).
-// Served from `vite preview` (final build, ATLAS_BASE_PATH set) on
+// Served from `node scripts/serve-dist.mjs` (final build, ATLAS_BASE_PATH set) on
 // $LANE3_PORT (default 4330). Modelled on scripts/demo-gangop-regions.mjs
 // (measure/ensureGangOpOn) + scripts/probe-gangop-pillstate.mjs (P2 path).
 //   - L3-0 all layers off: banner absent, first-open hint present (designed
@@ -43,14 +43,14 @@
 // -> banner present") had it backwards and is NOT asserted anywhere.
 import { createRequire } from 'node:module';
 import { rmSync, mkdirSync } from 'node:fs';
-const require = createRequire('/home/hatch/workspace/gta6-leonida-atlas/package.json');
+import { probeOut, probeProfile } from './probe-out.mjs';
+const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
 const PORT = process.env.LANE3_PORT || '4330';
 const BASE = `http://127.0.0.1:${PORT}/gta6-leonida-atlas/`;
-const SHOTS =
-  '/home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v032-demos/shots';
-const PROFILE = '/home/hatch/.v032-profiles/demo-gangop-lane3';
+const SHOTS = probeOut('v032-demos/shots');
+const PROFILE = probeProfile('demo-gangop-lane3');
 mkdirSync(SHOTS, { recursive: true });
 rmSync(PROFILE, { recursive: true, force: true });
 

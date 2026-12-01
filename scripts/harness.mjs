@@ -6,16 +6,19 @@
 // 512MB tmpfs and filled up on 2026-11-26, which crashed every
 // renderer and wiped /tmp on the service restart).
 import { createRequire } from 'node:module';
-const require = createRequire('/home/hatch/workspace/gta6-leonida-atlas/package.json');
+const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { probeOut } from './probe-out.mjs';
 
 export const BASE = 'http://127.0.0.1:4330/gta6-leonida-atlas/';
-export const SHOTS =
-  '/home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v032-demos/shots';
+export const SHOTS = probeOut('v032-demos/shots');
 mkdirSync(SHOTS, { recursive: true });
 
-const PROFILE_BASE = '/home/hatch/.v032-profiles';
+const PROFILE_BASE = process.env.VICEWIRE_PROBE_OUT
+  ? join(process.env.VICEWIRE_PROBE_OUT, 'profiles')
+  : '/home/hatch/.v032-profiles';
 
 function wire(page, label) {
   page.on('console', (m) => {

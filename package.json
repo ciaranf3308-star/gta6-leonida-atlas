@@ -55,6 +55,7 @@
     "fake-indexeddb": "^6.2.6",
     "leaflet.markercluster": "2.0.0-beta.2",
     "prettier": "3.9.10",
+    "playwright": "1.64.1",
     "sharp": "^0.35.5",
     "supercluster": "8.0.1",
     "tsx": "4.23.15",

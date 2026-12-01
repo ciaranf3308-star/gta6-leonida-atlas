@@ -26,19 +26,19 @@
 // import positioned members on Waxman Island, so the Chatfield
 // gang-op group gets its own rect; app behaviour unchanged, only the
 // probe's stale count moves.
-// Served from `vite preview` (final build, ATLAS_BASE_PATH set) on
+// Served from `node scripts/serve-dist.mjs` (final build, ATLAS_BASE_PATH set) on
 // $PORT (default 4330). Fresh profile `demo-gangop-r8b` (wiped).
 // Shots: r8b* under shots/. Usage: PORT=4335 node probe-regions-fix-r8b.mjs
 import { createRequire } from 'node:module';
 import { rmSync, mkdirSync } from 'node:fs';
-const require = createRequire('/home/hatch/workspace/gta6-leonida-atlas/package.json');
+import { probeOut, probeProfile } from './probe-out.mjs';
+const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
 const PORT = process.env.PORT ?? '4330';
 const BASE = `http://127.0.0.1:${PORT}/gta6-leonida-atlas/`;
-const SHOTS =
-  '/home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v032-demos/shots';
-const PROFILE = '/home/hatch/.v032-profiles/demo-gangop-r8b';
+const SHOTS = probeOut('v032-demos/shots');
+const PROFILE = probeProfile('demo-gangop-r8b');
 mkdirSync(SHOTS, { recursive: true });
 rmSync(PROFILE, { recursive: true, force: true });
 

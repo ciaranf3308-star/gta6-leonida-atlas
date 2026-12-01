@@ -9,17 +9,17 @@
 // B: player-jotted vehicle-loot spot (Sidebar button) — the jot
 //    becomes a real opportunity, mark looted, note, restart persists.
 import { createRequire } from 'node:module';
-const require = createRequire('/home/hatch/workspace/gta6-leonida-atlas/package.json');
+const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
-import { readFileSync } from 'node:fs';
+import { readFileSync, rmSync } from 'node:fs';
 import { shot, bodyText, clickTab, closeDialog, waitForText } from './harness.mjs';
+import { join } from 'node:path';
+import { probeOut, probeProfile } from './probe-out.mjs';
 
 const PORT = 4336;
 const BASE = `http://127.0.0.1:${PORT}/gta6-leonida-atlas/`;
-const EXPORT_PATH =
-  '/home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v032-demos/demo-c-export.json';
-const EXPORT_PATH2 =
-  '/home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v032-demos/demo-c-export2.json';
+const EXPORT_PATH = join(probeOut('v032-demos'), 'demo-c-export.json');
+const EXPORT_PATH2 = join(probeOut('v032-demos'), 'demo-c-export2.json');
 
 const results = [];
 function check(step, ok, detail) {
@@ -28,7 +28,7 @@ function check(step, ok, detail) {
 }
 
 async function launch(profile, label) {
-  const ctx = await chromium.launchPersistentContext(`/home/hatch/.v032-profiles/${profile}`, {
+  const ctx = await chromium.launchPersistentContext(probeProfile(profile), {
     headless: true,
     viewport: { width: 390, height: 780 },
     deviceScaleFactor: 2,
@@ -90,6 +90,14 @@ async function progressGangOps(page) {
 }
 
 // ================= A: imported Brooks Boatworks =================
+// Fresh profiles on every run: a crashed run leaves a looted gang-op
+// (and a jot) behind, and the C-A2 baseline needs Gang Operations 0 —
+// the ship lane's post-restart re-run failed 6/26 on exactly this.
+// The restart/wipe checks below re-open these profiles mid-run, so
+// the wipe here only ever clears stale state from a previous run.
+for (const p of ['demo-c', 'demo-c-wipe', 'demo-c-jot']) {
+  rmSync(probeProfile(p), { recursive: true, force: true });
+}
 let { ctx, page } = await launch('demo-c', 'C');
 await shot(page, 'c10-fresh-home');
 

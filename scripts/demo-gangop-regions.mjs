@@ -1,7 +1,7 @@
 /* global document, window */
 // Demo lane 5 — gang-op likely-area regions (v0.32 regions-fix, lane 5 re-run).
 // 390px, DPR 2, Playwright Chromium, fresh profile `demo-gangop` (wiped).
-// Served from `vite preview` on $PORT (default 4330; final build, ATLAS_BASE_PATH set).
+// Served from `node scripts/serve-dist.mjs` on $PORT (default 4330; final build, ATLAS_BASE_PATH set).
 //   - Gang operations row exists in the filter drawer; turning it on draws
 //     the regions (dashed rects + permanent labels, 19 grouped rects for
 //     35 regions: split 28 own / 7 county / 2 no-extent, lanes 4/4b + v0.33 import).
@@ -38,14 +38,14 @@
 // Shots: g01* under shots/. Usage: PORT=4330 node demo-gangop-regions.mjs
 import { createRequire } from 'node:module';
 import { rmSync, mkdirSync } from 'node:fs';
-const require = createRequire('/home/hatch/workspace/gta6-leonida-atlas/package.json');
+import { probeOut, probeProfile } from './probe-out.mjs';
+const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
 const PORT = process.env.PORT ?? '4330';
 const BASE = `http://127.0.0.1:${PORT}/gta6-leonida-atlas/`;
-const SHOTS =
-  '/home/hatch/workspace/goals/gta-6-leonida-map-spoiler-free-pwa/hidden_files/v032-demos/shots';
-const PROFILE = '/home/hatch/.v032-profiles/demo-gangop';
+const SHOTS = probeOut('v032-demos/shots');
+const PROFILE = probeProfile('demo-gangop');
 mkdirSync(SHOTS, { recursive: true });
 rmSync(PROFILE, { recursive: true, force: true });
 
