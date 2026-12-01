@@ -2,6 +2,15 @@
 
 Release history, newest first.
 
+## v0.34.5 — 2026-12-01
+
+**Released: 43 more card faces — Flamingos and ANTH filled in, Funny Bones Orange found.**
+
+- 43 new card faces in one release: 16 from Push Square and thedailycheckpoint, and 27 from a full audit of the gta-nexus map's 171 image-bearing card pins. Pictured card slots go 239 → 282 of 480; back-only slots 26 → 21; missing 215 → 177; bundled card files 270 → 313; slots with art 265 → 303; pictured items across cards and other collectibles 357 → 395.
+- cards-17-faces (16): Flamingos 5 (Angel Cienfuegos Pink, Charlie Spears Standard, Jude Flores Standard, Julian Cruz Bronze, Sammy Woodsworth Standard), ANTH 1 (Drake Silver), Right Wing 4 (Immigrantasma Red, President Blunt Blue, President Blunt Red, Right Wing White), Ratface 2 (Diddler Blue, The Ratster Purple), ED 2 (Right Wing Bronze, Side Effect Light Blue), Penetrators 1 (Remy Herbert Bright Orange), Swingers 1 (Ichiro Yamada Silver). 15 of the 16 are Push Square guide shots; Charlie Spears is the full-frame thedailycheckpoint Vol 1 shot. Flamingos and ANTH were 0/24 each in v0.33.7 — the 'no picture anywhere' claim for both was wrong. The 17th face the audit expected, Funny Bones Orange, is not in this lane: Push Square's ED guide §27 carries no image at all.
+- cards-gta-nexus (27): a live-browser pass over all 171 image-bearing card pins on the gta-nexus map found 96 card faces (75 pins are location photos with no card visible). 27 fill missing slots, including Funny Bones Orange (pin 265 — the face the Push Square lead lacked), Rion Yapa Silver, and Dimitri Petrov Standard (pin 362). 5 of the 27 fill back-only slots (Franklin Turner Silver, Jesus De Fuente, Ellie Burke Silver, Emma Croydon Gold, Reggie Pierce); the other 22 are brand-new slots with art. The gta-nexus shots are 320×180 or 540×720 gameplay photos, cropped to the card bounds for the album face.
+- Known issues, carried over and named: the crowns (smash-n-grabs) are still held for the opportunity model. 18 food places have no kind. The Rialto pile is 8 overlapping pairs. Tap-to-tick is still ~5 seconds under load. Settings is still unreachable from the Map tab. The keyed Ask path still needs your OpenAI key on your phone — the sandbox has no key, so those steps are tool-level verified and on-device owed. Standout variants carry no map pin yet, like the base models. 177 card slots still have no published picture anywhere checked and stay the honest empty silhouette; the two Daily Checkpoint dancer guides (Vols 2 and 3) added nothing new — all 40 of their pictured faces were already in the collection.
+
 ## v0.34.4 — 2026-12-01
 
 **Released: Vehicle Hub — 277 vehicles, Driven and Registered — plus 4 more watch pictures.**
