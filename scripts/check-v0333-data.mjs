@@ -13,8 +13,11 @@
 //      4 magazines (blue magazine), 1 flamingo (pink flamingo),
 //      1 drug stash (violet pill), 3 watches (steel watch). Each pin individual
 //      with its own colour+glyph on its projected spot (<=30px),
-//      zero clusters, zero count badges. The 2 in-band cards stay
+//      zero clusters, zero count badges. The 3 in-band cards stay
 //      individual light-blue cards (v0331 must not regress).
+//      v0.34.4: Jesenia is the 3rd — the hero removal moved the top
+//      band 212 -> 12 and unclamped her (box top ~171); see the
+//      v0331 re-baseline for the measured positions.
 //  (b) Street zoom (0.5) around (600,1150) — all six hero kinds side
 //      by side in one frame: red car, orange hoop, yellow loot box,
 //      pink flamingo, violet pill, light-blue card. Screenshot for
@@ -180,13 +183,15 @@ const readMarkers = () =>
   });
 
 // Chrome geometry, measured the way measureChromeGeometry does
-// (src/features/map/chrome-geometry.ts): the hero's bottom + 12px
-// clearance is the top band; 24px edge clearance; the edge stack,
-// zoom controls and bottom strip also hide pins. A pin whose 48px
-// box touches any of these is legitimately NOT rendered — it comes
-// back the moment the camera moves it into the open band. The
-// probe classifies pins with this rule instead of expecting every
-// in-frame pin to show.
+// (src/features/map/chrome-geometry.ts): the top band (county
+// title / note / drive bar, whichever reaches lowest) + 12px
+// clearance; the single top Filters button hides pins by overlap
+// (it covers the top-left corner only); 24px edge clearance; the
+// edge stack, zoom controls and bottom strip also hide pins. A pin
+// whose 48px box touches any of these is legitimately NOT
+// rendered — it comes back the moment the camera moves it into
+// the open band. The probe classifies pins with this rule instead
+// of expecting every in-frame pin to show.
 const getChromeGeometry = () =>
   page.evaluate(() => {
     const host = document.querySelector('.leaflet-container');
@@ -199,7 +204,7 @@ const getChromeGeometry = () =>
       const r = el.getBoundingClientRect();
       return { left: r.left - canvasRect.left, top: r.top - canvasRect.top, right: r.right - canvasRect.left, bottom: r.bottom - canvasRect.top, width: r.width, height: r.height };
     };
-    const hero = workspace?.querySelector('.map-hero');
+    const filterButton = workspace?.querySelector('.map-filters-button');
     const note = view.querySelector('.atlas-map-illustration-note');
     const title = view.querySelector('.county-map-title');
     const driveBar = workspace?.querySelector('.set-drive-bar');
@@ -207,11 +212,12 @@ const getChromeGeometry = () =>
     const pill = view.querySelector('.atlas-edge-zoom');
     const nav = view.querySelector('.atlas-map-navigation');
     const attribution = view.querySelector('.atlas-map-attribution');
-    const topChromeBottom = Math.max(0, isVisible(hero) ? toCanvasRect(hero).bottom : 0, isVisible(note) ? toCanvasRect(note).bottom : 0, isVisible(title) ? toCanvasRect(title).bottom : 0, isVisible(driveBar) ? toCanvasRect(driveBar).bottom : 0);
+    const topChromeBottom = Math.max(0, isVisible(note) ? toCanvasRect(note).bottom : 0, isVisible(title) ? toCanvasRect(title).bottom : 0, isVisible(driveBar) ? toCanvasRect(driveBar).bottom : 0);
     return {
       width: canvasRect.width,
       height: canvasRect.height,
       topBand: topChromeBottom + 12,
+      filterButton: isVisible(filterButton) ? toCanvasRect(filterButton) : null,
       edgeStack: isVisible(stack) ? toCanvasRect(stack) : null,
       zoomControls: isVisible(pill) ? toCanvasRect(pill) : (isVisible(nav) ? toCanvasRect(nav) : null),
       attributionTop: isVisible(attribution) ? toCanvasRect(attribution).top : null,
@@ -224,6 +230,7 @@ function clampReasons(px, py, geo) {
   if (box.top < geo.topBand) reasons.push('topBand');
   if (box.left < 24 || box.right > geo.width - 24) reasons.push('edge');
   const overlap = (r) => r && box.left < r.right && box.right > r.left && box.top < r.bottom && box.bottom > r.top;
+  if (overlap(geo.filterButton)) reasons.push('filterButton');
   if (overlap(geo.edgeStack)) reasons.push('edgeStack');
   if (overlap(geo.zoomControls)) reasons.push('zoomControls');
   const bottomLimit = Math.min(geo.attributionTop ?? Infinity, geo.height - 40);
@@ -375,10 +382,11 @@ check('(a) markers render', markersA.length > 0, `total=${markersA.length}`);
 check('(a) ZERO clusters at the user zoom', clustersA.length === 0, `clusters=${clustersA.length}`);
 check('(a) ZERO count badges at the user zoom', badgesA.length === 0, `badges=${badgesA.length}`);
 check(
-  '(a) the 2 in-band cards are individual light-blue cards (v0331 holds)',
-  cardsA.length === 2 && cardsA.every((g) => !g.isCluster && g.glyph === 'card') &&
+  '(a) the 3 in-band cards are individual light-blue cards (v0331 holds)',
+  cardsA.length === 3 && cardsA.every((g) => !g.isCluster && g.glyph === 'card') &&
     cardsA.some((g) => g.label.startsWith('Anthony Ross')) &&
-    cardsA.some((g) => g.label.startsWith('Noah Marcus')),
+    cardsA.some((g) => g.label.startsWith('Noah Marcus')) &&
+    cardsA.some((g) => g.label.startsWith('Jesenia')),
   JSON.stringify(cardsA.map((g) => g.label)),
 );
 for (const kind of Object.keys(KIND_STYLE)) {

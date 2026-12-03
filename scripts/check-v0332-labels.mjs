@@ -323,16 +323,26 @@ check('(a) user zoom reached', zoomA !== null && Math.abs(zoomA - -0.5) < 0.01, 
 // mid-frame pins: Benefactor Schutzen (box top 249) and Hoop 54
 // (box top 220). Both are real import pins, not a visibility leak —
 // the layer set and the kind filter (null under All on) are unchanged.
-check('(a) 18 markers total — 2 cards + 1 home pin + 15 import pins, nothing else', markersA.length === 18, `total=${markersA.length} labels=${JSON.stringify(markersA.map((m) => m.label))}`);
+// v0.34.4: the count moves 18 -> 26 now that the hero is gone
+// entirely — the top band moved 212 -> 12 and unclamped exactly
+// eight more pins, all with box tops in the old band (measured from
+// the saved camera (510.5,1147.6) + live map rect, zoom -0.5):
+// Jesenia ~171, Grotti Dolce Vita RSX 201, Yellow Loot Box (091)
+// 199, Hoop 55 180, Endowed 1 175, Crowex Ambassador 177, Grotti
+// Itali RSX (black & white) 151, Calder Dot Matrix Dibnah 122.
+// Base control 65/65, this build 63/65 before the re-baseline —
+// the only difference is these eight unclamped pins.
+check('(a) 26 markers total — 3 cards + 1 home pin + 22 import pins, nothing else', markersA.length === 26, `total=${markersA.length} labels=${JSON.stringify(markersA.map((m) => m.label))}`);
 check('(a) ZERO clusters at the user zoom', clustersA.length === 0, `clusters=${clustersA.length}`);
 check('(a) ZERO count badges at the user zoom', badgesA.length === 0, `badges=${badgesA.length}`);
 check('(a) ZERO dots at the user zoom — houses render nothing', dotsA.length === 0, `dots=${dotsA.length}`);
 check('(a) ZERO bridge pins — bridges are text now, not pins', bridgePinsA.length === 0, `bridgePins=${bridgePinsA.length}`);
 check(
-  '(a) the 2 in-band cards are individual light-blue cards',
-  cardsA.length === 2 && cardsA.every((g) => !g.isCluster && g.glyph === 'card') &&
+  '(a) the 3 in-band cards are individual light-blue cards',
+  cardsA.length === 3 && cardsA.every((g) => !g.isCluster && g.glyph === 'card') &&
     cardsA.some((g) => g.label.startsWith('Anthony Ross')) &&
-    cardsA.some((g) => g.label.startsWith('Noah Marcus')),
+    cardsA.some((g) => g.label.startsWith('Noah Marcus')) &&
+    cardsA.some((g) => g.label.startsWith('Jesenia')),
   JSON.stringify(cardsA.map((g) => g.label)),
 );
 check(

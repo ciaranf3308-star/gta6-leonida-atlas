@@ -180,6 +180,14 @@ function chromeReason(point, geometry) {
   };
   if (box.top < geometry.topBand) return 'under chrome (top band)';
   if (box.left < 24 || box.right > geometry.width - 24) return 'under chrome (screen edge)';
+  // v0.34.4: the single top Filters button is a corner rect, not a
+  // band — markerBoxHidden hides pins by overlap with it, same as
+  // the edge stack. Without this, a pin under the button reads as
+  // genuinely missing: Crust Fund - Downtown projects to (80.9,71.9)
+  // at the high-street framing, its box overlapping the button
+  // (12-162 x 12-60); on base the old 210px top band caught it.
+  if (geometry.filterButton && rectsOverlap(box, geometry.filterButton))
+    return 'under chrome (top button)';
   if (geometry.edgeStack && rectsOverlap(box, geometry.edgeStack)) return 'under chrome (edge stack)';
   if (geometry.zoomControls && rectsOverlap(box, geometry.zoomControls)) return 'under chrome (zoom controls)';
   const bottomLimit = Math.min(
