@@ -420,11 +420,10 @@
 .county-map-title {
   position: absolute;
   left: 50%;
-  /* Below the slimmed hero (banner 48 + search 44 + chips 38 +
-   * area selector 36 + gaps) so the title sits on the map, not
-   * under the chips. Step 4: the hero gained the area-selector
-   * row (+44px), so the title moved down with it. */
-  top: 202px;
+  /* v0.34.4: below the single top button (12 + 48 + 12), so the
+   * title sits on the map, not under the chrome. It used to sit
+   * below the slimmed hero at 202px. */
+  top: 72px;
   transform: translateX(-50%);
   z-index: 430;
   pointer-events: none;
@@ -451,12 +450,12 @@
   color: #e8e2d4;
 }
 /* v0.33 Lane C: while a set drive is active its bar sits at the
- * county title's slot (top: 202px / 240px), so the title drops
- * below the bar instead of hiding under it. The compact two-row
- * bar ends ~292px down on desktop, ~374px on phones (measured
- * 2026-11-28: driveBar bottom 374) — the title clears it by 12px. */
+ * top of the map (12px, ~134px tall on phones), so the title drops
+ * below the bar instead of hiding under it. v0.34.4: the bar moved
+ * up from 202/240px, so the title follows — ~114px desktop,
+ * ~158px phones (bar bottom + 12). */
 .atlas-map-view.has-drive .county-map-title {
-  top: 304px;
+  top: 114px;
 }
 .isolation-pill {
   position: absolute;
@@ -506,7 +505,9 @@
   position: absolute;
   z-index: 500;
   right: 12px;
-  top: 158px;
+  /* v0.34.4: just below the single top button (12 + 48 + 12). It
+   * used to sit at 158px to clear the hero. */
+  top: 72px;
   display: none;
   flex-direction: column;
   gap: 10px;
@@ -757,19 +758,18 @@
   .atlas-map-view.has-prompt .atlas-edge-zoom {
     bottom: 150px;
   }
-  /* Phones carry the wrapped two-row chips, so the hero is ~188px
-   * tall: every overlay that sits below it moves down with it.
-   * Step 4: the hero gained the area-selector row (+44px). */
+  /* The top chrome is one 48px button now: every overlay that
+   * sits below it follows the button, not the old ~190px hero. */
   .county-map-title {
-    top: 208px;
+    top: 72px;
   }
-  /* v0.33 Lane C: the drive bar ends ~374px down on phones, so
+  /* v0.33 Lane C: the drive bar ends ~146px down on phones, so
    * the county title drops below it while a drive is active. */
   .atlas-map-view.has-drive .county-map-title {
-    top: 386px;
+    top: 158px;
   }
   .atlas-edge-stack {
-    top: 208px;
+    top: 72px;
   }
   .atlas-app[data-details='true'] .atlas-map-editor-hint {
     bottom: calc(52dvh + 20px);

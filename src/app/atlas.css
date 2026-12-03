@@ -301,154 +301,21 @@ h3 {
   background: #0b2a4a;
 }
 
-/* ---- Map hero (v0.16.0, slimmed v0.17.0): sunset strip + wordmark,
- * search, chips. v0.16.0's banner was a big floating card (84px, round
- * corners, border, shadow) and his screenshot read as a website
- * header sitting on the map. v0.17.0: the banner is a slim edge-to-
- * edge strip, no card, no border, no shadow — the sunset is the top
- * of the screen, the map starts underneath it. The reference's
- * header is full-bleed too; ours is just slimmer, so the map owns
- * the screen. ---- */
-.map-hero {
+/* ---- Filters trigger (v0.33.9, top chrome v0.34.4): the pills are
+ * gone — one button opens the left slide-out filter drawer. The
+ * count badge reads the active filters.
+ *
+ * v0.34.4: the button IS the top chrome now — the hero, the search
+ * pill and the area bar are all gone (user, 2026-12-03). It floats
+ * top-left over the map, 48px minimum, thumb-first, with the
+ * "Filters" label kept: it names what opens, where a hamburger
+ * would hide it. The pin clamp reads its live rect
+ * (chrome-geometry.ts filterButton), so pins never hide under it. */
+.map-filters-button {
   position: absolute;
   z-index: 450;
-  top: 0;
-  left: 0;
-  right: 0;
-  display: grid;
-  gap: 8px;
-  padding: 0 12px;
-  pointer-events: none;
-}
-.map-hero > * {
-  pointer-events: auto;
-}
-.map-hero-banner {
-  position: relative;
-  height: 48px;
-  margin: 0 -12px;
-  overflow: hidden;
-  pointer-events: none;
-}
-/* The sunset photo only — a direct child. A bare `img` selector also
- * caught the V mark inside .map-hero-titles and, on higher
- * specificity, stretched it to 362px, which pushed the whole wordmark
- * off the top of the screen (v0.21 walk). */
-.map-hero-banner > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* The sunset sky lives in the top quarter of the art — crop there,
-   * or the banner is just dark skyline. */
-  object-position: center 22%;
-  display: block;
-}
-.map-hero-banner::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  /* Reference header: dark navy over the skyline, sunset only as a
-   * glow at the top — the photo strip must read as a dark bar, not
-   * a bright banner sitting on the map. */
-  background: linear-gradient(180deg, #0b1018d9 0%, #0b101866 45%, #0b1018e6 100%);
-}
-.map-hero-titles {
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 8px;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-/* v0.21.0 VICEWIRE wordmark: the V mark beside VICE (ivory) +
- * WIRE (coral), with "GTA VI · Leonida" as the context line.
- * v0.23.0: smaller and tighter — the reference wordmark is
- * confident, not loud, and the map owns the pixels. */
-.map-hero-mark {
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
-  filter: drop-shadow(0 2px 6px #000c);
-}
-.map-hero-brand.vicewire {
-  letter-spacing: 3px;
-}
-.map-hero-brand .vicewire-vice {
-  color: var(--text);
-}
-.map-hero-brand .vicewire-wire {
-  color: #ee657c;
-}
-.map-hero-gta {
-  display: grid;
-  gap: 0;
-  line-height: 1;
-  flex-shrink: 0;
-}
-.gta-name {
-  font-family: var(--condensed);
-  font-size: 8px;
-  font-weight: 600;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  color: var(--text);
-  text-shadow: 0 1px 6px #000c;
-}
-.gta-vi {
-  font-family: var(--condensed);
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: 2px;
-  background: linear-gradient(135deg, #ff527f, #ffb56b);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 1px 4px #000c);
-}
-.map-hero-divider {
-  width: 1px;
-  height: 30px;
-  background: #f6f0e540;
-  flex-shrink: 0;
-}
-.map-hero-names {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-.map-hero-brand {
-  font-family: var(--condensed);
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  color: var(--text);
-  text-shadow: 0 1px 8px #000c;
-}
-.map-hero-sub {
-  font-family: var(--condensed);
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: #ffb56b;
-  text-shadow: 0 1px 6px #000c;
-}
-/* v0.23.0: the subtitle stays on phones — the reference header
- * carries it, and at 9px it costs nothing. The wordmark alone
- * was the identity; the line underneath is the context. */
-.map-hero-titles {
-  bottom: 6px;
-}
-/* ---- Filters trigger (v0.33.9): the pills are gone — one button
- * opens the left slide-out filter drawer. Same slot the chips row
- * held (below the search pill), so the eye finds it where the
- * filters always lived. The count badge reads the active filters. */
-.map-filters-button {
+  top: 12px;
+  left: 12px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -458,6 +325,7 @@ h3 {
   border-radius: 999px;
   background: #0b1018cc;
   backdrop-filter: blur(12px);
+  box-shadow: 0 4px 16px #0007;
   color: var(--text);
   font: inherit;
   font-size: 14px;
@@ -480,13 +348,14 @@ h3 {
   font-weight: 700;
 }
 /* ---- Set-drive bar (v0.33 Lane C, D-3 + D-5): the drive header
- * + pill below the hero while a set is being driven. Same chrome
- * slot as the county title (top: 202px desktop, 240px phones —
- * the hero's rows above it), so the measured chrome
- * (chrome-geometry.ts) already keeps pins and the fit framing
- * clear of it. On phones the right edge clears the Layers/recenter
- * stack (right: 72px); the county title drops below the bar while
- * a drive is active (map.css, .has-drive).
+ * + pill while a set is being driven. v0.34.4: it sits at the top
+ * of the map now (top: 12px) — the hero it used to sit below is
+ * gone, and the Filters button hides during a drive, so the top
+ * slot is free. The measured chrome (chrome-geometry.ts) keeps
+ * pins and the fit framing clear of it. On phones the right edge
+ * clears the Layers/recenter stack (right: 72px); the county
+ * title drops below the bar while a drive is active
+ * (map.css, .has-drive).
  *
  * The bar is COMPACT by design: the banner takes the full width
  * and the pill rides at the right end of its first row (two rows
@@ -500,7 +369,7 @@ h3 {
 .set-drive-bar {
   position: absolute;
   z-index: 460;
-  top: 202px;
+  top: 12px;
   left: 12px;
   right: 12px;
   display: flex;
@@ -599,7 +468,7 @@ h3 {
 }
 @media (max-width: 599px) {
   .set-drive-bar {
-    top: 240px;
+    top: 12px;
     right: 72px;
   }
   /* Drive banner clip (v0.33 drive fix): the county list wraps to
@@ -611,24 +480,17 @@ h3 {
     white-space: normal;
   }
 }
-/* v0.33 drive fix: while a drive is active the search pill, the
- * chips and the region row collapse — the drive banner carries the
- * context — and the bar moves to 64px, just under the 48px hero.
- * That frees ~240px of top chrome: the set's pin bounds then fit
- * the clear band at zoom −5 instead of the island fit clamping at
- * MIN_ZOOM and shoving the extreme pins under the banner (the ship
- * gate: 14/18). The 48px hero stays — it holds the title and the
- * layers button — and the collapse is drive-only: the clamp still
- * governs non-drive rendering (the v0.30.0 rule). Find (the search
- * pill) is hidden during a drive — accepted per the lead's ruling;
- * the drive banner is the way out ("Show all" exits). */
-.map-workspace.has-drive .map-search-pill,
-.map-workspace.has-drive .map-filters-button,
-.map-workspace.has-drive .area-selector {
+/* v0.33 drive fix, v0.34.4: while a drive is active the Filters
+ * button hides — the drive banner carries the context — and the
+ * bar sits at the top of the map (12px), so the set's pin bounds
+ * fit the clear band at zoom −5 instead of the island fit clamping
+ * at MIN_ZOOM and shoving the extreme pins under the banner (the
+ * ship gate: 14/18). The collapse is drive-only: the clamp still
+ * governs non-drive rendering (the v0.30.0 rule). Find is hidden
+ * during a drive — accepted per the lead's ruling; the drive
+ * banner is the way out ("Show all" exits). */
+.map-workspace.has-drive .map-filters-button {
   display: none;
-}
-.map-workspace.has-drive .set-drive-bar {
-  top: 64px;
 }
 /* v0.33 Lane C: the set-drive entry inside a journal set — the
  * pinned count (labelled "pinned") beside the Show on map button. */
@@ -645,55 +507,11 @@ h3 {
 .journal-set-drive .button {
   margin-left: auto;
 }
-.map-search-pill {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid #f6f0e529;
-  border-radius: 999px;
-  background: #0b1018cc;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 4px 16px #0007;
-  font-size: 13px;
-  color: var(--text);
-  text-align: left;
-}
-.map-search-pill svg {
-  color: var(--pink-soft);
-}
-.map-search-pill span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-/* Reference search pill: the expand glyph on the right. Same tap
- * as the pill — it opens Find — it is a signpost, not a second
- * control. */
-.map-search-expand {
-  margin-left: auto;
-  display: grid;
-  place-items: center;
-  color: #9aa7b8;
-  flex-shrink: 0;
-}
-.map-search-expand svg {
-  color: #9aa7b8;
-}
-/* ---- Area selector (§6.3, step 4): the permanent compact area
- * breadcrumb on the map — Leonida › Vice-Dale › Vice City ›
- * Downtown. One tap on a crumb returns to that parent; the Area
- * button opens the area search (geo mode). It lives as a row inside
- * the hero when the hero is up, and as a standalone overlay
- * (top-left) when the hero is hidden. ---- */
-.area-selector {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 36px;
-}
+/* ---- Area breadcrumb (§6.3, step 4): the current-area breadcrumb
+ * in the area page header — Leonida › Vice-Dale › Vice City ›
+ * Downtown. One tap on a crumb returns to that parent. (The
+ * top-of-map area selector bar is gone in v0.34.4; only the
+ * breadcrumb survives, inside the area page.) ---- */
 .area-breadcrumb {
   display: flex;
   align-items: center;
@@ -741,54 +559,21 @@ h3 {
   font-weight: 700;
   cursor: default;
 }
-.area-search-button {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex: none;
-  padding: 8px 12px;
-  border-radius: 999px;
-  background: #0b1018d9;
-  backdrop-filter: blur(12px);
-  border: 1px solid #f6f0e52e;
-  color: #f6f0e5;
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-.area-search-button:hover,
-.area-search-button:focus-visible {
-  color: #ffb56b;
-  outline: 2px solid #e8823a;
-}
-.area-selector-standalone {
-  position: absolute;
-  z-index: 450;
-  top: 12px;
-  left: 12px;
-  right: 12px;
-}
 /* ---- Area search + area page (§6.3/§6.5, step 4): bottom sheets
  * over the map. One at a time — opening one closes the other.
  * v0.32 step-9 (Demo B Bug #3 — DECISION: shrink the sheet, not
- * raise the hero): the sheet's top edge must stay below the map
- * hero, or it covers the hero's breadcrumb row ("Go to Leonida")
- * and "Search for an area" button — verified by elementFromPoint
- * at 390×780, where the area page's top was 219px against the
- * hero's bottom at 242px. Raising the hero above the sheet was
- * rejected: the hero's rows would paint over the sheet's own
- * header and intercept taps meant for the sheet. The sheet is the
- * focused surface; it yields the height instead — its content
- * scrolls, so nothing is lost, only shorter on short screens.
- * A bare 52dvh cap cannot promise the clearance: the sheet's top
- * is viewport height minus its bottom offset minus its height,
- * and at short heights 52dvh still reaches into the hero (the
- * overlap appears below ~827px viewport height). The cap below
- * pins the top edge instead: with the "everything is off" prompt
- * up (the default state, bottom offset 155px) the top sits at
- * 280px — below the 242px hero at phone width, with room for a
- * third chip row on very narrow screens (~272px hero at 320px);
- * with the prompt dismissed the top sits lower still. ---- */
+ * raise the chrome): the sheet's top edge must stay below the top
+ * chrome, or it covers the Filters button and intercepts taps
+ * meant for it. A bare 52dvh cap cannot promise the clearance:
+ * the sheet's top is viewport height minus its bottom offset
+ * minus its height, and at short heights 52dvh still reaches
+ * into the button. The cap below pins the top edge instead: the
+ * button's bottom is ~60px, so the cap is set so the top sits at
+ * 90px with the "everything is off" prompt up (bottom offset
+ * 155px) and lower still with the prompt dismissed — at any
+ * viewport height. The sheet is the focused surface; it yields
+ * the height instead — its content scrolls, so nothing is lost,
+ * only shorter on short screens. ---- */
 .area-search-panel,
 .area-page {
   position: absolute;
@@ -796,7 +581,7 @@ h3 {
   left: 12px;
   right: 12px;
   bottom: calc(var(--nav-height) + 10px);
-  max-height: calc(100dvh - 435px);
+  max-height: calc(100dvh - 245px);
   overflow-y: auto;
   background: #0b1018f2;
   backdrop-filter: blur(12px);
@@ -813,9 +598,9 @@ h3 {
     right: 24px;
     width: 420px;
     bottom: 24px;
-    /* Desktop hero is ~200px (chips on one row): same rule, same
-     * clearance — the top sits at 210px. */
-    max-height: calc(100dvh - 234px);
+    /* No hero on desktop any more — one floating button, bottom
+     * ~60px: same rule, same clearance — the top sits at 76px. */
+    max-height: calc(100dvh - 100px);
   }
 }
 .area-search-field {
@@ -3854,19 +3639,6 @@ h3 {
   .sheet-grabber {
     display: none;
   }
-  .map-hero {
-    left: 18px;
-    right: 18px;
-    top: 0;
-    padding: 0;
-  }
-  .map-hero-banner {
-    margin: 0;
-    border-radius: 0 0 16px 16px;
-  }
-  .map-search-pill {
-    max-width: 460px;
-  }
   .ask-panel {
     left: auto;
     right: 18px;
@@ -3958,6 +3730,51 @@ h3 {
   font-size: 16px;
   font-weight: 600;
   color: var(--gold);
+}
+/* ---- Drawer Areas row (v0.34.4): the one area navigation that
+ * survives the top-bar removal — a single row, same shape as the
+ * narrow rows, that opens the existing area search. ---- */
+.drawer-areas {
+  margin: 22px 0;
+  border-top: 1px solid var(--border-soft);
+  padding-top: 18px;
+}
+.drawer-areas-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 13px 14px;
+  margin-bottom: 10px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.drawer-areas-row svg {
+  flex: none;
+  color: #ffb56b;
+}
+.drawer-areas-row > span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.drawer-areas-row strong {
+  font-family: var(--condensed);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+.drawer-areas-row small {
+  font-size: 12px;
+  color: var(--muted);
 }
 .narrow-select {
   display: block;

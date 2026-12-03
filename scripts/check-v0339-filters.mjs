@@ -5,7 +5,8 @@
 //   reload (recorded in the saved view, NOT re-applied — the
 //   clean-launch rule still opens the map empty), first launch all
 //   off, the edge-stack button + its badge, and the phone chrome
-//   geometry after the chips row left (hero shrank ~32px).
+//   geometry (v0.34.4: the hero is gone — the single top button is
+//   the whole top chrome, and the edge stack sits below it).
 //
 // Usage: node scripts/check-v0339-filters.mjs [port] [outPrefix]
 // Serves this tree's dist/ on the port (base-stripping server).
@@ -151,7 +152,7 @@ async function setZoom(target) {
   return (await savedCamera())?.zoom;
 }
 
-const heroBadge = () =>
+const topBadge = () =>
   page.evaluate(() => document.querySelector('.map-filters-count')?.textContent ?? null);
 const edgeBadge = () =>
   page.evaluate(() => document.querySelector('.atlas-edge-filter-count')?.textContent ?? null);
@@ -163,7 +164,7 @@ const KIND_ROW_SCOPE =
   'section[aria-label="Places & activities"] .kind-row:visible';
 const kindRowCount = () => page.locator(KIND_ROW_SCOPE).count();
 
-async function openDrawerViaHero() {
+async function openDrawerViaTopButton() {
   await page.locator('.map-filters-button').click();
   await page.waitForTimeout(500);
 }
@@ -211,10 +212,10 @@ async function checkKind(key) {
   await page.waitForTimeout(600);
   await setZoom(-2.5);
   await page.waitForTimeout(1200);
-  await openDrawerViaHero();
+  await openDrawerViaTopButton();
   await allOff();
   await toggleKind(kind.label);
-  const badge = await heroBadge();
+  const badge = await topBadge();
   check(`${key}: badge reads 1 after toggling ${kind.label}`, badge === '1', `badge=${badge}`);
   await closeDrawerViaScrim();
   await page.waitForTimeout(1500);
@@ -241,7 +242,7 @@ try {
   check('clean launch: 0 markers', clean.length === 0, `total=${clean.length}`);
   check('clean launch: no chips row', (await page.locator('.map-chips').count()) === 0);
   check('clean launch: Filters button present', (await page.locator('.map-filters-button').count()) === 1);
-  check('clean launch: drawer closed, no badge', !(await drawerOpen()) && (await heroBadge()) === null);
+  check('clean launch: drawer closed, no badge', !(await drawerOpen()) && (await topBadge()) === null);
   const geo = await page.evaluate(() => {
     const rect = (sel) => {
       const el = document.querySelector(sel);
@@ -250,21 +251,21 @@ try {
       return { top: Math.round(r.top), bottom: Math.round(r.bottom) };
     };
     return {
-      hero: rect('.map-hero'),
+      button: rect('.map-filters-button'),
       county: rect('.county-map-title'),
       edge: rect('.atlas-edge-stack'),
     };
   });
   check(
-    'chrome geometry: edge stack sits below the hero, not on it',
-    !!geo.hero && !!geo.edge && geo.edge.top >= geo.hero.bottom,
-    `hero bottom=${geo.hero?.bottom} edge top=${geo.edge?.top} county top=${geo.county?.top}`,
+    'chrome geometry: edge stack sits below the top button, not on it',
+    !!geo.button && !!geo.edge && geo.edge.top >= geo.button.bottom,
+    `button bottom=${geo.button?.bottom} edge top=${geo.edge?.top} county top=${geo.county?.top}`,
   );
   await shot('01-clean');
 
   // ---- 2. open the drawer ------------------------------------------------
-  await openDrawerViaHero();
-  check('drawer opens from the hero button', await drawerOpen());
+  await openDrawerViaTopButton();
+  check('drawer opens from the top button', await drawerOpen());
   const rows = await kindRowCount();
   check('drawer lists all 42 kinds', rows === 42, `rows=${rows}`);
   const drawerText = await page.evaluate(
@@ -304,14 +305,14 @@ try {
   await page.waitForTimeout(2000);
   await page.keyboard.press('Escape');
   await page.waitForTimeout(400);
-  await openDrawerViaHero();
+  await openDrawerViaTopButton();
   await toggleKind('Basketball hoops');
-  check('kill-switch setup: hoops on before the kill', (await heroBadge()) === '1', `badge=${await heroBadge()}`);
+  check('kill-switch setup: hoops on before the kill', (await topBadge()) === '1', `badge=${await topBadge()}`);
   await page.locator('.filter-drawer-actions button', { hasText: 'Turn everything off' }).click();
   await page.waitForTimeout(1200);
   const killed = await readMarkers();
   check('kill switch: 0 markers', killed.length === 0, `total=${killed.length}`);
-  check('kill switch: badge gone', (await heroBadge()) === null && (await edgeBadge()) === null);
+  check('kill switch: badge gone', (await topBadge()) === null && (await edgeBadge()) === null);
   const killedView = await savedView();
   check(
     'kill switch: saved view records everything off but my-markers',
@@ -353,8 +354,8 @@ try {
   await searchKind('hoop');
   await toggleKind('Basketball hoops');
   const edge = await edgeBadge();
-  const hero = await heroBadge();
-  check('edge-stack badge reads 1 with hoops on', edge === '1', `edge=${edge} hero=${hero}`);
+  const top = await topBadge();
+  check('edge-stack badge reads 1 with hoops on', edge === '1', `edge=${edge} top=${top}`);
   await shot('10-edge-badge');
 } finally {
   await browser.close();

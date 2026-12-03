@@ -128,8 +128,9 @@ const closeSheet = async () => {
     await page.waitForTimeout(1000);
   }
 };
-/** Open the Find search overlay (Map tab): the search pill when it
- * is on screen, `/` when it is not. Already open is a no-op. */
+/** Open the Find search overlay (Map tab): the `/` shortcut —
+ * v0.34.4 removed the search pill, so the pill check below always
+ * falls through to `/`. Already open is a no-op. */
 const openFind = async () => {
   if (await page.getByRole('searchbox', { name: 'Search places, opportunities and items' }).isVisible()) return;
   await closeSheet();
@@ -138,8 +139,9 @@ const openFind = async () => {
   else await page.keyboard.press('/');
   await page.locator('#atlas-search').waitFor({ state: 'visible', timeout: 10000 });
 };
-/** Open the map-filter drawer (Map tab): the Filters button in the
- * hero. The drawer is a dialog labelled 'Map filters'. */
+/** Open the map-filter drawer (Map tab): the Filters button — the
+ * whole top chrome now (v0.34.4). The drawer is a dialog labelled
+ * 'Map filters'. */
 const openDrawer = async () => {
   await closeSheet();
   await page.getByRole('button', { name: /Open map filters/ }).first().click();

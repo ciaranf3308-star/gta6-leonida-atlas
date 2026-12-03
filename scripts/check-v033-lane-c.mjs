@@ -276,15 +276,12 @@ async function clickMapPin(prefix) {
     await page.waitForSelector('.place-sheet', { timeout: 5000 });
     return blockedBy ? `pin click BLOCKED by ${blockedBy} (sheet opened anyway)` : 'pin click';
   } catch {
-    // Find fallback — only when the search pill is visible. During
-    // a drive it is collapsed (v0.33 drive fix), so a failed pin
-    // tap there has no fallback: return the blocked evidence and
-    // let the check FAIL honestly instead of crashing the probe.
-    if (!(await page.locator('.map-search-pill').isVisible().catch(() => false))) {
-      return blockedBy
-        ? `pin click BLOCKED by ${blockedBy} (no sheet; Find hidden during drive)`
-        : 'pin click did not open the sheet (Find hidden during drive)';
-    }
+    // Find fallback — v0.34.4: the search pill is gone, so the
+    // fallback opens Find with the `/` shortcut, which works even
+    // during a drive (the old pill hid then, so a failed pin tap
+    // during a drive had no fallback at all).
+    await page.keyboard.press('/');
+    await page.waitForTimeout(1200);
     // Find's POI search routes card hits to their HOST (by design),
     // so the fallback uses the plain nearest-first list with NO
     // query: the card is the nearest match to the pin just tapped.
@@ -292,8 +289,6 @@ async function clickMapPin(prefix) {
     // Dancers" / "Lance (standard) — Delights Dancers"), never the
     // bare person name — so match on the name as a word at the
     // start, not text-is.
-    await page.locator('.map-search-pill').click();
-    await page.waitForTimeout(1200);
     await page
       .locator('.place-result', {
         has: page.locator('strong', { hasText: new RegExp(`^${escaped}\\b`) }),

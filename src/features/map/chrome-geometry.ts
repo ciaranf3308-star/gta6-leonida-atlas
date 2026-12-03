@@ -37,12 +37,17 @@ export interface ChromeGeometry {
   /** Map canvas size in CSS px (Leaflet container points). */
   width: number;
   height: number;
-  /** Bottom edge of the hero banner block (banner + search + chips). */
-  heroBottom: number;
-  /** Bottom edge of the whole top chrome band: hero, illustration
-   * note and county title, whichever reaches lowest. The note sits
-   * ~20px below the hero on phones, so a hero-only band left pins
-   * half-hidden under it. */
+  /** The single top Filters button (v0.34.4: the whole top chrome
+   * is one floating button now — the hero is gone). Its rect is
+   * measured live, like the edge stack, so the pin clamp keeps
+   * pins out from under it without banning the whole top band:
+   * the button only covers the top-left corner. Null while a
+   * set drive hides it (drive-only, .has-drive). */
+  filterButton?: ChromeRect | null;
+  /** Bottom edge of the whole top chrome band: county title,
+   * illustration note and drive bar, whichever reaches lowest.
+   * The title sits ~20px below the button on phones, so a
+   * button-only band would leave pins half-hidden under it. */
   topChromeBottom: number;
   /** topChromeBottom + TOP_PIN_CLEARANCE: a pin whose box starts
    * above this line is in the top chrome. */
@@ -84,16 +89,16 @@ export const FIT_BOTTOM_MARGIN = 11;
 export const FIT_BOTTOM_MARGIN_PROMPT = 18;
 
 /** Fallback geometry for the first frame before the host is
- * measured — the v0.29 phone constants, so a missing measurement
- * degrades to the old behaviour instead of showing pins under
+ * measured — the v0.34.4 phone constants, so a missing measurement
+ * degrades to the current behaviour instead of showing pins under
  * chrome. */
 export const FALLBACK_GEOMETRY: ChromeGeometry = {
   width: 390,
   height: 771,
-  heroBottom: 198,
-  topChromeBottom: 217,
-  topBand: 229,
-  edgeStack: { left: 330, top: 196, right: 378, bottom: 302 },
+  filterButton: { left: 12, top: 12, right: 162, bottom: 60 },
+  topChromeBottom: 122,
+  topBand: 134,
+  edgeStack: { left: 330, top: 72, right: 378, bottom: 178 },
   zoomControls: { left: 328, top: 596, right: 378, bottom: 695 },
   attributionTop: 740,
   promptHeight: null,
@@ -118,18 +123,19 @@ function toCanvasRect(el: Element, canvasRect: DOMRect): ChromeRect {
 }
 
 /**
- * Read the chrome geometry around a map host element. The hero and
- * the empty-map prompt live in the surrounding .map-workspace (they
- * are App siblings of the map, not MapView children); the bottom nav
- * lives at the document level. Everything else — the edge stack, the
- * zoom pill, the desktop nav, the attribution, the note and the
- * county title — lives in .atlas-map-view as SIBLINGS of the canvas,
- * not children of it, so they are resolved from the view wrapper
+ * Read the chrome geometry around a map host element. The filter
+ * button and the empty-map prompt live in the surrounding
+ * .map-workspace (they are App siblings of the map, not MapView
+ * children); the bottom nav lives at the document level.
+ * Everything else — the edge stack, the zoom pill, the desktop
+ * nav, the attribution, the note and the county title — lives in
+ * .atlas-map-view as SIBLINGS of the canvas, not children of it,
+ * so they are resolved from the view wrapper
  * (host.closest('.atlas-map-view')), never from the host itself.
- * Elements that are display:none (the phone stack on desktop, the
- * attribution while a sheet is open) report zero-area rects and are
- * treated as absent — the clamp must not avoid chrome that is not
- * on screen.
+ * Elements that are display:none (the phone stack on desktop, the attribution
+ * while a sheet is open, the filter button during a drive) report
+ * zero-area rects and are treated as absent — the clamp must not
+ * avoid chrome that is not on screen.
  */
 export function measureChromeGeometry(host: HTMLElement): ChromeGeometry {
   // v0.30.0 correction: host is the Leaflet canvas itself
@@ -146,14 +152,16 @@ export function measureChromeGeometry(host: HTMLElement): ChromeGeometry {
     view.querySelector<HTMLElement>('.atlas-map-canvas') ?? host;
   const canvasRect = canvas.getBoundingClientRect();
   const workspace = host.closest('.map-workspace');
-  const hero = workspace?.querySelector('.map-hero') ?? null;
+  const filterButtonEl = workspace?.querySelector('.map-filters-button') ?? null;
   const prompt = workspace?.querySelector('.empty-map-prompt') ?? null;
   const bottomNav =
     typeof document !== 'undefined'
       ? document.querySelector('.bottom-nav')
       : null;
 
-  const heroRect = isVisible(hero) ? toCanvasRect(hero, canvasRect) : null;
+  const filterButtonRect = isVisible(filterButtonEl)
+    ? toCanvasRect(filterButtonEl, canvasRect)
+    : null;
   const note = view.querySelector('.atlas-map-illustration-note');
   const noteRect = isVisible(note) ? toCanvasRect(note, canvasRect) : null;
   const title = view.querySelector('.county-map-title');
@@ -177,9 +185,13 @@ export function measureChromeGeometry(host: HTMLElement): ChromeGeometry {
     ? toCanvasRect(driveBarEl, canvasRect)
     : null;
 
+  // The button joins the top band only through the overlap check
+  // in markerBoxHidden (it covers the top-left corner, not the
+  // whole width — banning the full band below it would waste the
+  // right two-thirds of the map). The band itself is the title /
+  // note / drive bar, whichever reaches lowest.
   const topChromeBottom = Math.max(
     0,
-    heroRect?.bottom ?? 0,
     noteRect?.bottom ?? 0,
     titleRect?.bottom ?? 0,
     driveBarRect?.bottom ?? 0,
@@ -187,7 +199,7 @@ export function measureChromeGeometry(host: HTMLElement): ChromeGeometry {
   return {
     width: canvasRect.width,
     height: canvasRect.height,
-    heroBottom: heroRect?.bottom ?? 0,
+    filterButton: filterButtonRect,
     topChromeBottom,
     topBand: topChromeBottom + TOP_PIN_CLEARANCE,
     edgeStack: stackRect,
@@ -200,13 +212,12 @@ export function measureChromeGeometry(host: HTMLElement): ChromeGeometry {
 }
 
 /**
- * Watch every chrome element whose size can change (the hero wraps
- * to two chip rows on narrow phones, the prompt appears and
- * disappears, the stack/pill hide while a sheet is open) and call
- * onChange when any of them resizes. The marker render re-measures
- * on the next frame, so a chrome change moves the clamp without a
- * code edit — and without waiting for a map move. Returns a
- * disconnect function.
+ * Watch every chrome element whose size can change (the filter
+ * button gains its badge, the prompt appears and disappears, the
+ * stack/pill hide while a sheet is open) and call onChange when
+ * any of them resizes. The marker render re-measures on the next
+ * frame, so a chrome change moves the clamp without a code edit —
+ * and without waiting for a map move. Returns a disconnect function.
  */
 export function observeChromeGeometry(
   host: HTMLElement,
@@ -221,7 +232,7 @@ export function observeChromeGeometry(
   const workspace = host.closest('.map-workspace');
   const targets: (Element | null)[] = [
     host,
-    workspace?.querySelector('.map-hero') ?? null,
+    workspace?.querySelector('.map-filters-button') ?? null,
     workspace?.querySelector('.empty-map-prompt') ?? null,
     workspace?.querySelector('.set-drive-bar') ?? null,
     view.querySelector('.atlas-edge-stack'),
@@ -271,6 +282,11 @@ export function markerBoxHidden(
   };
   if (box.top < geometry.topBand) return true;
   if (box.left < EDGE_CLEARANCE || box.right > geometry.width - EDGE_CLEARANCE)
+    return true;
+  // The single top button covers the top-left corner only — a pin
+  // overlapping it hides, a pin elsewhere at the same height does
+  // not (the top band alone would ban the whole width).
+  if (geometry.filterButton && rectsOverlap(box, geometry.filterButton))
     return true;
   if (geometry.edgeStack && rectsOverlap(box, geometry.edgeStack)) return true;
   if (geometry.zoomControls && rectsOverlap(box, geometry.zoomControls))
@@ -323,10 +339,14 @@ export function decideLabelSide(
 
 /**
  * Fit framing for fitBounds (v0.23.0, measured in v0.30.0): the
- * island fits into the VISIBLE band — below the hero, above the
- * bottom nav (or the taller empty-map prompt while it is up).
- * Returns the top/bottom padding in canvas px; the caller turns
- * them into Leaflet points (12px on the sides, as before).
+ * island fits into the VISIBLE band — below the top chrome band,
+ * above the bottom nav (or the taller empty-map prompt while it
+ * is up). Returns the top/bottom padding in canvas px; the caller
+ * turns them into Leaflet points (12px on the sides, as before).
+ * The top is the whole top band (title / note / drive bar,
+ * whichever reaches lowest) — v0.34.4: the hero is gone, so the
+ * band is whatever is actually on screen, and the fit grows
+ * with the ~190px the hero used to take.
  *
  * `pinBounds` — the fitted bounds ARE pins (a set drive): the pin
  * CENTRES fit inside the band their 48px boxes must clear —
@@ -362,11 +382,11 @@ export function fitPaddingFor(
       bottom: geometry.height - bottomLimit + PIN_HALF,
     };
   }
-  // The drive bar sits below the hero when a set is being driven —
-  // the island fits below whichever of hero / drive bar reaches
-  // lowest, never under the bar.
-  const top =
-    Math.max(geometry.heroBottom, geometry.driveBar?.bottom ?? 0) + FIT_TOP_MARGIN;
+  // The island fits below the top chrome band — title, note or
+  // drive bar, whichever reaches lowest — never under it. The
+  // drive bar is already inside topChromeBottom (measured), so
+  // there is no separate hero term any more.
+  const top = geometry.topChromeBottom + FIT_TOP_MARGIN;
   const bottom =
     promptVisible && geometry.promptHeight !== null
       ? geometry.promptHeight + FIT_BOTTOM_MARGIN_PROMPT
