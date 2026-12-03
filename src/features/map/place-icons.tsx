@@ -39,11 +39,13 @@ export {
  *   category vocabulary — #gas, #guns, #supermarket, residential …),
  *   and the roundel colour is the layer colour the app already used.
  * - The pictograms themselves are one consistent hand-drawn set
- *   (src/features/map/vicewire-icons.tsx, v0.33.6): bespoke SVG,
- *   24×24 grid, 2px stroke, round caps/joins, literal to each kind —
- *   a real car silhouette for vehicles, a backboard + rim + ball for
- *   hoops, a flamingo for flamingos, an open loot box for loot
- *   boxes, a pill for drug stashes, a trading card for cards. The
+ *   (src/features/map/vicewire-icons.tsx, v0.33.6, redrawn bold
+ *   v0.34.3): bespoke SVG, 24×24 grid, 2.75px stroke, round
+ *   caps/joins, literal to each kind — bold filled silhouettes with
+ *   pin-colour cut-out details, a real car silhouette for vehicles,
+ *   a backboard + rim + ball for hoops, a flamingo for flamingos,
+ *   an open loot box for loot boxes, a pill for drug stashes, a
+ *   trading card for cards. The
  *   old set was Lucide glyphs (LifeBuoy standing in for a car,
  *   Volleyball for a hoop, a plain gem for cards) and read generic.
  *   Same stroke, same weight, everywhere — map pins, chips, layer
@@ -191,12 +193,12 @@ export function PlaceIcon({
     className?: string;
     strokeWidth?: number | string;
   }>;
-  return <Icon size={size} className={className} strokeWidth={2} />;
+  return <Icon size={size} className={className} strokeWidth={2.75} />;
 }
 
 /** The glyph for one icon key, as an SVG string (Leaflet divIcon pins). */
 const svgCache = new Map<string, string>();
-export function placeIconSvg(icon: IconKey, size = 17): string {
+export function placeIconSvg(icon: IconKey, size = 19): string {
   const cacheKey = `${icon}:${size}`;
   const cached = svgCache.get(cacheKey);
   if (cached) return cached;
@@ -206,7 +208,7 @@ export function placeIconSvg(icon: IconKey, size = 17): string {
     color?: string;
   }>;
   const markup = renderToStaticMarkup(
-    <Icon size={size} strokeWidth={2.1} color="#fff" />,
+    <Icon size={size} strokeWidth={2.75} color="#fff" />,
   );
   svgCache.set(cacheKey, markup);
   return markup;

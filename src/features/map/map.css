@@ -102,8 +102,8 @@
     0 0 34px color-mix(in srgb, var(--pin-color, #e8823a) 35%, transparent);
 }
 .atlas-map-view.is-hero-zoom .atlas-pin-face svg {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
 }
 .atlas-map-view.is-hero-zoom .atlas-cluster-face {
   width: 36px;
@@ -125,8 +125,8 @@
 }
 .atlas-cluster-face svg {
   display: block;
-  width: 15px;
-  height: 15px;
+  width: 17px;
+  height: 17px;
   filter: drop-shadow(0 1px 1px #0006);
 }
 .atlas-cluster-count {
@@ -157,16 +157,16 @@
   opacity: 0.85;
 }
 .atlas-map-marker.is-unnamed .atlas-pin-face svg {
-  width: 13px;
-  height: 13px;
+  width: 15px;
+  height: 15px;
 }
 .atlas-map-view.is-hero-zoom .atlas-map-marker.is-unnamed .atlas-pin-face {
   width: 30px;
   height: 30px;
 }
 .atlas-map-view.is-hero-zoom .atlas-map-marker.is-unnamed .atlas-pin-face svg {
-  width: 15px;
-  height: 15px;
+  width: 17px;
+  height: 17px;
 }
 /* v0.33 D-2/D-6: dots — collectible kinds at island zoom, plain
  * residential below street zoom. A dot is a small coloured disc, no
@@ -212,8 +212,8 @@
 /* The glyph inside the blip: white, same stroke everywhere. */
 .atlas-pin-face svg {
   display: block;
-  width: 17px;
-  height: 17px;
+  width: 19px;
+  height: 19px;
   filter: drop-shadow(0 1px 1px #0006);
 }
 /* (Cluster face styling lives above, with the pin face — v0.16.0.) */
@@ -289,8 +289,8 @@
 }
 .atlas-map-view.is-compact-zoom .atlas-map-marker:not(.is-region) .atlas-pin-face:not(.is-dot) svg,
 .atlas-map-view.is-compact-zoom .atlas-map-marker .atlas-cluster-face:not(.is-dot) svg {
-  width: 13px;
-  height: 13px;
+  width: 15px;
+  height: 15px;
   transform: none;
   top: 0;
 }

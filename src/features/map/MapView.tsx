@@ -780,12 +780,12 @@ export default function MapView(props: MapViewProps) {
             group.places.some((member) => props.highlightIds?.has(member.id)),
             isCluster || dot
               ? undefined
-              : placeIconSvg(pinStyle.icon, 17),
+              : placeIconSvg(pinStyle.icon, 19),
             isCluster
               ? placeIconSvg(
                   iconKeyForAiRecord(props.aiCategories?.[representative.id]) ??
                     iconKeyForPlace(representative),
-                  15,
+                  17,
                 )
               : undefined,
             props.exploredIds?.has(place.id),
