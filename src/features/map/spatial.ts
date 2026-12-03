@@ -138,7 +138,8 @@ export function selectHeroPlaces(
   // (those cells are in usedCells but not in cellOwner). The fill
   // still stops adding NEW cells at maxHero, but the loop scans the
   // whole candidate list so a verified pin past the cap can still
-  // displace a candidate.
+  // displace a candidate — and (v0.34.7) can still claim a cell
+  // nobody holds: see the cap line below.
   const isCandidatePin = (place: PositionedPlace) =>
     place.tags.includes('fbrito-import') || place.tags.includes('gtatown-api');
   const cellOwner = new Map<string, number>();
@@ -155,7 +156,19 @@ export function selectHeroPlaces(
       continue;
     }
     if (usedCells.has(key)) continue;
-    if (picked.length >= maxHero) continue;
+    // v0.34.7: a VERIFIED pin in a free cell is never dropped by the
+    // cap. The cap still stops the fill claiming new cells — but only
+    // for candidates. The Lane C Flamer case: a highlighted card's
+    // exemption takes a slot first, so the fill claims one fewer cell
+    // before the cap binds; when a verified pin then arrives in an
+    // unclaimed cell, the budget is full but the cell is free, and
+    // the old `continue` dropped a real gameplay pin from the map
+    // (the exit-drive comparison caught it missing). A verified pin
+    // never loses its cell to a candidate (v0.33.4); it does not
+    // lose a free cell to the cap either. The hero set may exceed
+    // maxHero by the number of such pins — only verified pins, only
+    // unclaimed cells, so the overrun is bounded by the edge case.
+    if (picked.length >= maxHero && isCandidatePin(place)) continue;
     usedCells.add(key);
     cellOwner.set(key, picked.length);
     picked.push(place);

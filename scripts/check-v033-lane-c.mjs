@@ -557,6 +557,14 @@ try {
   // reveals its place by design (v0.30.0), and exitSetDrive does not
   // clear highlights, so the tapped card legitimately stays on the
   // map. A stray extra pin, or a missing baseline pin, still fails.
+  // v0.34.7 — the corrected rule behind the SET: a reveal CONSUMES
+  // a hero slot (the highlighted card's exemption takes it before
+  // the fill, so the fill claims one fewer cell), but a VERIFIED pin
+  // in a free cell is never dropped by the cap — Flamer vanished on
+  // exit because the old cap dropped him once his cell was empty
+  // and the budget full. The check below still asserts the whole
+  // set: no baseline pin may go missing, and the only addition
+  // allowed is the revealed tap.
   await page.getByRole('button', { name: 'Map', exact: true }).click();
   await page.waitForTimeout(1200);
   await page.locator('.set-drive-exit').click();
