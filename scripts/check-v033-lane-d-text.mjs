@@ -209,13 +209,19 @@ await page.waitForTimeout(600);
 
 // 7. Area page — Port Gellhorn grab list, via the area search
 // (deterministic: the geo label depends on zoom + viewport).
+// v0.34.7: the area bar is gone — the top chrome is one Filters
+// button, and area search lives as the Areas row at the drawer
+// bottom (same AreaSearch, same results).
 await navTab('Map');
 await page.waitForTimeout(800);
-await page.locator('button[aria-label="Search for an area in Leonida"]').first().click();
+await page.getByRole('button', { name: /Open map filters/ }).click();
+await page.waitForTimeout(500);
+await page.getByRole('dialog', { name: 'Map filters' }).waitFor({ state: 'visible', timeout: 10000 });
+await page.locator('.drawer-areas-row').click();
+await page.waitForTimeout(600);
+await page.getByLabel('Search areas', { exact: true }).fill('Port Gellhorn');
 await page.waitForTimeout(800);
-await page.locator('input[aria-label="Search areas"]').fill('Port Gellhorn');
-await page.waitForTimeout(800);
-await page.locator('button:has-text("Port Gellhorn")').first().click();
+await page.locator('.area-search-results button', { hasText: 'Port Gellhorn' }).first().click();
 await page.waitForTimeout(1200);
 await measure('area-page', '.area-page');
 await shot('area-page');

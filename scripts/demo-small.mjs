@@ -8,8 +8,8 @@
 //    Undo, which appends the compensating record.
 //  "Bigger hint" button present in Ask + click -> honest refusal.
 //  D3 personal-progress question refused honestly without a key.
-//  Hero breadcrumb + "Search for an area" clickable with the area
-//    sheet open (elementFromPoint).
+//  Area-page breadcrumb crumb + Filters button clickable with the
+//    area sheet open (elementFromPoint).
 import { launch, shot, bodyText, clickTab, closeDialog, waitForText } from './harness.mjs';
 import { fileURLToPath } from 'node:url';
 import { probeProfile } from './probe-out.mjs';
@@ -194,7 +194,7 @@ check(
   'honest refusal; Redshaw answer on-device-owed',
 );
 
-// ---------- Hero breadcrumb + Area search with the area sheet open ----------
+// ---------- Area-page crumb + Filters button with the area sheet open ----------
 // Clear the Ask highlights first: the S3/S4 Ask steps leave ringed
 // highlight pins on the map, and lane 3's placement rule suppresses any
 // county pill whose rect touches one — with highlights on, the Mariana
@@ -216,64 +216,56 @@ for (let i = 0; i < 10; i++) {
   });
   await page.waitForTimeout(600);
 }
-await page.getByRole('button', { name: 'Area', exact: false }).first().click();
-await page.waitForTimeout(1200);
+// v0.34.7: the hero + area bar are gone — the top chrome is one
+// Filters button, and area search lives as the Areas row at the
+// drawer bottom. Open Capri's page through the drawer so the
+// page's own breadcrumb carries the "Go to Leonida" crumb.
+await page.getByRole('button', { name: /Open map filters/ }).click();
+await page.waitForTimeout(500);
+await page.getByRole('dialog', { name: 'Map filters' }).waitFor({ state: 'visible', timeout: 10000 });
+await page.locator('.drawer-areas-row').click();
+await page.waitForTimeout(600);
+await page.getByLabel('Search areas', { exact: true }).fill('Capri');
+await page.waitForTimeout(600);
+const capriRow = page.locator('.area-search-results button', { hasText: 'Capri' }).first();
+await capriRow.waitFor({ state: 'visible', timeout: 10000 });
+await capriRow.click();
+await page.waitForTimeout(2500);
 const sheetOpen = await page.locator('section.area-page').count();
 console.log('area sheet open:', sheetOpen);
 await shot(page, 's08-area-sheet-open');
-// Select Capri so the hero breadcrumb has a clickable "Go to Leonida" crumb.
-const sheetCrumb = page.locator('section.area-page button.area-crumb', { hasText: 'Leonida' }).first();
-if (await sheetCrumb.count()) {
-  await sheetCrumb.click();
-  await page.waitForTimeout(1000);
-  // The crumb exits the page but the camera STAYS flown into that
-  // county — zoom back out to island fit or the Mariana pill (another
-  // part of the island) is off-viewport and never renders.
-  for (let i = 0; i < 10; i++) {
-    await page.evaluate(() => {
-      document.querySelectorAll('[aria-label="Zoom out"]')[0]?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    });
-    await page.waitForTimeout(600);
-  }
-  const mariana = page.getByRole('button', { name: /Mariana County/ }).first();
-  await mariana.click();
-  await page.waitForTimeout(1000);
-  const capri = page.locator('section.area-page button', { hasText: /^Capri/ }).first();
-  await capri.scrollIntoViewIfNeeded();
-  await capri.click();
-  await page.waitForTimeout(2500);
-}
 await shot(page, 's09-capri-page-sheet');
 const hitTest = await page.evaluate(() => {
   const out = {};
-  const heroCrumb = document.querySelector('.map-hero button.area-crumb[aria-label="Go to Leonida"]');
-  const standaloneCrumb = document.querySelector('.area-selector-standalone button.area-crumb[aria-label="Go to Leonida"]');
-  const searchBtn =
-    document.querySelector('.map-hero button[aria-label="Search for an area in Leonida"]') ??
-    document.querySelector('.area-selector-standalone button[aria-label="Search for an area in Leonida"]');
+  // The "Go to Leonida" crumb now lives in the area page's own
+  // breadcrumb (AreaBreadcrumb renders inside AreaPage only).
+  const pageCrumb = document.querySelector('section.area-page button.area-crumb[aria-label="Go to Leonida"]');
+  // Area search is the drawer's Areas row now; the single top
+  // Filters button is the control that must stay clickable over
+  // the sheet.
+  const filtersBtn = document.querySelector('.map-filters-button');
   function probe(el) {
     if (!el) return 'MISSING';
     const r = el.getBoundingClientRect();
     const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
     return `${el.className} -> hit: ${hit ? `${hit.tagName}.${hit.className}`.slice(0, 120) : 'null'} (same=${hit === el || el.contains(hit)})`;
   }
-  out.heroCrumb = probe(heroCrumb);
-  out.standaloneCrumb = probe(standaloneCrumb);
-  out.searchBtn = probe(searchBtn);
+  out.pageCrumb = probe(pageCrumb);
+  out.filtersBtn = probe(filtersBtn);
   out.sheetOpen = !!document.querySelector('section.area-page');
   return out;
 });
 console.log('--- elementFromPoint with area sheet open ---');
 console.log(JSON.stringify(hitTest, null, 2));
 check(
-  'S5 hero "Go to Leonida" crumb clickable with the area sheet open',
-  /same=true/.test(hitTest.heroCrumb ?? '') || /same=true/.test(hitTest.standaloneCrumb ?? ''),
+  'S5 area-page "Go to Leonida" crumb clickable with the area sheet open',
+  /same=true/.test(hitTest.pageCrumb ?? ''),
   JSON.stringify(hitTest),
 );
 check(
-  'S5 "Search for an area" button clickable with the area sheet open',
-  /same=true/.test(hitTest.searchBtn ?? ''),
-  hitTest.searchBtn ?? 'missing',
+  'S5 Filters button clickable with the area sheet open (drawer reaches area search)',
+  /same=true/.test(hitTest.filtersBtn ?? ''),
+  hitTest.filtersBtn ?? 'missing',
 );
 await ctx.close();
 
