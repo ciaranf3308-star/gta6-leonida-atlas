@@ -2,6 +2,15 @@
 
 Release history, newest first.
 
+## v0.34.6 — 2026-12-03
+
+**Released: Icons — bold filled marks.**
+
+- All 79 glyphs redrawn as bold filled marks, bigger in the pin face — cards are unmistakably cards now (filled rect + diamond pip), hoops read as backboard + ball + rim. No kind, colour, pin position or data changed, only the marks.
+- Pile at his framing unchanged (8 overlapping pairs).
+- Warts named: the hoop is the weakest of the two (reads as two blobs at 19px); Cards vs Magazines look like close cousins at drawer size (told apart by colour and the diamond vs picture window); the RIALTO ISLANDS pill still overlaps pins in the compact shot (pre-existing).
+- Known issues, carried over and named: the crowns (smash-n-grabs) are still held for the opportunity model. 18 food places have no kind. Tap-to-tick is still ~5 seconds under load. Settings is still unreachable from the Map tab. The keyed Ask path still needs your OpenAI key on your phone — the sandbox has no key, so those steps are tool-level verified and on-device owed.
+
 ## v0.34.5 — 2026-12-01
 
 **Released: 43 more card faces — Flamingos and ANTH filled in, Funny Bones Orange found.**

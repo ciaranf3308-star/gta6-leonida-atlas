@@ -11,6 +11,22 @@ export interface LeonidaAtlasRelease {
 /** Retained public history starts at v0.5.0; the newest release stays first. */
 export const LEONIDA_ATLAS_RELEASES: readonly LeonidaAtlasRelease[] = [
   {
+    version: "v0.34.6",
+    date: "2026-12-03",
+    title: "Icons: bold filled marks",
+    summary:
+      "All 79 pin glyphs redrawn as bold filled marks, bigger in the pin face: cards are unmistakably cards now (filled rect + diamond pip), hoops read as backboard + ball + rim. No kind, colour, pin position or data changed — only the marks. Pile at his framing unchanged at 8 overlapping pairs.",
+    status: "public",
+    highlights: [
+      "What changed: all 79 glyphs in vicewire-icons.tsx redrawn as filled silhouettes with pin-colour cut-outs, spanning most of the 24 grid; remaining line work at 2.75px (was 2px). PlaceIcon stroke 2 → 2.75, default glyph size 17 → 19 (pin), 15 → 17 (cluster), 13 → 15 (compact band); pin FACE sizes unchanged, so overlap geometry is untouched — Lane B still 22/22 with the Hamlet coincident-stack checks passing.",
+      "What changed, counted: cards (386 pins) read as a filled card + diamond pip at street zoom and in the 24px compact roundel; hoops (100 pins) read as backboard + ball + rim at street zoom. Pixel proof on Jesenia's card interior (24×24 patch): 129/576 white before (outline) → 388/576 white after (filled).",
+      "Known issues, carried over and named: the hoop is the weakest of the two redraws (reads as two blobs at 19px); Cards vs Magazines look like close cousins at drawer size (told apart by colour and the diamond vs picture window); the RIALTO ISLANDS pill still overlaps pins in the compact shot (pre-existing). The crowns (smash-n-grabs) are still held for the opportunity model. 18 food places have no kind. The Rialto pile is 8 overlapping pairs. Tap-to-tick is still ~5 seconds under load. Settings is still unreachable from the Map tab. The keyed Ask path still needs your OpenAI key on your phone — the sandbox has no key, so those steps are tool-level verified and on-device owed.",
+    ],
+    verification: [
+      "Verification on the merged build (v0343-icons-polish fast-forwarded onto spoiler-free-pwa 1b5c3e3f2, version bump to v0.34.6), walked on a 390px phone viewport (Chromium DPR 2) against production build index-tEBwO4dn.js, SW atlas-b40404d5-31e11f4737bb, dist holds exactly 31,528 tiles (31,527 graded + ocean.jpg): tsc --noEmit clean; eslint 0 errors (7 pre-existing warnings in untouched scripts); vitest 1696/1696 over 145 files in one clean run; probe gate 26/26 gating probes passed (v030 spoiler re-run standalone afterwards: ALL PASS — its first run failed only because a stray lane-c process from another lane held port 4346, and the process was gone by the re-run); icons 29/29, Lane A 14/14, Lane B 22/22, Lane C 31/31, lane-d-demo 23/23, card-art ALL PASS (0 broken bundled imgs), drawer 37/37, labels 65/65, import-demo 50/50, shops 24/24, kill-switch 3/3, framing probe 3/3 (street 5 pins, compact, drawer); Rialto pile 8 overlapping pairs at your framing, RIALTO ISLANDS pill 3, Vespucci pill 2, 0 page errors. Shipped build index-D9Hsw1SZ.js, SW atlas-b40404d5-79c6607d71fc — same code, release-notes copy only: Lane C 31/31, icons 29/29, shops 24/24 and framing 3/3 re-run on it, all pass, and the shipped street shot is pixel-identical to the gate-build shot. Screenshots looked at: street (cards unmistakably cards, hoops backboard + ball), compact (cards clear, hoops two blobs at 19px), drawer (every kind legible, Cards vs Magazines close cousins). Grade 8/10 (sandbox) — the redraw lands exactly what he asked for, but the hoop is still the weakest mark and Cards/Magazines are close cousins at drawer size. The tile-count flag is resolved, not a discrepancy: the lane counted graded-only (31,527); the 31,528 baseline counts all files under tiles/ including ocean.jpg, and dist holds exactly 31,528.",
+    ],
+  },
+  {
     version: "v0.34.5",
     date: "2026-12-01",
     title: "43 more card faces — Flamingos and ANTH filled in, Funny Bones Orange found",
