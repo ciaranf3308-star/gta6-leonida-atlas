@@ -2,6 +2,17 @@
 
 Release history, newest first.
 
+## v0.34.7 — 2026-12-03
+
+**Released: One button at the top.**
+
+- The top chrome is a single Filters button that slides the left drawer out — hero banner, search pill and area bar are gone. Search is Ask now (the keyless finder lists matching places). Area navigation lives as one row at the drawer bottom.
+- The Leonida pill was a dead span — tapping it did nothing — while the Area button itself worked; either way, the bar is gone per his call.
+- Hero fix: a verified pin in a free cell is never dropped by the cap, so Flamer no longer vanishes after exiting a drive.
+- Pile at his framing: 13 overlapping pairs (was 8) — the removed hero no longer hides the top-band pins, so 26 markers show where 18 did; no pin moved. RIALTO ISLANDS pill 3, Vespucci pill 2, 0 page errors.
+- Warts named: CROSSTOWN half-covered by the isolation pill; a likely-area label sliver at the top edge; search placeholder truncation (pre-existing); hoop weakest at compact size.
+- Known issues, carried over and named: the crowns (smash-n-grabs) are still held for the opportunity model. 18 food places have no kind. Tap-to-tick is still ~5 seconds under load. Settings is still unreachable from the Map tab. The keyed Ask path still needs your OpenAI key on your phone — the sandbox has no key, so those steps are tool-level verified and on-device owed.
+
 ## v0.34.6 — 2026-12-03
 
 **Released: Icons — bold filled marks.**
