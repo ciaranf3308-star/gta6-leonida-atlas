@@ -181,8 +181,10 @@ try {
 
   // ---- (d) cut surface 2: "County art" in Settings -----------------------
   // Settings opens from the sidebar footer — on a phone the sidebar
-  // only renders with Find open, so open Find first, then Settings.
-  await page.locator('.map-search-pill').first().click();
+  // only renders on the Collections tab (or with Find open), so
+  // switch tabs first (v0.34.4: the search pill is gone; there is
+  // no map-top route to Find any more), then Settings.
+  await page.locator('.bottom-nav button', { hasText: 'Collections' }).click();
   await page.waitForTimeout(1000);
   const settingsButton = page.getByRole('button', { name: /settings/i }).first();
   await settingsButton.click();

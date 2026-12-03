@@ -1,14 +1,14 @@
 /**
- * Area selector (DESIGN §6.3, step 4) — the permanent compact area
- * selector on the map.
- *
- * Current-area breadcrumb, state first: Leonida › Vice-Dale › Vice
- * City › Downtown. One tap on any crumb returns to that parent; one
- * tap on the search button opens the area search (geo mode). The
- * selector never touches gameplay layers and never reveals a
- * gameplay record — it only moves the area context.
+ * Area breadcrumb (DESIGN §6.3, step 4) — the current-area
+ * breadcrumb, state first: Leonida › Vice-Dale › Vice City ›
+ * Downtown. One tap on any crumb returns to that parent. It lives
+ * in the area page header now (v0.34.4: the top-of-map area
+ * selector bar is gone — the pill was a dead label at the top
+ * level and the search duplicated Ask; area search survives as one
+ * row in the filter drawer, and map taps still open area pages).
+ * The breadcrumb never touches gameplay layers and never reveals
+ * a gameplay record — it only moves the area context.
  */
-import { Search } from 'lucide-react';
 import { breadcrumbChain, type AreaNode } from '../../domain/geography';
 
 export function AreaBreadcrumb({
@@ -57,37 +57,5 @@ export function AreaBreadcrumb({
         );
       })}
     </nav>
-  );
-}
-
-export function AreaSelector({
-  nodes,
-  selectedAreaId,
-  onSelectArea,
-  onOpenGeoSearch,
-}: {
-  nodes: ReadonlyMap<string, AreaNode>;
-  selectedAreaId: string | null;
-  onSelectArea: (areaId: string | null) => void;
-  onOpenGeoSearch: () => void;
-}) {
-  return (
-    <div className="area-selector" role="group" aria-label="Area selector">
-      <AreaBreadcrumb
-        nodes={nodes}
-        selectedAreaId={selectedAreaId}
-        onSelectArea={onSelectArea}
-      />
-      <button
-        type="button"
-        className="area-search-button"
-        onClick={onOpenGeoSearch}
-        aria-label="Search for an area in Leonida"
-        title="Search areas"
-      >
-        <Search size={16} />
-        <span>Area</span>
-      </button>
-    </div>
   );
 }

@@ -14,23 +14,30 @@
 //      houses, which is why his screenshot shows ~20 pins where a
 //      fresh profile shows 4). Every gameplay pin individual with
 //      its own icon on its spot: zero house-glyph clusters, zero
-//      count badges, zero number-only circles. The 2 in-band cards
+//      count badges, zero number-only circles. The 3 in-band cards
 //      are individual light-blue cards; the seeded breakable house
 //      is the only home glyph; seeded houses render NOTHING at all
 //      (v0.33.2: plain-residential dots are removed — a named house
 //      shows its name as canvas text at street zoom, an unnamed one
-//      shows nothing, the basemap draws the building). Angel / Jesenia /
+//      shows nothing, the basemap draws the building). Angel /
 //      the John Morgans / Nicky are outside the visible band at
 //      this framing — the shipped chrome clamp (v0.30), verified
 //      against the measured geometry, not a missing pin: they are
-//      proven individually at (a2) / (a3) / (b).
-//  (a2) Island zoom (-2), All on, seeded: the 6 in-band island
+//      proven individually at (a2) / (a3) / (b). v0.34.4: Jesenia
+//      is in-band here now — removing the hero moved the top band
+//      210 -> 12, unclamping her (box top ~171 at this framing,
+//      measured from the saved camera + live map rect; base control
+//      29/29, this build 27/29 before the re-baseline, the only
+//      difference the three unclamped cards).
+//  (a2) Island zoom (-2), All on, seeded: the 8 in-band island
 //      cards are individual cards even at island zoom (protected
 //      singletons), and no cluster wears a card or a home glyph.
-//      (iFred is the 7th card in frame — a mainland card north of
+//      (iFred is the 9th card in frame — a mainland card north of
 //      the island, outside the bbox; Nicky is clamped at the right
-//      edge here and proven at (a3).)
-//  (a3) Nicky McVee, the 7th island card, deep-linked at zoom -1:
+//      edge here and proven at (a3).) v0.34.4: Dr. Placebo (box top
+//      ~167) and Lev Volkov (box top ~49) join the in-band set for
+//      the same reason — the hero band used to clamp them.
+//  (a3) Nicky McVee, the 9th island card, deep-linked at zoom -1:
 //      individual card, never a cluster.
 //  (b) Street zoom (0.5): the 3 Vespucci cards (Anthony Ross, Noah
 //      Marcus, Jesenia) as individual light-blue cards on their
@@ -336,10 +343,11 @@ check('(a) markers render', markersA.length > 0, `total=${markersA.length}`);
 check('(a) ZERO clusters at the user zoom', clustersA.length === 0, `clusters=${clustersA.length}`);
 check('(a) ZERO count badges at the user zoom', badgesA.length === 0, `badges=${badgesA.length}`);
 check(
-  '(a) the 2 in-band cards are individual light-blue cards',
-  cardsA.length === 2 && cardsA.every((g) => !g.isCluster && g.glyph === 'card') &&
+  '(a) the 3 in-band cards are individual light-blue cards',
+  cardsA.length === 3 && cardsA.every((g) => !g.isCluster && g.glyph === 'card') &&
     cardsA.some((g) => g.label.startsWith('Anthony Ross')) &&
-    cardsA.some((g) => g.label.startsWith('Noah Marcus')),
+    cardsA.some((g) => g.label.startsWith('Noah Marcus')) &&
+    cardsA.some((g) => g.label.startsWith('Jesenia')),
   JSON.stringify(cardsA.map((g) => g.label)),
 );
 check(
@@ -361,11 +369,11 @@ await page.waitForTimeout(2000);
 const markersA2 = await readMarkers();
 const cardsA2 = markersA2.filter((m) => m.color === '#6fb7e8');
 const clusterFacesA2 = markersA2.filter((m) => m.isCluster);
-const expectedA2 = ['Angel', 'Jesenia', 'Anthony Ross', 'John Morgan', 'Noah Marcus', 'iFred'];
+const expectedA2 = ['Angel', 'Jesenia', 'Anthony Ross', 'John Morgan', 'Noah Marcus', 'Dr. Placebo', 'Lev Volkov', 'iFred'];
 check('(a2) island zoom reached', zoomA2 !== null && Math.abs(zoomA2 - -2) < 0.01, `zoom=${zoomA2}`);
 check(
-  '(a2) the 6 in-band island cards + iFred are individual cards at island zoom',
-  cardsA2.length === 7 && cardsA2.every((g) => !g.isCluster && g.glyph === 'card') &&
+  '(a2) the 8 in-band island cards + iFred are individual cards at island zoom',
+  cardsA2.length === 9 && cardsA2.every((g) => !g.isCluster && g.glyph === 'card') &&
     expectedA2.every((t) => cardsA2.some((g) => g.label.startsWith(t))),
   JSON.stringify(cardsA2.map((g) => g.label)),
 );

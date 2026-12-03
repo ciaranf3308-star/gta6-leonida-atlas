@@ -11,7 +11,11 @@
  * only for the layers no kind covers (Named regions, Community,
  * Interiors, Bank jobs, Gang ops, Unverified, My markers). The
  * narrowing toggles and the one-tap kill switch ride along, so this
- * is the ONE filter UI on the map.
+ * is the ONE filter UI on the map. One exception (v0.34.4): the Areas
+ * row at the bottom — the top-of-map area bar is gone, but the
+ * name-based area jump is the one area navigation the map-tap path
+ * cannot do, so it survives here as a single row that opens the
+ * existing area search. The dead top-level pill does not come back.
  *
  * The drawer is a menu, not a full-screen filter page: ~320px wide
  * on a phone, full height, a sliver of map still visible on the
@@ -20,8 +24,9 @@
  * Picking a place closes it (one sheet at a time).
  */
 import { useEffect, useRef, useState } from 'react';
-import { Search, X } from 'lucide-react';
+import { MapPin, Search, X } from 'lucide-react';
 import { useMapStore, useUiStore } from '../../stores/atlas';
+import { useSearchSplitStore } from '../../stores/search-split';
 import {
   PlaceIcon,
   iconKeyForLayer,
@@ -474,6 +479,30 @@ export default function MapFilterSheet({
             </section>
           )}
           <NarrowFilters />
+          {/* Areas (v0.34.4): the top-of-map area bar is gone, but
+            the name-based area jump is the one area navigation the
+            map-tap path cannot do — a tap only reaches areas you
+            can see. One row here opens the existing area search
+            overlay (AreaSearch) via the existing selectArea path;
+            the drawer slides out first, same as its own close. */}
+          <section className="drawer-areas" aria-label="Areas">
+            <h3 className="layer-group-title">Areas</h3>
+            <button
+              type="button"
+              className="drawer-areas-row"
+              onClick={() => {
+                requestClose();
+                useSearchSplitStore.getState().setAreaPageOpen(false);
+                useSearchSplitStore.getState().setGeoOpen(true);
+              }}
+            >
+              <MapPin size={15} aria-hidden="true" />
+              <span>
+                <strong>Search areas…</strong>
+                <small>Jump to a county, city or town by name</small>
+              </span>
+            </button>
+          </section>
         </div>
       </aside>
     </>

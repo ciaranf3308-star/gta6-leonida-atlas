@@ -3,16 +3,20 @@
 // offsets: change a chrome rect in the harness and the reported
 // geometry — and the marker clamp and the fit framing — follow it.
 //
-//  Phase 1 — hero +60px: ResizeObserver fires on the hero resize,
-//    the marker render re-measures, heroBottom/topBand move +60 and
-//    no marker is left under the taller hero (count never rises).
-//  Phase 2 — fit follows: recenter after the hero change frames the
-//    island ~30px lower — fitBounds centres in the padded box, so
-//    the pane moves by half the +60 top-padding change.
+//  Phase 1 — top button +60px (v0.34.4: the hero is gone, the
+//    single floating Filters button is the whole top chrome):
+//    ResizeObserver fires on the button resize, the marker render
+//    re-measures, filterButton.bottom moves +60 and no marker is
+//    left under the taller button (count never rises). The top
+//    band does NOT move — the button covers a corner, not the
+//    whole width, so it hides pins by overlap only.
+//  Phase 2 — fit does NOT follow the button: recenter after the
+//    button change frames the island the same — the corner rect
+//    must not shrink the fit the way the old full-width hero did.
 //  Phase 3 — zoom pill moved (bottom 76px -> 200px): a position
 //    change is not a resize, so it lands on the next render (the
 //    drag out-and-back forces one); zoomControls.bottom moves -124.
-//  Phase 4 — hero restored: the geometry follows back down.
+//  Phase 4 — button restored: the geometry follows back down.
 //
 // Served from dist/ on port 4331 like the other walks. Run against
 // the current dist/ build.
@@ -77,8 +81,9 @@ const shot = (name) => page.screenshot({ path: `${OUT}${name}.png` });
 const geometry = () => page.evaluate(() => window.__vicewireChromeGeometry ?? null);
 const markerCount = () =>
   page.evaluate(() => document.querySelectorAll('.atlas-map-marker').length);
-// Map pane translateY: the fitted island's screen position. A taller
-// hero pushes the fit down by the same amount.
+// Map pane translateY: the fitted island's screen position. The
+// old full-width hero pushed the fit down by the same amount; the
+// corner button must not (v0.34.4 phase 2 asserts no movement).
 const paneTranslateY = () =>
   page.evaluate(() => {
     const el = document.querySelector('.leaflet-map-pane');
@@ -123,7 +128,7 @@ check('baseline has markers on screen', m0 > 0 && m0 <= 120, `markers=${m0}`);
 // bottom strip guards pins instead.
 check(
   'edge stack is measured (not null)',
-  !!g0?.edgeStack && Math.abs(g0.edgeStack.left - 330) <= 2 && Math.abs(g0.edgeStack.top - 196) <= 2,
+  !!g0?.edgeStack && Math.abs(g0.edgeStack.left - 330) <= 2 && Math.abs(g0.edgeStack.top - 72) <= 2,
   JSON.stringify(g0?.edgeStack),
 );
 check(
@@ -137,50 +142,48 @@ check(
   `attributionTop=${g0?.attributionTop}`,
 );
 await shot('a-geometry-baseline');
-console.log(`  baseline: heroBottom=${g0?.heroBottom} topBand=${g0?.topBand} markers=${m0} paneY=${t0}`);
+console.log(`  baseline: filterButton bottom=${g0?.filterButton?.bottom} topBand=${g0?.topBand} markers=${m0} paneY=${t0}`);
 
-// Phase 1 — grow the hero by 60px. The observer must fire on the
-// resize alone: no map move, no click.
-const heroDelta = await page.evaluate(() => {
-  const hero = document.querySelector('.map-hero');
-  if (!hero) return null;
-  const h = hero.getBoundingClientRect().height;
-  hero.style.height = `${h + 60}px`;
+// Phase 1 — grow the top button by 60px. The observer must fire on
+// the resize alone: no map move, no click.
+const buttonDelta = await page.evaluate(() => {
+  const button = document.querySelector('.map-filters-button');
+  if (!button) return null;
+  const h = button.getBoundingClientRect().height;
+  button.style.height = `${h + 60}px`;
   return 60;
 });
-check('hero element found and grown', heroDelta === 60);
+check('top button element found and grown', buttonDelta === 60);
 await page.waitForFunction(
-  (expected) => (window.__vicewireChromeGeometry?.heroBottom ?? 0) >= expected,
-  (g0?.heroBottom ?? 0) + 55,
+  (expected) => (window.__vicewireChromeGeometry?.filterButton?.bottom ?? 0) >= expected,
+  (g0?.filterButton?.bottom ?? 0) + 55,
   { timeout: 5000 },
 );
 const g1 = await geometry();
 const m1 = await markerCount();
-const dHero = (g1?.heroBottom ?? 0) - (g0?.heroBottom ?? 0);
-check('heroBottom follows the +60px hero', Math.abs(dHero - 60) <= 5, `Δ=${dHero}`);
+const dButton = (g1?.filterButton?.bottom ?? 0) - (g0?.filterButton?.bottom ?? 0);
+check('filterButton.bottom follows the +60px button', Math.abs(dButton - 60) <= 5, `Δ=${dButton}`);
 // topBand is topChromeBottom + 12, and topChromeBottom is the MAX
-// of hero/note/title — v0.31.2 removed the illustration note, so
-// at baseline the hero already binds and topBand = heroBottom + 12.
-// What must hold is that the grown hero still dominates the band:
-// topBand = heroBottom + 12, and it moves down by the full 60.
+// of note/title/drive bar — the corner button is NOT in it (it
+// hides pins by overlap only). At this baseline no area is
+// isolated, so there is no title and topBand stays 12.
 check(
-  'topBand follows the grown hero (hero now dominates)',
-  Math.abs((g1?.topBand ?? 0) - ((g1?.heroBottom ?? 0) + 12)) <= 1,
-  `topBand=${g1?.topBand} heroBottom=${g1?.heroBottom}`,
+  'topBand does NOT follow the taller button (corner rect, not a band)',
+  Math.abs((g1?.topBand ?? 0) - (g0?.topBand ?? 0)) <= 1,
+  `topBand=${g1?.topBand} was ${g0?.topBand}`,
 );
-check('topBand moved down with the taller hero', (g1?.topBand ?? 0) > (g0?.topBand ?? 0), `Δ=${(g1?.topBand ?? 0) - (g0?.topBand ?? 0)}`);
-check('no marker appears under the taller hero', m1 <= m0 && m1 > 0, `markers ${m0} → ${m1}`);
-await shot('b-geometry-hero-tall');
-console.log(`  after hero +60: heroBottom=${g1?.heroBottom} topBand=${g1?.topBand} markers=${m1}`);
+check('no marker appears under the taller button', m1 <= m0 && m1 > 0, `markers ${m0} → ${m1}`);
+await shot('b-geometry-button-tall');
+console.log(`  after button +60: filterButton bottom=${g1?.filterButton?.bottom} topBand=${g1?.topBand} markers=${m1}`);
 
-// Phase 2 — the fit framing follows the measured hero: recenter
-// with the taller hero frames the island lower. fitBounds centres
-// the island in the padded box, so a +60 top padding moves the
-// centre (and the pane) by HALF the padding change — +30, not +60.
+// Phase 2 — the fit framing does NOT follow the button: recenter
+// with the taller button frames the island the same. The old hero
+// was full-width, so +60 top padding moved the pane +30; the
+// corner button leaves the fit alone by design.
 await recenter();
 const t1 = await paneTranslateY();
 const dPane = (t1 ?? 0) - (t0 ?? 0);
-check('fit framing follows the taller hero', Math.abs(dPane - 30) <= 10, `paneY ${t0} → ${t1} (Δ=${dPane})`);
+check('fit framing ignores the taller button', Math.abs(dPane) <= 10, `paneY ${t0} → ${t1} (Δ=${dPane})`);
 
 // Phase 3 — move the zoom pill: bottom 76px -> 200px. A position
 // change is not a resize, so the observer does not fire for it; it
@@ -215,20 +218,20 @@ check(
 );
 check('marker count stable after the pill move', m2 <= m0 + 2 && m2 > 0, `markers ${m0} → ${m2}`);
 
-// Phase 4 — restore the hero: the geometry follows back down.
+// Phase 4 — restore the button: the geometry follows back down.
 await page.evaluate(() => {
-  const hero = document.querySelector('.map-hero');
-  if (hero) hero.style.height = '';
+  const button = document.querySelector('.map-filters-button');
+  if (button) button.style.height = '';
 });
 await page.waitForFunction(
-  (expected) => (window.__vicewireChromeGeometry?.heroBottom ?? 999) <= expected,
-  (g0?.heroBottom ?? 0) + 5,
+  (expected) => (window.__vicewireChromeGeometry?.filterButton?.bottom ?? 999) <= expected,
+  (g0?.filterButton?.bottom ?? 0) + 5,
   { timeout: 5000 },
 );
 const g3 = await geometry();
 const m3 = await markerCount();
-const dRestore = (g3?.heroBottom ?? 0) - (g0?.heroBottom ?? 0);
-check('heroBottom follows the hero back down', Math.abs(dRestore) <= 5, `Δ=${dRestore}`);
+const dRestore = (g3?.filterButton?.bottom ?? 0) - (g0?.filterButton?.bottom ?? 0);
+check('filterButton.bottom follows the button back down', Math.abs(dRestore) <= 5, `Δ=${dRestore}`);
 check('marker count stable after restore', m3 <= m0 + 2 && m3 > 0, `markers ${m0} → ${m3}`);
 await shot('c-geometry-restored');
 

@@ -60,17 +60,30 @@ describe('v0.12.0 mobile redesign', () => {
     }
   });
 
-  it('the map is clean: hero banner + one search pill + the Filters button, nothing else over it', async () => {
+  it('the map is clean: one Filters button is the whole top chrome, nothing else over it', async () => {
     const app = await readFile(new URL('../../src/app/App.tsx', import.meta.url), 'utf8');
-    expect(app).toContain('map-hero');
-    expect(app).toContain('map-search-pill');
-    expect(app).toContain('map-hero-banner');
-    // v0.33.9: the pill row is gone — one Filters button opens the
-    // left slide-out drawer.
+    // v0.34.4 (user, 2026-12-03): the hero banner, the search pill
+    // and the area bar are all gone — one Filters button slides the
+    // left drawer out, and that is the entire top chrome. Search is
+    // the AI (Ask tab); the area jump lives as one row in the drawer.
     expect(app).toContain('map-filters-button');
+    expect(app).not.toContain('map-hero');
+    expect(app).not.toContain('map-search-pill');
+    expect(app).not.toContain('map-hero-banner');
+    expect(app).not.toContain('area-selector');
     expect(app).not.toContain('map-chips');
     expect(app).not.toContain('map-add-buttons');
     expect(app).not.toContain('FilterBar');
+    // v0.34.4: the county title hides while the area page is open —
+    // the page already names the county, and the page's top (90px)
+    // would slice the 72px title. Same wiring as the isolation pill.
+    expect(app).toContain('hideIsolationTitle={areaPageOpen}');
+    const mapView = await readFile(
+      new URL('../../src/features/map/MapView.tsx', import.meta.url),
+      'utf8',
+    );
+    expect(mapView).toContain('hideIsolationTitle?: boolean');
+    expect(mapView).toContain('!props.hideIsolationTitle');
   });
 
   it('Find has its own county + kind filters; county cards and the index reminder left the sidebar', async () => {
@@ -132,13 +145,19 @@ describe('v0.12.0 mobile redesign', () => {
   it('the stylesheet is the fresh phone-first one, not the layered old one', async () => {
     const css = await readFile(new URL('../../src/app/atlas.css', import.meta.url), 'utf8');
     for (const selector of [
-      '.map-hero',
-      '.map-search-pill',
+      '.map-filters-button',
       '.place-sheet',
       '.find-filters',
       '.place-hero-icon',
     ])
       expect(css).toContain(selector);
+    // v0.34.4: the hero, the search pill and the area selector are
+    // gone from the stylesheet too — one floating button is the
+    // whole top chrome.
+    expect(css).not.toContain('.map-hero');
+    expect(css).not.toContain('.map-search-pill');
+    expect(css).not.toContain('.area-selector');
+    expect(css).not.toContain('.area-search-button');
     expect(css).not.toContain('.county-card');
     expect(css).not.toContain('.index-reminder');
     expect(css).not.toContain('.filter-bar');

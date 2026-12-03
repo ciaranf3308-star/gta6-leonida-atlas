@@ -110,8 +110,15 @@ export interface MapViewProps {
   onSelectArea?: (areaId: string) => void;
   /** Hide the isolation pill while the area page is open — the page
    * already names the area and offers "Show all of Leonida". The
-   * dim mask and the map title stay. */
+   * dim mask stays. */
   hideIsolationPill?: boolean;
+  /** Hide the county title while the area page is open, same reason
+   * (v0.34.4): the page already names the county in its breadcrumb
+   * and heading, and the title moved up to 72px under the single
+   * top button — the bottom-anchored page's top (90px) slices it,
+   * leaving an 18px clipped sliver of the county name. With the
+   * page closed the title still names the isolated area. */
+  hideIsolationTitle?: boolean;
   editorMode: 'none' | 'create' | 'move';
   preferences: Preferences;
   foundIds: ReadonlySet<string>;
@@ -156,7 +163,7 @@ export default function MapView(props: MapViewProps) {
   const [placementMessage, setPlacementMessage] = useState('');
   const [zoom, setZoom] = useState(-5);
   // v0.33.9: the edge-stack filter button carries the same active
-  // count as the hero Filters button.
+  // count as the top Filters button.
   const activeFilterCountValue = useMapStore((s) =>
     activeFilterCount(s.layers, s.visibleKinds),
   );
@@ -168,11 +175,11 @@ export default function MapView(props: MapViewProps) {
     typeof window !== "undefined" && window.devicePixelRatio >= 2;
   const descriptionId = useId();
   // v0.30.0: the fit framing is MEASURED (chrome-geometry.ts) —
-  // the island fits into the VISIBLE band below the hero and above
-  // the bottom nav (or the taller empty-map prompt while it is up).
-  // The geometry is re-measured on every marker render and whenever
-  // the chrome resizes, so a wrapped chip row or a taller hero moves
-  // the framing without a code edit.
+  // the island fits into the VISIBLE band below the top chrome
+  // and above the bottom nav (or the taller empty-map prompt
+  // while it is up). The geometry is re-measured on every marker
+  // render and whenever the chrome resizes, so a taller button
+  // or a taller drive bar moves the framing without a code edit.
   const geometryRef = useRef<ChromeGeometry>(FALLBACK_GEOMETRY);
   const getGeometry = (): ChromeGeometry => {
     const host = hostRef.current;
@@ -684,10 +691,11 @@ export default function MapView(props: MapViewProps) {
         }
       }
       // v0.30.0: the pin layer is clamped to the visible band, and
-      // the band is MEASURED (chrome-geometry.ts) — the hero, the
-      // illustration note, the edge stack, the zoom pill / desktop
-      // navigation and the attribution are read off the live DOM
-      // every render, so a resized chrome moves the clamp with it.
+      // the band is MEASURED (chrome-geometry.ts) — the top
+      // button, the county title, the illustration note, the edge
+      // stack, the zoom pill / desktop navigation and the
+      // attribution are read off the live DOM every render, so a
+      // resized chrome moves the clamp with it.
       // A pin whose 48px box touches any chrome rect is not
       // rendered at all (v0.25.0 clamp, v0.26.1 whole-box test).
       const geometry = getGeometry();
@@ -979,8 +987,8 @@ export default function MapView(props: MapViewProps) {
     // of the tap waiting on the whole rebuild before anything moves.
     scheduleRender();
     map.on('moveend zoomend resize', scheduleRender);
-    // v0.30.0: chrome resizes (hero height, pill position, bottom nav)
-    // re-measure the geometry and re-render, so the clamp follows a
+    // v0.30.0: chrome resizes (button height, title position,
+    // bottom nav) re-measure the geometry and re-render, so the
     // resized chrome without a map move — no hardcoded offsets. The
     // observer is re-created whenever this effect re-runs, so newly
     // mounted chrome (e.g. the county title) is picked up then.
@@ -1291,7 +1299,7 @@ export default function MapView(props: MapViewProps) {
         aria-describedby={descriptionId}
         tabIndex={0}
       />
-      {props.isolation && (
+      {props.isolation && !props.hideIsolationTitle && (
         <div className="county-map-title" aria-hidden="true">
           <strong>{props.isolation.label}</strong>
           <span>{props.isolation.subtitle}</span>

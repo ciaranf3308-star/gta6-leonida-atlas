@@ -94,23 +94,23 @@ async function afterReload(page: Page): Promise<void> {
   await page.waitForTimeout(1200);
 }
 
-/** Open the Find search overlay (Map tab): the search pill when it is
- * on screen, `/` when it is not (a place is selected, so the hero
- * with the pill is hidden). Already open is a no-op. */
+/** Open the Find search overlay (Map tab): the `/` shortcut —
+ * v0.34.4 removed the search pill from the top chrome, so the
+ * shortcut is the only trigger (and it works even during a drive,
+ * when the pill used to hide). Already open is a no-op. */
 async function openFind(page: Page): Promise<void> {
   if (await search(page).isVisible()) return;
   await closePlaceSheet(page);
-  const pill = page.locator('.map-search-pill');
-  if (await pill.isVisible()) await tap(page, pill);
-  else await page.keyboard.press('/');
+  await page.keyboard.press('/');
   await expect(search(page)).toBeVisible();
 }
 
-/** Open the map-filter drawer (Map tab): the Filters button in the
- * hero. The drawer is a dialog labelled 'Map filters'. */
+/** Open the map-filter drawer (Map tab): the Filters button — the
+ * whole top chrome now (v0.34.4). The drawer is a dialog labelled
+ * 'Map filters'. */
 async function openDrawer(page: Page): Promise<void> {
   await closePlaceSheet(page);
-  // On a phone viewport the open Find panel covers the hero Filters
+  // On a phone viewport the open Find panel covers the top Filters
   // button — a tap there hits the sidebar, not the button, and the
   // drawer never opens (mobile-safari only; the desktop viewport is
   // wide enough that they never overlap). Close Find first, as a
@@ -191,12 +191,14 @@ async function openAtlas(page: Page): Promise<void> {
   ).toBeVisible();
   await expectTilesLoaded(page);
   // First launch is a clean map — no forced onboarding dialog any
-  // more (v0.33 D-1), just the hero and one search pill, no filter
-  // bar. The single dismissible hint is asserted by the dedicated
-  // first-launch test, not here: openAtlas runs on second tabs too,
-  // where the hint is already dismissed for the profile.
-  await expect(page.locator('.map-hero-banner')).toBeVisible();
-  await expect(page.locator('.map-search-pill')).toBeVisible();
+  // more (v0.33 D-1), just the one top Filters button, no hero, no
+  // search pill, no filter bar. The single dismissible hint is
+  // asserted by the dedicated first-launch test, not here: openAtlas
+  // runs on second tabs too, where the hint is already dismissed
+  // for the profile.
+  await expect(page.getByRole('button', { name: /Open map filters/ })).toBeVisible();
+  await expect(page.locator('.map-hero-banner')).toHaveCount(0);
+  await expect(page.locator('.map-search-pill')).toHaveCount(0);
   await expect(page.locator('.filter-bar')).toHaveCount(0);
 }
 
@@ -836,11 +838,12 @@ test('first launch is clean and the index job lives in Settings, never advertise
   );
   await page.getByRole('button', { name: 'Dismiss hint' }).click();
   await expect(hint).not.toBeVisible();
-  // The map after first launch, v0.32: wordmark + one search pill
-  // and nothing else — no filter bar, no count pill, no reminder
-  // pill, no caption.
-  await expect(page.locator('.map-hero-banner')).toBeVisible();
-  await expect(page.locator('.map-search-pill')).toBeVisible();
+  // The map after first launch, v0.32: one Filters button and
+  // nothing else — no hero, no search pill, no filter bar, no
+  // count pill, no reminder pill, no caption.
+  await expect(page.getByRole('button', { name: /Open map filters/ })).toBeVisible();
+  await expect(page.locator('.map-hero-banner')).toHaveCount(0);
+  await expect(page.locator('.map-search-pill')).toHaveCount(0);
   await expect(page.locator('.filter-bar')).toHaveCount(0);
   await expect(page.locator('.filter-count-pill')).toHaveCount(0);
   await expect(page.locator('.atlas-map-caption')).toHaveCount(0);

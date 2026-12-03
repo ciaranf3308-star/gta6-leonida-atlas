@@ -13,10 +13,11 @@
 //   9 Map Index groups and the Layers-sheet GTADB footer are gone
 //   with the sheet; the credit now lives on About → Credits &
 //   sources, asserted in (d).
-// - The five .map-chip pills are gone (hero + search pill +
-//   Filters button instead); the edge stack is now Map filters +
-//   recenter (still 2 buttons, still hidden while a place sheet
-//   is open — the CSS rule is unchanged).
+// - The five .map-chip pills are gone (v0.34.4: the hero + search
+//   pill are gone too — the Filters button is the whole top chrome);
+//   the edge stack is now Map filters + recenter (still 2 buttons,
+//   still hidden while a place sheet is open — the CSS rule is
+//   unchanged).
 // - "Set Route" is "Show on Map" now (no routing — §6.3); "Mark
 //   as explored" was cut as a duplicate of the completion log —
 //   the tag + favourite + note are the place-sheet state that
@@ -103,19 +104,19 @@ async function closeSheet() {
   }
 }
 
-/** Open the Find search overlay (Map tab): the search pill when it
- * is on screen, `/` when it is not. Already open is a no-op. */
+/** Open the Find search overlay (Map tab): the `/` shortcut —
+ * v0.34.4 removed the search pill from the top chrome, so the
+ * shortcut is the only trigger. Already open is a no-op. */
 async function openFind() {
   if (await page.getByRole('searchbox', { name: 'Search places, opportunities and items' }).isVisible()) return;
   await closeSheet();
-  const pill = page.locator('.map-search-pill');
-  if (await pill.isVisible()) await pill.click();
-  else await page.keyboard.press('/');
+  await page.keyboard.press('/');
   await page.locator('#atlas-search').waitFor({ state: 'visible', timeout: 10000 });
 }
 
-/** Open the map-filter drawer (Map tab): the Filters button in the
- * hero. The drawer is a dialog labelled 'Map filters'. */
+/** Open the map-filter drawer (Map tab): the Filters button — the
+ * whole top chrome now (v0.34.4). The drawer is a dialog labelled
+ * 'Map filters'. */
 async function openDrawer() {
   await closeSheet();
   await page.getByRole('button', { name: /Open map filters/ }).first().click();
@@ -154,8 +155,8 @@ check('hint dismisses', !(await hint.isVisible()));
 check('first open is a clean map (no sheet)', (await page.locator('.place-sheet').count()) === 0);
 check('no empty-map banner on first open', (await page.locator('.empty-map-prompt').count()) === 0);
 check('zero pins on first open', (await markerCount()) === 0);
-check('hero banner visible on first open', await page.locator('.map-hero-banner').isVisible());
-check('search pill visible on first open', await page.locator('.map-search-pill').isVisible());
+check('hero banner gone from the top chrome', (await page.locator('.map-hero-banner').count()) === 0);
+check('search pill gone from the top chrome', (await page.locator('.map-search-pill').count()) === 0);
 check('Filters button visible on first open', await page.getByRole('button', { name: /Open map filters/ }).isVisible());
 await shot('a-first-open-clean');
 
@@ -174,9 +175,9 @@ check('interiors pins appear after toggling', (await markerCount()) > 0);
 check('no empty-map banner after toggling', (await page.locator('.empty-map-prompt').count()) === 0);
 await shot('b-drawer-interiors');
 
-// (c) Hero + edge stack + zoom + no text labels.
-check('hero banner still visible', await page.locator('.map-hero-banner').isVisible());
-check('search pill still visible', await page.locator('.map-search-pill').isVisible());
+// (c) Top button + edge stack + zoom + no text labels.
+check('hero banner still gone', (await page.locator('.map-hero-banner').count()) === 0);
+check('search pill still gone', (await page.locator('.map-search-pill').count()) === 0);
 const stackButtons = page.locator('.atlas-edge-stack button');
 check('edge stack (filters + recenter) visible', (await page.locator('.atlas-edge-stack').isVisible()) && (await stackButtons.count()) === 2);
 check(
@@ -349,7 +350,7 @@ await page.waitForTimeout(800);
 check('Turn everything off → 0 markers', (await markerCount()) === 0);
 check('drawer stays open after turning off', await page.getByRole('dialog', { name: 'Map filters' }).isVisible());
 await closeDrawer();
-check('hero back after the drawer closes', await page.locator('.map-hero-banner').isVisible());
+check('top button back after the drawer closes', await page.getByRole('button', { name: /Open map filters/ }).isVisible());
 
 // (i) Deep link on a fresh profile: straight to the place, no
 // welcome intercept. A second context is a fresh profile — no

@@ -512,25 +512,26 @@ describe('v0.33 drive fix — the pin-fit padding clears all four extreme Deligh
     const bounds = setDriveBounds(db, places, 'delights-dancers');
     expect(bounds).not.toBeNull();
     // Live drive geometry from the 27/31 gate diagnostic (390x771
-    // canvas, hero collapsed to 48, bar bottom 213 after the
-    // counties wrap, attribution hidden): the bar the old top-only
-    // clearance was sized for (bottom 174) is gone, and the fit
-    // must follow the bar as measured, not as assumed.
+    // canvas, bar bottom 213 after the counties wrap, attribution
+    // hidden) — v0.34.4: the bar sits at the top now (top 12, so
+    // the same 149px bar ends at 161), and the edge stack moved
+    // up with the button (top 72). The fit must follow the bar as
+    // measured, not as assumed.
     const live: ChromeGeometry = {
       width: 390,
       height: 771,
-      heroBottom: 48,
-      topChromeBottom: 213,
-      topBand: 225,
-      edgeStack: { left: 330, top: 240, right: 378, bottom: 346 },
+      filterButton: null,
+      topChromeBottom: 161,
+      topBand: 173,
+      edgeStack: { left: 330, top: 72, right: 378, bottom: 178 },
       zoomControls: { left: 328, top: 596, right: 378, bottom: 695 },
       attributionTop: null,
       promptHeight: null,
       navHeight: 73,
-      driveBar: { left: 12, top: 64, right: 318, bottom: 213 },
+      driveBar: { left: 12, top: 12, right: 318, bottom: 161 },
     };
     const padding = fitPaddingFor(live, false, true);
-    expect(padding).toEqual({ top: 249, bottom: 64 });
+    expect(padding).toEqual({ top: 197, bottom: 64 });
     // The Leaflet fit at the MIN_ZOOM-clamped zoom −5: scale 2^-5
     // px per game unit; the bounds centre lands on the padded
     // area's centre (horizontal padding 12px each side, as
@@ -558,17 +559,28 @@ describe('v0.33 drive fix — the pin-fit padding clears all four extreme Deligh
         `${name} box at ${JSON.stringify(point)} clears the clamp`,
       ).toBe(false);
     }
-    // The gate regression: the top-only clearance (bar bottom +
-    // 42 = 255 top, 84 bottom) hid Nevaeh at this same geometry —
-    // her box top landed 222.5 against the 225 band. This test
-    // must fail if the padding ever goes back to a top-only rule.
-    const oldScy = (255 + (live.height - 84)) / 2;
+    // The gate regression: at the 27/31 gate geometry (bar bottom
+    // 213 after the counties wrap, band 225) the top-only clearance
+    // (bar bottom + 42 = 255 top, 84 bottom) hid Nevaeh — her box
+    // top landed 222.5 against the 225 band. This test must fail if
+    // the padding ever goes back to a top-only rule. The gate
+    // geometry is frozen at those values: the live bar is shorter
+    // now (bottom 161, band 173), so the same top-only rule would
+    // clear her by 23px and the regression would go vacuous.
+    const gate: ChromeGeometry = {
+      ...live,
+      topChromeBottom: 213,
+      topBand: 225,
+      edgeStack: { left: 330, top: 240, right: 378, bottom: 346 },
+      driveBar: { left: 12, top: 64, right: 318, bottom: 213 },
+    };
+    const oldScy = (255 + (gate.height - 84)) / 2;
     const oldNevaeh = {
       x: scx + (-3894.4 - bcx) * scale,
       y: oldScy - (8339.2 - bcy) * scale,
     };
     expect(
-      markerBoxHidden(oldNevaeh, 24, live),
+      markerBoxHidden(oldNevaeh, 24, gate),
       'Nevaeh was hidden by the top-only clearance',
     ).toBe(true);
   });

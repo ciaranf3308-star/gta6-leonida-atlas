@@ -51,10 +51,9 @@ await new Promise((resolve) => server.listen(4331, resolve));
 const SELECTORS = [
   '.atlas-map-view',
   '.atlas-map-canvas',
-  '.map-hero',
-  '.map-hero-banner',
-  '.map-search-pill',
-  '.map-chips',
+  '.map-filters-button',
+  '.county-map-title',
+  '.set-drive-bar',
   '.atlas-map-illustration-note',
   '.atlas-edge-stack',
   '.atlas-edge-zoom',

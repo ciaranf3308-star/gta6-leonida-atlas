@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
-import { MapPinPlus, Scan, Search, SlidersHorizontal, Sparkles, X } from 'lucide-react';
+import { MapPinPlus, SlidersHorizontal, Sparkles, X } from 'lucide-react';
 import { loadCatalogue, markerToPlace } from '../data/catalogue';
 import { filterPlaces } from '../domain/filter';
 import { userTagsMap } from '../domain/user-tags';
@@ -22,7 +22,6 @@ import { INITIAL_BOUNDS } from '../features/map/coordinates';
 import { areaIsolation, countyIsolation } from '../features/map/isolation';
 import { COUNTIES } from '../data/counties';
 import { buildGameDatabase } from '../domain/game-db';
-import { AreaSelector } from '../features/map/AreaSelector';
 import { AreaSearch } from '../features/map/AreaSearch';
 import { AreaPage } from '../features/map/AreaPage';
 import { useSearchSplitStore } from '../stores/search-split';
@@ -952,6 +951,7 @@ export default function App() {
           selectedAreaId={selectedAreaId}
           onSelectArea={selectArea}
           hideIsolationPill={areaPageOpen}
+          hideIsolationTitle={areaPageOpen}
           promptVisible={showEmptyMapPrompt}
           editorMode={editorMode}
           preferences={preferences}
@@ -974,97 +974,33 @@ export default function App() {
             saveCamera({ center: viewport.center, zoom: viewport.zoom });
           }}
         />
+        {/* v0.34.4 top chrome (user, 2026-12-03): the three bars are
+          gone — the search bar duplicated Ask, and the area pill
+          was a dead label at the top level (a static span that
+          looked like a button). The ENTIRE top chrome is this one
+          button: it slides the left filter drawer out. It keeps
+          the "Filters" label — it names what opens, where a
+          hamburger would hide it — and the active-count badge.
+          Same visibility as the old hero: map tab, no place open. */}
         {navTab === 'map' && !selected && (
-          <div className="map-hero">
-            <div className="map-hero-banner" aria-hidden="true">
-              <img
-                src={`${import.meta.env.BASE_URL}assets/after-hours/hero-sunset.jpg`}
-                alt=""
-              />
-              <div className="map-hero-titles">
-                {/* v0.21.0 VICEWIRE (Option A, The Network): the bold
-                 * geometric V mark (drawn vector, not lifted from the
-                 * concept boards) beside the wordmark — VICE in ivory,
-                 * WIRE in coral — with "GTA VI · Leonida" as the
-                 * context line, not the product name. */}
-                <img
-                  className="map-hero-mark"
-                  src={`${import.meta.env.BASE_URL}favicon.svg`}
-                  alt=""
-                  aria-hidden="true"
-                />
-                <span className="map-hero-names">
-                  <span className="map-hero-brand vicewire">
-                    <span className="vicewire-vice">VICE</span>
-                    <span className="vicewire-wire">WIRE</span>
-                  </span>
-                  <span className="map-hero-sub">GTA VI · Leonida</span>
-                </span>
-              </div>
-            </div>
-            <button
-              type="button"
-              className="map-search-pill"
-              onClick={() => {
-                // Find is a search overlay on the Map tab now.
-                useUiStore.getState().setFindOpen(true);
-                requestAnimationFrame(() =>
-                  document.getElementById('atlas-search')?.focus(),
-                );
-              }}
-            >
-              <Search size={18} />
-              <span>Search Leonida…</span>
-              <span className="map-search-expand" aria-hidden="true">
-                <Scan size={16} />
+          <button
+            type="button"
+            className="map-filters-button"
+            onClick={() => useUiStore.getState().setFilterSheetOpen(true)}
+            aria-label={
+              activeFilterCountValue > 0
+                ? `Open map filters, ${activeFilterCountValue} active`
+                : 'Open map filters'
+            }
+          >
+            <SlidersHorizontal size={18} aria-hidden="true" />
+            <span>Filters</span>
+            {activeFilterCountValue > 0 && (
+              <span className="map-filters-count" aria-hidden="true">
+                {activeFilterCountValue}
               </span>
-            </button>
-            <button
-              type="button"
-              className="map-filters-button"
-              onClick={() => useUiStore.getState().setFilterSheetOpen(true)}
-              aria-label={
-                activeFilterCountValue > 0
-                  ? `Open map filters, ${activeFilterCountValue} active`
-                  : 'Open map filters'
-              }
-            >
-              <SlidersHorizontal size={18} aria-hidden="true" />
-              <span>Filters</span>
-              {activeFilterCountValue > 0 && (
-                <span className="map-filters-count" aria-hidden="true">
-                  {activeFilterCountValue}
-                </span>
-              )}
-            </button>
-            {areas && (
-              <AreaSelector
-                nodes={areas}
-                selectedAreaId={selectedAreaId}
-                onSelectArea={selectArea}
-                onOpenGeoSearch={() => {
-                  useSearchSplitStore.getState().setAreaPageOpen(false);
-                  useSearchSplitStore.getState().setGeoOpen(true);
-                }}
-              />
             )}
-          </div>
-        )}
-        {/* Permanent area selector (§6.3): when the hero is hidden
-          (a place is open, or another tab), the selector still sits
-          on the map, top-left. */}
-        {areas && !(navTab === 'map' && !selected) && (
-          <div className="area-selector-standalone">
-            <AreaSelector
-              nodes={areas}
-              selectedAreaId={selectedAreaId}
-              onSelectArea={selectArea}
-              onOpenGeoSearch={() => {
-                useSearchSplitStore.getState().setAreaPageOpen(false);
-                useSearchSplitStore.getState().setGeoOpen(true);
-              }}
-            />
-          </div>
+          </button>
         )}
         {geoOpen && areas && (
           <AreaSearch
